@@ -1,26 +1,47 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Platform, Switch, ScrollView, TextInput } from 'react-native';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  Platform,
+  Switch,
+  ScrollView,
+  TextInput,
+} from 'react-native';
 import { useGameStore } from '../../store/gameStore';
 import { useThemeStore, getThemeColors } from '../../store/themeStore';
-import Animated, { 
-  FadeIn,
-} from 'react-native-reanimated';
-import { 
-  Trash2,
-} from 'lucide-react-native';
+import Animated, { FadeIn } from 'react-native-reanimated';
+import { Trash2 } from 'lucide-react-native';
 import BannerAdComponent from '../../components/BannerAdComponent';
 
 export default function Settings() {
-  const { difficulty, setDifficulty, resetScores, soundEnabled, toggleSound, playerChoice, setPlayerChoice, playerXName, setPlayerXName, playerOName, setPlayerOName } = useGameStore();
-  const { 
+  const {
+    difficulty,
+    setDifficulty,
+    resetScores,
+    soundEnabled,
+    toggleSound,
+    playerChoice,
+    setPlayerChoice,
+    playerXName,
+    setPlayerXName,
+    playerOName,
+    setPlayerOName,
+  } = useGameStore();
+  const {
     theme,
     themeMode,
     primaryColor,
     secondaryColor,
     accentColor,
-    setThemeMode
+    setThemeMode,
   } = useThemeStore();
-  const colors = getThemeColors(theme, { primaryColor, secondaryColor, accentColor });
+  const colors = getThemeColors(theme, {
+    primaryColor,
+    secondaryColor,
+    accentColor,
+  });
 
   const difficulties = [
     { value: 'easy', label: 'Easy' },
@@ -33,144 +54,210 @@ export default function Settings() {
   };
 
   return (
-    <ScrollView style={styles.scrollViewContent}>
-    <Animated.View 
+    <Animated.View
       entering={FadeIn}
       style={[styles.container, { backgroundColor: colors.background }]}
     >
-      <View style={{paddingBottom: 20 }}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: 100, alignItems: 'center' }}
+      >
+        <View style={{ marginTop: 60, paddingBottom: 20 }}>
           <BannerAdComponent />
         </View>
-      <Text style={[styles.title, { color: colors.text }]}>Settings</Text>
+        <Text style={[styles.title, { color: colors.text }]}>Settings</Text>
         {/* Theme Section */}
-        <View style={[styles.section, { 
-          backgroundColor: colors.card,
-          borderColor: colors.border,
-          shadowColor: colors.shadow,
-        }]}>
-          <Text style={[styles.sectionTitle, { color: colors.text }]}>Theme</Text>
+        <View
+          style={[
+            styles.section,
+            {
+              backgroundColor: colors.card,
+              borderColor: colors.border,
+              shadowColor: colors.shadow,
+            },
+          ]}
+        >
+          <Text style={[styles.sectionTitle, { color: colors.text }]}>
+            Theme
+          </Text>
           <View style={styles.rowContainer}>
-            <Text style={[styles.sectionDescription, { color: colors.text }]}>Switch between light and dark mode</Text>
+            <Text style={[styles.sectionDescription, { color: colors.text }]}>
+              Switch between light and dark mode
+            </Text>
           </View>
           {/* Theme Mode Buttons */}
           <View style={styles.themeButtons}>
             <TouchableOpacity
               style={[
                 styles.themeButton,
-                { 
-                  backgroundColor: themeMode === 'light' ? colors.secondary : colors.card,
+                {
+                  backgroundColor:
+                    themeMode === 'light' ? colors.secondary : colors.card,
                   borderColor: colors.border,
-                  shadowColor: colors.shadow
-                }
+                  shadowColor: colors.shadow,
+                },
               ]}
               onPress={() => setThemeMode('light')}
             >
               {/* <Sun size={24} color={colors.text} /> */}
-              <Text style={[styles.themeButtonText, { color: colors.text }]}>Light</Text>
+              <Text style={[styles.themeButtonText, { color: colors.text }]}>
+                Light
+              </Text>
             </TouchableOpacity>
 
             <TouchableOpacity
               style={[
                 styles.themeButton,
-                { 
-                  backgroundColor: themeMode === 'dark' ? colors.secondary : colors.card,
+                {
+                  backgroundColor:
+                    themeMode === 'dark' ? colors.secondary : colors.card,
                   borderColor: colors.border,
-                  shadowColor: colors.shadow
-                }
+                  shadowColor: colors.shadow,
+                },
               ]}
               onPress={() => setThemeMode('dark')}
             >
               {/* <Moon size={24} color={colors.text} /> */}
-              <Text style={[styles.themeButtonText, { color: colors.text }]}>Dark</Text>
+              <Text style={[styles.themeButtonText, { color: colors.text }]}>
+                Dark
+              </Text>
             </TouchableOpacity>
           </View>
         </View>
 
         {/* Sound Section */}
-        <View style={[styles.section, { 
-          backgroundColor: colors.card,
-          borderColor: colors.border,
-          shadowColor: colors.shadow,
-        }]}>
-          <Text style={[styles.sectionTitle, { color: colors.text }]}>Sound</Text>
-          <Text style={[styles.sectionDescription, { color: colors.text }]}>Toggle game sound effects</Text>
+        <View
+          style={[
+            styles.section,
+            {
+              backgroundColor: colors.card,
+              borderColor: colors.border,
+              shadowColor: colors.shadow,
+            },
+          ]}
+        >
+          <Text style={[styles.sectionTitle, { color: colors.text }]}>
+            Sound
+          </Text>
+          <Text style={[styles.sectionDescription, { color: colors.text }]}>
+            Toggle game sound effects
+          </Text>
           <View style={styles.rowContainerSpaceBetween}>
-             <Text style={[styles.soundButtonText, { color: colors.text }]}>
-               {soundEnabled ? 'Sound On' : 'Sound Off'}
-             </Text>
-             <Switch
-               value={soundEnabled}
-               onValueChange={toggleSound}
-               trackColor={{ false: colors.background, true: colors.secondary }}
-               thumbColor={Platform.OS === 'ios' ? colors.accent : (soundEnabled ? colors.secondary : colors.secondary)}
-               ios_backgroundColor={colors.card}
-               style={Platform.OS === 'android' ? styles.androidSwitch : undefined}
-             />
+            <Text style={[styles.soundButtonText, { color: colors.text }]}>
+              {soundEnabled ? 'Sound On' : 'Sound Off'}
+            </Text>
+            <Switch
+              value={soundEnabled}
+              onValueChange={toggleSound}
+              trackColor={{ false: colors.background, true: colors.secondary }}
+              thumbColor={
+                Platform.OS === 'ios'
+                  ? colors.accent
+                  : soundEnabled
+                  ? colors.secondary
+                  : colors.secondary
+              }
+              ios_backgroundColor={colors.card}
+              style={
+                Platform.OS === 'android' ? styles.androidSwitch : undefined
+              }
+            />
           </View>
         </View>
 
         {/* Player Choice Section */}
-        <View style={[styles.section, { 
-          backgroundColor: colors.card,
-          borderColor: colors.border,
-          shadowColor: colors.shadow,
-        }]}>
-          <Text style={[styles.sectionTitle, { color: colors.text }]}>Play as</Text>
-           <Text style={[styles.sectionDescription, { color: colors.text }]}>Choose whether to play as X or O in single-player mode.</Text>
+        <View
+          style={[
+            styles.section,
+            {
+              backgroundColor: colors.card,
+              borderColor: colors.border,
+              shadowColor: colors.shadow,
+            },
+          ]}
+        >
+          <Text style={[styles.sectionTitle, { color: colors.text }]}>
+            Play as
+          </Text>
+          <Text style={[styles.sectionDescription, { color: colors.text }]}>
+            Choose whether to play as X or O in single-player mode.
+          </Text>
           <View style={styles.playerChoiceButtons}>
             <TouchableOpacity
               style={[
                 styles.playerChoiceButton,
-                { 
-                  backgroundColor: playerChoice === 'X' ? colors.secondary : colors.card,
+                {
+                  backgroundColor:
+                    playerChoice === 'X' ? colors.secondary : colors.card,
                   borderColor: colors.border,
-                  shadowColor: colors.shadow
-                }
+                  shadowColor: colors.shadow,
+                },
               ]}
               onPress={() => setPlayerChoice('X')}
             >
-              <Text style={[styles.playerChoiceButtonText, { color: colors.text }]}>X</Text>
+              <Text
+                style={[styles.playerChoiceButtonText, { color: colors.text }]}
+              >
+                X
+              </Text>
             </TouchableOpacity>
 
             <TouchableOpacity
               style={[
                 styles.playerChoiceButton,
-                { 
-                  backgroundColor: playerChoice === 'O' ? colors.secondary : colors.card,
+                {
+                  backgroundColor:
+                    playerChoice === 'O' ? colors.secondary : colors.card,
                   borderColor: colors.border,
-                  shadowColor: colors.shadow
-                }
+                  shadowColor: colors.shadow,
+                },
               ]}
               onPress={() => setPlayerChoice('O')}
             >
-              <Text style={[styles.playerChoiceButtonText, { color: colors.text }]}>O</Text>
+              <Text
+                style={[styles.playerChoiceButtonText, { color: colors.text }]}
+              >
+                O
+              </Text>
             </TouchableOpacity>
           </View>
         </View>
 
         {/* AI Difficulty Section */}
-        <View style={[styles.section, { 
-          backgroundColor: colors.card,
-          borderColor: colors.border,
-          shadowColor: colors.shadow,
-        }]}>
-          <Text style={[styles.sectionTitle, { color: colors.text }]}>AI Difficulty</Text>
-           <Text style={[styles.sectionDescription, { color: colors.text }]}>Select the AI opponent difficulty level</Text>
+        <View
+          style={[
+            styles.section,
+            {
+              backgroundColor: colors.card,
+              borderColor: colors.border,
+              shadowColor: colors.shadow,
+            },
+          ]}
+        >
+          <Text style={[styles.sectionTitle, { color: colors.text }]}>
+            AI Difficulty
+          </Text>
+          <Text style={[styles.sectionDescription, { color: colors.text }]}>
+            Select the AI opponent difficulty level
+          </Text>
           <View style={styles.difficultyButtons}>
             {difficulties.map(({ value, label }) => (
               <TouchableOpacity
                 key={value}
                 style={[
                   styles.difficultyButton,
-                  { 
-                    backgroundColor: difficulty === value ? colors.secondary : colors.card,
+                  {
+                    backgroundColor:
+                      difficulty === value ? colors.secondary : colors.card,
                     borderColor: colors.border,
-                    shadowColor: colors.shadow
-                  }
+                    shadowColor: colors.shadow,
+                  },
                 ]}
                 onPress={() => setDifficulty(value)}
               >
-                <Text style={[styles.difficultyButtonText, { color: colors.text }]}>
+                <Text
+                  style={[styles.difficultyButtonText, { color: colors.text }]}
+                >
                   {label}
                 </Text>
               </TouchableOpacity>
@@ -179,29 +266,56 @@ export default function Settings() {
         </View>
 
         {/* Player Names Section */}
-        <View style={[styles.section, {
-          backgroundColor: colors.card,
-          borderColor: colors.border,
-          shadowColor: colors.shadow,
-        }]}>
-          <Text style={[styles.sectionTitle, { color: colors.text }]}>Player Names</Text>
-          <Text style={[styles.sectionDescription, { color: colors.text }]}>Customize the names for Player X and Player O.</Text>
-          
+        <View
+          style={[
+            styles.section,
+            {
+              backgroundColor: colors.card,
+              borderColor: colors.border,
+              shadowColor: colors.shadow,
+            },
+          ]}
+        >
+          <Text style={[styles.sectionTitle, { color: colors.text }]}>
+            Player Names
+          </Text>
+          <Text style={[styles.sectionDescription, { color: colors.text }]}>
+            Customize the names for Player X and Player O.
+          </Text>
+
           <View style={styles.nameInputContainer}>
-            <Text style={[styles.nameInputLabel, { color: colors.text }]}>Player X Name:</Text>
+            <Text style={[styles.nameInputLabel, { color: colors.text }]}>
+              Player X Name:
+            </Text>
             <TextInput
-              style={[styles.nameInput, { borderColor: colors.border, color: colors.text, backgroundColor: colors.card }]}
+              style={[
+                styles.nameInput,
+                {
+                  borderColor: colors.border,
+                  color: colors.text,
+                  backgroundColor: colors.card,
+                },
+              ]}
               value={playerXName}
               onChangeText={setPlayerXName}
               placeholder="Enter name for Player X"
               placeholderTextColor={colors.text + '80'} // Add some transparency
             />
           </View>
-          
+
           <View style={styles.nameInputContainer}>
-            <Text style={[styles.nameInputLabel, { color: colors.text }]}>Player O Name:</Text>
+            <Text style={[styles.nameInputLabel, { color: colors.text }]}>
+              Player O Name:
+            </Text>
             <TextInput
-              style={[styles.nameInput, { borderColor: colors.border, color: colors.text, backgroundColor: colors.card }]}
+              style={[
+                styles.nameInput,
+                {
+                  borderColor: colors.border,
+                  color: colors.text,
+                  backgroundColor: colors.card,
+                },
+              ]}
               value={playerOName}
               onChangeText={setPlayerOName}
               placeholder="Enter name for Player O"
@@ -211,34 +325,32 @@ export default function Settings() {
         </View>
 
         {/* Reset Scores Button */}
-        <TouchableOpacity 
-          style={[styles.resetButton, { 
-            backgroundColor: colors.accent,
-            borderColor: colors.border,
-            shadowColor: colors.shadow
-          }]}
+        <TouchableOpacity
+          style={[
+            styles.resetButton,
+            {
+              backgroundColor: colors.accent,
+              borderColor: colors.border,
+              shadowColor: colors.shadow,
+            },
+          ]}
           onPress={resetScores}
         >
           <Trash2 size={24} color={colors.text} />
-          <Text style={[styles.resetButtonText, { color: colors.text }]}>Reset Scores</Text>
+          <Text style={[styles.resetButtonText, { color: colors.text }]}>
+            Reset Scores
+          </Text>
         </TouchableOpacity>
-
+      </ScrollView>
     </Animated.View>
-    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 0,
-    paddingTop: 60,
-    paddingBottom: 140,
-    alignItems: 'center',
+    paddingBottom: 30,
   },
-   scrollViewContent:{
-     width: '100%',
-   },
   title: {
     fontFamily: 'SpaceGrotesk-Bold',
     fontSize: 32,
@@ -250,15 +362,8 @@ const styles = StyleSheet.create({
     borderRadius: 30,
     padding: 15,
     borderWidth: 3,
-    width: '100%',
-    ...Platform.select({
-      web: {
-        cursor: 'pointer',
-      },
-      default: {
-        elevation: 4,
-      },
-    }),
+    width: '95%',
+    alignSelf: 'center',
     shadowOffset: {
       width: 4,
       height: 4,
@@ -266,26 +371,26 @@ const styles = StyleSheet.create({
     shadowOpacity: 1,
     shadowRadius: 0,
   },
-   sectionTitle: {
+  sectionTitle: {
     fontFamily: 'SpaceGrotesk-Bold',
     fontSize: 20,
     marginBottom: 5,
   },
-   sectionDescription: {
+  sectionDescription: {
     fontFamily: 'SpaceGrotesk-Regular',
     fontSize: 18,
     marginBottom: 15,
   },
-  rowContainer:{
+  rowContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  rowContainerSpaceBetween:{
+  rowContainerSpaceBetween: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    gap:10
+    gap: 10,
   },
   switchContainer: {
     minWidth: 50,
@@ -297,7 +402,7 @@ const styles = StyleSheet.create({
   themeButtons: {
     flexDirection: 'row',
     gap: 10,
-    marginTop:15,
+    marginTop: 15,
   },
   themeButton: {
     flex: 1,
@@ -356,15 +461,6 @@ const styles = StyleSheet.create({
     fontFamily: 'SpaceGrotesk-Bold',
     fontSize: 18,
   },
-   slider: {
-    flex:1,
-    height: 40,
-    width: '100%',
-   },
-   soundPercentage:{
-     fontFamily: 'SpaceGrotesk-Bold',
-     fontSize: 18,
-   },
   difficultyButtons: {
     flexDirection: 'row',
     gap: 10,
@@ -423,51 +519,51 @@ const styles = StyleSheet.create({
     fontFamily: 'SpaceGrotesk-Bold',
     fontSize: 20,
   },
-   playerChoiceButtons: {
-     flexDirection: 'row',
-     gap: 10,
-     marginTop: 15,
-   },
-   playerChoiceButton: {
-     flex: 1,
-     padding: 15,
-     borderRadius: 20,
-     borderWidth: 3,
-     alignItems: 'center',
-     ...Platform.select({
-       web: {
-         cursor: 'pointer',
-       },
-       default: {
-         elevation: 4,
-       },
-     }),
-     shadowOffset: {
-       width: 4,
-       height: 4,
-     },
-     shadowOpacity: 1,
-     shadowRadius: 0,
-   },
-   playerChoiceButtonText: {
-     fontFamily: 'SpaceGrotesk-Bold',
-     fontSize: 18,
-   },
-   nameInputContainer: {
-     width: '100%',
-     marginBottom: 2,
-   },
-   nameInputLabel: {
-     fontFamily: 'SpaceGrotesk-Medium',
-     fontSize: 18,
-     marginBottom: 5,
-   },
-   nameInput: {
-     borderWidth: 2,
-     borderRadius: 20,
-     paddingVertical: 10,
-     paddingHorizontal: 15,
-     fontSize: 18,
-     fontFamily: 'SpaceGrotesk-Regular',
-   },
+  playerChoiceButtons: {
+    flexDirection: 'row',
+    gap: 10,
+    marginTop: 15,
+  },
+  playerChoiceButton: {
+    flex: 1,
+    padding: 15,
+    borderRadius: 20,
+    borderWidth: 3,
+    alignItems: 'center',
+    ...Platform.select({
+      web: {
+        cursor: 'pointer',
+      },
+      default: {
+        elevation: 4,
+      },
+    }),
+    shadowOffset: {
+      width: 4,
+      height: 4,
+    },
+    shadowOpacity: 1,
+    shadowRadius: 0,
+  },
+  playerChoiceButtonText: {
+    fontFamily: 'SpaceGrotesk-Bold',
+    fontSize: 18,
+  },
+  nameInputContainer: {
+    width: '100%',
+    marginBottom: 2,
+  },
+  nameInputLabel: {
+    fontFamily: 'SpaceGrotesk-Medium',
+    fontSize: 18,
+    marginBottom: 5,
+  },
+  nameInput: {
+    borderWidth: 2,
+    borderRadius: 20,
+    paddingVertical: 10,
+    paddingHorizontal: 15,
+    fontSize: 18,
+    fontFamily: 'SpaceGrotesk-Regular',
+  },
 });

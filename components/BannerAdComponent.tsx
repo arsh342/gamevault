@@ -6,8 +6,10 @@ import {
   useForeground,
 } from 'react-native-google-mobile-ads';
 
-// Use the production ad unit ID for banner ads
-const adUnitId ='ca-app-pub-1944520057755652/6977249842';
+// Use test ad unit ID for development, production ID for release
+const adUnitId = __DEV__
+  ? 'ca-app-pub-3940256099942544/6300978111' // Test banner ad unit ID
+  : 'ca-app-pub-1944520057755652/6977249842'; // Your production ad unit ID
 
 const BannerAdComponent = () => {
   const bannerRef = useRef<BannerAd>(null);

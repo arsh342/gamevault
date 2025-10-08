@@ -287,6 +287,7 @@ const styles = StyleSheet.create({
   section: {
     marginBottom: 10,
     borderRadius: 30,
+    marginHorizontal: 10,
     padding: 15,
     paddingBottom: 2,
     borderWidth: 3,
@@ -337,6 +338,7 @@ const styles = StyleSheet.create({
   historyItem: {
     padding: 15,
     marginVertical: 8,
+    marginHorizontal: 10,
     borderRadius: 30,
     borderWidth: 3,
     shadowOffset: {
