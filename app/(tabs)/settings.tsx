@@ -499,15 +499,7 @@ const styles = StyleSheet.create({
     borderRadius: 30,
     borderWidth: 3,
     gap: 0,
-    width: '100%',
-    ...Platform.select({
-      web: {
-        cursor: 'pointer',
-      },
-      default: {
-        elevation: 4,
-      },
-    }),
+    width: '95%',
     shadowOffset: {
       width: 4,
       height: 4,
