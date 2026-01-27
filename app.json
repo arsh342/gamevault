@@ -2,14 +2,14 @@
   "expo": {
     "name": "GameVault",
     "slug": "bolt-expo-nativewind",
-    "version": "3.5.1",
+    "version": "3.5.2",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "icon": "./assets/images/icon.png",
     "scheme": "myapp",
     "android": {
       "package": "com.boltexpo.tictactoe",
-      "versionCode": 21,
+      "versionCode": 22,
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/icon.png",
         "backgroundColor": "#ffffff"
@@ -55,9 +55,12 @@
         "projectId": "a5e7b335-1e7c-45ef-9239-05b4c7f442b1"
       }
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
-      "bundleIdentifier": "com.boltexpo.tictactoe"
+      "bundleIdentifier": "com.boltexpo.tictactoe",
+      "googleServicesFile": "./GoogleService-Info.plist"
     }
   }
 }
