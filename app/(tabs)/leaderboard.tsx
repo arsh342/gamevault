@@ -61,12 +61,12 @@ export default function Leaderboard() {
   });
 
   // Track expanded state for each history card by index
-  const [expandedIndices, setExpandedIndices] = useState<
-    Record<number, boolean>
-  >({});
-  const toggleExpanded = (index: number) => {
-    setExpandedIndices((prev) => ({ ...prev, [index]: !prev[index] }));
-  };
+  // const [expandedIndices, setExpandedIndices] = useState<
+  //   Record<number, boolean>
+  // >({});
+  // const toggleExpanded = (index: number) => {
+  //   setExpandedIndices((prev) => ({ ...prev, [index]: !prev[index] }));
+  // };
 
   const renderScores = () => {
     return (
@@ -529,6 +529,7 @@ export default function Leaderboard() {
     );
   };
 
+  /*
   const renderHistoryItem = ({
     item,
     index,
@@ -591,7 +592,6 @@ export default function Leaderboard() {
             {expanded ? '▲' : '▼'}
           </Text>
         </TouchableOpacity>
-        {/* Date and Time below header, not inside header row */}
         {item.timestamp && (
           <Text
             style={[styles.historyDate, { color: colors.text, opacity: 0.7 }]}
@@ -656,6 +656,7 @@ export default function Leaderboard() {
       </View>
     );
   };
+  */
 
   const renderHeader = () => (
     <>
@@ -675,15 +676,23 @@ export default function Leaderboard() {
       entering={FadeIn}
       style={[styles.container, { backgroundColor: colors.background }]}
     >
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: 100 }}
+      >
+        {renderHeader()}
+      </ScrollView>
+      {/* History FlatList - commented out
       <FlatList
-        // data={gameHistory}
-        // renderItem={renderHistoryItem}
+        data={gameHistory}
+        renderItem={renderHistoryItem}
         keyExtractor={(_, index) => index.toString()}
         ListHeaderComponent={renderHeader}
         showsVerticalScrollIndicator={false}
         extraData={expandedIndices}
         contentContainerStyle={{ paddingBottom: 100 }}
       />
+      */}
     </Animated.View>
   );
 }
