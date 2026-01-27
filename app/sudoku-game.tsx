@@ -23,8 +23,9 @@ import { useSudokuStore } from '../store/sudokuStore';
 import { useThemeStore, getThemeColors } from '../store/themeStore';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
-const BOARD_SIZE = Math.min(SCREEN_WIDTH - 40, 360);
-const CELL_SIZE = BOARD_SIZE / 9;
+const BOARD_BORDER = 3;
+const BOARD_SIZE = Math.min(SCREEN_WIDTH - 48, 360);
+const CELL_SIZE = (BOARD_SIZE - BOARD_BORDER * 2) / 9;
 
 const AnimatedTouchableOpacity =
   Animated.createAnimatedComponent(TouchableOpacity);

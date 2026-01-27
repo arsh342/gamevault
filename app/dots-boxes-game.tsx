@@ -141,9 +141,9 @@ export default function DotsBoxesGame() {
   const CELL_SIZE = (BOARD_SIZE - DOT_SIZE) / gridSize;
   const BOX_SIZE = CELL_SIZE - DOT_SIZE;
 
-  const backgroundColor = isDarkMode ? '#1a1a2e' : '#f5f5f5';
-  const cardBg = isDarkMode ? '#2d2d44' : '#ffffff';
-  const textColor = isDarkMode ? '#ffffff' : '#1a1a2e';
+  const backgroundColor = isDarkMode ? '#121212ff' : '#f5f5f5';
+  const cardBg = isDarkMode ? '#1d1d1dff' : '#ffffff';
+  const textColor = isDarkMode ? '#ffffff' : '#121212ff';
 
   const isAITurn = mode === 'ai' && currentPlayerIndex === 1 && !winner;
 
@@ -366,12 +366,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     marginHorizontal: 16,
     marginTop: 8,
-    borderRadius: 16,
+    borderRadius: 40,
     padding: 16,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
-    shadowRadius: 8,
+    shadowRadius: 24,
     elevation: 4,
   },
   playerScore: {
@@ -380,9 +380,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
     padding: 8,
-    borderRadius: 12,
+    borderRadius: 24,
   },
-  activePlayer: { backgroundColor: 'rgba(20, 184, 166, 0.1)' },
+  activePlayer: { backgroundColor: 'rgba(97, 95, 95, 0.5)' , borderRadius: 24},
   playerDot: { width: 16, height: 16, borderRadius: 8 },
   playerName: { flex: 1, fontSize: 14, fontWeight: '600' },
   score: { fontSize: 24, fontWeight: 'bold' },
@@ -391,7 +391,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     paddingVertical: 8,
     paddingHorizontal: 20,
-    borderRadius: 20,
+    borderRadius: 24,
     marginTop: 16,
   },
   turnText: { color: '#fff', fontWeight: 'bold', fontSize: 14 },
@@ -431,7 +431,7 @@ const styles = StyleSheet.create({
   winnerButton: {
     paddingVertical: 12,
     paddingHorizontal: 24,
-    borderRadius: 12,
+    borderRadius: 24,
   },
   winnerButtonText: { color: '#fff', fontSize: 16, fontWeight: 'bold' },
 });

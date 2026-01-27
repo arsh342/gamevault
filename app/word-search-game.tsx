@@ -9,7 +9,7 @@ import { useThemeStore, getThemeColors } from '../store/themeStore';
 import { useWordSearchStore } from '../store/wordSearchStore';
 
 const SCREEN_WIDTH = Dimensions.get('window').width;
-const GRID_PADDING = 16;
+const GRID_PADDING = 24;
 
 export default function WordSearchGame() {
   const router = useRouter();

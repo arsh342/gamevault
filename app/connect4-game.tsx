@@ -116,7 +116,11 @@ export default function Connect4Game() {
   );
 
   const isLandscape = width > height;
-  const boardWidth = isLandscape ? height * 0.7 : width - 40;
+  const boardPadding = 10;
+  const boardBorder = 3;
+  const boardWidth = isLandscape
+    ? height * 0.7
+    : width - 60 - boardPadding * 2 - boardBorder * 2;
   const cellSize = boardWidth / COLS;
 
   const handleColumnPress = useCallback(
@@ -248,8 +252,8 @@ export default function Connect4Game() {
           {
             backgroundColor: colors.primary,
             borderColor: colors.border,
-            width: boardWidth + 20,
-            padding: 10,
+            width: boardWidth + boardPadding * 2,
+            padding: boardPadding,
           },
         ]}
       >
@@ -302,7 +306,7 @@ const styles = StyleSheet.create({
   },
   button: {
     padding: 12,
-    borderRadius: 16,
+    borderRadius: 24,
     borderWidth: 2,
   },
   title: {
@@ -313,7 +317,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     padding: 16,
-    borderRadius: 20,
+    borderRadius: 36,
     borderWidth: 2,
     marginBottom: 16,
   },
@@ -357,7 +361,7 @@ const styles = StyleSheet.create({
     fontFamily: 'SpaceGrotesk-Bold',
   },
   boardContainer: {
-    borderRadius: 20,
+    borderRadius: 32,
     borderWidth: 3,
   },
   row: {

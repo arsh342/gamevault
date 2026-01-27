@@ -36,7 +36,7 @@ import {
 import { useThemeStore, getThemeColors } from '../store/themeStore';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
-const BOARD_SIZE = Math.min(SCREEN_WIDTH - 20, 390);
+const BOARD_SIZE = Math.min(SCREEN_WIDTH - 48, 380);
 const CELL_SIZE = BOARD_SIZE / 15;
 const POCKET_SIZE = CELL_SIZE * 6;
 const PATH_WIDTH = CELL_SIZE * 3;
@@ -619,9 +619,19 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     marginTop: 40,
   },
-  backButton: { padding: 8, borderColor: '#333', borderWidth: 2, borderRadius: 24},
+  backButton: {
+    padding: 8,
+    borderColor: '#333',
+    borderWidth: 2,
+    borderRadius: 24,
+  },
   headerTitle: { fontSize: 20, fontWeight: 'bold' },
-  resetButton: { padding: 8, borderColor: '#333', borderWidth: 2, borderRadius: 24 },
+  resetButton: {
+    padding: 8,
+    borderColor: '#333',
+    borderWidth: 2,
+    borderRadius: 24,
+  },
   playerIndicator: {
     paddingVertical: 8,
     paddingHorizontal: 20,

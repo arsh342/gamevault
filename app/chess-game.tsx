@@ -78,8 +78,9 @@ export default function ChessGame() {
     initialize();
   }, []);
 
-  const boardSize = Math.min(width - 32, 400);
-  const cellSize = boardSize / 8;
+  const borderWidth = 2;
+  const boardSize = Math.min(width - 40, 400);
+  const cellSize = (boardSize - borderWidth * 2) / 8;
 
   const isValidMoveCell = (row: number, col: number): boolean => {
     return validMoves.some((m) => m.row === row && m.col === col);
@@ -437,7 +438,7 @@ const styles = StyleSheet.create({
     alignItems: 'center' as const,
     paddingHorizontal: 12,
     paddingVertical: 8,
-    borderRadius: 16,
+    borderRadius: 24,
     borderWidth: 2,
     gap: 8,
   },

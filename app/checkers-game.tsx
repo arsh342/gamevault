@@ -68,8 +68,9 @@ export default function CheckersGame() {
     initialize();
   }, []);
 
-  const boardSize = Math.min(width - 32, 400);
-  const cellSize = boardSize / 8;
+  const borderWidth = 1;
+  const boardSize = Math.min(width - 40, 440);
+  const cellSize = (boardSize - borderWidth * 2) / 8;
 
   const isValidMoveCell = (row: number, col: number): boolean => {
     return validMoves.some((m) => m.toRow === row && m.toCol === col);
@@ -372,7 +373,8 @@ const styles = StyleSheet.create({
   gameContent: {
     flex: 1,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center', // Center vertically
+    width: '100%', // Ensure it takes full width for centering
   },
   scoreRow: {
     flexDirection: 'row',
@@ -385,7 +387,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 12,
     paddingVertical: 8,
-    borderRadius: 16,
+    borderRadius: 24,
     borderWidth: 2,
     gap: 8,
     minWidth: 100,
@@ -425,7 +427,7 @@ const styles = StyleSheet.create({
   },
   board: {
     borderRadius: 8,
-    borderWidth: 4,
+    borderWidth: 1,
     overflow: 'hidden',
   },
   row: {

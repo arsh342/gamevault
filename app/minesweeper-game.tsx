@@ -162,7 +162,7 @@ export default function MinesweeperGame() {
   }, [isPlaying, gameOver]);
 
   // Calculate cell size - make board full width with padding
-  const boardPadding = 20;
+  const boardPadding = 28;
   const boardWidth = SCREEN_WIDTH - boardPadding * 2;
   const cellSize = Math.floor(boardWidth / cols);
 
