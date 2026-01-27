@@ -1,18 +1,20 @@
 {
   "expo": {
-    "name": "Tic Tac Toe",
+    "name": "GameVault",
     "slug": "bolt-expo-nativewind",
-    "version": "3.5.0",
+    "version": "3.5.1",
     "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
     "icon": "./assets/images/icon.png",
     "scheme": "myapp",
     "android": {
       "package": "com.boltexpo.tictactoe",
-      "versionCode": 20,
+      "versionCode": 21,
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/icon.png",
         "backgroundColor": "#ffffff"
-      }
+      },
+      "googleServicesFile": "./google-services.json"
     },
     "web": {
       "bundler": "metro",
@@ -20,6 +22,7 @@
     },
     "plugins": [
       "expo-router",
+      "@react-native-firebase/app",
       [
         "react-native-google-mobile-ads",
         {
@@ -52,9 +55,7 @@
         "projectId": "a5e7b335-1e7c-45ef-9239-05b4c7f442b1"
       }
     },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
+    "assetBundlePatterns": ["**/*"],
     "ios": {
       "bundleIdentifier": "com.boltexpo.tictactoe"
     }

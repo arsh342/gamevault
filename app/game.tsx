@@ -8,7 +8,7 @@ import {
   useWindowDimensions,
 } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useGameStore } from '../store/gameStore';
+import { useGameStore, WINNING_LINES } from '../store/gameStore';
 import { useThemeStore, getThemeColors } from '../store/themeStore';
 import Animated, {
   FadeIn,
@@ -38,7 +38,7 @@ const Cell = React.memo(({ index, value, onPress, isWinning }: CellProps) => {
   const { theme, primaryColor, secondaryColor, accentColor } = useThemeStore();
   const colors = useMemo(
     () => getThemeColors(theme, { primaryColor, secondaryColor, accentColor }),
-    [theme, primaryColor, secondaryColor, accentColor]
+    [theme, primaryColor, secondaryColor, accentColor],
   );
 
   // Choose color for X and O
@@ -62,7 +62,7 @@ const Cell = React.memo(({ index, value, onPress, isWinning }: CellProps) => {
     transform: [
       { scale: withSpring(isWinning ? 1.1 : 1) },
       { rotate: `${isWinning ? rotation.value : 0}deg` },
-    ] as any,
+    ] as const,
     backgroundColor: withTiming(isWinning ? colors.secondary : colors.card),
   }));
 
@@ -70,7 +70,7 @@ const Cell = React.memo(({ index, value, onPress, isWinning }: CellProps) => {
     transform: [
       { scale: withSpring(value ? 1 : 0) },
       { rotate: value ? '360deg' : '0deg' },
-    ] as any,
+    ] as const,
     opacity: withSpring(value ? 1 : 0),
   }));
 
@@ -104,17 +104,6 @@ const Cell = React.memo(({ index, value, onPress, isWinning }: CellProps) => {
 
 Cell.displayName = 'Cell';
 
-const WINNING_COMBINATIONS = [
-  [0, 1, 2],
-  [3, 4, 5],
-  [6, 7, 8], // Rows
-  [0, 3, 6],
-  [1, 4, 7],
-  [2, 5, 8], // Columns
-  [0, 4, 8],
-  [2, 4, 6], // Diagonals
-] as const;
-
 export default function Game() {
   const router = useRouter();
   const {
@@ -135,7 +124,7 @@ export default function Game() {
   const { theme, primaryColor, secondaryColor, accentColor } = useThemeStore();
   const colors = useMemo(
     () => getThemeColors(theme, { primaryColor, secondaryColor, accentColor }),
-    [theme, primaryColor, secondaryColor, accentColor]
+    [theme, primaryColor, secondaryColor, accentColor],
   );
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
@@ -145,11 +134,11 @@ export default function Game() {
   const winningCombination = useMemo(() => {
     if (!winner || winner === 'draw') return [];
     return (
-      WINNING_COMBINATIONS.find(
+      WINNING_LINES.find(
         (line) =>
           board[line[0]] === winner &&
           board[line[1]] === winner &&
-          board[line[2]] === winner
+          board[line[2]] === winner,
       ) || []
     );
   }, [winner, board]);
@@ -190,7 +179,7 @@ export default function Game() {
         makeMove(index);
       }
     },
-    [winner, isAIThinking, makeMove]
+    [winner, isAIThinking, makeMove],
   );
 
   const statusAnimatedStyle = useAnimatedStyle(() => ({
@@ -231,9 +220,6 @@ export default function Game() {
             ]}
           >
             <ArrowLeft size={24} color={colors.text} />
-            <Text style={[styles.buttonText, { color: colors.text }]}>
-              Back
-            </Text>
           </AnimatedTouchableOpacity>
 
           <Animated.View

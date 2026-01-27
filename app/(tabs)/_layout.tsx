@@ -40,7 +40,7 @@ export default function TabLayout() {
                 theme === 'dark'
                   ? 'rgba(38,50,56,0.25)'
                   : 'rgba(255,255,255,0.25)',
-                colors.card,
+                colors.card || '#1F2937',
               ]}
               start={{ x: 0.5, y: 0 }}
               end={{ x: 0.5, y: 1 }}

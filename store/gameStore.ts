@@ -6,19 +6,18 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // Types
 type GameMode = 'single' | 'multi';
-type Difficulty = 'easy' | 'hard';
+export type Difficulty = 'easy' | 'hard';
 type Player = 'X' | 'O';
 type Cell = Player | null;
 type Board = Cell[];
-type Coordinate = 'A1' | 'A2' | 'A3' | 'B1' | 'B2' | 'B3' | 'C1' | 'C2' | 'C3';
 
-interface Move {
+export interface Move {
   player: Player;
   position: number;
   timestamp: number;
 }
 
-interface GameHistory {
+export interface GameHistory {
   mode: GameMode;
   playerXName: string;
   playerOName: string;
@@ -64,6 +63,8 @@ interface GameState {
 }
 
 // Constants
+const AI_MOVE_DELAY_MS = 500;
+
 const STORAGE_KEYS = {
   SCORES: 'tic_tac_toe_scores',
   HISTORY: 'tic_tac_toe_history',
@@ -90,6 +91,9 @@ const SOUNDS = {
 } as const;
 
 const INITIAL_BOARD = Array(9).fill(null) as Board;
+
+// Export WINNING_LINES for use in other components
+export { WINNING_LINES };
 
 // Storage helpers
 const storageHelpers = {
@@ -129,7 +133,7 @@ const storageHelpers = {
     try {
       await AsyncStorage.setItem(
         STORAGE_KEYS.NAMES,
-        JSON.stringify({ playerXName, playerOName })
+        JSON.stringify({ playerXName, playerOName }),
       );
     } catch (e) {
       console.error('Failed to save names:', e);
@@ -206,7 +210,7 @@ const gameHelpers = {
     depth: number,
     isMax: boolean,
     alpha: number = -Infinity,
-    beta: number = Infinity
+    beta: number = Infinity,
   ): number {
     const score = this.evaluatePosition(board);
     if (score === 10) return score - depth;
@@ -220,7 +224,7 @@ const gameHelpers = {
           board[i] = 'O';
           bestScore = Math.max(
             bestScore,
-            this.minimax(board, depth + 1, false, alpha, beta)
+            this.minimax(board, depth + 1, false, alpha, beta),
           );
           board[i] = null;
           alpha = Math.max(alpha, bestScore);
@@ -235,7 +239,7 @@ const gameHelpers = {
           board[i] = 'X';
           bestScore = Math.min(
             bestScore,
-            this.minimax(board, depth + 1, true, alpha, beta)
+            this.minimax(board, depth + 1, true, alpha, beta),
           );
           board[i] = null;
           beta = Math.min(beta, bestScore);
@@ -311,7 +315,7 @@ const audioPlayers: Partial<Record<keyof typeof SOUNDS, AudioPlayer>> = {};
 const audioHelpers = {
   async playSound(
     soundType: keyof typeof SOUNDS,
-    enabled: boolean
+    enabled: boolean,
   ): Promise<void> {
     if (!enabled || Platform.OS === 'web') return;
     try {
@@ -349,16 +353,6 @@ const audioHelpers = {
 
 // Store creation
 export const useGameStore = create<GameState>((set, get) => {
-  // ...existing code...
-  // Async initialization for persisted state
-  (async () => {
-    const [savedScores, savedHistory] = await Promise.all([
-      storageHelpers.loadScores(),
-      storageHelpers.loadHistory(),
-    ]);
-    if (savedScores) set({ scores: savedScores });
-    if (savedHistory) set({ gameHistory: savedHistory });
-  })();
   return {
     mode: 'single',
     difficulty: 'hard',
@@ -383,7 +377,7 @@ export const useGameStore = create<GameState>((set, get) => {
       if (match && match.winner !== 'draw') {
         newScores[match.mode][match.winner] = Math.max(
           0,
-          newScores[match.mode][match.winner] - 1
+          newScores[match.mode][match.winner] - 1,
         );
       }
       // If all history is deleted, reset scores
@@ -507,7 +501,7 @@ export const useGameStore = create<GameState>((set, get) => {
           audioHelpers.triggerHaptic('win');
           audioHelpers.playSound(
             winner === state.playerChoice ? 'victory' : 'defeat',
-            state.soundEnabled
+            state.soundEnabled,
           );
         } else if (isDraw) {
           audioHelpers.triggerHaptic('draw');
@@ -578,7 +572,7 @@ export const useGameStore = create<GameState>((set, get) => {
                   aiWinner === currentAIState.playerChoice
                     ? 'victory'
                     : 'defeat',
-                  currentAIState.soundEnabled
+                  currentAIState.soundEnabled,
                 );
               } else if (aiIsDraw) {
                 audioHelpers.triggerHaptic('draw');
@@ -616,7 +610,7 @@ export const useGameStore = create<GameState>((set, get) => {
           } else {
             set({ isAIThinking: false });
           }
-        }, 500);
+        }, AI_MOVE_DELAY_MS);
       }
     },
     undoMove: () => {

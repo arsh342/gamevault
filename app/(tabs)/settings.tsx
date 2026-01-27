@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -8,12 +8,33 @@ import {
   Switch,
   ScrollView,
   TextInput,
+  Modal,
 } from 'react-native';
 import { useGameStore } from '../../store/gameStore';
+import { useConnect4Store } from '../../store/connect4Store';
+import { useLudoStore } from '../../store/ludoStore';
+import { useCheckersStore } from '../../store/checkersStore';
+import { useMemoryStore } from '../../store/memoryStore';
+import { useChessStore } from '../../store/chessStore';
+import { useDotsBoxesStore } from '../../store/dotsBoxesStore';
+import { useSudokuStore } from '../../store/sudokuStore';
+import { useTetrisStore } from '../../store/tetrisStore';
+import { useWordleStore } from '../../store/wordleStore';
+import { useMinesweeperStore } from '../../store/minesweeperStore';
+import { useWordSearchStore } from '../../store/wordSearchStore';
 import { useThemeStore, getThemeColors } from '../../store/themeStore';
-import Animated, { FadeIn } from 'react-native-reanimated';
-import { Trash2 } from 'lucide-react-native';
+import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
+import {
+  Trash2,
+  Sun,
+  SunMoon,
+  Moon,
+  AlertTriangle,
+  X,
+} from 'lucide-react-native';
 import BannerAdComponent from '../../components/BannerAdComponent';
+
+const AnimatedView = Animated.createAnimatedComponent(View);
 
 export default function Settings() {
   const {
@@ -29,6 +50,20 @@ export default function Settings() {
     playerOName,
     setPlayerOName,
   } = useGameStore();
+
+  // Get stores for resetting scores
+  const connect4Store = useConnect4Store();
+  const ludoStore = useLudoStore();
+  const checkersStore = useCheckersStore();
+  const memoryStore = useMemoryStore();
+  const chessStore = useChessStore();
+  const dotsBoxesStore = useDotsBoxesStore();
+  const sudokuStore = useSudokuStore();
+  const tetrisStore = useTetrisStore();
+  const wordleStore = useWordleStore();
+  const minesweeperStore = useMinesweeperStore();
+  const wordSearchStore = useWordSearchStore();
+
   const {
     theme,
     themeMode,
@@ -42,6 +77,64 @@ export default function Settings() {
     secondaryColor,
     accentColor,
   });
+
+  const [showResetModal, setShowResetModal] = useState(false);
+
+  const handleResetAllScores = () => {
+    // Tic Tac Toe
+    resetScores();
+    // Connect 4
+    connect4Store.resetScores();
+    // Ludo - reset scores
+    useLudoStore.setState({ scores: { red: 0, green: 0, yellow: 0, blue: 0 } });
+    // Checkers
+    useCheckersStore.setState({ scores: { red: 0, black: 0 } });
+    // Memory - reset best scores
+    useMemoryStore.setState({
+      bestScores: { easy: null, medium: null, hard: null },
+    });
+    // Chess
+    useChessStore.setState({ scores: { white: 0, black: 0 } });
+    // Dots & Boxes
+    useDotsBoxesStore.setState({ scores: { blue: 0, red: 0 } });
+    // Sudoku - reset scores
+    useSudokuStore.setState({
+      scores: {
+        easy: { best: 0, games: 0, wins: 0 },
+        medium: { best: 0, games: 0, wins: 0 },
+        hard: { best: 0, games: 0, wins: 0 },
+        expert: { best: 0, games: 0, wins: 0 },
+      },
+    });
+    // Tetris
+    useTetrisStore.setState({ highScore: 0 });
+    // Wordle
+    useWordleStore.setState({
+      stats: {
+        played: 0,
+        won: 0,
+        currentStreak: 0,
+        maxStreak: 0,
+        guessDistribution: [0, 0, 0, 0, 0, 0],
+      },
+    });
+    // Minesweeper
+    useMinesweeperStore.setState({
+      stats: {
+        easy: { played: 0, won: 0, bestTime: null },
+        medium: { played: 0, won: 0, bestTime: null },
+        hard: { played: 0, won: 0, bestTime: null },
+      },
+    });
+    // Word Search
+    useWordSearchStore.setState({
+      gamesPlayed: 0,
+      gamesWon: 0,
+      bestTime: null,
+    });
+
+    setShowResetModal(false);
+  };
 
   const difficulties = [
     { value: 'easy', label: 'Easy' },
@@ -99,10 +192,22 @@ export default function Settings() {
               ]}
               onPress={() => setThemeMode('light')}
             >
-              {/* <Sun size={24} color={colors.text} /> */}
-              <Text style={[styles.themeButtonText, { color: colors.text }]}>
-                Light
-              </Text>
+              <Sun size={24} color={colors.text} />
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[
+                styles.themeButton,
+                {
+                  backgroundColor:
+                    themeMode === 'system' ? colors.secondary : colors.card,
+                  borderColor: colors.border,
+                  shadowColor: colors.shadow,
+                },
+              ]}
+              onPress={() => setThemeMode('system')}
+            >
+              <SunMoon size={24} color={colors.text} />
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -117,10 +222,7 @@ export default function Settings() {
               ]}
               onPress={() => setThemeMode('dark')}
             >
-              {/* <Moon size={24} color={colors.text} /> */}
-              <Text style={[styles.themeButtonText, { color: colors.text }]}>
-                Dark
-              </Text>
+              <Moon size={24} color={colors.text} />
             </TouchableOpacity>
           </View>
         </View>
@@ -154,172 +256,13 @@ export default function Settings() {
                 Platform.OS === 'ios'
                   ? colors.accent
                   : soundEnabled
-                  ? colors.secondary
-                  : colors.secondary
+                    ? colors.secondary
+                    : colors.secondary
               }
               ios_backgroundColor={colors.card}
               style={
                 Platform.OS === 'android' ? styles.androidSwitch : undefined
               }
-            />
-          </View>
-        </View>
-
-        {/* Player Choice Section */}
-        <View
-          style={[
-            styles.section,
-            {
-              backgroundColor: colors.card,
-              borderColor: colors.border,
-              shadowColor: colors.shadow,
-            },
-          ]}
-        >
-          <Text style={[styles.sectionTitle, { color: colors.text }]}>
-            Play as
-          </Text>
-          <Text style={[styles.sectionDescription, { color: colors.text }]}>
-            Choose whether to play as X or O in single-player mode.
-          </Text>
-          <View style={styles.playerChoiceButtons}>
-            <TouchableOpacity
-              style={[
-                styles.playerChoiceButton,
-                {
-                  backgroundColor:
-                    playerChoice === 'X' ? colors.secondary : colors.card,
-                  borderColor: colors.border,
-                  shadowColor: colors.shadow,
-                },
-              ]}
-              onPress={() => setPlayerChoice('X')}
-            >
-              <Text
-                style={[styles.playerChoiceButtonText, { color: colors.text }]}
-              >
-                X
-              </Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={[
-                styles.playerChoiceButton,
-                {
-                  backgroundColor:
-                    playerChoice === 'O' ? colors.secondary : colors.card,
-                  borderColor: colors.border,
-                  shadowColor: colors.shadow,
-                },
-              ]}
-              onPress={() => setPlayerChoice('O')}
-            >
-              <Text
-                style={[styles.playerChoiceButtonText, { color: colors.text }]}
-              >
-                O
-              </Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-
-        {/* AI Difficulty Section */}
-        <View
-          style={[
-            styles.section,
-            {
-              backgroundColor: colors.card,
-              borderColor: colors.border,
-              shadowColor: colors.shadow,
-            },
-          ]}
-        >
-          <Text style={[styles.sectionTitle, { color: colors.text }]}>
-            AI Difficulty
-          </Text>
-          <Text style={[styles.sectionDescription, { color: colors.text }]}>
-            Select the AI opponent difficulty level
-          </Text>
-          <View style={styles.difficultyButtons}>
-            {difficulties.map(({ value, label }) => (
-              <TouchableOpacity
-                key={value}
-                style={[
-                  styles.difficultyButton,
-                  {
-                    backgroundColor:
-                      difficulty === value ? colors.secondary : colors.card,
-                    borderColor: colors.border,
-                    shadowColor: colors.shadow,
-                  },
-                ]}
-                onPress={() => setDifficulty(value)}
-              >
-                <Text
-                  style={[styles.difficultyButtonText, { color: colors.text }]}
-                >
-                  {label}
-                </Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-        </View>
-
-        {/* Player Names Section */}
-        <View
-          style={[
-            styles.section,
-            {
-              backgroundColor: colors.card,
-              borderColor: colors.border,
-              shadowColor: colors.shadow,
-            },
-          ]}
-        >
-          <Text style={[styles.sectionTitle, { color: colors.text }]}>
-            Player Names
-          </Text>
-          <Text style={[styles.sectionDescription, { color: colors.text }]}>
-            Customize the names for Player X and Player O.
-          </Text>
-
-          <View style={styles.nameInputContainer}>
-            <Text style={[styles.nameInputLabel, { color: colors.text }]}>
-              Player X Name:
-            </Text>
-            <TextInput
-              style={[
-                styles.nameInput,
-                {
-                  borderColor: colors.border,
-                  color: colors.text,
-                  backgroundColor: colors.card,
-                },
-              ]}
-              value={playerXName}
-              onChangeText={setPlayerXName}
-              placeholder="Enter name for Player X"
-              placeholderTextColor={colors.text + '80'} // Add some transparency
-            />
-          </View>
-
-          <View style={styles.nameInputContainer}>
-            <Text style={[styles.nameInputLabel, { color: colors.text }]}>
-              Player O Name:
-            </Text>
-            <TextInput
-              style={[
-                styles.nameInput,
-                {
-                  borderColor: colors.border,
-                  color: colors.text,
-                  backgroundColor: colors.card,
-                },
-              ]}
-              value={playerOName}
-              onChangeText={setPlayerOName}
-              placeholder="Enter name for Player O"
-              placeholderTextColor={colors.text + '80'}
             />
           </View>
         </View>
@@ -334,14 +277,101 @@ export default function Settings() {
               shadowColor: colors.shadow,
             },
           ]}
-          onPress={resetScores}
+          onPress={() => setShowResetModal(true)}
         >
           <Trash2 size={24} color={colors.text} />
           <Text style={[styles.resetButtonText, { color: colors.text }]}>
-            Reset Scores
+            Reset All Scores
           </Text>
         </TouchableOpacity>
       </ScrollView>
+
+      {/* Custom Reset Confirmation Modal */}
+      <Modal
+        visible={showResetModal}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setShowResetModal(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <AnimatedView
+            entering={FadeInDown.duration(300)}
+            style={[
+              styles.modalContainer,
+              {
+                backgroundColor: colors.card,
+                borderColor: colors.border,
+                shadowColor: colors.shadow,
+              },
+            ]}
+          >
+            {/* Close button */}
+            <TouchableOpacity
+              style={[
+                styles.modalCloseButton,
+                { backgroundColor: colors.background },
+              ]}
+              onPress={() => setShowResetModal(false)}
+            >
+              <X size={20} color={colors.text} />
+            </TouchableOpacity>
+
+            {/* Icon */}
+            <View
+              style={[
+                styles.modalIconContainer,
+                { backgroundColor: '#EF444420' },
+              ]}
+            >
+              <AlertTriangle size={40} color="#EF4444" />
+            </View>
+
+            {/* Title */}
+            <Text style={[styles.modalTitle, { color: colors.text }]}>
+              Reset All Scores?
+            </Text>
+
+            {/* Message */}
+            <Text style={[styles.modalMessage, { color: colors.text }]}>
+              This will permanently delete all your game scores and statistics.
+              This action cannot be undone.
+            </Text>
+
+            {/* Buttons */}
+            <View style={styles.modalButtons}>
+              <TouchableOpacity
+                style={[
+                  styles.modalButton,
+                  styles.modalCancelButton,
+                  {
+                    backgroundColor: colors.background,
+                    borderColor: colors.border,
+                  },
+                ]}
+                onPress={() => setShowResetModal(false)}
+              >
+                <Text style={[styles.modalButtonText, { color: colors.text }]}>
+                  Cancel
+                </Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={[
+                  styles.modalButton,
+                  styles.modalConfirmButton,
+                  { backgroundColor: '#EF4444', borderColor: '#DC2626' },
+                ]}
+                onPress={handleResetAllScores}
+              >
+                <Trash2 size={18} color="#fff" />
+                <Text style={[styles.modalButtonText, { color: '#fff' }]}>
+                  Reset All
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </AnimatedView>
+        </View>
+      </Modal>
     </Animated.View>
   );
 }
@@ -557,5 +587,85 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
     fontSize: 18,
     fontFamily: 'SpaceGrotesk-Regular',
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.6)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
+  modalContainer: {
+    width: '100%',
+    maxWidth: 400,
+    borderRadius: 40,
+    borderWidth: 3,
+    padding: 25,
+    alignItems: 'center',
+    shadowOffset: {
+      width: 6,
+      height: 6,
+    },
+    shadowOpacity: 1,
+    shadowRadius: 0,
+  },
+  modalCloseButton: {
+    position: 'absolute',
+    top: 15,
+    right: 15,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modalIconContainer: {
+    width: 80,
+    height: 80,
+    borderRadius: 40,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 15,
+  },
+  modalTitle: {
+    fontFamily: 'SpaceGrotesk-Bold',
+    fontSize: 24,
+    marginBottom: 10,
+    textAlign: 'center',
+  },
+  modalMessage: {
+    fontFamily: 'SpaceGrotesk-Regular',
+    fontSize: 16,
+    textAlign: 'center',
+    marginBottom: 25,
+    lineHeight: 24,
+    opacity: 0.8,
+  },
+  modalButtons: {
+    flexDirection: 'row',
+    gap: 12,
+    width: '100%',
+  },
+  modalButton: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 15,
+    borderRadius: 20,
+    borderWidth: 3,
+    gap: 8,
+    shadowOffset: {
+      width: 4,
+      height: 4,
+    },
+    shadowOpacity: 1,
+    shadowRadius: 0,
+  },
+  modalCancelButton: {},
+  modalConfirmButton: {},
+  modalButtonText: {
+    fontFamily: 'SpaceGrotesk-Bold',
+    fontSize: 16,
   },
 });
