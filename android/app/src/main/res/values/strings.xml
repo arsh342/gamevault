@@ -9,25 +9,67 @@
     <string name="back">Back</string>
 
     <!-- Home -->
-    <string name="home_title">Games</string>
-    <string name="home_subtitle">Pick a game to play</string>
-    <string name="home_more_title">More games are on the way</string>
-    <string name="home_more_body">Four in a Row, Chess, Sudoku, Stackfall, WordHunch and more are being rebuilt for this version.</string>
+    <string name="home_greeting">Hi, %1$s. What are we playing?</string>
+    <string name="home_greeting_anonymous">What are we playing?</string>
+    <plurals name="home_streak">
+        <item quantity="one">%1$d win in a row</item>
+        <item quantity="other">%1$d wins in a row</item>
+    </plurals>
+    <string name="continue_title">Continue</string>
+    <string name="continue_play_again">Play again</string>
+    <string name="continue_action">Play %1$s again, %2$s</string>
     <string name="game_card_action">Open %1$s setup</string>
+    <string name="game_card_coming_soon">%1$s, coming soon</string>
+    <string name="coming_soon">Coming soon</string>
+    <string name="shelf_board">Board</string>
+    <string name="shelf_puzzles">Puzzles</string>
+    <string name="shelf_words">Words</string>
+    <string name="shelf_arcade">Arcade</string>
+    <string name="chip_vs_ai">Vs AI</string>
+    <string name="chip_two_players">2 players</string>
+    <string name="chip_solo">Solo</string>
+    <string name="chip_daily">Daily</string>
+
+    <!-- Games on the shelf (fallbacks until the core lists them) -->
+    <string name="game_tictactoe">Tic Tac Toe</string>
+    <string name="game_fourinarow">Four in a Row</string>
+    <string name="game_ludo">Ludo</string>
+    <string name="game_checkers">Checkers</string>
+    <string name="game_memory">Memory Match</string>
+    <string name="game_chess">Chess</string>
+    <string name="game_dotsboxes">Dots &amp; Boxes</string>
+    <string name="game_sudoku">Sudoku</string>
+    <string name="game_stackfall">Stackfall</string>
+    <string name="game_wordhunch">WordHunch</string>
+    <string name="game_minesweeper">Minesweeper</string>
+    <string name="game_wordsearch">Word Search</string>
+    <string name="tagline_tictactoe">Three in a row wins</string>
+    <string name="tagline_fourinarow">Drop four in a line</string>
+    <string name="tagline_ludo">Race your pawns home</string>
+    <string name="tagline_checkers">Jump, capture, crown</string>
+    <string name="tagline_memory">Find every pair</string>
+    <string name="tagline_chess">The classic duel</string>
+    <string name="tagline_dotsboxes">Close the most boxes</string>
+    <string name="tagline_sudoku">Fill the grid, 1 to 9</string>
+    <string name="tagline_stackfall">Stack, clear, keep going</string>
+    <string name="tagline_wordhunch">Guess the word in six</string>
+    <string name="tagline_minesweeper">Clear the field safely</string>
+    <string name="tagline_wordsearch">Spot the hidden words</string>
 
     <!-- Setup sheet -->
     <string name="setup_mode">Mode</string>
     <string name="mode_vs_ai">Vs AI</string>
     <string name="mode_local">Two players</string>
-    <string name="setup_side">Your side</string>
+    <string name="setup_side">Your piece</string>
     <string name="setup_side_hint">%1$s moves first</string>
+    <string name="setup_side_option">Play as %1$s</string>
     <string name="setup_difficulty">Difficulty</string>
     <string name="difficulty_easy">Easy</string>
     <string name="difficulty_medium">Medium</string>
     <string name="difficulty_hard">Hard</string>
     <string name="setup_names">Names</string>
     <string name="setup_name_for">Player %1$s</string>
-    <string name="setup_start">Start game</string>
+    <string name="setup_start">Start</string>
     <string name="ai_name">AI</string>
     <string name="default_player_name">You</string>
     <string name="default_local_name">Player %1$d</string>
@@ -36,16 +78,24 @@
     <string name="undo">Undo</string>
     <string name="restart">Restart</string>
     <string name="play_again">Play again</string>
-    <string name="status_your_turn">Your turn (%1$s)</string>
+    <string name="more_options">More options</string>
+    <string name="menu_how_to_play">How to play</string>
+    <string name="menu_new_setup">New setup</string>
+    <string name="how_to_play_tictactoe">Take turns placing your piece on the 3×3 board. X always moves first. Get three of yours in a row, across, down or diagonally, to win. If the board fills up with no line, it\'s a draw.\n\nWith a keyboard, keys 1 to 9 pick cells row by row and Ctrl+Z undoes.</string>
+    <string name="got_it">Got it</string>
+    <string name="status_your_turn">Your turn</string>
     <string name="status_ai_thinking">%1$s is thinking…</string>
-    <string name="status_turn_of">%1$s\'s turn (%2$s)</string>
-    <string name="result_you_won">You won!</string>
+    <string name="status_turn_of">%1$s\'s turn</string>
+    <string name="result_you_won">You win!</string>
     <string name="result_you_lost">%1$s wins</string>
     <string name="result_named_won">%1$s wins!</string>
-    <string name="result_draw">It\'s a draw</string>
-    <string name="result_subtitle_won">Nicely played.</string>
-    <string name="result_subtitle_lost">Try another round?</string>
-    <string name="result_subtitle_draw">Nobody got three in a row.</string>
+    <string name="result_draw">Draw</string>
+    <string name="result_streak">Streak %1$d → %2$d</string>
+    <string name="result_streak_ended">Streak %1$d → 0</string>
+    <string name="result_new_best">New best</string>
+    <string name="plaque_first">Moves first</string>
+    <string name="plaque_second">Moves second</string>
+    <string name="plaque_to_move">to move</string>
     <string name="cell_description">Row %1$d, column %2$d, %3$s</string>
     <string name="cell_empty">empty</string>
     <string name="cell_place">Place %1$s</string>
@@ -57,8 +107,11 @@
         <item quantity="one">%1$d game</item>
         <item quantity="other">%1$d games</item>
     </plurals>
+    <string name="stats_win_rate">won vs AI</string>
+    <string name="stats_win_rate_local">games played</string>
+    <string name="stats_split">Won: %1$d, drawn: %2$d, lost: %3$d</string>
     <string name="stats_empty_title">No games yet</string>
-    <string name="stats_empty_body">Finish a game and your results show up here.</string>
+    <string name="stats_empty_body">Play a game to see stats here.</string>
 
     <!-- Settings -->
     <string name="settings_title">Settings</string>
@@ -67,12 +120,12 @@
     <string name="theme_system">System</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
-    <string name="settings_feedback">Sound and touch</string>
+    <string name="settings_feedback">Sound &amp; haptics</string>
     <string name="settings_sound">Sound</string>
     <string name="settings_sound_body">Move and result sounds</string>
     <string name="settings_haptics">Haptics</string>
     <string name="settings_haptics_body">Vibrate on moves and results</string>
-    <string name="settings_profile">Profile</string>
+    <string name="settings_profile">Player name</string>
     <string name="settings_player_name">Your name</string>
     <string name="settings_data">Data</string>
     <string name="settings_reset">Reset all stats</string>
@@ -82,7 +135,11 @@
     <string name="reset_confirm">Reset</string>
     <string name="reset_done">All stats cleared</string>
     <string name="cancel">Cancel</string>
+    <string name="close">Close</string>
     <string name="settings_about">About</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_core">Game core %1$s</string>
+    <string name="about_font">Nunito typeface</string>
+    <string name="about_font_body">By Vernon Adams, Cyreal and Jacques Le Bailly. SIL Open Font License 1.1.</string>
+    <string name="about_font_action">Show licence</string>
 </resources>

@@ -46,6 +46,21 @@ object StatLabels {
         return "${current}Best streak ${entry.bestStreak}"
     }
 
+    /** Totals across buckets: (won, drawn, lost). For local play "won" means seat 1 won. */
+    fun totals(entries: List<StatEntry>): Triple<Int, Int, Int> = Triple(
+        entries.sumOf { it.won.toInt() },
+        entries.sumOf { it.drawn.toInt() },
+        entries.sumOf { it.lost.toInt() },
+    )
+
+    /** Win rate against the AI in whole percent, or null when no AI games were played. */
+    fun aiWinRate(entries: List<StatEntry>): Int? {
+        val ai = entries.filter { it.bucket.startsWith("ai:") }
+        val played = ai.sumOf { it.played.toInt() }
+        if (played == 0) return null
+        return (ai.sumOf { it.won.toInt() } * 100 + played / 2) / played
+    }
+
     /** Buckets with at least one finished game, in display order. */
     fun visible(entries: List<StatEntry>): List<StatEntry> =
         entries.filter { it.played > 0u }.sortedBy { sortKey(it.bucket) }

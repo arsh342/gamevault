@@ -238,3 +238,32 @@ Only a tactile accent: the reset button is a danger-coloured secondary slab insi
 - **Text scaling:** works at the largest sizes; layouts move to vertical stacks instead of truncating.
 - **Motion:** Reduce Motion is honoured (§8).
 - **Keyboard:** works on Mac, iPad and Android with a keyboard.
+
+## 11. Canonical copy and brand mark (identical on every platform)
+
+Text lives in each platform's localisation system (`String(localized:)` / `strings.xml`), but the English source strings must match this table exactly. The Rust catalog uses the same names and taglines.
+
+| Game | Tagline (no trailing full stop) |
+|---|---|
+| Tic Tac Toe | Three in a row wins |
+| Four in a Row | Drop discs, connect four |
+| Checkers | Jump, capture, crown |
+| Chess | The classic battle of wits |
+| Ludo | Race your pawns home |
+| Dots & Boxes | Close a box, go again |
+| Sudoku | Every row, column and box |
+| Minesweeper | Clear the field, flag the mines |
+| Memory Match | Find every matching pair |
+| WordHunch | Guess the word in six |
+| Word Search | Spot the hidden words |
+| Stackfall | Stack blocks, clear lines |
+
+- **Shelf titles:** "Board games", "Puzzles", "Words", "Arcade".
+- **Mode chips:** "Vs AI", "2 players", "Solo", "Daily", "Online", "Coming soon".
+- **Greeting:** "Good morning/afternoon/evening. Pick a game.", or "Good evening, Ana. Pick a game." when a player name is set.
+- **Brand mark:**
+  - A marigold slab tile, radius 26% of its size, with a lip.
+  - A 2×2 grid of `onBrand` pips, each 22% of the size with gaps of 10%.
+  - The top-right pip is a circle; the other three are rounded squares at 30% of the pip size.
+  - It sits left of the "GameVault" wordmark in `display`.
+- **Cover art:** the Apple implementation (`apple/GameVault/Design/GameCover.swift`) is the reference drawing for every game. Other platforms reproduce its shapes, proportions, colours and tilt, not just its idea.

@@ -3,7 +3,6 @@ package app.gamevault.ui.stats
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.gamevault.GameVaultApp
-import app.gamevault.core.GameInfo
 import app.gamevault.core.StatEntry
 import app.gamevault.core.gameCatalog
 import kotlinx.coroutines.Dispatchers
@@ -13,12 +12,18 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-data class GameStats(val info: GameInfo, val entries: List<StatEntry>)
+/** One game's card on the Stats screen. [name] is null when the catalog doesn't list the id. */
+data class StatsCard(
+    val id: String,
+    val name: String?,
+    val seatLabels: List<String>,
+    val entries: List<StatEntry>,
+)
 
-/** Per-game stats from the store; [refresh] re-reads them (on return to the screen). */
+/** Every game's stats from the store, in catalog order; [refresh] re-reads them. */
 class StatsViewModel(private val app: GameVaultApp) : ViewModel() {
-    private val _games = MutableStateFlow<List<GameStats>?>(null)
-    val games: StateFlow<List<GameStats>?> = _games.asStateFlow()
+    private val _games = MutableStateFlow<List<StatsCard>?>(null)
+    val games: StateFlow<List<StatsCard>?> = _games.asStateFlow()
 
     init {
         viewModelScope.launch { app.statsVersion.collect { refresh() } }
@@ -27,7 +32,11 @@ class StatsViewModel(private val app: GameVaultApp) : ViewModel() {
     fun refresh() {
         viewModelScope.launch {
             _games.value = withContext(Dispatchers.IO) {
-                gameCatalog().map { info -> GameStats(info, StatLabels.visible(app.store.stats(info.kind))) }
+                val catalog = gameCatalog().associateBy { it.id }
+                runCatching { app.store.allStats() }.getOrDefault(emptyList()).map { g ->
+                    val info = catalog[g.gameId]
+                    StatsCard(g.gameId, info?.name, info?.seatLabels.orEmpty(), StatLabels.visible(g.entries))
+                }
             }
         }
     }

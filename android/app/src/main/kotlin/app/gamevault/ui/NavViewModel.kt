@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import app.gamevault.core.Difficulty
 import app.gamevault.core.PlayMode
+import app.gamevault.data.RecentGame
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -20,9 +21,10 @@ data class SetupChoices(
 )
 
 /**
- * App navigation: the selected tab and the game being played. Each game gets
- * its own ViewModelStore, cleared when the game is closed, so its session and
- * AI work end with it.
+ * App navigation: the selected tab, the game being played, and a pending
+ * request to open a game's setup sheet (from "New setup" in a game). Each game
+ * gets its own ViewModelStore, cleared when the game is closed, so its session
+ * and AI work end with it.
  */
 class NavViewModel : ViewModel() {
     class ActiveGame(val setup: GameSetup) : ViewModelStoreOwner {
@@ -35,13 +37,22 @@ class NavViewModel : ViewModel() {
     private val _game = MutableStateFlow<ActiveGame?>(null)
     val game: StateFlow<ActiveGame?> = _game.asStateFlow()
 
+    private val _setupRequest = MutableStateFlow<String?>(null)
+
+    /** A game id whose setup sheet Home should open, or null. */
+    val setupRequest: StateFlow<String?> = _setupRequest.asStateFlow()
+
     private val choices = mutableMapOf<String, SetupChoices>()
 
     fun select(tab: TopDestination) {
         _tab.value = tab
     }
 
-    fun choicesFor(gameId: String): SetupChoices = choices[gameId] ?: SetupChoices()
+    fun choicesFor(gameId: String, recent: RecentGame?): SetupChoices = choices[gameId]
+        ?: recent?.takeIf { it.gameId == gameId }?.let {
+            SetupChoices(it.mode, it.humanSeat, it.difficulty, it.names.takeIf { _ -> it.mode == PlayMode.LOCAL })
+        }
+        ?: SetupChoices()
 
     fun startGame(setup: GameSetup) {
         choices[setup.gameId] = SetupChoices(
@@ -50,6 +61,7 @@ class NavViewModel : ViewModel() {
             difficulty = setup.difficulty,
             localNames = if (setup.mode == PlayMode.LOCAL) setup.names else choices[setup.gameId]?.localNames,
         )
+        _setupRequest.value = null
         _game.value?.viewModelStore?.clear()
         _game.value = ActiveGame(setup)
     }
@@ -57,6 +69,17 @@ class NavViewModel : ViewModel() {
     fun closeGame() {
         _game.value?.viewModelStore?.clear()
         _game.value = null
+    }
+
+    /** Leaves the game and reopens its setup sheet on Home. */
+    fun reopenSetup(gameId: String) {
+        closeGame()
+        _tab.value = TopDestination.Games
+        _setupRequest.value = gameId
+    }
+
+    fun clearSetupRequest() {
+        _setupRequest.value = null
     }
 
     override fun onCleared() {

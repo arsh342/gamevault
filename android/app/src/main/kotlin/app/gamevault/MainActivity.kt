@@ -6,10 +6,20 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalView
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.gamevault.feedback.FeedbackEvent
 import app.gamevault.ui.AppRoot
+import app.gamevault.ui.components.LocalReduceMotion
+import app.gamevault.ui.components.LocalTactileFeedback
+import app.gamevault.ui.components.TactileFeedback
+import app.gamevault.ui.components.rememberReduceMotion
+import app.gamevault.ui.debug.CoverSheet
 import app.gamevault.ui.theme.GameVaultTheme
 import app.gamevault.ui.theme.isAppInDarkTheme
 
@@ -18,28 +28,47 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         val app = application as GameVaultApp
+        // Debug builds can open review screens directly (see CoverSheet).
+        val debugScreen = if (BuildConfig.DEBUG) intent.getStringExtra("debugScreen") else null
         setContent {
             val settings by app.settings.settings.collectAsStateWithLifecycle()
             val dark = isAppInDarkTheme(settings.theme)
             // System bar icons follow the app theme, which may differ from the system's.
             DisposableEffect(dark) {
-                enableEdgeToEdge(
-                    statusBarStyle = if (dark) {
-                        SystemBarStyle.dark(Color.TRANSPARENT)
-                    } else {
-                        SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
-                    },
-                    navigationBarStyle = if (dark) {
-                        SystemBarStyle.dark(Color.TRANSPARENT)
-                    } else {
-                        SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
-                    },
-                )
+                val style = if (dark) {
+                    SystemBarStyle.dark(Color.TRANSPARENT)
+                } else {
+                    SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                }
+                enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
                 onDispose {}
             }
             GameVaultTheme(darkTheme = dark) {
-                AppRoot(app)
+                TabletopProviders(app) {
+                    when (debugScreen) {
+                        "covers" -> CoverSheet(large = false)
+                        "covers-large" -> CoverSheet(large = true)
+                        else -> AppRoot(app)
+                    }
+                }
             }
         }
     }
+}
+
+/** Reduce Motion and press haptics (which follow the haptics setting) for every tactile component. */
+@Composable
+private fun TabletopProviders(app: GameVaultApp, content: @Composable () -> Unit) {
+    val view = LocalView.current
+    val tactile = remember(view) {
+        object : TactileFeedback {
+            override fun press() = app.feedback.play(FeedbackEvent.Press, view)
+            override fun reject() = app.feedback.play(FeedbackEvent.Reject, view)
+        }
+    }
+    CompositionLocalProvider(
+        LocalReduceMotion provides rememberReduceMotion(),
+        LocalTactileFeedback provides tactile,
+        content = content,
+    )
 }

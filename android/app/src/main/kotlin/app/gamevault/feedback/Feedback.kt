@@ -10,7 +10,15 @@ import app.gamevault.R
 import app.gamevault.data.SettingsRepository
 
 /** Game feedback: one sound and one haptic per event (PARITY.md, shared behaviour). */
-enum class FeedbackEvent { Move, Victory, Defeat, Draw, Select }
+enum class FeedbackEvent {
+    Move, Victory, Defeat, Draw, Select,
+
+    /** A slab pressed (haptic only). */
+    Press,
+
+    /** An illegal move (haptic only). */
+    Reject,
+}
 
 /**
  * Low-latency sounds through SoundPool (preloaded at startup) and haptics
@@ -52,7 +60,9 @@ class Feedback(context: Context, private val settings: SettingsRepository) {
 
     private fun hapticFor(event: FeedbackEvent): Int = when (event) {
         FeedbackEvent.Move -> HapticFeedbackConstants.KEYBOARD_TAP
-        FeedbackEvent.Select -> HapticFeedbackConstants.CLOCK_TICK
+        FeedbackEvent.Select, FeedbackEvent.Press -> HapticFeedbackConstants.CLOCK_TICK
+        FeedbackEvent.Reject ->
+            if (Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.REJECT else HapticFeedbackConstants.LONG_PRESS
         FeedbackEvent.Victory ->
             if (Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.LONG_PRESS
         FeedbackEvent.Defeat ->

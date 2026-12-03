@@ -2,136 +2,146 @@ package app.gamevault.ui.tictactoe
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.keyframes
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.gamevault.R
 import app.gamevault.core.Mark
-import app.gamevault.ui.theme.LocalVaultColors
+import app.gamevault.ui.components.LocalReduceMotion
+import app.gamevault.ui.components.LocalTactileFeedback
+import app.gamevault.ui.components.PieceShape
+import app.gamevault.ui.components.SlabSurface
+import app.gamevault.ui.components.VaultMotion
+import app.gamevault.ui.components.Well
+import app.gamevault.ui.components.drawPiece
+import app.gamevault.ui.components.drawTactile
+import app.gamevault.ui.components.roundRectPath
+import app.gamevault.ui.components.rotated
 import app.gamevault.ui.theme.Tokens
+import app.gamevault.ui.theme.VaultTheme
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+/** The piece shape for a mark: X and O are real pieces, never colour alone (§3). */
+fun Mark.pieceShape(): PieceShape? = when (this) {
+    Mark.X -> PieceShape.X
+    Mark.O -> PieceShape.O
+    else -> null
+}
 
 /**
- * The 3×3 board. Marks draw themselves in; the winning cells grow and spin and
- * a line is drawn through them. With reduce motion, everything appears at once.
+ * The 3×3 board in a Well (§5, §7). Empty playable cells are slabs that press
+ * down; filled cells sink flat and their piece drops in from above. Tapping a
+ * filled cell on your turn shakes it. When a line completes, it is drawn
+ * under the pieces and the winning pieces pop one after another.
  */
 @Composable
 fun TicTacToeBoard(
     cells: List<Mark>,
     winningLine: List<Int>,
     canPlay: (Int) -> Boolean,
+    humanTurn: Boolean,
+    gameOver: Boolean,
     placeLabel: String,
     onCell: (Int) -> Unit,
-    reduceMotion: Boolean,
-    /** Highlight for the winning line: success when the person won, danger when they lost. */
-    winColor: Color,
     modifier: Modifier = Modifier,
 ) {
-    val vault = LocalVaultColors.current
-    val gridColor = vault.border
-    val xColor = vault.seats[0]
-    val oColor = vault.seats[1]
+    val colors = VaultTheme.colors
+    val reduceMotion = LocalReduceMotion.current
+    val pieceColor: (Mark) -> Color = { if (it == Mark.O) colors.seat(1) else colors.seat(0) }
+    val shakes = remember { List(9) { Animatable(0f) } }
+    val scope = rememberCoroutineScope()
+    val feedback = LocalTactileFeedback.current
 
-    val lineProgress = remember { Animatable(0f) }
-    LaunchedEffect(winningLine) {
-        if (winningLine.isEmpty()) {
-            lineProgress.snapTo(0f)
-        } else if (reduceMotion) {
-            lineProgress.snapTo(1f)
-        } else {
-            lineProgress.snapTo(0f)
-            lineProgress.animateTo(1f, tween(Tokens.Motion.emphasizedMs, delayMillis = Tokens.Motion.quickMs, easing = FastOutSlowInEasing))
-        }
-    }
+    Well(modifier.aspectRatio(1f), shape = RoundedCornerShape(Tokens.Radius.xl)) {
+        BoxWithConstraints(Modifier.fillMaxSize().padding(Tokens.Space.m)) {
+            val gap = Tokens.Space.s
+            val cell = (maxWidth - gap * 2) / 3
+            val lip = Tokens.Tactile.lipDepthLarge
+            fun x(i: Int): Dp = (cell + gap) * (i % 3)
+            fun y(i: Int): Dp = (cell + gap) * (i / 3)
 
-    Box(
-        modifier
-            .aspectRatio(1f)
-            .clip(RoundedCornerShape(Tokens.Radius.xl))
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-            .padding(Tokens.Space.m),
-    ) {
-        // Grid lines.
-        Canvas(Modifier.fillMaxSize()) {
-            val stroke = 3.dp.toPx()
-            val third = size.width / 3f
-            val inset = stroke * 2
-            for (i in 1..2) {
-                val p = third * i
-                drawLine(gridColor, Offset(p, inset), Offset(p, size.height - inset), stroke, StrokeCap.Round)
-                drawLine(gridColor, Offset(inset, p), Offset(size.width - inset, p), stroke, StrokeCap.Round)
+            // 1. Cells.
+            for (i in 0 until 9) {
+                val mark = cells.getOrElse(i) { Mark.EMPTY }
+                BoardCell(
+                    index = i,
+                    mark = mark,
+                    playable = canPlay(i),
+                    sunk = mark != Mark.EMPTY || gameOver,
+                    isWinning = i in winningLine,
+                    placeLabel = placeLabel,
+                    lipDepth = lip,
+                    shake = shakes[i].value,
+                    onClick = { onCell(i) },
+                    onIllegal = {
+                        if (humanTurn && mark != Mark.EMPTY) {
+                            feedback.reject()
+                            if (!reduceMotion) {
+                                scope.launch {
+                                    val px = 6f
+                                    shakes[i].animateTo(0f, keyframes {
+                                        durationMillis = Tokens.Motion.standardMs
+                                        -px at 40
+                                        px at 100
+                                        -px * 0.5f at 160
+                                        0f at Tokens.Motion.standardMs
+                                    })
+                                }
+                            }
+                        }
+                    },
+                    modifier = Modifier.offset(x(i), y(i)).size(cell, cell + lip),
+                )
             }
-        }
 
-        Column(Modifier.fillMaxSize()) {
-            for (row in 0..2) {
-                Row(Modifier.weight(1f)) {
-                    for (col in 0..2) {
-                        val index = row * 3 + col
-                        Cell(
-                            index = index,
-                            mark = cells.getOrElse(index) { Mark.EMPTY },
-                            isWinning = index in winningLine,
-                            enabled = canPlay(index),
-                            placeLabel = placeLabel,
-                            color = if (cells.getOrNull(index) == Mark.O) oColor else xColor,
-                            winColor = winColor,
-                            reduceMotion = reduceMotion,
-                            onClick = { onCell(index) },
-                            modifier = Modifier.weight(1f).fillMaxSize(),
-                        )
-                    }
-                }
-            }
-        }
+            // 2. The winning line, under the pieces.
+            WinLine(winningLine, cell, gap, lip, reduceMotion)
 
-        // The line through the winning cells.
-        if (winningLine.size >= 2) {
-            Canvas(Modifier.fillMaxSize()) {
-                val sorted = winningLine.sorted()
-                val third = size.width / 3f
-                fun center(i: Int) = Offset(third * (i % 3) + third / 2, third * (i / 3) + third / 2)
-                val a = center(sorted.first())
-                val b = center(sorted.last())
-                // Extend a little past the outer cells' centres.
-                val dir = (b - a) / (b - a).getDistance()
-                val start = a - dir * (third * 0.32f)
-                val end = b + dir * (third * 0.32f)
-                val p = lineProgress.value
-                drawLine(
-                    color = winColor.copy(alpha = 0.6f),
-                    start = start,
-                    end = start + (end - start) * p,
-                    strokeWidth = third * 0.09f,
-                    cap = StrokeCap.Round,
+            // 3. Pieces, sitting on the sunk cell faces.
+            for (i in 0 until 9) {
+                val mark = cells.getOrElse(i) { Mark.EMPTY }
+                val order = winningLine.sorted().indexOf(i)
+                DroppingPiece(
+                    mark = mark,
+                    color = pieceColor(mark),
+                    winOrder = order,
+                    shake = shakes[i].value,
+                    modifier = Modifier
+                        .offset(x(i), y(i) + lip)
+                        .size(cell)
+                        .padding(cell * 0.17f),
                 )
             }
         }
@@ -139,102 +149,143 @@ fun TicTacToeBoard(
 }
 
 @Composable
-private fun Cell(
+private fun BoardCell(
     index: Int,
     mark: Mark,
+    playable: Boolean,
+    sunk: Boolean,
     isWinning: Boolean,
-    enabled: Boolean,
     placeLabel: String,
-    color: Color,
-    winColor: Color,
-    reduceMotion: Boolean,
+    lipDepth: Dp,
+    shake: Float,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier,
+    onIllegal: () -> Unit,
+    modifier: Modifier,
 ) {
-    // How much of the mark is drawn: 0 = nothing, 1 = complete.
-    val drawn = remember { Animatable(if (mark == Mark.EMPTY) 0f else 1f) }
-    LaunchedEffect(mark) {
-        when {
-            mark == Mark.EMPTY -> drawn.snapTo(0f)
-            reduceMotion -> drawn.snapTo(1f)
-            drawn.value < 1f -> drawn.animateTo(1f, tween(Tokens.Motion.standardMs, easing = FastOutSlowInEasing))
-        }
-    }
-    val emphasis by animateFloatAsState(
-        targetValue = if (isWinning && !reduceMotion) 1f else 0f,
-        animationSpec = if (isWinning) {
-            tween(Tokens.Motion.emphasizedMs, delayMillis = Tokens.Motion.quickMs, easing = FastOutSlowInEasing)
-        } else {
-            spring(stiffness = Spring.StiffnessMediumLow)
-        },
-        label = "win",
+    val colors = VaultTheme.colors
+    val reduceMotion = LocalReduceMotion.current
+    val source = remember { MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+    val press by animateFloatAsState(
+        targetValue = if (sunk || pressed) 1f else 0f,
+        animationSpec = if (reduceMotion) snap() else VaultMotion.press(),
+        label = "cellPress",
     )
-    val highlight by animateFloatAsState(
-        targetValue = if (isWinning) 1f else 0f,
-        animationSpec = tween(if (reduceMotion) 0 else Tokens.Motion.standardMs),
-        label = "highlight",
-    )
-
     val (row, col) = cellPosition(index)
     val markName = when (mark) {
         Mark.X -> "X"
         Mark.O -> "O"
-        Mark.EMPTY -> stringResource(R.string.cell_empty)
+        else -> stringResource(R.string.cell_empty)
     }
     val winSuffix = if (isWinning) ", " + stringResource(R.string.winning_line) else ""
     val description = stringResource(R.string.cell_description, row, col, markName) + winSuffix
-
-    Box(
-        modifier
-            .padding(Tokens.Space.xs)
-            .clip(RoundedCornerShape(Tokens.Radius.l))
-            .background(winColor.copy(alpha = 0.16f * highlight))
-            .clickable(enabled = enabled, onClickLabel = placeLabel, role = Role.Button, onClick = onClick)
-            .semantics { contentDescription = description },
-    ) {
-        Canvas(
-            Modifier
-                .fillMaxSize()
-                .graphicsLayer {
-                    val scale = 1f + 0.14f * kotlin.math.sin(emphasis * Math.PI.toFloat())
-                    scaleX = scale
-                    scaleY = scale
-                    rotationZ = 360f * emphasis
+    SlabSurface(
+        press = press,
+        face = colors.surfaceRaised,
+        lip = colors.neutralLip(colors.surfaceRaised),
+        shape = RoundedCornerShape(Tokens.Radius.m),
+        lipDepth = lipDepth,
+        outline = if (colors.isDark) colors.border else null,
+        modifier = modifier
+            .graphicsLayer { translationX = shake }
+            .then(
+                if (playable) {
+                    Modifier.clickable(
+                        interactionSource = source,
+                        indication = null,
+                        onClickLabel = placeLabel,
+                        role = Role.Button,
+                        onClick = onClick,
+                    )
+                } else {
+                    Modifier.pointerInput(mark) { detectTapGestures { onIllegal() } }
                 },
-        ) {
-            when (mark) {
-                Mark.X -> drawX(color, drawn.value)
-                Mark.O -> drawO(color, drawn.value)
-                Mark.EMPTY -> Unit
+            )
+            .semantics { contentDescription = description },
+    ) { Box(Modifier) }
+}
+
+@Composable
+private fun DroppingPiece(mark: Mark, color: Color, winOrder: Int, shake: Float, modifier: Modifier) {
+    val reduceMotion = LocalReduceMotion.current
+    val lip = VaultTheme.colors.lip(color)
+    // 1 = still above the board, 0 = landed.
+    val drop = remember { Animatable(if (mark == Mark.EMPTY) 1f else 0f) }
+    val pop = remember { Animatable(0f) }
+    LaunchedEffect(mark) {
+        if (mark == Mark.EMPTY) {
+            drop.snapTo(1f)
+        } else if (drop.value > 0f) {
+            if (reduceMotion) {
+                drop.snapTo(0f)
+            } else {
+                drop.snapTo(1f)
+                drop.animateTo(0f, VaultMotion.piece())
             }
         }
     }
+    LaunchedEffect(winOrder) {
+        if (winOrder < 0 || reduceMotion) {
+            pop.snapTo(0f)
+        } else {
+            delay(Tokens.Motion.quickMs + winOrder * 40L)
+            pop.animateTo(1f, tween(Tokens.Motion.standardMs, easing = FastOutSlowInEasing))
+        }
+    }
+    val shape = mark.pieceShape() ?: return
+    Canvas(
+        modifier
+            .clearAndSetSemantics {}
+            .graphicsLayer {
+                val d = drop.value
+                translationX = shake
+                translationY = -d * size.height * 0.9f
+                alpha = if (reduceMotion) 1f - d else (1f - d * 1.4f).coerceIn(0f, 1f)
+                val p = pop.value
+                val s = 1f + d * 0.12f + 0.16f * kotlin.math.sin(p * Math.PI).toFloat()
+                scaleX = s
+                scaleY = s
+            },
+    ) { drawPiece(shape, color, lip) }
 }
 
-private fun DrawScope.drawX(color: Color, progress: Float) {
-    val stroke = size.minDimension * 0.1f
-    val inset = size.minDimension * 0.24f
-    val first = (progress * 2f).coerceIn(0f, 1f)
-    val second = (progress * 2f - 1f).coerceIn(0f, 1f)
-    val a1 = Offset(inset, inset)
-    val b1 = Offset(size.width - inset, size.height - inset)
-    if (first > 0f) drawLine(color, a1, a1 + (b1 - a1) * first, stroke, StrokeCap.Round)
-    val a2 = Offset(size.width - inset, inset)
-    val b2 = Offset(inset, size.height - inset)
-    if (second > 0f) drawLine(color, a2, a2 + (b2 - a2) * second, stroke, StrokeCap.Round)
-}
-
-private fun DrawScope.drawO(color: Color, progress: Float) {
-    val stroke = size.minDimension * 0.1f
-    val inset = size.minDimension * 0.22f
-    if (progress <= 0f) return
-    drawArc(
-        color = color,
-        startAngle = -90f,
-        sweepAngle = 360f * progress,
-        useCenter = false,
-        topLeft = Offset(inset, inset),
-        size = androidx.compose.ui.geometry.Size(size.width - inset * 2, size.height - inset * 2),
-        style = Stroke(width = stroke, cap = StrokeCap.Round),
-    )
+/** A marigold bar through the winning cells' centres, drawn in, under the pieces. */
+@Composable
+private fun WinLine(line: List<Int>, cell: Dp, gap: Dp, lip: Dp, reduceMotion: Boolean) {
+    val colors = VaultTheme.colors
+    val progress = remember { Animatable(0f) }
+    LaunchedEffect(line) {
+        if (line.size < 2) {
+            progress.snapTo(0f)
+        } else if (reduceMotion) {
+            progress.snapTo(1f)
+        } else {
+            progress.snapTo(0f)
+            progress.animateTo(1f, tween(Tokens.Motion.emphasizedMs, easing = FastOutSlowInEasing))
+        }
+    }
+    if (line.size < 2) return
+    Canvas(Modifier.fillMaxSize().clearAndSetSemantics {}) {
+        val c = cell.toPx()
+        val g = gap.toPx()
+        val l = lip.toPx()
+        fun center(i: Int) = Offset((c + g) * (i % 3) + c / 2, (c + g) * (i / 3) + c / 2 + l)
+        val sorted = line.sorted()
+        val a = center(sorted.first())
+        val b = center(sorted.last())
+        val dir = (b - a) / (b - a).getDistance()
+        val start = a - dir * (c * 0.36f)
+        val end = b + dir * (c * 0.36f)
+        val tip = start + (end - start) * progress.value
+        val thick = c * 0.2f
+        val len = (tip - start).getDistance()
+        if (len <= 0f) return@Canvas
+        val mid = (start + tip) / 2f
+        val angle = Math.toDegrees(kotlin.math.atan2((tip - start).y, (tip - start).x).toDouble()).toFloat()
+        val bar = roundRectPath(
+            androidx.compose.ui.geometry.Rect(mid.x - len / 2 - thick / 2, mid.y - thick / 2, mid.x + len / 2 + thick / 2, mid.y + thick / 2),
+            thick / 2,
+        ).rotated(angle, mid)
+        drawTactile(bar, colors.brand, colors.lipLight(colors.brand), l * 0.6f)
+    }
 }

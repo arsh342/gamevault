@@ -3,6 +3,7 @@ package app.gamevault
 import android.app.Application
 import app.gamevault.core.VaultStore
 import app.gamevault.data.LegacyImporter
+import app.gamevault.data.RecentGames
 import app.gamevault.data.SettingsRepository
 import app.gamevault.feedback.Feedback
 import java.io.File
@@ -25,6 +26,8 @@ class GameVaultApp : Application() {
         private set
     lateinit var feedback: Feedback
         private set
+    lateinit var recent: RecentGames
+        private set
 
     private val _statsVersion = MutableStateFlow(0)
 
@@ -37,6 +40,7 @@ class GameVaultApp : Application() {
         store = VaultStore.open(File(filesDir, "gamevault").apply { mkdirs() }.absolutePath)
         settings = SettingsRepository(store, appScope)
         feedback = Feedback(this, settings)
+        recent = RecentGames(this)
 
         // One-time import of the old React Native app's data, off the main thread.
         if (!store.legacyImported()) {

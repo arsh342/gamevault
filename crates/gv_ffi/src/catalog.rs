@@ -180,11 +180,11 @@ pub(crate) fn info(kind: GameKind) -> GameInfo {
     use PlayMode::{Local, Solo, VsAi};
     let (name, tagline, category, modes, players, seats): Entry = match kind {
         GameKind::TicTacToe => {
-            ("Tic Tac Toe", "Three in a row", Board, vec![VsAi, Local], (2, 2), &["X", "O"])
+            ("Tic Tac Toe", "Three in a row wins", Board, vec![VsAi, Local], (2, 2), &["X", "O"])
         }
         GameKind::FourInARow => (
             "Four in a Row",
-            "Drop four to win",
+            "Drop discs, connect four",
             Board,
             vec![VsAi, Local],
             (2, 2),
@@ -200,19 +200,21 @@ pub(crate) fn info(kind: GameKind) -> GameInfo {
         ),
         GameKind::DotsBoxes => (
             "Dots & Boxes",
-            "Close the most boxes",
+            "Close a box, go again",
             Board,
             vec![VsAi, Local],
             (2, 2),
             &["Player 1", "Player 2"],
         ),
-        GameKind::Sudoku => ("Sudoku", "Nine digits, one answer", Puzzle, vec![Solo], (1, 1), &[]),
+        GameKind::Sudoku => {
+            ("Sudoku", "Every row, column and box", Puzzle, vec![Solo], (1, 1), &[])
+        }
         GameKind::Minesweeper => {
-            ("Minesweeper", "Clear the field", Puzzle, vec![Solo], (1, 1), &[])
+            ("Minesweeper", "Clear the field, flag the mines", Puzzle, vec![Solo], (1, 1), &[])
         }
         GameKind::Memory => (
             "Memory Match",
-            "Find every pair",
+            "Find every matching pair",
             Puzzle,
             vec![Solo, Local],
             (1, 2),
@@ -258,7 +260,7 @@ mod tests {
             ]
         );
         for g in &games {
-            assert!(g.tagline.chars().count() <= 24, "{} tagline too long", g.id);
+            assert!(g.tagline.chars().count() <= 32, "{} tagline too long", g.id);
             assert_eq!(g.kind.is_puzzle(), !puzzle_levels(g.kind).is_empty());
             if !g.kind.is_puzzle() {
                 assert_eq!(g.seat_labels.len(), 2);
