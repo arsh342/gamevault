@@ -76,9 +76,16 @@ def swift():
         lines.append(f"        static let {k}: {kind} = {v}")
     lines.append("    }")
     lines.append("")
+    lines.append("    struct Shadow { let y: CGFloat; let blur: CGFloat; let opacity: Double; let color: Color }")
+    lines.append("    /// Light-mode shadows; dark mode uses a 1px border instead.")
+    lines.append("    enum Elevation {")
+    for k, v in clean(TOKENS["elevation"]).items():
+        lines.append(f"        static let {k} = Shadow(y: {v['y']}, blur: {v['blur']}, opacity: {v['opacity']}, color: {swift_color(v['color'])})")
+    lines.append("    }")
+    lines.append("")
     lines.append("    enum Motion {")
     for k, v in clean(TOKENS["motion"]).items():
-        if k.startswith("spring"):
+        if "spring" in k.lower():
             lines.append(f"        static let {k}: Double = {v}")
         else:
             lines.append(f"        static let {k}: Double = {v / 1000}  // seconds")
@@ -157,9 +164,16 @@ def kotlin():
         lines.append(f"        const val {k} = {v}f" if isinstance(v, float) else f"        val {k} = {v}.dp")
     lines.append("    }")
     lines.append("")
+    lines.append("    data class Shadow(val y: androidx.compose.ui.unit.Dp, val blur: androidx.compose.ui.unit.Dp, val opacity: Float, val color: Color)")
+    lines.append("    /** Light-mode shadows; dark mode uses a 1px border instead. */")
+    lines.append("    object Elevation {")
+    for k, v in clean(TOKENS["elevation"]).items():
+        lines.append(f"        val {k} = Shadow({v['y']}.dp, {v['blur']}.dp, {v['opacity']}f, {kc(v['color'])})")
+    lines.append("    }")
+    lines.append("")
     lines.append("    object Motion {")
     for k, v in clean(TOKENS["motion"]).items():
-        if k.startswith("spring"):
+        if "spring" in k.lower():
             lines.append(f"        const val {k} = {v}f")
         else:
             lines.append(f"        const val {k}Ms = {v}")

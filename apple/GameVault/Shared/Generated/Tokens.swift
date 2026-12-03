@@ -91,6 +91,13 @@ enum Tokens {
         static let wellInset: CGFloat = 3
     }
 
+    struct Shadow { let y: CGFloat; let blur: CGFloat; let opacity: Double; let color: Color }
+    /// Light-mode shadows; dark mode uses a 1px border instead.
+    enum Elevation {
+        static let card = Shadow(y: 2, blur: 10, opacity: 0.1, color: Color(red: 0.3529, green: 0.2902, blue: 0.1647))
+        static let raised = Shadow(y: 8, blur: 24, opacity: 0.14, color: Color(red: 0.3529, green: 0.2902, blue: 0.1647))
+    }
+
     enum Motion {
         static let tap: Double = 0.09  // seconds
         static let quick: Double = 0.16  // seconds
@@ -100,8 +107,8 @@ enum Tokens {
         static let resultDelay: Double = 0.45  // seconds
         static let springResponse: Double = 0.32
         static let springDamping: Double = 0.78
-        static let pieceSpringResponse: Double = 0.00038  // seconds
-        static let pieceSpringDamping: Double = 0.00062  // seconds
+        static let pieceSpringResponse: Double = 0.38
+        static let pieceSpringDamping: Double = 0.62
     }
 
     struct TextStyle { let size: CGFloat; let weight: Font.Weight; let lineHeight: CGFloat; let rounded: Bool; let monospacedDigits: Bool }

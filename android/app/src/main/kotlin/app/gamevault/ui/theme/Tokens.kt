@@ -112,6 +112,13 @@ object Tokens {
         val wellInset = 3.dp
     }
 
+    data class Shadow(val y: androidx.compose.ui.unit.Dp, val blur: androidx.compose.ui.unit.Dp, val opacity: Float, val color: Color)
+    /** Light-mode shadows; dark mode uses a 1px border instead. */
+    object Elevation {
+        val card = Shadow(2.dp, 10.dp, 0.1f, Color(0xFF5A4A2A))
+        val raised = Shadow(8.dp, 24.dp, 0.14f, Color(0xFF5A4A2A))
+    }
+
     object Motion {
         const val tapMs = 90
         const val quickMs = 160
@@ -121,8 +128,8 @@ object Tokens {
         const val resultDelayMs = 450
         const val springResponse = 0.32f
         const val springDamping = 0.78f
-        const val pieceSpringResponseMs = 0.38
-        const val pieceSpringDampingMs = 0.62
+        const val pieceSpringResponse = 0.38f
+        const val pieceSpringDamping = 0.62f
     }
 
     data class TextStyleToken(val size: androidx.compose.ui.unit.TextUnit, val weight: Int, val lineHeight: androidx.compose.ui.unit.TextUnit, val rounded: Boolean, val monospacedDigits: Boolean)

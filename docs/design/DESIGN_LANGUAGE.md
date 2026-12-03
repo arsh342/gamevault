@@ -96,6 +96,8 @@ Build these once per platform, in `Design/` on Apple and `ui/components/` on And
 | **Chip** | A flat, pill-shaped surfaceSunken label in caption text. Used for modes and difficulty. | Pressable chips (segmented choices) become mini slabs when selected. |
 | **Plaque** (player) | surfaceRaised card: seat token, name (headline) and score/timer (numeric). | The active seat gets a 3px marigold underline bar plus a gentle 1.0→1.03 scale. AI thinking shows three bouncing dots in the plaque. |
 
+**Lip colour rule:** the lip is always darker than its face. In light mode a secondary slab's lip may use `border`; in dark mode, always derive the lip by darkening the face (`lipDarkenDark`), never from `border`, which is lighter than dark faces.
+
 Drawing is flat colour plus the lip only: no gradients except the 1px highlight, and no textures.
 
 ## 6. Game cover art
