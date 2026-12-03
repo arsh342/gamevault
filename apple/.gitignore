@@ -1,0 +1,4 @@
+# Local screenshots from simulator/Mac runs
+screenshots/
+# Build output from xcodebuild -derivedDataPath
+build/
