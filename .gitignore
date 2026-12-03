@@ -37,3 +37,6 @@ GoogleService-Info.plist
 .DS_Store
 *.pem
 .env*.local
+
+# Local emulator screenshots
+android/screenshots/

@@ -38,13 +38,13 @@ pub struct StatEntry {
 
 #[derive(Debug, thiserror::Error, uniffi::Error)]
 pub enum StoreFailure {
-    #[error("could not save data: {message}")]
-    Io { message: String },
+    #[error("could not save data: {reason}")]
+    Io { reason: String },
 }
 
 impl From<gv_client::StoreError> for StoreFailure {
     fn from(e: gv_client::StoreError) -> Self {
-        Self::Io { message: e.to_string() }
+        Self::Io { reason: e.to_string() }
     }
 }
 
