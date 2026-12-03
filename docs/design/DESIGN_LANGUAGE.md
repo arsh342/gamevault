@@ -83,7 +83,7 @@ Do not:
 
 ## 5. Tactile system (the signature)
 
-Build these once per platform, in `Design/` on Apple and `ui/components/` on Android. Every screen uses only them.
+**Apple platforms only.** The owner decided (2026-12-03) that Android must keep Google's intended Material experience, with no 3D slab buttons; Android's equivalents are in §9. On Apple, build these once in `Design/`; every screen uses only them.
 
 | Component | Look | Press |
 |---|---|---|
@@ -222,12 +222,32 @@ Only a tactile accent: the reset button is a danger-coloured secondary slab insi
   - Icons: SF Symbols at `.semibold` weight, rounded variants where they exist.
 - **Mac:** pointer hover lifts slabs 1pt, keyboard shortcuts stay, and the minimum window size keeps the board at least 360pt.
 
-### Android (Compose, API 24+)
-- **Theme:** Material 3, using the Expressive components where the BOM has them (motion scheme, shapes), with our colour scheme mapped from the tokens and no dynamic colour.
-- **Font:** Nunito bundled as a variable font.
+### Android (Compose, API 24+): Material 3 Expressive, as Google intends
+Android follows Material Design 3 (Expressive) with standard components and behaviour. Tabletop contributes only content: the game covers, seat colours, the brand mark, copy, and board artwork. No slabs, lips or custom press physics; pressing uses Material state layers, ripples and the components' own shape morphing.
+
+- **Colour:**
+  - Dynamic colour (Material You) on Android 12+, on by default, with a Settings switch "Match wallpaper colours".
+  - Otherwise, an M3 scheme built from the marigold brand seed using M3 tonal roles (primary, secondary, tertiary, surfaceContainer*, outline…).
+  - Game accents and seat colours stay fixed because they are content.
+- **Components** (use the real M3 ones; don't restyle them):
+  - **Buttons:** `Button`, `FilledTonalButton`, `OutlinedButton` and `TextButton`, with Expressive sizes and shape morph.
+  - **Icon buttons and choices:** `IconButton` / `FilledTonalIconButton`, `ButtonGroup` or `SingleChoiceSegmentedButtonRow` for choices, and `FilterChip` / `AssistChip`.
+  - **Containers:** `Card` / `ElevatedCard` / `OutlinedCard`, `ModalBottomSheet`, `AlertDialog`, `ListItem`, `Switch`, `Slider`.
+  - **Bars and navigation:** `TopAppBar` (or the flexible app bars) and `NavigationSuiteScaffold`.
+  - **Game actions:** `HorizontalFloatingToolbar` for the in-game action dock.
+  - **AI thinking:** the Expressive `LoadingIndicator`.
+- **Shape and motion:** the M3 shape scale, `MotionScheme.expressive()`, and component springs. Pieces can still drop in with a spring; that is content motion, not a control.
+- **Elevation:** M3 tonal elevation and surface containers, not custom shadows.
+- **Boards:**
+  - The board sits on a `surfaceContainerHigh` surface with the large shape.
+  - Cells are flat `Surface(onClick)` tiles, `surfaceContainerHighest`, medium shape, with a ripple.
+  - Pieces are flat 2D marks in seat colours with no lip.
+  - Winning cells use a primaryContainer highlight.
+- **Covers:** the Tabletop cover illustrations stay; they are artwork, not controls.
+- **Typography:** M3 type roles. Nunito, bundled as a variable font, for the display, headline and title roles as the brand face; Roboto for body and label.
 - **Icons:** Material Symbols Rounded, weight 600.
-- **Haptics:** `HapticFeedbackConstants`: `CONFIRM`/`REJECT` on API 30+, with fallbacks.
-- **Edge to edge:** with predictive back.
+- **Haptics:** `HapticFeedbackConstants` (`CONFIRM`/`REJECT` on API 30+, with fallbacks).
+- **Navigation:** edge to edge, with predictive back.
 
 ## 10. Accessibility (non-negotiable)
 
