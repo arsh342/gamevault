@@ -32,6 +32,7 @@ class MainActivity : ComponentActivity() {
         val debugScreen = if (BuildConfig.DEBUG) intent.getStringExtra("debugScreen") else null
         setContent {
             val settings by app.settings.settings.collectAsStateWithLifecycle()
+            val dynamicColor by app.prefs.dynamicColor.collectAsStateWithLifecycle()
             val dark = isAppInDarkTheme(settings.theme)
             // System bar icons follow the app theme, which may differ from the system's.
             DisposableEffect(dark) {
@@ -43,7 +44,7 @@ class MainActivity : ComponentActivity() {
                 enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
                 onDispose {}
             }
-            GameVaultTheme(darkTheme = dark) {
+            GameVaultTheme(darkTheme = dark, dynamicColor = dynamicColor) {
                 TabletopProviders(app) {
                     when (debugScreen) {
                         "covers" -> CoverSheet(large = false)
@@ -56,13 +57,12 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-/** Reduce Motion and press haptics (which follow the haptics setting) for every tactile component. */
+/** Reduce Motion and press/reject haptics (which follow the haptics setting). */
 @Composable
 private fun TabletopProviders(app: GameVaultApp, content: @Composable () -> Unit) {
     val view = LocalView.current
     val tactile = remember(view) {
         object : TactileFeedback {
-            override fun press() = app.feedback.play(FeedbackEvent.Press, view)
             override fun reject() = app.feedback.play(FeedbackEvent.Reject, view)
         }
     }

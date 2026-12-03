@@ -242,7 +242,7 @@ Android follows Material Design 3 (Expressive) with standard components and beha
   - The board sits on a `surfaceContainerHigh` surface with the large shape.
   - Cells are flat `Surface(onClick)` tiles, `surfaceContainerHighest`, medium shape, with a ripple.
   - Pieces are flat 2D marks in seat colours with no lip.
-  - Winning cells use a primaryContainer highlight.
+  - Winning cells use a primaryContainer highlight, and the win line is drawn in onPrimaryContainer (its paired role) so it always contrasts.
 - **Covers:** the Tabletop cover illustrations stay; they are artwork, not controls.
 - **Typography:** M3 type roles. Nunito, bundled as a variable font, for the display, headline and title roles as the brand face; Roboto for body and label.
 - **Icons:** Material Symbols Rounded, weight 600.

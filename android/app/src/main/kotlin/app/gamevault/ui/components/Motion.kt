@@ -24,17 +24,15 @@ fun rememberReduceMotion(): Boolean {
     }
 }
 
-/** Provided once at the root, read by every tactile component. */
+/** Provided once at the root. */
 val LocalReduceMotion = staticCompositionLocalOf { false }
 
-/** Light haptics for presses and rejects; the implementation follows the haptics setting. */
+/** The error haptic for an illegal tap; the implementation follows the haptics setting. */
 interface TactileFeedback {
-    fun press()
     fun reject()
 
     companion object {
         val None = object : TactileFeedback {
-            override fun press() = Unit
             override fun reject() = Unit
         }
     }
@@ -51,10 +49,6 @@ object VaultMotion {
         val w = (2 * PI / responseSeconds).toFloat()
         return w * w
     }
-
-    /** Slab press and release. */
-    fun <T> press(): AnimationSpec<T> =
-        spring(dampingRatio = Tokens.Motion.springDamping, stiffness = stiffness(Tokens.Motion.springResponse))
 
     /** A piece landing, with a small overshoot. */
     fun <T> piece(): AnimationSpec<T> = spring(

@@ -2,22 +2,26 @@ package app.gamevault.ui.home
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -30,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -42,22 +47,20 @@ import app.gamevault.core.GameInfo
 import app.gamevault.core.PlayMode
 import app.gamevault.ui.GameSetup
 import app.gamevault.ui.SetupChoices
+import app.gamevault.ui.components.ConnectedChoice
 import app.gamevault.ui.components.GameCover
 import app.gamevault.ui.components.Piece
 import app.gamevault.ui.components.PieceShape
-import app.gamevault.ui.components.SlabButton
-import app.gamevault.ui.components.SlabPicker
-import app.gamevault.ui.components.SlabStyle
 import app.gamevault.ui.theme.Tokens
 import app.gamevault.ui.theme.VaultTheme
 import app.gamevault.ui.tictactoe.difficultyLabel
 
 /**
- * Mode, side, difficulty and names, then Start (§7 "Game setup"): a bottom
- * sheet with the game's cover strip on top. Options scroll on short windows;
- * Start stays pinned and visible.
+ * Mode, side, difficulty and names, then Start (§7 "Game setup"): a Material
+ * bottom sheet with the game's cover strip on top and connected button groups
+ * for each choice (§9). Options scroll on short windows; Start stays pinned.
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun SetupSheet(
     info: GameInfo,
@@ -88,8 +91,6 @@ fun SetupSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = colors.surface,
-        contentColor = colors.textPrimary,
     ) {
         Column(Modifier.fillMaxWidth().navigationBarsPadding()) {
             Column(
@@ -98,33 +99,40 @@ fun SetupSheet(
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = Tokens.Space.l),
-                verticalArrangement = Arrangement.spacedBy(Tokens.Space.xl),
+                verticalArrangement = Arrangement.spacedBy(Tokens.Space.l),
             ) {
                 CoverStrip(info)
 
                 if (modes.size > 1) {
                     Section(stringResource(R.string.setup_mode)) {
-                        SlabPicker(
-                            options = modes,
-                            selected = mode,
-                            onSelect = { mode = it },
-                            label = { stringResource(if (it == PlayMode.VS_AI) R.string.mode_vs_ai else R.string.mode_local) },
-                        )
+                        ConnectedChoice(modes, mode, { mode = it }) { m, _ ->
+                            Text(stringResource(if (m == PlayMode.VS_AI) R.string.mode_vs_ai else R.string.mode_local))
+                        }
                     }
                 }
 
                 if (mode == PlayMode.VS_AI) {
                     Section(stringResource(R.string.setup_side), hint = stringResource(R.string.setup_side_hint, info.seatLabels.firstOrNull().orEmpty())) {
-                        SidePicker(info.seatLabels, side) { side = it }
+                        ConnectedChoice(info.seatLabels.indices.toList(), side, { side = it }, minHeight = 56.dp) { seat, checked ->
+                            val label = stringResource(R.string.setup_side_option, info.seatLabels[seat])
+                            Row(
+                                Modifier.semantics(mergeDescendants = true) { contentDescription = label },
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                // On the filled (checked) button the mark takes the content colour so it stays legible.
+                                Piece(
+                                    if (seat == 0) PieceShape.X else PieceShape.O,
+                                    if (checked) LocalContentColor.current else colors.seat(seat),
+                                    Modifier.size(22.dp),
+                                )
+                                Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                                Text(info.seatLabels[seat])
+                            }
+                        }
                     }
                     if (info.difficulties.size > 1) {
                         Section(stringResource(R.string.setup_difficulty)) {
-                            SlabPicker(
-                                options = info.difficulties,
-                                selected = difficulty,
-                                onSelect = { difficulty = it },
-                                label = { difficultyLabel(it) },
-                            )
+                            ConnectedChoice(info.difficulties, difficulty, { difficulty = it }) { d, _ -> Text(difficultyLabel(d)) }
                         }
                     }
                 } else {
@@ -136,18 +144,9 @@ fun SetupSheet(
                                     onValueChange = { names[i] = it.take(24) },
                                     label = { Text(stringResource(R.string.setup_name_for, label)) },
                                     leadingIcon = {
-                                        Piece(if (i == 0) PieceShape.X else PieceShape.O, colors.seat(i), Modifier.size(22.dp))
+                                        Piece(if (i == 0) PieceShape.X else PieceShape.O, colors.seat(i), Modifier.size(20.dp))
                                     },
                                     singleLine = true,
-                                    shape = RoundedCornerShape(Tokens.Radius.m),
-                                    colors = OutlinedTextFieldDefaults.colors(
-                                        focusedBorderColor = colors.textPrimary,
-                                        unfocusedBorderColor = colors.border,
-                                        focusedContainerColor = colors.surfaceRaised,
-                                        unfocusedContainerColor = colors.surfaceRaised,
-                                        focusedLabelColor = colors.textSecondary,
-                                        cursorColor = colors.textPrimary,
-                                    ),
                                     keyboardOptions = KeyboardOptions(
                                         capitalization = KeyboardCapitalization.Words,
                                         imeAction = if (i == seatCount - 1) ImeAction.Done else ImeAction.Next,
@@ -159,8 +158,7 @@ fun SetupSheet(
                     }
                 }
             }
-            SlabButton(
-                text = stringResource(R.string.setup_start),
+            Button(
                 onClick = {
                     onStart(
                         GameSetup.of(
@@ -169,17 +167,22 @@ fun SetupSheet(
                         ),
                     )
                 },
-                style = SlabStyle.Game(info.id),
-                icon = R.drawable.ic_play_arrow,
+                shapes = ButtonDefaults.shapesFor(ButtonDefaults.MediumContainerHeight),
+                contentPadding = ButtonDefaults.contentPaddingFor(ButtonDefaults.MediumContainerHeight, hasStartIcon = true),
                 modifier = Modifier
-                    .padding(horizontal = Tokens.Space.l, vertical = Tokens.Space.l)
-                    .fillMaxWidth(),
-            )
+                    .padding(Tokens.Space.l)
+                    .fillMaxWidth()
+                    .heightIn(min = ButtonDefaults.MediumContainerHeight),
+            ) {
+                Icon(painterResource(R.drawable.ic_play_arrow), null, Modifier.size(ButtonDefaults.iconSizeFor(ButtonDefaults.MediumContainerHeight)))
+                Spacer(Modifier.size(ButtonDefaults.iconSpacingFor(ButtonDefaults.MediumContainerHeight)))
+                Text(stringResource(R.string.setup_start), style = ButtonDefaults.textStyleFor(ButtonDefaults.MediumContainerHeight))
+            }
         }
     }
 }
 
-/** The header strip: name and tagline on the game's ink, cover art to the right. */
+/** The header strip: name and tagline on the game's accent, cover art to the right. */
 @Composable
 private fun CoverStrip(info: GameInfo) {
     val colors = VaultTheme.colors
@@ -187,61 +190,31 @@ private fun CoverStrip(info: GameInfo) {
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(Tokens.Radius.l))
+            .clip(MaterialTheme.shapes.large)
             .background(colors.gameAccent(info.id))
             .heightIn(min = 112.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f).padding(Tokens.Space.l), verticalArrangement = Arrangement.spacedBy(Tokens.Space.xxs)) {
-            Text(info.name, style = VaultTheme.type.title, color = on, modifier = Modifier.semantics { heading() })
-            Text(info.tagline, style = VaultTheme.type.callout, color = on)
+            Text(info.name, style = MaterialTheme.typography.headlineSmall, color = on, modifier = Modifier.semantics { heading() })
+            Text(info.tagline, style = MaterialTheme.typography.bodyMedium, color = on)
         }
         GameCover(info.id, Modifier.size(112.dp), cornerRadius = 0.dp)
     }
 }
 
-/** X and O as real pieces you tap. */
-@Composable
-private fun SidePicker(labels: List<String>, selected: Int, onSelect: (Int) -> Unit) {
-    val colors = VaultTheme.colors
-    SlabPicker(
-        options = labels.indices.toList(),
-        selected = selected,
-        onSelect = onSelect,
-        label = { labels[it] },
-        minItemHeight = 64.dp,
-        cornerRadius = Tokens.Radius.l,
-    ) { seat, isSelected ->
-        val label = stringResource(R.string.setup_side_option, labels[seat])
-        Row(
-            Modifier.semantics(mergeDescendants = true) { contentDescription = label },
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(Tokens.Space.s),
-        ) {
-            Box(Modifier.size(34.dp)) {
-                Piece(
-                    if (seat == 0) PieceShape.X else PieceShape.O,
-                    if (isSelected) colors.seat(seat) else colors.textTertiary,
-                    Modifier.size(34.dp),
-                )
-            }
-            Text(
-                labels[seat],
-                style = VaultTheme.type.headline,
-                color = if (isSelected) colors.textPrimary else colors.textSecondary,
-            )
-        }
-    }
-}
-
 @Composable
 private fun Section(title: String, hint: String? = null, content: @Composable () -> Unit) {
-    val colors = VaultTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(Tokens.Space.s)) {
-        Text(title, style = VaultTheme.type.headline, color = colors.textPrimary, modifier = Modifier.semantics { heading() })
+        Text(
+            title,
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.semantics { heading() },
+        )
         content()
         if (hint != null) {
-            Text(hint, style = VaultTheme.type.caption, color = colors.textSecondary)
+            Text(hint, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

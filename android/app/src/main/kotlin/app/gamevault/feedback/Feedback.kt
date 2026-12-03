@@ -13,9 +13,6 @@ import app.gamevault.data.SettingsRepository
 enum class FeedbackEvent {
     Move, Victory, Defeat, Draw, Select,
 
-    /** A slab pressed (haptic only). */
-    Press,
-
     /** An illegal move (haptic only). */
     Reject,
 }
@@ -60,7 +57,7 @@ class Feedback(context: Context, private val settings: SettingsRepository) {
 
     private fun hapticFor(event: FeedbackEvent): Int = when (event) {
         FeedbackEvent.Move -> HapticFeedbackConstants.KEYBOARD_TAP
-        FeedbackEvent.Select, FeedbackEvent.Press -> HapticFeedbackConstants.CLOCK_TICK
+        FeedbackEvent.Select -> HapticFeedbackConstants.CLOCK_TICK
         FeedbackEvent.Reject ->
             if (Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.REJECT else HapticFeedbackConstants.LONG_PRESS
         FeedbackEvent.Victory ->

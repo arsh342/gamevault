@@ -16,7 +16,6 @@ import androidx.compose.ui.unit.dp
 import app.gamevault.ui.components.GameCover
 import app.gamevault.ui.home.GameShelf
 import app.gamevault.ui.theme.Tokens
-import app.gamevault.ui.theme.VaultTheme
 
 /**
  * Debug builds only: every cover at three sizes, for reviewing the set.
@@ -27,7 +26,7 @@ fun CoverSheet(large: Boolean) {
     Column(
         Modifier
             .fillMaxSize()
-            .background(VaultTheme.colors.background)
+            .background(androidx.compose.material3.MaterialTheme.colorScheme.background)
             .verticalScroll(rememberScrollState())
             .safeDrawingPadding()
             .padding(Tokens.Space.m),

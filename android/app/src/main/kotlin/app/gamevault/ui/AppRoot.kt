@@ -8,10 +8,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
 import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBarItemDefaults
-import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
@@ -30,7 +27,6 @@ import app.gamevault.ui.home.HomeScreen
 import app.gamevault.ui.settings.SettingsScreen
 import app.gamevault.ui.stats.StatsScreen
 import app.gamevault.ui.theme.Tokens
-import app.gamevault.ui.theme.VaultTheme
 import app.gamevault.ui.tictactoe.TicTacToeScreen
 import app.gamevault.ui.tictactoe.TicTacToeViewModel
 
@@ -90,38 +86,11 @@ fun AppRoot(app: GameVaultApp, nav: NavViewModel = viewModel()) {
 private fun TopLevel(app: GameVaultApp, nav: NavViewModel) {
     val tab by nav.tab.collectAsStateWithLifecycle()
     if (tab != TopDestination.Games) BackHandler { nav.select(TopDestination.Games) }
-    val colors = VaultTheme.colors
-
     // Bottom bar on narrow windows; a rail from 600dp wide (phones in landscape,
     // tablets, unfolded foldables), where height is the scarcer dimension.
     val wide = LocalWindowInfo.current.containerDpSize.width >= 600.dp
-    // The selected destination gets a marigold indicator (§3) and a filled icon.
-    val barItem = NavigationBarItemDefaults.colors(
-        selectedIconColor = colors.onBrand,
-        selectedTextColor = colors.textPrimary,
-        indicatorColor = colors.brand,
-        unselectedIconColor = colors.textSecondary,
-        unselectedTextColor = colors.textSecondary,
-    )
-    val railItem = NavigationRailItemDefaults.colors(
-        selectedIconColor = colors.onBrand,
-        selectedTextColor = colors.textPrimary,
-        indicatorColor = colors.brand,
-        unselectedIconColor = colors.textSecondary,
-        unselectedTextColor = colors.textSecondary,
-    )
-    val itemColors = NavigationSuiteDefaults.itemColors(
-        navigationBarItemColors = barItem,
-        navigationRailItemColors = railItem,
-    )
     NavigationSuiteScaffold(
         layoutType = if (wide) NavigationSuiteType.NavigationRail else NavigationSuiteType.NavigationBar,
-        navigationSuiteColors = NavigationSuiteDefaults.colors(
-            navigationBarContainerColor = colors.surface,
-            navigationBarContentColor = colors.textSecondary,
-            navigationRailContainerColor = colors.background,
-            navigationRailContentColor = colors.textSecondary,
-        ),
         navigationSuiteItems = {
             TopDestination.entries.forEach { dest ->
                 val selected = tab == dest
@@ -137,12 +106,10 @@ private fun TopLevel(app: GameVaultApp, nav: NavViewModel) {
                     selected = selected,
                     onClick = { nav.select(dest) },
                     icon = { Icon(painterResource(icon), contentDescription = null) },
-                    label = { Text(stringResource(label), style = VaultTheme.type.caption) },
-                    colors = itemColors,
+                    label = { Text(stringResource(label)) },
                 )
             }
         },
-        containerColor = colors.background,
     ) {
         when (tab) {
             TopDestination.Games -> HomeScreen(app = app, nav = nav)
