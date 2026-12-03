@@ -7,8 +7,8 @@
 #![forbid(unsafe_code)]
 
 pub mod ai;
-pub mod puzzle;
 pub mod games;
+pub mod puzzle;
 pub mod rng;
 pub mod rules;
 pub mod session;

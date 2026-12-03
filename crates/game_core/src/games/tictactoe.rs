@@ -11,16 +11,8 @@ use crate::rules::{Outcome, Rules, Seat};
 use crate::session::{AiPlayer, Difficulty};
 use rand::RngExt;
 
-pub const LINES: [[u8; 3]; 8] = [
-    [0, 1, 2],
-    [3, 4, 5],
-    [6, 7, 8],
-    [0, 3, 6],
-    [1, 4, 7],
-    [2, 5, 8],
-    [0, 4, 8],
-    [2, 4, 6],
-];
+pub const LINES: [[u8; 3]; 8] =
+    [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
 
 const fn line_mask(line: [u8; 3]) -> u16 {
     (1 << line[0]) | (1 << line[1]) | (1 << line[2])
@@ -73,10 +65,7 @@ impl TicTacToe {
 
     /// The three cells of the winning line, if the game has been won.
     pub fn winning_line(&self) -> Option<[u8; 3]> {
-        LINE_MASKS
-            .iter()
-            .position(|&m| self.x & m == m || self.o & m == m)
-            .map(|i| LINES[i])
+        LINE_MASKS.iter().position(|&m| self.x & m == m || self.o & m == m).map(|i| LINES[i])
     }
 
     fn occupied(&self) -> u16 {

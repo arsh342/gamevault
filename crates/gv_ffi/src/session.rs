@@ -10,7 +10,9 @@ use std::sync::{Arc, Mutex, MutexGuard};
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
 pub enum Controller {
     Human,
-    Ai { difficulty: Difficulty },
+    Ai {
+        difficulty: Difficulty,
+    },
     /// A player on another device (online play, from milestone M2).
     Remote,
 }
@@ -176,21 +178,20 @@ impl GameSession {
     }
 
     fn snapshot_of(&self, inner: &Inner) -> GameSnapshot {
-        let (outcome, history_len, last, legal, can_undo, ai_to_move, to_move, board) =
-            with_session!(&inner.session, s => {
-                let mut legal = Vec::new();
-                s.state().legal_moves(&mut legal);
-                (
-                    s.outcome(),
-                    s.history().len(),
-                    s.last_move_code(),
-                    legal.into_iter().map(|m| encode_of(s, m)).collect::<Vec<_>>(),
-                    s.can_undo(),
-                    s.ai_to_move(),
-                    s.to_move(),
-                    board_view(&inner.session),
-                )
-            });
+        let (outcome, history_len, last, legal, can_undo, ai_to_move, to_move, board) = with_session!(&inner.session, s => {
+            let mut legal = Vec::new();
+            s.state().legal_moves(&mut legal);
+            (
+                s.outcome(),
+                s.history().len(),
+                s.last_move_code(),
+                legal.into_iter().map(|m| encode_of(s, m)).collect::<Vec<_>>(),
+                s.can_undo(),
+                s.ai_to_move(),
+                s.to_move(),
+                board_view(&inner.session),
+            )
+        });
         GameSnapshot {
             kind: self.kind,
             seats: self.seats.clone(),
@@ -253,7 +254,8 @@ impl GameSession {
         let outcome = inner.session.outcome();
         if outcome.is_over() && !inner.recorded {
             inner.recorded = true;
-            if let (Some(store), Some((bucket, result))) = (&self.store, self.stats_entry(outcome)) {
+            if let (Some(store), Some((bucket, result))) = (&self.store, self.stats_entry(outcome))
+            {
                 // A failed save must not break the game; the result is just not counted.
                 let _ = store.inner.record_result(self.kind.id(), &bucket, result);
             }
@@ -301,7 +303,9 @@ impl GameSession {
         let session = match kind {
             GameKind::TicTacToe => {
                 if kinds.len() != 2 {
-                    return Err(GameError::InvalidSetup { reason: "Tic Tac Toe needs 2 seats".into() });
+                    return Err(GameError::InvalidSetup {
+                        reason: "Tic Tac Toe needs 2 seats".into(),
+                    });
                 }
                 AnySession::TicTacToe(Session::new(TicTacToe::new(), kinds, seed))
             }
@@ -462,7 +466,10 @@ mod tests {
         let pending = game.clone().play_ai();
         game.restart();
         // The AI's search started before the restart, so its move is discarded.
-        assert!(matches!(block_on(pending), Err(GameError::Superseded)) || game.snapshot().move_count <= 1);
+        assert!(
+            matches!(block_on(pending), Err(GameError::Superseded))
+                || game.snapshot().move_count <= 1
+        );
     }
 
     #[test]

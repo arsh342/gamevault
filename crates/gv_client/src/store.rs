@@ -36,12 +36,7 @@ pub struct Settings {
 
 impl Default for Settings {
     fn default() -> Self {
-        Self {
-            theme: ThemeMode::System,
-            sound: true,
-            haptics: true,
-            player_name: "You".into(),
-        }
+        Self { theme: ThemeMode::System, sound: true, haptics: true, player_name: "You".into() }
     }
 }
 
@@ -97,7 +92,12 @@ impl Store {
         let converted = {
             let mut guard = store.lock();
             let d = &mut *guard;
-            legacy::convert_pending(&mut d.legacy, &mut d.legacy_converted, &mut d.settings, &mut d.stats)
+            legacy::convert_pending(
+                &mut d.legacy,
+                &mut d.legacy_converted,
+                &mut d.settings,
+                &mut d.stats,
+            )
         };
         if converted > 0 {
             store.save()?;
@@ -132,12 +132,7 @@ impl Store {
     }
 
     pub fn stat(&self, game: &str, bucket: &str) -> StatLine {
-        self.lock()
-            .stats
-            .get(game)
-            .and_then(|b| b.get(bucket))
-            .cloned()
-            .unwrap_or_default()
+        self.lock().stats.get(game).and_then(|b| b.get(bucket)).cloned().unwrap_or_default()
     }
 
     /// All buckets for one game.
@@ -155,19 +150,20 @@ impl Store {
     ) -> Result<T, StoreError> {
         let out = {
             let mut d = self.lock();
-            let line = d
-                .stats
-                .entry(game.to_owned())
-                .or_default()
-                .entry(bucket.to_owned())
-                .or_default();
+            let line =
+                d.stats.entry(game.to_owned()).or_default().entry(bucket.to_owned()).or_default();
             f(line)
         };
         self.save()?;
         Ok(out)
     }
 
-    pub fn record_result(&self, game: &str, bucket: &str, result: GameResult) -> Result<(), StoreError> {
+    pub fn record_result(
+        &self,
+        game: &str,
+        bucket: &str,
+        result: GameResult,
+    ) -> Result<(), StoreError> {
         self.update_stat(game, bucket, |s| s.record(result))
     }
 
@@ -187,7 +183,12 @@ impl Store {
             }
             d.legacy = Some(pairs);
             let d = &mut *d;
-            legacy::convert_pending(&mut d.legacy, &mut d.legacy_converted, &mut d.settings, &mut d.stats)
+            legacy::convert_pending(
+                &mut d.legacy,
+                &mut d.legacy_converted,
+                &mut d.settings,
+                &mut d.stats,
+            )
         };
         self.save()?;
         Ok(converted)

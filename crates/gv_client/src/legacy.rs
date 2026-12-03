@@ -133,7 +133,10 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let store = Store::open(dir.path()).unwrap();
         store
-            .import_legacy(pairs(&[("tic_tac_toe_scores", "garbage"), ("tic_tac_toe_sound", "maybe")]))
+            .import_legacy(pairs(&[
+                ("tic_tac_toe_scores", "garbage"),
+                ("tic_tac_toe_sound", "maybe"),
+            ]))
             .unwrap();
         assert!(store.stats_for("tictactoe").is_empty());
         assert!(store.settings().sound);
