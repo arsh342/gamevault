@@ -1,0 +1,50 @@
+import Foundation
+
+/// The last game started: enough to rebuild its setup for "Play again".
+struct LastPlayed: Codable, Equatable {
+    var gameId: String
+    /// "vsai" or "local" (see `PlayMode.storageKey`).
+    var mode: String
+    var humanSeat: Int
+    /// "easy", "medium" or "hard".
+    var difficulty: String
+    var localNames: [String]
+
+    private static let key = "gv.lastPlayed"
+
+    init(setup: GameSetup) {
+        gameId = setup.info.id
+        mode = setup.mode.storageKey
+        humanSeat = setup.humanSeat
+        difficulty = setup.difficulty.storageKey
+        localNames = setup.localNames
+    }
+
+    static func load(from defaults: UserDefaults) -> LastPlayed? {
+        guard let data = defaults.data(forKey: key) else { return nil }
+        return try? JSONDecoder().decode(LastPlayed.self, from: data)
+    }
+
+    func save(to defaults: UserDefaults) {
+        if let data = try? JSONEncoder().encode(self) { defaults.set(data, forKey: Self.key) }
+    }
+
+    /// Rebuilds the setup, keeping only choices the game still offers.
+    func setup(info: GameInfo, playerName: String) -> GameSetup {
+        var setup = GameSetup(info: info, playerName: playerName)
+        if let m = info.modes.first(where: { $0.storageKey == mode }) { setup.mode = m }
+        if let d = info.difficulties.first(where: { $0.storageKey == difficulty }) { setup.difficulty = d }
+        if info.seatLabels.indices.contains(humanSeat) { setup.humanSeat = humanSeat }
+        if localNames.count == setup.localNames.count { setup.localNames = localNames }
+        return setup
+    }
+
+    /// e.g. "Vs AI · Hard" or "2 players".
+    var summary: String {
+        if mode == PlayMode.vsAi.storageKey {
+            let level = [Difficulty.easy, .medium, .hard].first { $0.storageKey == difficulty }?.title ?? difficulty.capitalized
+            return String(localized: "Vs AI · \(level)")
+        }
+        return mode == PlayMode.local.storageKey ? ModeChip.twoPlayers.title : mode.capitalized
+    }
+}

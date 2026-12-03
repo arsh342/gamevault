@@ -34,6 +34,7 @@ struct SettingsView: View {
                 }
                 .pickerStyle(.segmented)
             }
+            .listRowBackground(Tokens.Palette.surface)
 
             Section {
                 Toggle(isOn: $app.settings.sound) {
@@ -45,8 +46,9 @@ struct SettingsView: View {
                     }
                 }
             } header: {
-                Text("Feedback")
+                Text("Sound & haptics")
             }
+            .listRowBackground(Tokens.Palette.surface)
 
             Section {
                 TextField("Your name", text: $name)
@@ -58,28 +60,41 @@ struct SettingsView: View {
                     .submitLabel(.done)
                     .onSubmit(commitName)
             } header: {
-                Text("Player")
+                Text("Player name")
             } footer: {
                 Text("Used for you in games against the AI.")
             }
+            .listRowBackground(Tokens.Palette.surface)
 
             Section {
-                Button("Reset all stats", role: .destructive) { confirmReset = true }
+                HStack(spacing: Tokens.Space.m) {
+                    Label("All stats", systemImage: "chart.bar.fill")
+                    Spacer(minLength: Tokens.Space.s)
+                    Button { confirmReset = true } label: {
+                        Label("Reset", systemImage: "arrow.counterclockwise")
+                    }
+                    .buttonStyle(SlabButtonStyle(colors: .danger, minHeight: 44, fullWidth: false, role: .callout))
+                    .accessibilityLabel(Text("Reset all stats"))
+                }
+                .padding(.vertical, Tokens.Space.xs)
             } header: {
                 Text("Data")
             } footer: {
                 Text("Clears results for every game. Settings are kept.")
             }
+            .listRowBackground(Tokens.Palette.surface)
 
             Section("About") {
-                LabeledContent("Version", value: appVersion)
-                LabeledContent("Core", value: coreVersion())
+                LabeledContent("App version", value: appVersion)
+                LabeledContent("Game core", value: coreVersion())
                 Text("GameVault has no ads, no tracking and no analytics.")
                     .textRole(.callout)
                     .foregroundStyle(Tokens.Palette.textSecondary)
             }
+            .listRowBackground(Tokens.Palette.surface)
         }
         .formStyle(.grouped)
+        .tint(Tokens.Palette.success)
         .scrollContentBackground(.hidden)
         .background(Tokens.Palette.background.ignoresSafeArea())
         .navigationTitle("Settings")

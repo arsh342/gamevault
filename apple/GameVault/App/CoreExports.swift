@@ -66,26 +66,29 @@ extension Mark {
 }
 
 extension GameInfo {
+    /// The game's print-ink accent.
     var accent: Color { Tokens.accent(for: id) }
+}
 
-    /// SF Symbol shown on the game's card.
-    var symbol: String { GameInfo.symbol(for: id) }
+extension Difficulty {
+    /// Stable key used in stats buckets ("ai:hard") and saved UI state.
+    var storageKey: String {
+        switch self {
+        case .easy: "easy"
+        case .medium: "medium"
+        case .hard: "hard"
+        }
+    }
+}
 
-    static func symbol(for id: String) -> String {
-        switch id {
-        case "tictactoe": "number"
-        case "fourinarow": "circle.grid.3x3.fill"
-        case "ludo": "die.face.5.fill"
-        case "checkers": "circle.circle.fill"
-        case "memory": "square.on.square.fill"
-        case "chess": "crown.fill"
-        case "dotsboxes": "square.grid.3x3"
-        case "sudoku": "square.grid.3x3.fill"
-        case "stackfall": "square.stack.3d.down.forward.fill"
-        case "wordhunch": "character.textbox"
-        case "minesweeper": "flag.fill"
-        case "wordsearch": "magnifyingglass"
-        default: "gamecontroller.fill"
+extension PlayMode {
+    /// Stable key for saved UI state.
+    var storageKey: String {
+        switch self {
+        case .vsAi: "vsai"
+        case .local: "local"
+        case .online: "online"
+        case .solo: "solo"
         }
     }
 }

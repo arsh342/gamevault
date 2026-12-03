@@ -13,6 +13,8 @@ enum AppSection: String, CaseIterable, Identifiable, Hashable {
         }
     }
 
+    var index: Int { Self.allCases.firstIndex(of: self) ?? 0 }
+
     var systemImage: String {
         switch self {
         case .games: "square.grid.2x2.fill"
@@ -48,10 +50,18 @@ struct RootView: View {
             }
         }
         .tint(Tokens.Palette.brand)
+        .environment(\.hapticsEnabled, app.settings.haptics)
         #if DEBUG
         .task {
+            await DebugLaunch.prepare(app: app)
             if let debugSection = DebugLaunch.section { section = debugSection }
-            if let game = DebugLaunch.openGame(app: app) { gamesPath = [.turnGame(game)] }
+            if let game = DebugLaunch.openGame(app: app) {
+                section = .games
+                gamesPath = [.turnGame(game)]
+            }
+        }
+        .overlay {
+            if DebugLaunch.showsGallery { CoverGallery().ignoresSafeArea() }
         }
         #endif
         .preferredColorScheme(app.settings.theme.colorScheme)
@@ -79,13 +89,32 @@ struct RootView: View {
 
     private var sidebarLayout: some View {
         NavigationSplitView {
-            List(selection: Binding<AppSection?>(get: { section }, set: { if let s = $0 { section = s } })) {
+            // Our own selection look: a sunken row with a marigold indicator bar and
+            // ink text. The system highlight would put white text on marigold.
+            List {
                 ForEach(AppSection.allCases) { item in
-                    NavigationLink(value: item) {
-                        Label(item.title, systemImage: item.systemImage)
+                    let selected = item == section
+                    Button { section = item } label: {
+                        Label {
+                            Text(item.title)
+                                .textRole(.headline)
+                                .foregroundStyle(Tokens.Palette.textPrimary)
+                        } icon: {
+                            Image(systemName: item.systemImage)
+                                .foregroundStyle(selected ? Tokens.Palette.brand : Tokens.Palette.textSecondary)
+                        }
+                        .padding(.vertical, Tokens.Space.xs)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
                     }
+                    .buttonStyle(.plain)
+                    .listRowBackground(SidebarSelection(selected: selected))
+                    .accessibilityAddTraits(selected ? .isSelected : [])
+                    .keyboardShortcut(KeyEquivalent(Character("\(item.index + 1)")), modifiers: .command)
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(Tokens.Palette.surface.ignoresSafeArea())
             .navigationTitle("GameVault")
             .navigationSplitViewColumnWidth(min: 180, ideal: 220, max: 280)
         } detail: {
@@ -109,4 +138,26 @@ struct RootView: View {
         }
     }
     #endif
+}
+
+/// The selected sidebar row: sunken fill with a marigold bar at the leading edge.
+private struct SidebarSelection: View {
+    let selected: Bool
+
+    var body: some View {
+        if selected {
+            RoundedRectangle(cornerRadius: Tokens.Radius.m, style: .continuous)
+                .fill(Tokens.Palette.surfaceSunken)
+                .overlay(alignment: .leading) {
+                    Capsule()
+                        .fill(Tokens.Palette.brand)
+                        .frame(width: 4)
+                        .padding(.vertical, Tokens.Space.s)
+                        .padding(.leading, Tokens.Space.xs)
+                }
+                .padding(.horizontal, Tokens.Space.s)
+        } else {
+            Color.clear
+        }
+    }
 }

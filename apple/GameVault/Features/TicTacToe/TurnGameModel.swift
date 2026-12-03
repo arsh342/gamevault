@@ -14,8 +14,16 @@ final class TurnGameModel: Identifiable, Hashable {
     /// The last sound/haptic event, for the view to play.
     private(set) var feedback: FeedbackEvent?
 
+    /// Wins per seat since this screen opened (restarts keep counting).
+    private(set) var sessionWins: [Int]
+    /// The stat line for the result card, set when a game ends.
+    private(set) var resultSummary: ResultSummary?
+
     /// Called once each time a game ends (the core has already recorded stats).
     @ObservationIgnored var onFinished: (() -> Void)?
+    @ObservationIgnored private let store: VaultStore?
+    /// This setup's stats bucket before the current game, to show deltas.
+    @ObservationIgnored private var statsBefore: StatEntry?
 
     @ObservationIgnored private let session: GameSession
     @ObservationIgnored private var aiTask: Task<Void, Never>?
@@ -30,8 +38,13 @@ final class TurnGameModel: Identifiable, Hashable {
          aiMinimumDelay: Duration = .seconds(Tokens.Motion.aiThinkingMin)) throws {
         self.setup = setup
         self.aiMinimumDelay = aiMinimumDelay
+        self.store = store
         session = try GameSession(kind: setup.info.kind, seats: setup.seats(playerName: playerName), seed: seed, store: store)
-        snapshot = session.snapshot()
+        let first = session.snapshot()
+        snapshot = first
+        sessionWins = Array(repeating: 0, count: max(first.seats.count, 2))
+        statsBefore = nil
+        statsBefore = currentStats()
     }
 
     nonisolated static func == (lhs: TurnGameModel, rhs: TurnGameModel) -> Bool { lhs === rhs }
@@ -77,6 +90,25 @@ final class TurnGameModel: Identifiable, Hashable {
         }
     }
 
+    /// The result card's headline: "You win!", "AI wins", "Draw" or "Ana wins".
+    var resultTitle: String {
+        switch snapshot.outcome {
+        case .ongoing: return ""
+        case .draw: return String(localized: "Draw")
+        case .won(let seat):
+            if isVsAI {
+                return snapshot.result == .won ? String(localized: "You win!") : String(localized: "AI wins")
+            }
+            return String(localized: "\(seatName(Int(seat))) wins")
+        }
+    }
+
+    /// The seat that won, if any.
+    var winningSeat: Int? {
+        if case let .won(seat) = snapshot.outcome { return Int(seat) }
+        return nil
+    }
+
     // MARK: Actions
 
     /// Starts the AI if it's its turn (call when the screen appears).
@@ -88,6 +120,16 @@ final class TurnGameModel: Identifiable, Hashable {
     func stop() {
         aiTask?.cancel()
         aiTask = nil
+    }
+
+    /// A tap on the board: plays the move if it's legal now. Returns false for
+    /// an illegal tap (occupied cell, not your turn) so the view can shake.
+    @discardableResult
+    func tap(_ code: UInt32) -> Bool {
+        guard !isOver else { return true }
+        guard isLegal(code) else { return false }
+        play(code)
+        return true
     }
 
     /// Plays a move for the person whose turn it is. Ignored if not allowed.
@@ -133,7 +175,13 @@ final class TurnGameModel: Identifiable, Hashable {
             feedback = FeedbackEvent(id: feedbackCount, kind: kind)
         }
         if old.result == nil, new.result != nil {
+            if case let .won(seat) = new.outcome, sessionWins.indices.contains(Int(seat)) {
+                sessionWins[Int(seat)] += 1
+            }
+            resultSummary = summarize(result: new.result)
             onFinished?()
+        } else if new.result == nil {
+            resultSummary = nil
         }
         scheduleAIIfNeeded()
     }
@@ -152,6 +200,39 @@ final class TurnGameModel: Identifiable, Hashable {
         return nil
     }
 
+    // MARK: Result summary
+
+    private var bucket: String {
+        isVsAI ? "ai:\(setup.difficulty.storageKey)" : "local"
+    }
+
+    private func currentStats() -> StatEntry? {
+        store?.stats(game: info.kind).first { $0.bucket == bucket }
+    }
+
+    /// One stat line with a delta for the result card, e.g. "Streak 3 → 4".
+    private func summarize(result: PlayerResult?) -> ResultSummary {
+        let before = statsBefore
+        let after = currentStats()
+        statsBefore = after
+        guard isVsAI else {
+            let parts = sessionWins.indices.map { "\(seatName($0)) \(sessionWins[$0])" }
+            return ResultSummary(line: String(localized: "This session: \(parts.joined(separator: " · "))"), badge: nil)
+        }
+        guard let after else {
+            return ResultSummary(line: String(localized: "You \(sessionWins[setup.humanSeat]) · AI \(sessionWins[1 - setup.humanSeat])"), badge: nil)
+        }
+        let record = session.lastRecord()
+        let was = Int(record?.streakBefore ?? before?.currentStreak ?? 0)
+        let now = Int(record?.streakAfter ?? after.currentStreak)
+        let newBest = result == .won && after.bestStreak > (before?.bestStreak ?? 0) && after.bestStreak >= 2
+        if was > 0 || now > 0 {
+            return ResultSummary(line: String(localized: "Streak \(was) → \(now)"),
+                                 badge: newBest ? String(localized: "New best") : nil)
+        }
+        return ResultSummary(line: String(localized: "Vs \(setup.difficulty.title) AI: \(after.won) won, \(after.lost) lost"), badge: nil)
+    }
+
     private func scheduleAIIfNeeded() {
         guard aiTask == nil, snapshot.aiToMove, !isOver else { return }
         let session = self.session
@@ -168,4 +249,10 @@ final class TurnGameModel: Identifiable, Hashable {
             if let result { self.apply(result) }
         }
     }
+}
+
+/// The result card's stat line and optional marigold badge.
+struct ResultSummary: Equatable {
+    let line: String
+    let badge: String?
 }

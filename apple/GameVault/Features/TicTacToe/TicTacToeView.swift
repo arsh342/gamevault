@@ -1,19 +1,25 @@
 import SwiftUI
 
-/// The Tic Tac Toe screen: players, status, board, Undo / Restart and the
-/// result banner. Renders `TurnGameModel.snapshot`; every decision is the core's.
+/// The Tic Tac Toe screen: top bar, player plaques, status, the board in a
+/// well, the action dock and the result card. Renders `TurnGameModel.snapshot`;
+/// every decision is the core's.
 struct TicTacToeView: View {
     @Bindable var model: TurnGameModel
+    /// Leaves the game and reopens its setup sheet.
+    var onChangeSetup: () -> Void = {}
+
     @Environment(AppModel.self) private var app
+    @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    #if os(iOS)
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    private var isRegularWidth: Bool { sizeClass == .regular }
+    #else
+    private var isRegularWidth: Bool { true }
+    #endif
     @FocusState private var boardFocused: Bool
-
-    private var accent: Color { model.info.accent }
-
-    private var winnerColor: Color {
-        if case let .won(seat) = model.snapshot.outcome { return Tokens.seat[Int(seat) % Tokens.seat.count] }
-        return accent
-    }
+    @State private var showResult = false
+    @State private var showRules = false
 
     private var cells: [Mark] {
         if case let .ticTacToe(cells, _) = model.snapshot.board { return cells }
@@ -25,38 +31,81 @@ struct TicTacToeView: View {
         return []
     }
 
+    private var modeCaption: String {
+        model.isVsAI
+            ? String(localized: "Vs AI · \(model.setup.difficulty.title)")
+            : ModeChip.twoPlayers.title
+    }
+
     var body: some View {
         GeometryReader { proxy in
-            let wide = proxy.size.width > proxy.size.height * 1.15
-            Group {
+            let wide = proxy.size.width > proxy.size.height * 1.1
+            let largeScreen = isRegularWidth || wide
+            VStack(spacing: Tokens.Space.m) {
+                topBar
                 if wide {
-                    HStack(spacing: Tokens.Space.xxl) {
+                    HStack(alignment: .center, spacing: Tokens.Space.xxl) {
                         board
                         VStack(spacing: Tokens.Space.l) {
-                            players
-                            status
+                            plaques(axis: .vertical)
+                            StatusLine(text: statusText)
                             Spacer(minLength: 0)
-                            bottomPanel
+                            dock
                         }
-                        .frame(maxWidth: 360)
+                        .frame(width: min(340, proxy.size.width * 0.36))
                     }
+                    .frame(maxWidth: 1100)
                 } else {
-                    VStack(spacing: Tokens.Space.l) {
-                        players
-                        status
-                        board
-                        bottomPanel
+                    VStack(spacing: 0) {
+                        plaques(axis: .horizontal)
+                        Spacer(minLength: Tokens.Space.l)
+                        // The status stays attached to the board; spare height goes around the pair.
+                        VStack(spacing: Tokens.Space.m) {
+                            StatusLine(text: statusText)
+                            board
+                        }
+                        .layoutPriority(1)
+                        Spacer(minLength: Tokens.Space.l)
+                        dock
                     }
-                    .frame(maxWidth: 560)
+                    .frame(maxWidth: 600)
                 }
             }
-            .padding(Tokens.Space.l)
+            .padding(.horizontal, Tokens.Space.l)
+            .padding(.top, Tokens.Space.s)
+            .padding(.bottom, Tokens.Space.s)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .overlay {
+                // On large screens the card is centred over a paper scrim.
+                if showResult && largeScreen {
+                    Tokens.Palette.background.opacity(0.72).ignoresSafeArea()
+                        .transition(.opacity)
+                }
+            }
+            .overlay(alignment: largeScreen ? .center : .bottom) {
+                if showResult {
+                    resultCard
+                        .frame(maxWidth: 460)
+                        .padding(Tokens.Space.l)
+                        .transition(reduceMotion
+                            ? .opacity
+                            : .move(edge: .bottom).combined(with: .opacity))
+                }
+            }
+            .overlay {
+                if showResult, model.winningSeat != nil {
+                    PaperBurst(colors: [model.info.accent, Tokens.Palette.brand,
+                                        Tokens.seatColor(model.winningSeat ?? 0)],
+                               origin: UnitPoint(x: 0.5, y: largeScreen ? 0.4 : 0.62))
+                        .ignoresSafeArea()
+                }
+            }
         }
         .background(Tokens.Palette.background.ignoresSafeArea())
         .navigationTitle(model.info.name)
+        .navigationBarBackButtonHidden(true)
         #if os(iOS)
-        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .navigationBar)
         .toolbar(.hidden, for: .tabBar)
         #endif
         .focusable()
@@ -64,7 +113,7 @@ struct TicTacToeView: View {
         .focused($boardFocused)
         .onKeyPress(characters: .decimalDigits, phases: .down) { press in
             guard let digit = Int(press.characters), (1...9).contains(digit) else { return .ignored }
-            model.play(UInt32(digit - 1))
+            model.tap(UInt32(digit - 1))
             return .handled
         }
         .focusedSceneValue(\.activeGame, model)
@@ -82,93 +131,89 @@ struct TicTacToeView: View {
             }
         }
         #endif
+        .task(id: model.isOver) {
+            guard model.isOver else {
+                withAnimation(.gvQuick) { showResult = false }
+                return
+            }
+            try? await Task.sleep(for: .seconds(Tokens.Motion.resultDelay))
+            guard !Task.isCancelled, model.isOver else { return }
+            withAnimation(reduceMotion ? .gvReducedFade : .gvSpring) { showResult = true }
+        }
         .task {
             app.sounds.preload()
             boardFocused = true
             model.start()
         }
         .onDisappear { model.stop() }
+        .sheet(isPresented: $showRules) {
+            HowToPlaySheet(gameId: model.info.id, name: model.info.name)
+        }
     }
 
-    // MARK: Pieces
+    private var statusText: String {
+        model.isOver ? model.resultTitle : model.statusText
+    }
+
+    // MARK: Parts
+
+    private var topBar: some View {
+        GameTopBar(title: model.info.name, caption: modeCaption, onBack: { dismiss() }) {
+            Button { showRules = true } label: {
+                Label("How to play", systemImage: "book.closed")
+            }
+            Button { model.restart() } label: {
+                Label("Restart", systemImage: "arrow.counterclockwise")
+            }
+            .disabled(model.snapshot.moveCount == 0)
+            Button(action: onChangeSetup) {
+                Label("New setup", systemImage: "slider.horizontal.3")
+            }
+        }
+    }
 
     private var board: some View {
         TicTacToeBoard(
             cells: cells,
             winningLine: winningLine,
-            accent: accent,
-            lineColor: winnerColor,
+            isFinished: model.isOver,
             isPlayable: { model.isLegal(UInt32($0)) },
-            onTap: { model.play(UInt32($0)) }
+            onTap: { model.tap(UInt32($0)) }
         )
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .frame(maxWidth: .infinity)
         .accessibilityElement(children: .contain)
         .accessibilityLabel(Text("Board"))
     }
 
-    private var players: some View {
-        HStack(spacing: Tokens.Space.m) {
-            ForEach(0..<2, id: \.self) { seat in
-                SeatChip(
-                    label: model.seatLabel(seat),
+    private func plaques(axis: Axis) -> some View {
+        let layout = axis == .horizontal
+            ? AnyLayout(HStackLayout(spacing: Tokens.Space.m))
+            : AnyLayout(VStackLayout(spacing: Tokens.Space.m))
+        return layout {
+            ForEach(0..<max(2, model.snapshot.seats.count), id: \.self) { seat in
+                let toMove = Int(model.snapshot.toMove) == seat
+                Plaque(
+                    seat: seat,
+                    seatLabel: model.seatLabel(seat),
                     name: model.seatName(seat),
-                    color: Tokens.seat[seat],
-                    isActive: !model.isOver && Int(model.snapshot.toMove) == seat,
-                    isWinner: model.snapshot.outcome == .won(seat: UInt8(seat))
+                    score: model.sessionWins.indices.contains(seat) ? model.sessionWins[seat] : 0,
+                    isActive: !model.isOver && toMove,
+                    isThinking: model.isAIThinking && toMove,
+                    isWinner: model.winningSeat == seat
                 )
             }
         }
-        .animation(reduceMotion ? nil : .gvSpring, value: model.snapshot.toMove)
+        .padding(.top, Tokens.Space.xs)
     }
 
-    private var modeCaption: String {
-        model.isVsAI
-            ? String(localized: "Vs AI · \(model.setup.difficulty.title)")
-            : PlayMode.local.title
-    }
-
-    private var status: some View {
-        VStack(spacing: Tokens.Space.xxs) {
-            HStack(spacing: Tokens.Space.s) {
-                if model.isAIThinking {
-                    ProgressView().controlSize(.small)
-                }
-                Text(model.isOver ? String(localized: "Game over") : model.statusText)
-                    .textRole(.headline)
-                    .foregroundStyle(Tokens.Palette.textPrimary)
-                    .contentTransition(.opacity)
-            }
-            .frame(minHeight: 28)
-            Text(modeCaption)
-                .textRole(.caption)
-                .foregroundStyle(Tokens.Palette.textTertiary)
-        }
-        .animation(.gvQuick, value: model.statusText)
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.updatesFrequently)
-    }
-
-    @ViewBuilder private var bottomPanel: some View {
-        ZStack {
-            if model.isOver {
-                ResultBanner(model: model, accent: accent)
-                    .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
-            } else {
-                controls
-                    .transition(.opacity)
-            }
-        }
-        .animation(reduceMotion ? .gvQuick : .gvSpring, value: model.isOver)
-    }
-
-    private var controls: some View {
-        HStack(spacing: Tokens.Space.m) {
+    private var dock: some View {
+        ActionDock {
             Button {
                 model.undo()
             } label: {
                 Label("Undo", systemImage: "arrow.uturn.backward")
             }
-            .buttonStyle(SecondaryButtonStyle())
+            .buttonStyle(SlabButtonStyle(colors: .secondary, minHeight: 48))
             .disabled(!model.canUndo)
             .accessibilityHint(Text("Takes back your last move"))
 
@@ -177,91 +222,22 @@ struct TicTacToeView: View {
             } label: {
                 Label("Restart", systemImage: "arrow.counterclockwise")
             }
-            .buttonStyle(SecondaryButtonStyle())
+            .buttonStyle(SlabButtonStyle(colors: .secondary, minHeight: 48))
             .disabled(model.snapshot.moveCount == 0)
             .accessibilityHint(Text("Starts a new game with the same players"))
         }
+        .opacity(showResult ? 0 : 1)
+        .allowsHitTesting(!showResult)
     }
-}
 
-/// A player's mark and name; the player to move is highlighted.
-private struct SeatChip: View {
-    let label: String
-    let name: String
-    let color: Color
-    let isActive: Bool
-    let isWinner: Bool
-
-    var body: some View {
-        HStack(spacing: Tokens.Space.s) {
-            Text(label)
-                .textRole(.headline)
-                .foregroundStyle(color)
-                .frame(width: 32, height: 32)
-                .background(Circle().fill(color.opacity(0.14)))
-            Text(name)
-                .textRole(.callout)
-                .foregroundStyle(Tokens.Palette.textPrimary)
-                .lineLimit(1)
-                .truncationMode(.tail)
-            Spacer(minLength: 0)
-            if isWinner {
-                Image(systemName: "crown.fill")
-                    .foregroundStyle(Tokens.Palette.warning)
-                    .accessibilityHidden(true)
-            }
-        }
-        .padding(.horizontal, Tokens.Space.m)
-        .padding(.vertical, Tokens.Space.s)
-        .frame(maxWidth: .infinity)
-        .background(
-            RoundedRectangle(cornerRadius: Tokens.Radius.m, style: .continuous)
-                .fill(Tokens.Palette.surface)
+    private var resultCard: some View {
+        ResultCard(
+            gameId: model.info.id,
+            title: model.resultTitle,
+            summary: model.resultSummary,
+            onPlayAgain: { model.restart() },
+            onChangeSetup: onChangeSetup
         )
-        .overlay(
-            RoundedRectangle(cornerRadius: Tokens.Radius.m, style: .continuous)
-                .strokeBorder(isActive || isWinner ? color : Tokens.Palette.border, lineWidth: isActive || isWinner ? 2 : 1)
-        )
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("\(label): \(name)"))
-        .accessibilityValue(isWinner ? Text("Winner") : (isActive ? Text("To move") : Text("")))
-    }
-}
-
-/// Shown when the game ends: the result and Play Again.
-private struct ResultBanner: View {
-    let model: TurnGameModel
-    let accent: Color
-
-    private var symbol: (String, Color) {
-        switch model.snapshot.result {
-        case .won: ("trophy.fill", Tokens.Palette.warning)
-        case .lost: ("flag.fill", Tokens.Palette.danger)
-        case .draw, .none: ("equal.circle.fill", Tokens.Palette.textSecondary)
-        }
-    }
-
-    var body: some View {
-        VStack(spacing: Tokens.Space.m) {
-            HStack(spacing: Tokens.Space.s) {
-                Image(systemName: symbol.0)
-                    .foregroundStyle(symbol.1)
-                    .accessibilityHidden(true)
-                Text(model.statusText)
-                    .textRole(.title)
-                    .foregroundStyle(Tokens.Palette.textPrimary)
-            }
-            Button {
-                model.restart()
-            } label: {
-                Label("Play Again", systemImage: "arrow.counterclockwise")
-            }
-            .buttonStyle(PrimaryButtonStyle(tint: accent))
-            .keyboardShortcut(.defaultAction)
-        }
-        .padding(Tokens.Space.l)
-        .cardSurface()
-        .accessibilityElement(children: .contain)
     }
 }
 

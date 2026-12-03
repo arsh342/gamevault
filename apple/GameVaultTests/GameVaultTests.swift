@@ -167,6 +167,21 @@ private func entry(_ bucket: String, won: UInt32 = 0, lost: UInt32 = 0, drawn: U
         #expect(model.acceptsInput)
     }
 
+    @Test func tapsReportIllegalMovesAndSessionScoresCount() throws {
+        let model = try localGame(store: nil)
+        #expect(model.tap(4))
+        #expect(!model.tap(4)) // occupied: the view shakes the cell
+        for code: UInt32 in [3, 0, 5, 8] { model.play(code) }
+        #expect(model.resultTitle == "A wins")
+        #expect(model.winningSeat == 0)
+        #expect(model.sessionWins == [1, 0])
+        #expect(model.resultSummary?.line == "This session: A 1 · B 0")
+        #expect(model.tap(1)) // game over: ignored quietly, no shake
+        model.restart()
+        #expect(model.resultSummary == nil)
+        #expect(model.sessionWins == [1, 0])
+    }
+
     @Test func feedbackKinds() throws {
         let model = try localGame(store: nil)
         let start = model.snapshot
@@ -176,11 +191,57 @@ private func entry(_ bucket: String, won: UInt32 = 0, lost: UInt32 = 0, drawn: U
     }
 }
 
+@Suite struct ShelfTests {
+    @Test func listsAllTwelveGamesAndOnlyImplementedOnesArePlayable() {
+        let entries = ShelfEntry.entries(catalog: gameCatalog())
+        #expect(entries.count == 12)
+        #expect(Set(entries.map(\.id)).count == 12)
+        #expect(entries.filter(\.isPlayable).map(\.id) == ["tictactoe"])
+        // Every game has a cover colour.
+        #expect(entries.allSatisfy { Tokens.gameAccent[$0.id] != nil && Tokens.gameOnAccent[$0.id] != nil })
+        // Shelves follow the design: 6 board games, 3 puzzles, 2 word games, 1 arcade.
+        #expect(Shelf.allCases.map { s in entries.filter { $0.game.shelf == s }.count } == [6, 3, 2, 1])
+    }
+
+    @Test func catalogGamesNotInTheTableStillAppear() {
+        var info = ticTacToe
+        info.id = "newgame"
+        info.category = .puzzle
+        let entries = ShelfEntry.entries(catalog: [info], implemented: ["newgame"])
+        let extra = entries.first { $0.id == "newgame" }
+        #expect(extra?.isPlayable == true)
+        #expect(extra?.game.shelf == .puzzles)
+        #expect(entries.first { $0.id == "tictactoe" }?.isPlayable == false)
+    }
+
+    @Test func playableModesBecomeChips() {
+        let entry = ShelfEntry.entries(catalog: gameCatalog()).first { $0.id == "tictactoe" }
+        #expect(entry?.modeChips.map(\.title) == ["Vs AI", "2 players"])
+    }
+}
+
+@Suite struct LastPlayedTests {
+    @Test func roundTripsThroughDefaults() throws {
+        let defaults = try #require(UserDefaults(suiteName: "gv-tests-\(UUID().uuidString)"))
+        var setup = GameSetup(info: ticTacToe, playerName: "Ana")
+        setup.mode = .vsAi
+        setup.difficulty = .hard
+        setup.humanSeat = 1
+        LastPlayed(setup: setup).save(to: defaults)
+        let loaded = try #require(LastPlayed.load(from: defaults))
+        #expect(loaded.summary == "Vs AI · Hard")
+        let rebuilt = loaded.setup(info: ticTacToe, playerName: "Ana")
+        #expect(rebuilt.mode == .vsAi)
+        #expect(rebuilt.difficulty == .hard)
+        #expect(rebuilt.humanSeat == 1)
+    }
+}
+
 @MainActor
 @Suite struct AppModelTests {
     @Test func settingsPersistAndStatsReset() throws {
         let store = try makeStore()
-        let app = AppModel(store: store)
+        let app = AppModel(store: store, defaults: try #require(UserDefaults(suiteName: "gv-tests-\(UUID().uuidString)")))
         app.settings.theme = .dark
         app.settings.sound = false
         app.settings.playerName = "Zed"
@@ -194,6 +255,8 @@ private func entry(_ bucket: String, won: UInt32 = 0, lost: UInt32 = 0, drawn: U
         for code: UInt32 in [0, 3, 1, 4, 2] { model.play(code) }
         #expect(app.statsRevision == 1)
         #expect(app.stats(for: .ticTacToe).contains { $0.played > 0 })
+
+        #expect(app.allStats().first { $0.gameId == "tictactoe" }?.entries.contains { $0.bucket == "local" } == true)
 
         try app.resetAllStats()
         #expect(app.statsRevision == 2)

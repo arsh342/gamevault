@@ -7,26 +7,36 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		051214C7565E2411485C26CD /* GameCover.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38C5E5D2B53F1C2563D17153 /* GameCover.swift */; };
 		05EE19DF85E40B9375AB8DB7 /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 990A347615A841564231746E /* StatsView.swift */; };
+		0A93195560B8372AC6C05A68 /* Piece.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9743F00E180143794AEEE48B /* Piece.swift */; };
 		0B9FCF6BDCB7F581D718C8A8 /* move.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = EF12572CEEDFE80DBF4DDF45 /* move.mp3 */; };
 		28484F5E976A29581C4B9259 /* TurnGameModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4370B1CF273CD7E3916F9844 /* TurnGameModel.swift */; };
 		2AB7C7E7D5D07781906D4B30 /* DebugLaunch.swift in Sources */ = {isa = PBXBuildFile; fileRef = F253BA888B235B2AE98976C9 /* DebugLaunch.swift */; };
+		2DED7FD87E30AB8D827A3EC4 /* GameChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = D92BBA9E5CE7B739E869C5DA /* GameChrome.swift */; };
 		2E0343DE6A7CF207CC5CB1D0 /* TicTacToeBoard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2553D62F9093C5F831A3327E /* TicTacToeBoard.swift */; };
 		34537181C73C31B0733704FD /* SoundPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 680F15AB880C0164F7545DFA /* SoundPlayer.swift */; };
+		441C4005CD095C812685C65F /* LastPlayed.swift in Sources */ = {isa = PBXBuildFile; fileRef = E940D806CED8DC681ABFB876 /* LastPlayed.swift */; };
+		452DC4CB2831DC9A6E6CA216 /* Surfaces.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C8226882CFE6CA1194003F7 /* Surfaces.swift */; };
 		4F24239225B923E71D7E50A4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5A15C4ED6C26F57C4B82A884 /* Assets.xcassets */; };
+		58DFCAAAED6E644B533ABBCE /* PaperBurst.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01A759C6B423F26A36D43A38 /* PaperBurst.swift */; };
 		5D2F21A789B8BD18CC23E15C /* Tokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07253F033A258C9B3C3ED42A /* Tokens.swift */; };
 		6EB63E6D01243211A2D21170 /* victory.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 5D148777F5F98E104EBC4065 /* victory.mp3 */; };
 		754613115DC5A9EB0B2C54C2 /* draw.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = CFB98BA11985B05E2E86444C /* draw.mp3 */; };
+		7E62AB6F48724075E4D40927 /* GameShelf.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DF756E3E8345D4B10D51C5D /* GameShelf.swift */; };
 		8421B6DC041905141E544767 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17F248238F5A06F7A1D8B54B /* RootView.swift */; };
 		AB6293FBC31136DC5955AC9A /* GameVaultCore in Frameworks */ = {isa = PBXBuildFile; productRef = 3790998AFC7674589C3B067A /* GameVaultCore */; };
 		AF7A12D21298ECDFEB64302D /* defeat.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 27130CDA95F095CF11527F11 /* defeat.mp3 */; };
+		C972F1D041A003C0345EBF1D /* Slab.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7DA0060BC1E79A4BF26F8A6 /* Slab.swift */; };
 		CBE4F8A1C099807223D3C752 /* TicTacToeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 287079248D69A8E54497D912 /* TicTacToeView.swift */; };
 		CD527FC2980D00C485423123 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55D1C10D6716DE2875BB1C20 /* HomeView.swift */; };
 		D92C86CEE26A20E273C0E89B /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8701392F99EB89FC10963DF /* AppModel.swift */; };
 		DBE76323661A55F2DBFF49E4 /* GameSetupSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B72482D249DEC823B07BC17C /* GameSetupSheet.swift */; };
 		E2AA99000C0B7EA2BC033605 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B26D50CF26A4F283E12DECD /* Theme.swift */; };
+		E6980AD846F96B7FE0E4D5C9 /* Plaque.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB7A23DB96ACFB2A02F0DC06 /* Plaque.swift */; };
 		E9C4A79370DFABEEB0DE1C82 /* GameVaultApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55C50E61476C828CEA6D5BF /* GameVaultApp.swift */; };
 		ED8626A425D5DDCCFF68EDB9 /* GameSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D8B7D40984ECAA06DE3EC0C /* GameSetup.swift */; };
+		EFCDE7046AD68C936A9F3A3B /* Glass.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5CD4FA84C0BADA4426DAA8A /* Glass.swift */; };
 		FA721F5E2BB1E7D61F3B4576 /* CoreExports.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25B4D1907F3BD5DCB187A85B /* CoreExports.swift */; };
 		FD7156A3CE6833F37B3D9403 /* GameVaultTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06D74E74E7BFDCA5DC8453E5 /* GameVaultTests.swift */; };
 		FF040D8060A96BE053456071 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 262D422B3FA8AF2655726AEE /* SettingsView.swift */; };
@@ -43,8 +53,10 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		01A759C6B423F26A36D43A38 /* PaperBurst.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaperBurst.swift; sourceTree = "<group>"; };
 		06D74E74E7BFDCA5DC8453E5 /* GameVaultTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameVaultTests.swift; sourceTree = "<group>"; };
 		07253F033A258C9B3C3ED42A /* Tokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tokens.swift; sourceTree = "<group>"; };
+		0DF756E3E8345D4B10D51C5D /* GameShelf.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameShelf.swift; sourceTree = "<group>"; };
 		17F248238F5A06F7A1D8B54B /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		1B26D50CF26A4F283E12DECD /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		25114CCF92B99165E9259839 /* GameVaultCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = GameVaultCore; path = Packages/GameVaultCore; sourceTree = SOURCE_ROOT; };
@@ -53,21 +65,29 @@
 		262D422B3FA8AF2655726AEE /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		27130CDA95F095CF11527F11 /* defeat.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = defeat.mp3; sourceTree = "<group>"; };
 		287079248D69A8E54497D912 /* TicTacToeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicTacToeView.swift; sourceTree = "<group>"; };
+		38C5E5D2B53F1C2563D17153 /* GameCover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameCover.swift; sourceTree = "<group>"; };
 		4370B1CF273CD7E3916F9844 /* TurnGameModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TurnGameModel.swift; sourceTree = "<group>"; };
 		55D1C10D6716DE2875BB1C20 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		5A15C4ED6C26F57C4B82A884 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		5D148777F5F98E104EBC4065 /* victory.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = victory.mp3; sourceTree = "<group>"; };
 		680F15AB880C0164F7545DFA /* SoundPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundPlayer.swift; sourceTree = "<group>"; };
+		6C8226882CFE6CA1194003F7 /* Surfaces.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Surfaces.swift; sourceTree = "<group>"; };
 		932C28CE680F651EAFDB87CD /* GameVaultTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GameVaultTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		9743F00E180143794AEEE48B /* Piece.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Piece.swift; sourceTree = "<group>"; };
 		990A347615A841564231746E /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
 		9D8B7D40984ECAA06DE3EC0C /* GameSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameSetup.swift; sourceTree = "<group>"; };
+		B5CD4FA84C0BADA4426DAA8A /* Glass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Glass.swift; sourceTree = "<group>"; };
 		B72482D249DEC823B07BC17C /* GameSetupSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameSetupSheet.swift; sourceTree = "<group>"; };
 		CFB98BA11985B05E2E86444C /* draw.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = draw.mp3; sourceTree = "<group>"; };
+		D7DA0060BC1E79A4BF26F8A6 /* Slab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Slab.swift; sourceTree = "<group>"; };
+		D92BBA9E5CE7B739E869C5DA /* GameChrome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameChrome.swift; sourceTree = "<group>"; };
 		E325AF4BE0248C7A9F772582 /* GameVault.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = GameVault.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E8701392F99EB89FC10963DF /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		E940D806CED8DC681ABFB876 /* LastPlayed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LastPlayed.swift; sourceTree = "<group>"; };
 		EF12572CEEDFE80DBF4DDF45 /* move.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = move.mp3; sourceTree = "<group>"; };
 		F253BA888B235B2AE98976C9 /* DebugLaunch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugLaunch.swift; sourceTree = "<group>"; };
 		F55C50E61476C828CEA6D5BF /* GameVaultApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameVaultApp.swift; sourceTree = "<group>"; };
+		FB7A23DB96ACFB2A02F0DC06 /* Plaque.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Plaque.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -117,6 +137,14 @@
 			path = GameVaultTests;
 			sourceTree = "<group>";
 		};
+		397C18871BD2DC0B428E716E /* Game */ = {
+			isa = PBXGroup;
+			children = (
+				D92BBA9E5CE7B739E869C5DA /* GameChrome.swift */,
+			);
+			path = Game;
+			sourceTree = "<group>";
+		};
 		544003AB87E9D29DB0E42BFD /* Services */ = {
 			isa = PBXGroup;
 			children = (
@@ -128,6 +156,7 @@
 		55EF6069326EAC3C958D06F3 /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				397C18871BD2DC0B428E716E /* Game */,
 				82B93F112BC348988DF276CD /* Home */,
 				75196AA4575F00B4644E9BC5 /* Settings */,
 				FF3A90549468A8DC1E27F28C /* Stats */,
@@ -171,7 +200,9 @@
 			children = (
 				9D8B7D40984ECAA06DE3EC0C /* GameSetup.swift */,
 				B72482D249DEC823B07BC17C /* GameSetupSheet.swift */,
+				0DF756E3E8345D4B10D51C5D /* GameShelf.swift */,
 				55D1C10D6716DE2875BB1C20 /* HomeView.swift */,
+				E940D806CED8DC681ABFB876 /* LastPlayed.swift */,
 			);
 			path = Home;
 			sourceTree = "<group>";
@@ -179,6 +210,13 @@
 		896F0139E7F4BA64B69D8F64 /* Design */ = {
 			isa = PBXGroup;
 			children = (
+				38C5E5D2B53F1C2563D17153 /* GameCover.swift */,
+				B5CD4FA84C0BADA4426DAA8A /* Glass.swift */,
+				01A759C6B423F26A36D43A38 /* PaperBurst.swift */,
+				9743F00E180143794AEEE48B /* Piece.swift */,
+				FB7A23DB96ACFB2A02F0DC06 /* Plaque.swift */,
+				D7DA0060BC1E79A4BF26F8A6 /* Slab.swift */,
+				6C8226882CFE6CA1194003F7 /* Surfaces.swift */,
 				1B26D50CF26A4F283E12DECD /* Theme.swift */,
 			);
 			path = Design;
@@ -342,14 +380,24 @@
 				D92C86CEE26A20E273C0E89B /* AppModel.swift in Sources */,
 				FA721F5E2BB1E7D61F3B4576 /* CoreExports.swift in Sources */,
 				2AB7C7E7D5D07781906D4B30 /* DebugLaunch.swift in Sources */,
+				2DED7FD87E30AB8D827A3EC4 /* GameChrome.swift in Sources */,
+				051214C7565E2411485C26CD /* GameCover.swift in Sources */,
 				ED8626A425D5DDCCFF68EDB9 /* GameSetup.swift in Sources */,
 				DBE76323661A55F2DBFF49E4 /* GameSetupSheet.swift in Sources */,
+				7E62AB6F48724075E4D40927 /* GameShelf.swift in Sources */,
 				E9C4A79370DFABEEB0DE1C82 /* GameVaultApp.swift in Sources */,
+				EFCDE7046AD68C936A9F3A3B /* Glass.swift in Sources */,
 				CD527FC2980D00C485423123 /* HomeView.swift in Sources */,
+				441C4005CD095C812685C65F /* LastPlayed.swift in Sources */,
+				58DFCAAAED6E644B533ABBCE /* PaperBurst.swift in Sources */,
+				0A93195560B8372AC6C05A68 /* Piece.swift in Sources */,
+				E6980AD846F96B7FE0E4D5C9 /* Plaque.swift in Sources */,
 				8421B6DC041905141E544767 /* RootView.swift in Sources */,
 				FF040D8060A96BE053456071 /* SettingsView.swift in Sources */,
+				C972F1D041A003C0345EBF1D /* Slab.swift in Sources */,
 				34537181C73C31B0733704FD /* SoundPlayer.swift in Sources */,
 				05EE19DF85E40B9375AB8DB7 /* StatsView.swift in Sources */,
+				452DC4CB2831DC9A6E6CA216 /* Surfaces.swift in Sources */,
 				E2AA99000C0B7EA2BC033605 /* Theme.swift in Sources */,
 				2E0343DE6A7CF207CC5CB1D0 /* TicTacToeBoard.swift in Sources */,
 				CBE4F8A1C099807223D3C752 /* TicTacToeView.swift in Sources */,

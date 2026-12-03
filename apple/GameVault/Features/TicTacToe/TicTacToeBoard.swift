@@ -1,202 +1,215 @@
 import SwiftUI
 
-/// The 3×3 board, drawn with shapes. Always square; fills the space it gets.
-/// It renders the snapshot's cells and winning line and reports taps; it
-/// never decides whether a move is legal.
+/// The 3×3 board in a well. Empty cells are small slabs that press down;
+/// filled cells are flat with a piece on them. It renders the snapshot's cells
+/// and winning line and reports taps; it never decides whether a move is legal.
 struct TicTacToeBoard: View {
     let cells: [Mark]
     let winningLine: [Int]
-    let accent: Color
-    /// Colour of the line through a win (the winner's colour).
-    var lineColor: Color
+    /// The game is over: every cell goes flat and stops pressing.
+    var isFinished = false
     let isPlayable: (Int) -> Bool
-    let onTap: (Int) -> Void
+    /// Returns false when the tap was illegal, so the cell shakes.
+    let onTap: (Int) -> Bool
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.hapticsEnabled) private var haptics
+    @State private var shakes = [Int](repeating: 0, count: 9)
+    @State private var illegalTaps = 0
 
     var body: some View {
         GeometryReader { proxy in
             let side = min(proxy.size.width, proxy.size.height)
-            let cell = side / 3
-            ZStack {
-                RoundedRectangle(cornerRadius: Tokens.Radius.xl, style: .continuous)
-                    .fill(Tokens.Palette.surface)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: Tokens.Radius.xl, style: .continuous)
-                            .strokeBorder(Tokens.Palette.border, lineWidth: 1)
-                    )
-                    .shadow(color: .black.opacity(0.06), radius: 16, y: 6)
+            let pad = max(8, side * 0.035)
+            let gap = max(6, side * 0.03)
+            let cell = (side - pad * 2 - gap * 2) / 3
+            let depth = cell > 70 ? Tokens.Tactile.lipDepthLarge : Tokens.Tactile.lipDepth
+            let geometry = BoardGeometry(pad: pad, gap: gap, cell: cell, depth: depth)
+            ZStack(alignment: .topLeading) {
+                WellBackground(radius: Tokens.Radius.xl)
 
-                GridLines()
-                    .stroke(Tokens.Palette.border, style: StrokeStyle(lineWidth: max(2, side * 0.008), lineCap: .round))
-                    .padding(side * 0.06)
-
-                if winningLine.count >= 2 {
-                    WinningStroke(from: center(of: winningLine.first!, cell: cell),
-                                  to: center(of: winningLine.last!, cell: cell),
-                                  side: side, color: lineColor, reduceMotion: reduceMotion)
-                        .id(winningLine) // replay the draw-in for each new win
-                        .allowsHitTesting(false)
-                        .accessibilityHidden(true)
+                ForEach(0..<9, id: \.self) { index in
+                    cellButton(index, geometry: geometry)
+                        .frame(width: cell, height: cell)
+                        .position(geometry.cellCenter(index))
                 }
 
-                VStack(spacing: 0) {
-                    ForEach(0..<3, id: \.self) { row in
-                        HStack(spacing: 0) {
-                            ForEach(0..<3, id: \.self) { col in
-                                cellView(index: row * 3 + col, size: cell)
-                            }
-                        }
+                if winningLine.count >= 2, let first = winningLine.first, let last = winningLine.last {
+                    WinningStroke(from: geometry.faceCenter(first), to: geometry.faceCenter(last),
+                                  width: cell * 0.22, reduceMotion: reduceMotion)
+                        .id(winningLine)
+                        .allowsHitTesting(false)
+                }
+
+                ForEach(0..<9, id: \.self) { index in
+                    let mark = mark(at: index)
+                    if mark != .empty {
+                        let winIndex = winningLine.firstIndex(of: index)
+                        PlacedPiece(mark: mark, size: cell * 0.62, winOrder: winIndex,
+                                    dimmed: !winningLine.isEmpty && winIndex == nil)
+                            .id("\(index)-\(mark.label)")
+                            .position(geometry.faceCenter(index))
+                            .allowsHitTesting(false)
+                            .transition(.opacity)
                     }
                 }
-
             }
             .frame(width: side, height: side)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .animation(.gvQuick, value: cells)
         }
         .aspectRatio(1, contentMode: .fit)
+        .gvHaptic(.error, trigger: illegalTaps, enabled: haptics)
     }
 
-    private func center(of index: Int, cell: CGFloat) -> CGPoint {
-        CGPoint(x: (CGFloat(index % 3) + 0.5) * cell, y: (CGFloat(index / 3) + 0.5) * cell)
+    private func mark(at index: Int) -> Mark {
+        cells.indices.contains(index) ? cells[index] : .empty
     }
 
-    private func cellView(index: Int, size: CGFloat) -> some View {
-        let mark = cells.indices.contains(index) ? cells[index] : .empty
-        let isWinning = winningLine.contains(index)
+    private func cellButton(_ index: Int, geometry: BoardGeometry) -> some View {
+        let mark = mark(at: index)
         let playable = isPlayable(index)
         let row = index / 3 + 1, col = index % 3 + 1
         return Button {
-            onTap(index)
-        } label: {
-            ZStack {
-                Color.clear
-                if mark != .empty {
-                    MarkGlyph(mark: mark, isWinning: isWinning, dimmed: !winningLine.isEmpty && !isWinning,
-                              accent: accent, reduceMotion: reduceMotion)
-                        .padding(size * 0.26)
-                        .id(mark)
-                        .transition(.opacity)
-                }
+            if !onTap(index) {
+                illegalTaps += 1
+                withAnimation(reduceMotion ? nil : .easeOut(duration: 0.34)) { shakes[index] += 1 }
             }
-            .frame(width: size, height: size)
-            .contentShape(Rectangle())
+        } label: {
+            // The face; the slab adds the lip below it, filling the cell.
+            Color.clear.frame(width: geometry.cell, height: geometry.cell - geometry.depth)
         }
-        .buttonStyle(CellButtonStyle(playable: playable))
-        .disabled(!playable && mark == .empty)
+        .buttonStyle(BoardCellStyle(filled: mark != .empty || isFinished, playable: playable && !isFinished,
+                                    depth: geometry.depth))
+        .modifier(ShakeEffect(trigger: CGFloat(shakes[index])))
         .accessibilityLabel(Text("Row \(row), column \(col), \(mark.label)"))
-        .accessibilityHint(playable ? Text("Places your mark here") : Text(""))
-        .accessibilityAddTraits(isWinning ? .isSelected : [])
+        .accessibilityHint(playable ? Text("Places your piece here") : Text(""))
+        .accessibilityAddTraits(winningLine.contains(index) ? .isSelected : [])
     }
 }
 
-/// Highlights an empty cell while pressed or hovered.
-private struct CellButtonStyle: ButtonStyle {
+/// Cell and face positions on the board.
+private struct BoardGeometry {
+    let pad: CGFloat
+    let gap: CGFloat
+    let cell: CGFloat
+    let depth: CGFloat
+
+    func cellCenter(_ index: Int) -> CGPoint {
+        CGPoint(x: pad + (cell + gap) * CGFloat(index % 3) + cell / 2,
+                y: pad + (cell + gap) * CGFloat(index / 3) + cell / 2)
+    }
+
+    /// The centre of a cell's face when it's flat (pressed down onto its lip).
+    func faceCenter(_ index: Int) -> CGPoint {
+        let c = cellCenter(index)
+        return CGPoint(x: c.x, y: c.y + depth / 2)
+    }
+}
+
+/// An empty, playable cell is a raised slab that clicks down; a filled cell is flat.
+private struct BoardCellStyle: ButtonStyle {
+    let filled: Bool
     let playable: Bool
-    @State private var hovering = false
+    let depth: CGFloat
 
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .background(
-                RoundedRectangle(cornerRadius: Tokens.Radius.m, style: .continuous)
-                    .fill(Tokens.Palette.surfaceSunken)
-                    .opacity(playable && (configuration.isPressed || hovering) ? 0.9 : 0)
-                    .padding(Tokens.Space.s)
-            )
-            .onHover { hovering = $0 }
-            .animation(.easeOut(duration: Tokens.Motion.tap), value: configuration.isPressed)
+        BoardCellBody(configuration: configuration, filled: filled, playable: playable, depth: depth)
     }
 }
 
-/// The two inner horizontal and two inner vertical lines.
-private struct GridLines: Shape {
-    func path(in rect: CGRect) -> Path {
-        var p = Path()
-        for i in 1...2 {
-            let x = rect.minX + rect.width * CGFloat(i) / 3
-            let y = rect.minY + rect.height * CGFloat(i) / 3
-            p.move(to: CGPoint(x: x, y: rect.minY)); p.addLine(to: CGPoint(x: x, y: rect.maxY))
-            p.move(to: CGPoint(x: rect.minX, y: y)); p.addLine(to: CGPoint(x: rect.maxX, y: y))
-        }
-        return p
-    }
-}
+private struct BoardCellBody: View {
+    let configuration: ButtonStyleConfiguration
+    let filled: Bool
+    let playable: Bool
+    let depth: CGFloat
 
-private struct XShape: Shape {
-    func path(in rect: CGRect) -> Path {
-        var p = Path()
-        p.move(to: CGPoint(x: rect.minX, y: rect.minY)); p.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY))
-        p.move(to: CGPoint(x: rect.maxX, y: rect.minY)); p.addLine(to: CGPoint(x: rect.minX, y: rect.maxY))
-        return p
-    }
-}
-
-/// An X or O that draws itself in when it appears; winners get a pop.
-private struct MarkGlyph: View {
-    let mark: Mark
-    let isWinning: Bool
-    let dimmed: Bool
-    let accent: Color
-    let reduceMotion: Bool
-
-    @State private var drawn: CGFloat = 0
-
-    private var color: Color {
-        mark == .x ? Tokens.seat[0] : Tokens.seat[1]
-    }
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.hapticsEnabled) private var haptics
+    @State private var hovering = false
 
     var body: some View {
-        GeometryReader { proxy in
-            let width = max(4, proxy.size.width * 0.15)
-            let style = StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round)
-            Group {
-                if mark == .x {
-                    XShape().trim(from: 0, to: drawn).stroke(color, style: style)
-                } else {
-                    Circle().trim(from: 0, to: drawn).stroke(color, style: style).rotationEffect(.degrees(-90))
-                }
-            }
-        }
-        .scaleEffect(isWinning && !reduceMotion ? 1.12 : 1)
-        .opacity(dimmed ? 0.35 : 1)
-        .animation(reduceMotion ? nil : .gvSpring, value: isWinning)
-        .animation(.gvStandard, value: dimmed)
-        .onAppear {
-            if reduceMotion {
-                drawn = 1
-            } else {
-                withAnimation(.easeOut(duration: Tokens.Motion.standard)) { drawn = 1 }
-            }
-        }
+        let pressed = configuration.isPressed && playable && !filled
+        let colors = SlabColors(face: filled ? Tokens.Palette.surface : Tokens.Palette.surfaceRaised,
+                                label: Tokens.Palette.textPrimary,
+                                lip: Tokens.Palette.border,
+                                border: Tokens.Palette.border)
+        configuration.label
+            .contentShape(Rectangle())
+            .slab(colors, shape: .rounded(Tokens.Radius.m), depth: depth,
+                  sink: pressed ? depth : (hovering && playable && !filled ? -1 : 0),
+                  flat: filled)
+            .animation(reduceMotion ? nil : .gvSpring, value: pressed)
+            .animation(reduceMotion ? .gvReducedFade : .gvSpring, value: filled)
+            .animation(.gvQuick, value: hovering)
+            .onHover { hovering = $0 }
+            #if os(iOS)
+            .sensoryFeedback(trigger: pressed) { _, new in new && haptics ? .selection : nil }
+            #endif
     }
 }
 
-/// The line through the three winning cells, drawn in over the board.
+/// A piece on the board: drops in when placed; pops in turn when part of the win.
+private struct PlacedPiece: View {
+    let mark: Mark
+    let size: CGFloat
+    /// Position in the winning line (0, 1, 2), or nil.
+    let winOrder: Int?
+    let dimmed: Bool
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var popped = false
+
+    var body: some View {
+        MarkPiece(mark: mark)
+            .frame(width: size, height: size)
+            .dropIn(height: size * 0.6)
+            .scaleEffect(popped && !reduceMotion ? 1.14 : 1)
+            // Losing pieces step back, but stay clearly visible.
+            .opacity(dimmed ? 0.5 : 1)
+            .animation(.gvStandard, value: dimmed)
+            .onChange(of: winOrder, initial: true) { _, order in
+                guard let order else { popped = false; return }
+                // Pop one after another (40ms stagger), after the line starts drawing.
+                let delay = Tokens.Motion.quick + Double(order) * 0.04
+                withAnimation(.gvPiece.delay(delay)) { popped = true }
+            }
+    }
+}
+
+/// The marigold line through the winning cells, drawn in under the pieces.
 private struct WinningStroke: View {
     let from: CGPoint
     let to: CGPoint
-    let side: CGFloat
-    let color: Color
+    let width: CGFloat
     let reduceMotion: Bool
 
     @State private var progress: CGFloat = 0
 
     var body: some View {
-        // Extend a little past the outer cells' centres.
         let dx = to.x - from.x, dy = to.y - from.y
         let len = max(1, (dx * dx + dy * dy).squareRoot())
-        let ext = side * 0.08
+        let ext = width * 0.9
         let a = CGPoint(x: from.x - dx / len * ext, y: from.y - dy / len * ext)
         let b = CGPoint(x: to.x + dx / len * ext, y: to.y + dy / len * ext)
-        Path { p in p.move(to: a); p.addLine(to: b) }
-            .trim(from: 0, to: progress)
-            .stroke(color.opacity(0.28), style: StrokeStyle(lineWidth: max(10, side * 0.075), lineCap: .round))
-            .onAppear {
-                if reduceMotion {
-                    progress = 1
-                } else {
-                    withAnimation(.easeInOut(duration: Tokens.Motion.emphasized).delay(Tokens.Motion.quick)) { progress = 1 }
-                }
+        let line = Path { p in p.move(to: a); p.addLine(to: b) }
+        ZStack {
+            // Lip, then face: the line is a paper strip too.
+            line.trim(from: 0, to: progress)
+                .stroke(Tokens.Palette.brand, style: StrokeStyle(lineWidth: width, lineCap: .round))
+                .overlay(line.trim(from: 0, to: progress)
+                    .stroke(Color.black.opacity(Tokens.Tactile.lipDarken), style: StrokeStyle(lineWidth: width, lineCap: .round)))
+                .offset(y: 3)
+            line.trim(from: 0, to: progress)
+                .stroke(Tokens.Palette.brand, style: StrokeStyle(lineWidth: width, lineCap: .round))
+        }
+        .accessibilityHidden(true)
+        .onAppear {
+            if reduceMotion {
+                withAnimation(.gvReducedFade) { progress = 1 }
+            } else {
+                withAnimation(.easeOut(duration: Tokens.Motion.emphasized)) { progress = 1 }
             }
+        }
     }
 }

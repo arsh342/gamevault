@@ -15,47 +15,41 @@ struct GameSetupSheet: View {
         _setup = State(initialValue: GameSetup(info: info, playerName: ""))
     }
 
+    private var tagline: String { ShelfGame.named(info.id)?.tagline ?? info.tagline }
+
     var body: some View {
-        NavigationStack {
-            ScrollView {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                header
                 VStack(alignment: .leading, spacing: Tokens.Space.xl) {
-                    hero
+                    VStack(alignment: .leading, spacing: Tokens.Space.xxs) {
+                        Text(info.name)
+                            .textRole(.title)
+                            .foregroundStyle(Tokens.Palette.textPrimary)
+                            .accessibilityAddTraits(.isHeader)
+                        Text(tagline)
+                            .textRole(.callout)
+                            .foregroundStyle(Tokens.Palette.textSecondary)
+                    }
 
                     if info.modes.count > 1 {
-                        section("Mode") {
-                            Picker("Mode", selection: $setup.mode) {
-                                ForEach(info.modes, id: \.self) { mode in
-                                    Label(mode.title, systemImage: mode.systemImage).tag(mode)
-                                }
-                            }
-                            .pickerStyle(.segmented)
-                            .labelsHidden()
+                        group("Mode") {
+                            SlabPicker(title: "Mode", selection: $setup.mode, options: info.modes,
+                                       label: { $0 == .local ? ModeChip.twoPlayers.title : $0.title },
+                                       systemImage: { $0.systemImage })
                         }
                     }
 
                     if setup.mode == .vsAi {
-                        section("You play") {
-                            Picker("You play", selection: $setup.humanSeat) {
-                                ForEach(info.seatLabels.indices, id: \.self) { seat in
-                                    Text(sideTitle(seat)).tag(seat)
-                                }
-                            }
-                            .pickerStyle(.segmented)
-                            .labelsHidden()
-                        }
+                        group("You play") { sidePicker }
                         if !info.difficulties.isEmpty {
-                            section("Difficulty") {
-                                Picker("Difficulty", selection: $setup.difficulty) {
-                                    ForEach(info.difficulties, id: \.self) { d in
-                                        Text(d.title).tag(d)
-                                    }
-                                }
-                                .pickerStyle(.segmented)
-                                .labelsHidden()
+                            group("Difficulty") {
+                                SlabPicker(title: "Difficulty", selection: $setup.difficulty,
+                                           options: info.difficulties, label: { $0.title })
                             }
                         }
                     } else {
-                        section("Players") {
+                        group("Players") {
                             VStack(spacing: Tokens.Space.s) {
                                 ForEach(setup.localNames.indices, id: \.self) { seat in
                                     nameField(seat)
@@ -67,27 +61,24 @@ struct GameSetupSheet: View {
                 .padding(Tokens.Space.xl)
                 .animation(.gvStandard, value: setup.mode)
             }
-            .background(Tokens.Palette.background.ignoresSafeArea())
-            .safeAreaInset(edge: .bottom) {
-                Button {
-                    onStart(setup)
-                } label: {
-                    Label("Start", systemImage: "play.fill")
-                }
-                .buttonStyle(PrimaryButtonStyle(tint: info.accent))
-                .keyboardShortcut(.defaultAction)
-                .padding(.horizontal, Tokens.Space.xl)
-                .padding(.vertical, Tokens.Space.l)
-                .background(.bar)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .background(Tokens.Palette.background.ignoresSafeArea())
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            Button {
+                onStart(setup)
+            } label: {
+                Label("Start", systemImage: "play.fill")
             }
-            .navigationTitle(info.name)
-            #if os(iOS)
-            .navigationBarTitleDisplayMode(.inline)
-            #endif
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
-                }
+            .buttonStyle(SlabButtonStyle.game(info.id))
+            .keyboardShortcut(.defaultAction)
+            .padding(.horizontal, Tokens.Space.xl)
+            .padding(.top, Tokens.Space.m)
+            .padding(.bottom, Tokens.Space.m)
+            .background {
+                Tokens.Palette.background
+                    .overlay(alignment: .top) { Rectangle().fill(Tokens.Palette.border).frame(height: 1) }
+                    .ignoresSafeArea()
             }
         }
         .onAppear {
@@ -97,62 +88,68 @@ struct GameSetupSheet: View {
                 if !me.isEmpty, me != "You" { setup.localNames[0] = me }
             }
         }
+        .environment(\.hapticsEnabled, app.settings.haptics)
         #if os(iOS)
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
+        .presentationBackground(Tokens.Palette.background)
+        .presentationCornerRadius(Tokens.Radius.xl)
         #else
-        .frame(minWidth: 420, idealWidth: 460, minHeight: 440)
+        .frame(minWidth: 440, idealWidth: 480, minHeight: 560, idealHeight: 620)
         #endif
     }
 
-    private func sideTitle(_ seat: Int) -> String {
-        let label = info.seatLabels[seat]
-        return seat == 0 ? String(localized: "\(label) · first") : String(localized: "\(label) · second")
-    }
+    // MARK: Parts
 
-    private var hero: some View {
-        HStack(spacing: Tokens.Space.l) {
-            Image(systemName: info.symbol)
-                .font(.system(size: 26, weight: .semibold))
-                .foregroundStyle(.white)
-                .frame(width: 56, height: 56)
-                .background(
-                    RoundedRectangle(cornerRadius: Tokens.Radius.m, style: .continuous)
-                        .fill(info.accent.gradient)
-                )
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: Tokens.Space.xxs) {
-                Text(info.name)
-                    .textRole(.title)
-                    .foregroundStyle(Tokens.Palette.textPrimary)
-                Text(info.tagline)
-                    .textRole(.callout)
-                    .foregroundStyle(Tokens.Palette.textSecondary)
+    /// The cover strip in game ink, with a close button.
+    private var header: some View {
+        GameCover(id: info.id)
+            .frame(height: 150)
+            .frame(maxWidth: .infinity)
+            .clipped()
+            .overlay(alignment: .topTrailing) {
+                Button { dismiss() } label: { Label("Cancel", systemImage: "xmark") }
+                    .buttonStyle(IconSlabButtonStyle())
+                    .keyboardShortcut(.cancelAction)
+                    .padding(Tokens.Space.l)
             }
-        }
     }
 
-    private func section<Content: View>(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
+    private func group<Content: View>(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: Tokens.Space.s) {
-            Text(title)
-                .textRole(.caption)
-                .textCase(.uppercase)
-                .foregroundStyle(Tokens.Palette.textSecondary)
-                .accessibilityAddTraits(.isHeader)
+            FieldLabel(title)
             content()
         }
     }
 
+    /// The pieces themselves: tap the one you want to play.
+    private var sidePicker: some View {
+        HStack(spacing: Tokens.Space.m) {
+            ForEach(info.seatLabels.indices, id: \.self) { seat in
+                Button {
+                    setup.humanSeat = seat
+                } label: {
+                    SideOption(seat: seat, label: info.seatLabels[seat],
+                               caption: seat == 0 ? String(localized: "Goes first") : String(localized: "Goes second"),
+                               selected: setup.humanSeat == seat)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text("\(info.seatLabels[seat]), \(seat == 0 ? String(localized: "goes first") : String(localized: "goes second"))"))
+                .accessibilityAddTraits(setup.humanSeat == seat ? .isSelected : [])
+            }
+        }
+        .animation(.gvSpring, value: setup.humanSeat)
+        .gvHaptic(.selection, trigger: setup.humanSeat, enabled: app.settings.haptics)
+    }
+
     private func nameField(_ seat: Int) -> some View {
         HStack(spacing: Tokens.Space.m) {
-            Text(info.seatLabels.indices.contains(seat) ? info.seatLabels[seat] : "\(seat + 1)")
-                .textRole(.headline)
-                .foregroundStyle(Tokens.seat[seat % Tokens.seat.count])
-                .frame(width: 28)
-                .accessibilityHidden(true)
+            SeatToken(seat: seat, label: info.seatLabels.indices.contains(seat) ? info.seatLabels[seat] : "\(seat + 1)")
+                .frame(width: 26, height: 26)
             TextField(String(localized: "Player \(seat + 1) name"), text: $setup.localNames[seat])
                 .textFieldStyle(.plain)
                 .textRole(.body)
+                .foregroundStyle(Tokens.Palette.textPrimary)
                 #if os(iOS)
                 .textInputAutocapitalization(.words)
                 #endif
@@ -160,7 +157,57 @@ struct GameSetupSheet: View {
                 .submitLabel(.done)
         }
         .padding(.horizontal, Tokens.Space.m)
-        .frame(minHeight: 48)
-        .cardSurface(radius: Tokens.Radius.m)
+        .frame(minHeight: 52)
+        .background(WellBackground(radius: Tokens.Radius.m))
+    }
+}
+
+/// One side in the picker: the real piece in a socket. The chosen one sits
+/// raised on a slab with a marigold ring.
+private struct SideOption: View {
+    let seat: Int
+    let label: String
+    let caption: String
+    let selected: Bool
+
+    @ScaledMetric(relativeTo: .title) private var pieceSize: CGFloat = 40
+
+    var body: some View {
+        VStack(spacing: Tokens.Space.s) {
+            SeatToken(seat: seat, label: label)
+                .frame(width: pieceSize, height: pieceSize)
+                .offset(y: selected ? -2 : 0)
+            Text(caption)
+                .textRole(.callout)
+                .fontWeight(.semibold)
+                .foregroundStyle(selected ? Tokens.Palette.textPrimary : Tokens.Palette.textSecondary)
+        }
+        .padding(.vertical, Tokens.Space.m)
+        .frame(maxWidth: .infinity)
+        .modifier(SocketStyle(selected: selected))
+        .contentShape(Rectangle())
+    }
+}
+
+private struct SocketStyle: ViewModifier {
+    let selected: Bool
+    private let depth = Tokens.Tactile.lipDepth
+
+    func body(content: Content) -> some View {
+        if selected {
+            content
+                .slab(.secondary, shape: .rounded(Tokens.Radius.l), depth: depth)
+                .overlay {
+                    RoundedRectangle(cornerRadius: Tokens.Radius.l, style: .continuous)
+                        .strokeBorder(Tokens.Palette.brand, lineWidth: 2.5)
+                        .padding(.bottom, depth)
+                }
+        } else {
+            content
+                .background(WellBackground(radius: Tokens.Radius.l))
+                .opacity(0.85)
+                .offset(y: depth / 2)
+                .padding(.bottom, depth)
+        }
     }
 }

@@ -25,12 +25,56 @@ final class AppModel {
     /// Bumped whenever stats change, so the Stats screen reloads.
     private(set) var statsRevision = 0
 
+    /// The last game started, for Home's Continue row. Kept in UserDefaults:
+    /// it is app UI state, not part of the core's saved data.
+    private(set) var lastPlayed: LastPlayed?
+
+    /// The longest current win streak against the AI across all games.
+    private(set) var currentStreak = 0
+
+    @ObservationIgnored private let defaults: UserDefaults
+
     private static let log = Logger(subsystem: "com.boltexpo.tictactoe", category: "app")
 
-    init(store: VaultStore?, catalog: [GameInfo] = gameCatalog()) {
+    init(store: VaultStore?, catalog: [GameInfo] = gameCatalog(), defaults: UserDefaults = .standard) {
         self.store = store
         self.catalog = catalog
+        self.defaults = defaults
         self.settings = store?.settings() ?? AppSettings(theme: .system, sound: true, haptics: true, playerName: "You")
+        self.lastPlayed = LastPlayed.load(from: defaults)
+        refreshStreak()
+    }
+
+    /// Shelf entries for Home: all twelve games, playable when the catalog has them.
+    var shelfEntries: [ShelfEntry] { ShelfEntry.entries(catalog: catalog) }
+
+    func info(for id: String) -> GameInfo? { catalog.first { $0.id == id } }
+
+    /// The catalog entry for a game the app can actually play.
+    func playableInfo(for id: String) -> GameInfo? {
+        ShelfEntry.implementedIds.contains(id) ? info(for: id) : nil
+    }
+
+    // MARK: Starting games
+
+    /// Creates a game from a setup, remembers it for Continue and wires up stats.
+    func startGame(_ setup: GameSetup) throws -> TurnGameModel {
+        let model = try TurnGameModel(setup: setup, playerName: settings.playerName, store: store)
+        model.onFinished = { [weak self] in self?.gameFinished() }
+        remember(setup)
+        return model
+    }
+
+    func remember(_ setup: GameSetup) {
+        let last = LastPlayed(setup: setup)
+        lastPlayed = last
+        last.save(to: defaults)
+    }
+
+    /// The setup for the Continue row's "Play again", if that game is playable.
+    func lastSetup() -> GameSetup? {
+        guard let last = lastPlayed, let info = playableInfo(for: last.gameId) else { return nil }
+        return last.setup(info: info, playerName: settings.playerName)
     }
 
     /// Opens the store in Application Support/GameVault. This is the only
@@ -73,14 +117,29 @@ final class AppModel {
         store?.stats(game: kind) ?? []
     }
 
+    /// Every game's stats buckets, in catalog order.
+    func allStats() -> [GameStats] {
+        store?.allStats() ?? []
+    }
+
     /// Called when a game finishes, after the core has recorded the result.
     func gameFinished() {
         statsRevision += 1
+        refreshStreak()
     }
 
     func resetAllStats() throws {
         try store?.resetAllStats()
         statsRevision += 1
+        refreshStreak()
+    }
+
+    private func refreshStreak() {
+        currentStreak = allStats()
+            .flatMap(\.entries)
+            .filter { $0.bucket.hasPrefix("ai") }
+            .map { Int($0.currentStreak) }
+            .max() ?? 0
     }
 
     // MARK: Feedback
