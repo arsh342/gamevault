@@ -288,3 +288,19 @@ Text lives in each platform's localisation system (`String(localized:)` / `strin
   - The top-right pip is a circle; the other three are rounded squares at 30% of the pip size.
   - It sits left of the "GameVault" wordmark in `display`.
 - **Cover art:** the Apple implementation (`apple/GameVault/Design/GameCover.swift`) is the reference drawing for every game. Other platforms reproduce its shapes, proportions, colours and tilt, not just its idea.
+
+### Memory Match symbols (identical on every platform)
+The core deals symbol ids 0–31. Each platform draws the same concept with its own icon set: SF Symbols on Apple, Material Symbols Rounded on Android. Use filled variants, centred, at about 55% of the card face, in the game's ink on a paper face.
+
+| Id | Concept | Id | Concept | Id | Concept | Id | Concept |
+|---|---|---|---|---|---|---|---|
+| 0 | star | 8 | leaf | 16 | apple | 24 | boat |
+| 1 | heart | 9 | flower | 17 | carrot | 25 | bell |
+| 2 | moon | 10 | tree | 18 | cake | 26 | key |
+| 3 | sun | 11 | fish | 19 | cup | 27 | gift |
+| 4 | cloud | 12 | bird | 20 | house | 28 | music note |
+| 5 | bolt | 13 | cat | 21 | car | 29 | umbrella |
+| 6 | snowflake | 14 | dog | 22 | rocket | 30 | crown |
+| 7 | drop | 15 | turtle | 23 | plane | 31 | anchor |
+
+The card back is the game's ink with a small paper-cut diamond pattern on Apple, or a tonal pattern on Android.
