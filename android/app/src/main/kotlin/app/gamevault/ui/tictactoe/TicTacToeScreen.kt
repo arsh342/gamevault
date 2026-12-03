@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -339,8 +340,9 @@ private fun Plaques(snapshot: GameSnapshot, setup: GameSetup, scores: List<Int>,
             snapshot.seats.indices.forEach { content(it, Modifier.fillMaxWidth()) }
         }
     } else {
-        Row(horizontalArrangement = Arrangement.spacedBy(Tokens.Space.m)) {
-            snapshot.seats.indices.forEach { content(it, Modifier.weight(1f)) }
+        // Equal heights, so a detail that wraps at large text grows both plaques.
+        Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Tokens.Space.m)) {
+            snapshot.seats.indices.forEach { content(it, Modifier.weight(1f).fillMaxHeight()) }
         }
     }
 }

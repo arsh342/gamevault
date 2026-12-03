@@ -37,6 +37,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.platform.LocalDensity
@@ -65,7 +67,6 @@ import app.gamevault.ui.components.Slab
 import app.gamevault.ui.components.SlabButton
 import app.gamevault.ui.components.SlabStyle
 import app.gamevault.ui.components.drawTactile
-import app.gamevault.ui.components.ringPath
 import app.gamevault.ui.components.roundRectPath
 import app.gamevault.ui.theme.tokenShadow
 import app.gamevault.ui.theme.Tokens
@@ -203,7 +204,7 @@ private fun Header(name: String?, streak: Int) {
             )
         }
         Text(
-            if (name != null) stringResource(R.string.home_greeting, name) else stringResource(R.string.home_greeting_anonymous),
+            greeting(name),
             style = VaultTheme.type.callout,
             color = colors.textSecondary,
         )
@@ -220,16 +221,43 @@ private fun Header(name: String?, streak: Int) {
     }
 }
 
-/** GameVault's mark: a small marigold tile holding one ink ring, like a piece on a square. */
+/**
+ * GameVault's mark (§11): a marigold slab, radius 26%, with a 2×2 grid of
+ * onBrand pips (22% each, 10% gaps); the top-right pip is a circle, the
+ * others rounded squares. Proportions match BrandMark in HomeView.swift.
+ */
 @Composable
 fun BrandMark(modifier: Modifier = Modifier) {
     val colors = VaultTheme.colors
     Canvas(modifier.clearAndSetSemantics {}) {
-        val depth = size.minDimension * 0.1f
-        val face = androidx.compose.ui.geometry.Rect(0f, 0f, size.width, size.height - depth)
-        drawTactile(roundRectPath(face, size.minDimension * 0.26f), colors.brand, colors.lipLight(colors.brand), depth)
-        val c = face.center
-        drawTactile(ringPath(c, face.height * 0.27f, face.height * 0.13f), colors.onBrand, colors.onBrand, 0f, highlight = false)
+        val s = size.minDimension
+        val depth = maxOf(2.dp.toPx(), s * 0.09f)
+        val face = androidx.compose.ui.geometry.Rect(0f, 0f, s, s - depth)
+        drawTactile(roundRectPath(face, s * 0.26f), colors.brand, colors.lip(colors.brand), depth)
+        val pip = s * 0.22f
+        val gap = s * 0.1f
+        val grid = pip * 2 + gap
+        val x0 = face.center.x - grid / 2
+        val y0 = face.center.y - grid / 2
+        for (row in 0..1) for (col in 0..1) {
+            val topLeft = Offset(x0 + col * (pip + gap), y0 + row * (pip + gap))
+            if (row == 0 && col == 1) {
+                drawCircle(colors.onBrand, pip / 2, topLeft + Offset(pip / 2, pip / 2))
+            } else {
+                drawRoundRect(colors.onBrand, topLeft, androidx.compose.ui.geometry.Size(pip, pip), CornerRadius(pip * 0.3f))
+            }
+        }
+    }
+}
+
+/** "Good evening. Pick a game.", or with the player's name when one is set (§11). */
+@Composable
+private fun greeting(name: String?): String {
+    val hour = androidx.compose.runtime.remember { java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY) }
+    return when {
+        hour < 12 -> if (name != null) stringResource(R.string.home_greeting_morning_named, name) else stringResource(R.string.home_greeting_morning)
+        hour < 18 -> if (name != null) stringResource(R.string.home_greeting_afternoon_named, name) else stringResource(R.string.home_greeting_afternoon)
+        else -> if (name != null) stringResource(R.string.home_greeting_evening_named, name) else stringResource(R.string.home_greeting_evening)
     }
 }
 

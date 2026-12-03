@@ -17,6 +17,7 @@ enum class ModeChip(@StringRes val label: Int) {
     TwoPlayers(R.string.chip_two_players),
     Solo(R.string.chip_solo),
     Daily(R.string.chip_daily),
+    Online(R.string.chip_online),
 }
 
 /**

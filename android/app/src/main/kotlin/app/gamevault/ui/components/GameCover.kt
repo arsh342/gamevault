@@ -6,27 +6,44 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.PathOperation
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.Dp
 import app.gamevault.ui.theme.Tokens
 import app.gamevault.ui.theme.VaultColors
 import app.gamevault.ui.theme.VaultTheme
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.sin
+import kotlin.math.sqrt
 
 /**
- * A game's box-lid cover (DESIGN_LANGUAGE.md §6), drawn in code so it scales
- * from 56dp thumbnails to 400dp headers. Paper-cut: a few flat shapes from the
- * game's own pieces, in its ink, its onAccent and one paper tone, each with a
- * lip and a little tilt. [dimmed] desaturates by 60% for games not playable yet.
+ * A game's box-lid cover (DESIGN_LANGUAGE.md §6), drawn in code. This is a
+ * port of the reference drawing in apple/GameVault/Design/GameCover.swift:
+ * every shape, proportion, tilt, colour and lip matches it, so a game looks
+ * the same on both platforms. The art lives in a 100×100 space centred in the
+ * canvas. [dimmed] desaturates by 60% for games not playable yet.
  */
 @Composable
 fun GameCover(
@@ -43,63 +60,43 @@ fun GameCover(
             .clip(RoundedCornerShape(cornerRadius))
             .clearAndSetSemantics {},
     ) {
-        drawRect(palette.ink)
-        val s = size.minDimension
-        val art = CoverArt(this, s, Offset((size.width - s) / 2f, (size.height - s) / 2f), palette)
-        art.backdrop()
-        when (id) {
-            "tictactoe" -> art.ticTacToe()
-            "fourinarow" -> art.fourInARow()
-            "ludo" -> art.ludo()
-            "checkers" -> art.checkers()
-            "memory" -> art.memory()
-            "chess" -> art.chess()
-            "dotsboxes" -> art.dotsBoxes()
-            "sudoku" -> art.sudoku()
-            "stackfall" -> art.stackfall()
-            "wordhunch" -> art.wordHunch()
-            "minesweeper" -> art.minesweeper()
-            "wordsearch" -> art.wordSearch()
-            else -> art.unknown()
-        }
+        CoverPainter(this, palette).draw(id)
     }
 }
 
-/** The colours one cover may use. */
+/** The colours a cover uses, resolved for the mode (and desaturated when dimmed). */
 internal class CoverPalette(
-    val ink: Color,
-    /** The ink pressed darker: lips on paper, holes, sunken tiles. */
-    val inkDeep: Color,
-    /** A slightly darker ink for the backdrop shape. */
-    val inkShade: Color,
-    val on: Color,
-    val onLip: Color,
+    val accent: Color,
+    val deep: Color,
+    val deeper: Color,
     val paper: Color,
-    val paperLip: Color,
-    /** The four seat colours, for games whose art is about players (Ludo's home triangles). */
-    val seats: List<Color> = emptyList(),
+    val on: Color,
+    val seats: List<Color>,
+    val brand: Color,
+    val danger: Color,
+    val darken: Float,
+    val isDark: Boolean,
 ) {
     companion object {
         fun of(id: String, c: VaultColors, dimmed: Boolean): CoverPalette {
-            val ink = c.gameAccent(id)
-            // Cover art keeps its light-mode figure colour in dark mode, so a white
-            // knight stays white: the dark-mode onAccent is for text, not art.
-            val on = Tokens.gameOnAccent[id]?.first ?: c.gameOnAccent(id)
-            val deep = lerp(ink, Color.Black, 0.34f)
             val tone: (Color) -> Color = { if (dimmed) desaturate(it, 0.6f) else it }
-            // A dark onAccent sinks into a black lip; give it a lifted one instead.
-            val onLip = if (on.luminance() < 0.2f) lerp(on, Color.Black, 0.5f) else deep
+            val accent = c.gameAccent(id)
             return CoverPalette(
-                ink = tone(ink),
-                inkDeep = tone(deep),
-                inkShade = tone(lerp(ink, Color.Black, 0.09f)),
-                on = tone(on),
-                onLip = tone(onLip),
-                paper = tone(c.paper),
-                paperLip = tone(deep),
+                accent = tone(accent),
+                deep = tone(mixBlack(accent, 0.26f)),
+                deeper = tone(mixBlack(accent, 0.55f)),
+                // Paper is cream in both modes: the light surface, or the dark-mode text colour.
+                paper = tone(if (c.isDark) c.textPrimary else c.surface),
+                on = tone(c.gameOnAccent(id)),
                 seats = List(4) { tone(c.seat(it)) },
+                brand = tone(c.brand),
+                danger = tone(c.danger),
+                darken = if (c.isDark) Tokens.Tactile.lipDarkenDark else Tokens.Tactile.lipDarken,
+                isDark = c.isDark,
             )
         }
+
+        fun mixBlack(color: Color, amount: Float): Color = lerp(color, Color.Black.copy(alpha = color.alpha), amount)
 
         fun desaturate(color: Color, amount: Float): Color {
             val l = 0.299f * color.red + 0.587f * color.green + 0.114f * color.blue
@@ -108,398 +105,523 @@ internal class CoverPalette(
     }
 }
 
-/** Drawing helpers in "cover units": 0..1 across the square art area. */
-private class CoverArt(val ds: DrawScope, val s: Float, val origin: Offset, val p: CoverPalette) {
-    val depth = s * 0.032f
+/** Draws paper-cut pieces in a 100×100 art space, as the Apple CoverPainter does. */
+private class CoverPainter(val ds: DrawScope, val p: CoverPalette) {
+    private val accent get() = p.accent
+    private val deep get() = p.deep
+    private val deeper get() = p.deeper
+    private val paper get() = p.paper
+    private val on get() = p.on
 
-    fun at(x: Float, y: Float) = Offset(origin.x + x * s, origin.y + y * s)
-    fun u(v: Float) = v * s
-    fun rect(l: Float, t: Float, r: Float, b: Float) = Rect(at(l, t), at(r, b))
-    fun box(cx: Float, cy: Float, w: Float, h: Float) = Rect(at(cx - w / 2, cy - h / 2), Size(u(w), u(h)))
+    fun draw(id: String) {
+        background()
+        val w = ds.size.width
+        val h = ds.size.height
+        val side = min(w, h) * 0.9f
+        val unit = side / 100f
+        ds.withTransform({
+            translate((w - side) / 2f, (h - side) / 2f)
+            scale(unit, unit, Offset.Zero)
+        }) {
+            when (id) {
+                "tictactoe" -> ticTacToe()
+                "fourinarow" -> fourInARow()
+                "ludo" -> ludo()
+                "checkers" -> checkers()
+                "memory" -> memory()
+                "chess" -> chess()
+                "dotsboxes" -> dotsAndBoxes()
+                "sudoku" -> sudoku()
+                "stackfall" -> stackfall()
+                "wordhunch" -> wordHunch()
+                "minesweeper" -> minesweeper()
+                "wordsearch" -> wordSearch()
+                else -> fallback()
+            }
+        }
+    }
 
-    fun tactile(path: Path, face: Color, lip: Color, d: Float = depth) = ds.drawTactile(path, face, lip, d)
-    fun paper(path: Path, d: Float = depth) = tactile(path, p.paper, p.paperLip, d)
-    fun onColor(path: Path, d: Float = depth) = tactile(path, p.on, p.onLip, d)
+    private fun background() {
+        val w = ds.size.width
+        val h = ds.size.height
+        ds.drawRect(accent)
+        // A large, slightly lighter paper-cut disc behind the art adds depth.
+        val r = max(w, h) * 0.62f
+        ds.drawCircle(Color.White.copy(alpha = if (p.isDark) 0.10f else 0.12f), r, Offset(w * 0.78f, h * 0.12f))
+    }
+
+    // ---- Primitives (all in art units) ----
+
+    private val shadowColor get() =
+        if (p.isDark) Color.Black.copy(alpha = 0.45f) else Tokens.Elevation.card.color.copy(alpha = 0.35f)
+
+    /**
+     * A paper-cut piece: soft contact shadow, lip [depth] below, face, and a thin
+     * highlight along the top edge. [stroke] also outlines the shape with round
+     * joins, which softens the points of a crown or star.
+     */
+    fun piece(path: Path, color: Color, depth: Float = 3.2f, highlight: Boolean = true, stroke: Float = 0f) {
+        val lipColor = CoverPalette.mixBlack(color, p.darken)
+        val lip = path.shifted(depth)
+        ds.drawIntoCanvas { canvas ->
+            val paint = android.graphics.Paint().apply {
+                isAntiAlias = true
+                this.color = lipColor.toArgb()
+                // In art units: the canvas already carries the art scale.
+                setShadowLayer(1.6f, 0f, 1.2f, shadowColor.toArgb())
+            }
+            val native = lip.asAndroidPath()
+            canvas.nativeCanvas.drawPath(native, paint)
+            if (stroke > 0f) {
+                paint.style = android.graphics.Paint.Style.STROKE
+                paint.strokeWidth = stroke
+                paint.strokeJoin = android.graphics.Paint.Join.ROUND
+                paint.strokeCap = android.graphics.Paint.Cap.ROUND
+                canvas.nativeCanvas.drawPath(native, paint)
+            }
+        }
+        fill(path, color, stroke)
+        if (highlight) {
+            ds.clipPath(path) {
+                drawPath(path, Color.White.copy(alpha = Tokens.Tactile.highlightOpacity + 0.1f))
+                drawPath(path.shifted(0.9f), color)
+            }
+        }
+    }
+
+    /** A flat shape with no lip (recesses, printed marks). */
     fun flat(path: Path, color: Color) = ds.drawPath(path, color)
 
-    fun tile(cx: Float, cy: Float, size: Float, radius: Float = size * 0.22f, tilt: Float = 0f) =
-        roundRectPath(box(cx, cy, size, size), u(radius)).rotated(tilt, at(cx, cy))
-
-    fun bar(x1: Float, y1: Float, x2: Float, y2: Float, thick: Float): Path {
-        val a = at(x1, y1)
-        val b = at(x2, y2)
-        val len = (b - a).getDistance()
-        val mid = (a + b) / 2f
-        val angle = Math.toDegrees(kotlin.math.atan2((b - a).y, (b - a).x).toDouble()).toFloat()
-        val r = Rect(mid.x - len / 2 - u(thick) / 2, mid.y - u(thick) / 2, mid.x + len / 2 + u(thick) / 2, mid.y + u(thick) / 2)
-        return roundRectPath(r, u(thick) / 2).rotated(angle, mid)
+    private fun fill(path: Path, color: Color, stroke: Float) {
+        ds.drawPath(path, color)
+        if (stroke > 0f) ds.drawPath(path, color, style = Stroke(stroke, cap = StrokeCap.Round, join = StrokeJoin.Round))
     }
 
-    /** One big soft-edged paper-cut shape behind everything, for depth. */
-    fun backdrop() {
-        flat(circlePath(at(0.78f, 0.86f), u(0.52f)), p.inkShade)
+    /** A stroked line drawing with round caps and joins (numerals). */
+    fun lines(path: Path, color: Color, width: Float) =
+        ds.drawPath(path, color, style = Stroke(width, cap = StrokeCap.Round, join = StrokeJoin.Round))
+
+    fun rect(x: Float, y: Float, w: Float, h: Float, r: Float): Path =
+        Path().apply { addRoundRect(RoundRect(x, y, x + w, y + h, CornerRadius(r))) }
+
+    fun circle(cx: Float, cy: Float, r: Float): Path =
+        Path().apply { addOval(Rect(Offset(cx, cy), r)) }
+
+    fun ellipse(cx: Float, cy: Float, rx: Float, ry: Float): Path =
+        Path().apply { addOval(Rect(cx - rx, cy - ry, cx + rx, cy + ry)) }
+
+    fun ring(cx: Float, cy: Float, r: Float, thickness: Float): Path =
+        evenOdd(circle(cx, cy, r), circle(cx, cy, r - thickness))
+
+    /** The X piece: two rounded bars crossing, length 1.16 × [s]. */
+    fun cross(cx: Float, cy: Float, s: Float, thickness: Float): Path {
+        val length = s * 1.16f
+        val bar = rect(cx - length / 2, cy - thickness / 2, length, thickness, thickness / 2)
+        return union(rotate(bar, 45f, cx, cy), rotate(bar, -45f, cx, cy))
     }
 
-    // ---- Tic Tac Toe: grid, X, O and a tilted X ----
-    fun ticTacToe() {
-        val pivot = at(0.5f, 0.5f)
-        ds.rotate(-5f, pivot) {
-            val t = 0.05f
-            listOf(0.39f, 0.61f).forEach { v ->
-                paper(bar(v, 0.17f, v, 0.83f, t))
-                paper(bar(0.17f, v, 0.83f, v, t))
-            }
-            onColor(crossPath(at(0.28f, 0.28f), u(0.2f), u(0.065f)))
-            paper(ringPath(at(0.5f, 0.5f), u(0.088f), u(0.045f)))
-        }
-        onColor(crossPath(at(0.735f, 0.72f), u(0.26f), u(0.08f)).rotated(16f, at(0.735f, 0.72f)), depth * 1.3f)
+    fun rotate(path: Path, degrees: Float, cx: Float, cy: Float): Path {
+        val out = Path().apply { addPath(path); fillType = path.fillType }
+        out.asAndroidPath().transform(android.graphics.Matrix().apply { setRotate(degrees, cx, cy) })
+        return out
     }
 
-    // ---- Four in a Row: two discs falling into a slotted frame, completing a diagonal ----
-    fun fourInARow() {
-        val cols = listOf(0.23f, 0.41f, 0.59f, 0.77f)
-        val rows = listOf(0.6f, 0.78f)
-        val r = 0.068f
-        var frame = roundRectPath(rect(0.12f, 0.49f, 0.88f, 0.9f), u(0.06f))
-        for (x in cols) for (y in rows) frame = Path().apply { op(frame, circlePath(at(x, y), u(r)), PathOperation.Difference) }
-        tactile(frame, p.inkDeep, lerp(p.inkDeep, Color.Black, 0.4f))
-        // Two discs seated in the frame and two still falling: a diagonal of four.
-        paper(circlePath(at(0.77f, 0.78f), u(r * 0.9f)), depth * 0.6f)
-        paper(circlePath(at(0.59f, 0.6f), u(r * 0.9f)), depth * 0.6f)
-        paper(circlePath(at(0.41f, 0.37f), u(r * 1.04f)), depth * 1.2f)
-        paper(circlePath(at(0.24f, 0.17f), u(r * 1.04f)), depth * 1.4f)
+    fun Path.shifted(dy: Float, dx: Float = 0f): Path {
+        val src = this
+        return Path().apply { addPath(src, Offset(dx, dy)); fillType = src.fillType }
     }
 
-    // ---- Ludo: a centre cross of four triangles and four pawns ----
-    fun ludo() {
-        val c = at(0.5f, 0.5f)
-        val h = 0.13f
-        val tl = at(0.5f - h, 0.5f - h)
-        val tr = at(0.5f + h, 0.5f - h)
-        val br = at(0.5f + h, 0.5f + h)
-        val bl = at(0.5f - h, 0.5f + h)
-        val gap = u(0.01f)
-        val arm = 0.13f
-        val cross = Path().apply {
-            op(
-                roundRectPath(rect(0.5f - arm, 0.1f, 0.5f + arm, 0.9f), u(0.035f)),
-                roundRectPath(rect(0.1f, 0.5f - arm, 0.9f, 0.5f + arm), u(0.035f)),
-                PathOperation.Union,
-            )
-        }
-        paper(cross)
-        fun tri(a: Offset, b: Offset, dir: Offset) = polygonPath(listOf(a + dir * gap, b + dir * gap, c + dir * gap * 1.6f))
-        // Home triangles in the four seat colours, as on a real ludo board.
-        val homes = listOf(tri(tl, tr, Offset(0f, -1f)), tri(tr, br, Offset(1f, 0f)), tri(br, bl, Offset(0f, 1f)), tri(bl, tl, Offset(-1f, 0f)))
-        homes.forEachIndexed { i, t ->
-            val face = p.seats.getOrElse(i) { p.inkDeep }
-            tactile(t, face, lerp(face, Color.Black, 0.3f), depth * 0.5f)
-        }
-        pawn(0.2f, 0.19f, -10f, paperFace = true, scale = 1.15f)
-        pawn(0.81f, 0.18f, 8f, paperFace = false, scale = 1.15f)
-        pawn(0.8f, 0.8f, -6f, paperFace = true, scale = 1.15f)
-        pawn(0.19f, 0.81f, 12f, paperFace = false, scale = 1.15f)
+    fun union(vararg paths: Path): Path = paths.reduce { a, b -> Path().apply { op(a, b, PathOperation.Union) } }
+
+    fun evenOdd(vararg paths: Path): Path = Path().apply {
+        paths.forEach { addPath(it) }
+        fillType = PathFillType.EvenOdd
     }
 
-    /** A ludo pawn: a ball head sitting on a smooth flared bell, no collar (not a chess pawn). */
-    private fun pawn(cx: Float, cy: Float, tilt: Float, paperFace: Boolean, scale: Float = 1f) {
-        val k = scale
-        val head = circlePath(at(cx, cy - 0.06f * k), u(0.05f * k))
-        val bell = Path().apply {
-            moveTo(at(cx - 0.022f * k, cy - 0.03f * k).x, at(cx, cy - 0.03f * k).y)
-            lineTo(at(cx + 0.022f * k, cy).x, at(cx, cy - 0.03f * k).y)
-            cubicTo(
-                at(cx + 0.03f * k, cy).x, at(cx, cy + 0.02f * k).y,
-                at(cx + 0.07f * k, cy).x, at(cx, cy + 0.04f * k).y,
-                at(cx + 0.072f * k, cy).x, at(cx, cy + 0.07f * k).y,
-            )
-            lineTo(at(cx - 0.072f * k, cy).x, at(cx, cy + 0.07f * k).y)
-            cubicTo(
-                at(cx - 0.07f * k, cy).x, at(cx, cy + 0.04f * k).y,
-                at(cx - 0.03f * k, cy).x, at(cx, cy + 0.02f * k).y,
-                at(cx - 0.022f * k, cy).x, at(cx, cy - 0.03f * k).y,
-            )
+    fun polygon(vararg pts: Float): Path = Path().apply {
+        moveTo(pts[0], pts[1])
+        var i = 2
+        while (i < pts.size) { lineTo(pts[i], pts[i + 1]); i += 2 }
+        close()
+    }
+
+    /** A chess pawn: round head and collar over a bell-shaped body. */
+    fun pawn(cx: Float, base: Float, h: Float): Path {
+        val w = h * 0.78f
+        val headR = h * 0.2f
+        val neckY = base - h * 0.56f
+        val body = Path().apply {
+            moveTo(cx - w / 2, base - h * 0.06f)
+            quadraticTo(cx - w / 2, base, cx - w / 2 + h * 0.06f, base)
+            lineTo(cx + w / 2 - h * 0.06f, base)
+            quadraticTo(cx + w / 2, base, cx + w / 2, base - h * 0.06f)
+            quadraticTo(cx + h * 0.16f, base - h * 0.22f, cx + h * 0.13f, neckY)
+            lineTo(cx - h * 0.13f, neckY)
+            quadraticTo(cx - h * 0.16f, base - h * 0.22f, cx - w / 2, base - h * 0.06f)
             close()
         }
-        val foot = roundRectPath(box(cx, cy + 0.072f * k, 0.16f * k, 0.036f * k), u(0.018f * k))
-        val shape = Path().apply {
-            op(head, bell, PathOperation.Union)
-            op(this, foot, PathOperation.Union)
-        }.rotated(tilt, at(cx, cy))
-        if (paperFace) paper(shape) else onColor(shape)
+        val collar = rect(cx - h * 0.21f, neckY - h * 0.05f, h * 0.42f, h * 0.1f, h * 0.05f)
+        val head = circle(cx, neckY - h * 0.05f - headR * 0.9f, headR)
+        return union(body, collar, head)
     }
 
-    // ---- Checkers: a crowned stack of three on two squares ----
-    fun checkers() {
-        ds.rotate(-4f, at(0.5f, 0.75f)) {
-            paper(roundRectPath(rect(0.18f, 0.64f, 0.5f, 0.86f), u(0.03f)))
-            tactile(roundRectPath(rect(0.5f, 0.64f, 0.82f, 0.86f), u(0.03f)), p.inkDeep, lerp(p.inkDeep, Color.Black, 0.3f))
+    /** A ludo pawn: a ball on a cone-shaped base. */
+    fun ludoPawn(cx: Float, base: Float, h: Float): Path {
+        val w = h * 0.72f
+        val headR = h * 0.24f
+        val body = Path().apply {
+            moveTo(cx - w / 2, base - h * 0.08f)
+            quadraticTo(cx - w / 2, base, cx, base)
+            quadraticTo(cx + w / 2, base, cx + w / 2, base - h * 0.08f)
+            lineTo(cx + h * 0.1f, base - h * 0.66f)
+            lineTo(cx - h * 0.1f, base - h * 0.66f)
+            close()
         }
-        val cx = 0.47f
-        val side = 0.045f
-        listOf(0.7f, 0.595f, 0.49f).forEachIndexed { i, cy ->
-            val face = if (i == 1) p.inkDeep else p.on
-            val edge = if (i == 1) lerp(p.inkDeep, Color.Black, 0.4f) else p.onLip
-            val top = Path().apply { addOval(box(cx, cy, 0.4f, 0.15f)) }
-            // The checker's edge, then its top face, then a groove.
-            ds.drawPath(Path().apply { addOval(box(cx, cy + side, 0.4f, 0.15f)) }, edge)
-            ds.drawRect(edge, at(cx - 0.2f, cy), Size(u(0.4f), u(side)))
-            ds.drawPath(top, face)
-            // A thin pressed ring on the top face, like a real checker.
-            ds.drawPath(
-                Path().apply {
-                    op(
-                        Path().apply { addOval(box(cx, cy, 0.3f, 0.11f)) },
-                        Path().apply { addOval(box(cx, cy, 0.27f, 0.095f)) },
-                        PathOperation.Difference,
-                    )
-                },
-                edge.copy(alpha = 0.22f),
+        return union(body, circle(cx, base - h + headR, headR))
+    }
+
+    fun star(cx: Float, cy: Float, outer: Float, inner: Float): Path = Path().apply {
+        for (i in 0 until 10) {
+            val r = if (i % 2 == 0) outer else inner
+            val a = -PI / 2 + i * PI / 5
+            val x = cx + (cos(a) * r).toFloat()
+            val y = cy + (sin(a) * r).toFloat()
+            if (i == 0) moveTo(x, y) else lineTo(x, y)
+        }
+        close()
+    }
+
+    fun knight(x: Float, y: Float, w: Float, h: Float): Path {
+        fun px(u: Float) = x + u * w
+        fun py(v: Float) = y + v * h
+        val k = Path().apply {
+            moveTo(px(0.06f), py(1.0f))
+            lineTo(px(0.96f), py(1.0f))
+            quadraticTo(px(0.98f), py(0.88f), px(0.9f), py(0.86f))
+            quadraticTo(px(0.94f), py(0.68f), px(0.86f), py(0.52f))
+            quadraticTo(px(0.86f), py(0.2f), px(0.62f), py(0.06f))
+            lineTo(px(0.56f), py(0.0f))
+            lineTo(px(0.46f), py(0.1f))
+            quadraticTo(px(0.18f), py(0.18f), px(0.06f), py(0.42f))
+            quadraticTo(px(0.0f), py(0.52f), px(0.12f), py(0.54f))
+            quadraticTo(px(0.3f), py(0.5f), px(0.42f), py(0.46f))
+            quadraticTo(px(0.3f), py(0.62f), px(0.2f), py(0.78f))
+            quadraticTo(px(0.12f), py(0.8f), px(0.12f), py(0.86f))
+            quadraticTo(px(0.04f), py(0.9f), px(0.06f), py(1.0f))
+            close()
+        }
+        // The eye as a cut-out.
+        val eye = ellipse(x + w * 0.4f, y + h * 0.24f, 2.2f, 1.8f)
+        return Path().apply { op(k, eye, PathOperation.Difference) }
+    }
+
+    // ---- Covers ----
+
+    /** A 3×3 grid with three pieces, X and O, one X tilted. */
+    fun ticTacToe() {
+        val tilt = -5f
+        piece(rotate(rect(15f, 15f, 70f, 70f, 11f), tilt, 50f, 50f), paper, depth = 3.6f)
+        val lines = Path()
+        for (i in 1..2) {
+            val q = 15f + 70f * i / 3f
+            lines.addPath(rect(q - 1.6f, 21f, 3.2f, 58f, 1.6f))
+            lines.addPath(rect(21f, q - 1.6f, 58f, 3.2f, 1.6f))
+        }
+        flat(rotate(lines, tilt, 50f, 50f), accent.copy(alpha = 0.32f))
+        val cell = 70f / 3f
+        fun cx(col: Float) = 15f + cell * (col + 0.5f)
+        piece(rotate(cross(cx(0f), cx(0f) - 1f, 15f, 5f), tilt, 50f, 50f), on, depth = 2.6f)
+        piece(rotate(ring(cx(1f), cx(1f) - 1f, 8f, 4.6f), tilt, 50f, 50f), accent, depth = 2.6f)
+        // The tilted X, lifted a little as if just placed.
+        piece(rotate(cross(cx(2f) + 1f, cx(2f) - 4f, 16f, 5.2f), tilt + 18f, 50f, 50f), on, depth = 3.4f)
+    }
+
+    /** Four discs dropping diagonally into a slotted frame. */
+    fun fourInARow() {
+        val cols = floatArrayOf(25f, 41.67f, 58.33f, 75f)
+        val rows = floatArrayOf(48f, 64f, 80f)
+        val discR = 6.6f
+        // Discs already in the frame sit behind it, seen through the holes.
+        for ((c, r) in listOf(1 to 2, 2 to 2, 2 to 1, 3 to 2)) flat(circle(cols[c], rows[r], discR + 0.6f), deep)
+        for ((c, r) in listOf(0 to 2, 1 to 1, 2 to 0)) flat(circle(cols[c], rows[r], discR + 0.6f), on)
+        val holes = cols.flatMap { c -> rows.map { r -> circle(c, r, discR) } }
+        piece(evenOdd(rect(14f, 38f, 72f, 52f, 9f), *holes.toTypedArray()), paper, depth = 3.6f)
+        // The fourth disc dropping into the last column, with a faint trail.
+        piece(circle(cols[3], 23f, discR + 0.8f), on, depth = 3f)
+        flat(circle(cols[3], 9f, 3.2f), on.copy(alpha = on.alpha * 0.35f))
+    }
+
+    /** Four seat-coloured pawns around a centre of four triangles, on a paper board. */
+    fun ludo() {
+        val tilt = -5f
+        piece(rotate(rect(12f, 12f, 76f, 76f, 10f), tilt, 50f, 50f), paper, depth = 3.6f)
+        val seats = p.seats
+        val corners = listOf(17f to 17f, 61f to 17f, 61f to 61f, 17f to 61f)
+        corners.forEachIndexed { i, (x, y) ->
+            flat(rotate(rect(x, y, 22f, 22f, 6f), tilt, 50f, 50f), seats[i].copy(alpha = 0.22f))
+        }
+        val h = 11f
+        val pts = listOf(50f - h to 50f - h, 50f + h to 50f - h, 50f + h to 50f + h, 50f - h to 50f + h)
+        for (i in 0 until 4) {
+            val (ax, ay) = pts[i]
+            val (bx, by) = pts[(i + 1) % 4]
+            flat(rotate(polygon(ax, ay, bx, by, 50f, 50f), tilt, 50f, 50f), seats[i])
+        }
+        // A round-headed pawn on each home corner; one leans as if just moved.
+        val homes = listOf(Triple(28f, 37f, 0f), Triple(72f, 37f, 0f), Triple(72f, 81f, 0f), Triple(28f, 81f, 12f))
+        homes.forEachIndexed { i, (x, base, lean) ->
+            piece(rotate(ludoPawn(x, base, 24f), tilt + lean, 50f, 50f), seats[i], depth = 2.4f)
+            // A soft shine on the round head.
+            flat(rotate(circle(x - 1.8f, base - 24f + 5.2f, 1.9f), tilt + lean, 50f, 50f), Color.White.copy(alpha = 0.55f))
+        }
+    }
+
+    /** Three checkers in a stack, the top one crowned, on two squares. */
+    fun checkers() {
+        piece(rotate(rect(14f, 56f, 72f, 30f, 7f), -4f, 50f, 70f), paper, depth = 3.4f)
+        val dark = Path().apply {
+            addRoundRect(
+                RoundRect(
+                    left = 50f, top = 56f, right = 86f, bottom = 86f,
+                    topLeftCornerRadius = CornerRadius.Zero, topRightCornerRadius = CornerRadius(7f),
+                    bottomRightCornerRadius = CornerRadius(7f), bottomLeftCornerRadius = CornerRadius.Zero,
+                ),
             )
+        }
+        flat(rotate(dark, -4f, 50f, 70f), deep)
+        // A stack of three checkers seen from slightly above.
+        val cx = 52f
+        val rx = 19f
+        val ry = 12.5f
+        val thick = 5f
+        for (i in 0 until 3) {
+            val cy = 66f - i * (thick + 1.4f)
+            val color = if (i == 1) deeper else on
+            piece(ellipse(cx, cy, rx, ry), color, depth = thick)
+            // Groove on the face.
+            flat(ellipse(cx, cy, rx * 0.66f, ry * 0.66f), CoverPalette.mixBlack(color, 0.12f))
+            flat(ellipse(cx, cy, rx * 0.6f, ry * 0.6f), color)
         }
         // Crown on the top checker.
-        val crown = polygonPath(listOf(
-            at(cx - 0.1f, 0.48f), at(cx - 0.12f, 0.32f), at(cx - 0.055f, 0.39f), at(cx, 0.28f),
-            at(cx + 0.055f, 0.39f), at(cx + 0.12f, 0.32f), at(cx + 0.1f, 0.48f),
-        )).rotated(-6f, at(cx, 0.42f))
-        tactile(crown, p.inkDeep, lerp(p.inkDeep, Color.Black, 0.4f))
+        val top = 66f - 2 * (thick + 1.4f)
+        val w = 18f
+        val h = 11f
+        val left = cx - w / 2
+        val base = top + 3.2f
+        val crown = polygon(
+            left, base,
+            left - 1f, base - h,
+            left + w * 0.27f, base - h * 0.45f,
+            cx, base - h * 1.15f,
+            left + w * 0.73f, base - h * 0.45f,
+            left + w + 1f, base - h,
+            left + w, base,
+        )
+        piece(crown, accent, depth = 1.8f, stroke = 2.2f)
     }
 
-    // ---- Memory: two cards fanned, one back up, one face up ----
+    /** Two cards fanned: one face-down with a pattern back, one face-up with a star. */
     fun memory() {
-        val back = roundRectPath(box(0.39f, 0.5f, 0.36f, 0.5f), u(0.05f)).rotated(-13f, at(0.39f, 0.5f))
-        tactile(back, p.inkDeep, lerp(p.inkDeep, Color.Black, 0.35f))
-        ds.rotate(-13f, at(0.39f, 0.5f)) {
-            for (i in 0..2) for (j in 0..3) {
-                val dot = circlePath(at(0.29f + i * 0.1f, 0.35f + j * 0.1f), u(0.022f))
-                flat(dot, p.ink)
-            }
+        val w = 40f
+        val h = 54f
+        piece(rotate(rect(16f, 24f, w, h, 7f), -13f, 36f, 51f), on, depth = 3.2f)
+        val pattern = Path()
+        for (row in 0 until 4) for (col in 0 until 3) {
+            val x = 16f + 8.5f + col * 11.5f
+            val y = 24f + 10f + row * 11.4f
+            pattern.addPath(polygon(x, y - 3.6f, x + 3.6f, y, x, y + 3.6f, x - 3.6f, y))
         }
-        val c = at(0.63f, 0.5f)
-        paper(roundRectPath(box(0.63f, 0.5f, 0.36f, 0.5f), u(0.05f)).rotated(9f, c), depth * 1.2f)
-        tactile(star(0.63f, 0.49f, 0.1f, 0.045f).rotated(9f, c), p.ink, p.inkDeep, depth * 0.6f)
+        val inner = evenOdd(rect(19.5f, 27.5f, w - 7f, h - 7f, 4.5f), rect(21f, 29f, w - 10f, h - 10f, 3.5f))
+        flat(rotate(inner, -13f, 36f, 51f), deep.copy(alpha = 0.55f))
+        flat(rotate(pattern, -13f, 36f, 51f), deep.copy(alpha = 0.55f))
+        // Face-up card with a star.
+        piece(rotate(rect(46f, 22f, w, h, 7f), 9f, 66f, 49f), paper, depth = 3.4f)
+        piece(rotate(star(66f, 50f, 13f, 6.2f), 9f, 66f, 49f), accent, depth = 2f, stroke = 2.4f)
     }
 
-    private fun star(cx: Float, cy: Float, outer: Float, inner: Float): Path {
-        val pts = (0 until 10).map { i ->
-            val r = if (i % 2 == 0) outer else inner
-            val a = Math.toRadians(-90.0 + i * 36.0)
-            at(cx + (r * kotlin.math.cos(a)).toFloat(), cy + (r * kotlin.math.sin(a)).toFloat())
-        }
-        return polygonPath(pts)
-    }
-
-    // ---- Chess: a knight and a pawn on three squares ----
+    /** A knight silhouette and a pawn on a strip of three squares. */
     fun chess() {
-        paper(roundRectPath(rect(0.15f, 0.7f, 0.85f, 0.88f), u(0.03f)))
-        flat(Path().apply { addRect(rect(0.385f, 0.7f, 0.615f, 0.88f)) }, p.inkDeep)
-        knight(0.37f, 0.71f, 0.5f)
-        chessPawn(0.71f, 0.71f)
+        piece(rect(13f, 68f, 74f, 22f, 6f), paper, depth = 3.4f)
+        flat(Path().apply { addRect(Rect(13f + 74f / 3f, 68f, 13f + 74f * 2f / 3f, 90f)) }, deep)
+        piece(rotate(knight(14f, 22f, 34f, 50f), -4f, 31f, 72f), deeper, depth = 3f)
+        piece(pawn(70f, 74f, 30f), on, depth = 2.8f)
     }
 
-    private fun knight(cx: Float, baseY: Float, height: Float) {
-        // Drawn in a 100×100 box, head to the left, then scaled into place.
-        val k = height / 100f
-        val ox = cx - 50f * k
-        val oy = baseY - 100f * k
-        fun q(x: Float, y: Float) = at(ox + x * k, oy + y * k)
-        val path = Path().apply {
-            moveTo(q(18f, 100f).x, q(18f, 100f).y)
-            lineTo(q(84f, 100f).x, q(84f, 100f).y)
-            lineTo(q(84f, 90f).x, q(84f, 90f).y)
-            quadraticTo(q(84f, 84f).x, q(84f, 84f).y, q(77f, 83f).x, q(77f, 83f).y)
-            cubicTo(q(77f, 66f).x, q(77f, 66f).y, q(90f, 48f).x, q(90f, 48f).y, q(82f, 31f).x, q(82f, 31f).y)
-            cubicTo(q(75f, 15f).x, q(75f, 15f).y, q(60f, 8f).x, q(60f, 8f).y, q(47f, 10f).x, q(47f, 10f).y)
-            lineTo(q(43f, 0f).x, q(43f, 0f).y)
-            lineTo(q(34f, 12f).x, q(34f, 12f).y)
-            cubicTo(q(22f, 20f).x, q(22f, 20f).y, q(14f, 32f).x, q(14f, 32f).y, q(9f, 44f).x, q(9f, 44f).y)
-            cubicTo(q(6f, 51f).x, q(6f, 51f).y, q(11f, 57f).x, q(11f, 57f).y, q(18f, 57f).x, q(18f, 57f).y)
-            cubicTo(q(26f, 57f).x, q(26f, 57f).y, q(33f, 52f).x, q(33f, 52f).y, q(41f, 50f).x, q(41f, 50f).y)
-            cubicTo(q(46f, 59f).x, q(46f, 59f).y, q(36f, 70f).x, q(36f, 70f).y, q(29f, 80f).x, q(29f, 80f).y)
-            quadraticTo(q(27f, 83f).x, q(27f, 83f).y, q(24f, 84f).x, q(24f, 84f).y)
-            quadraticTo(q(18f, 86f).x, q(18f, 86f).y, q(18f, 92f).x, q(18f, 92f).y)
-            close()
-        }
-        val eye = circlePath(q(37f, 28f), u(4.5f * k))
-        val shape = Path().apply { op(path, eye, PathOperation.Difference) }.rotated(-4f, q(50f, 100f))
-        onColor(shape)
+    /** A dot grid with three lines and one filled box. */
+    fun dotsAndBoxes() {
+        val grid = floatArrayOf(20f, 40f, 60f, 80f)
+        flat(rect(grid[1], grid[1], 20f, 20f, 3f), deep)
+        val t = 4.4f
+        fun hLine(c: Int, r: Int) = rect(grid[c], grid[r] - t / 2, 20f, t, t / 2)
+        fun vLine(c: Int, r: Int) = rect(grid[c] - t / 2, grid[r], t, 20f, t / 2)
+        for (line in listOf(hLine(1, 1), hLine(1, 2), vLine(1, 1), vLine(2, 1))) piece(line, paper, depth = 2.2f)
+        piece(hLine(0, 0), on, depth = 2.2f)
+        piece(vLine(3, 2), on, depth = 2.2f)
+        // The last line being placed, lifted and tilted.
+        piece(rotate(hLine(2, 3).shifted(-5f), -10f, 70f, 75f), on, depth = 3.2f)
+        for (x in grid) for (y in grid) piece(circle(x, y, 3.8f), paper, depth = 2f)
     }
 
-    private fun chessPawn(cx: Float, baseY: Float) {
-        val head = circlePath(at(cx, baseY - 0.24f), u(0.055f))
-        val collar = roundRectPath(box(cx, baseY - 0.17f, 0.1f, 0.03f), u(0.015f))
-        val body = polygonPath(listOf(at(cx - 0.035f, baseY - 0.17f), at(cx + 0.035f, baseY - 0.17f), at(cx + 0.075f, baseY - 0.035f), at(cx - 0.075f, baseY - 0.035f)))
-        val base = roundRectPath(box(cx, baseY - 0.025f, 0.17f, 0.05f), u(0.024f))
-        val shape = Path().apply {
-            op(head, collar, PathOperation.Union)
-            op(this, body, PathOperation.Union)
-            op(this, base, PathOperation.Union)
-        }.rotated(7f, at(cx, baseY))
-        tactile(shape, p.inkDeep, lerp(p.inkDeep, Color.Black, 0.4f))
-    }
-
-    // ---- Dots & Boxes: a dot grid, three lines and one claimed box ----
-    fun dotsBoxes() {
-        ds.rotate(-5f, at(0.5f, 0.5f)) {
-            val g = listOf(0.2f, 0.4f, 0.6f, 0.8f)
-            val t = 0.045f
-            // The claimed box, then lines, then dots on top.
-            tactile(roundRectPath(rect(0.41f, 0.41f, 0.59f, 0.59f), u(0.02f)), p.inkDeep, lerp(p.inkDeep, Color.Black, 0.35f), depth * 0.5f)
-            paper(bar(0.2f, 0.2f, 0.4f, 0.2f, t))
-            paper(bar(0.6f, 0.4f, 0.6f, 0.6f, t))
-            paper(bar(0.6f, 0.8f, 0.8f, 0.8f, t))
-            for (x in g) for (y in g) paper(circlePath(at(x, y), u(0.04f)))
-        }
-        // One line being placed: lifted and tilted above its slot.
-        paper(bar(0.58f, 0.23f, 0.8f, 0.17f, 0.05f), depth * 1.8f)
-    }
-
-    // ---- Sudoku: a 3×3 box with numerals drawn as rounded bars, one filled and one selected cell ----
+    /** A 3×3 box where three cells hold chunky numerals built from rounded bars. */
     fun sudoku() {
-        val cell = 0.19f
-        val step = 0.225f
-        val t = 0.03f
-        // Numerals in a cell's own units (-1..1), built from rounded bars only.
-        val one = listOf(floatArrayOf(-0.25f, -0.55f, 0.1f, -0.8f), floatArrayOf(0.1f, -0.8f, 0.1f, 0.8f))
-        val seven = listOf(floatArrayOf(-0.45f, -0.75f, 0.45f, -0.75f), floatArrayOf(0.45f, -0.75f, -0.1f, 0.8f))
-        val four = listOf(floatArrayOf(-0.4f, -0.8f, -0.45f, 0.2f), floatArrayOf(-0.45f, 0.2f, 0.5f, 0.2f), floatArrayOf(0.25f, -0.55f, 0.25f, 0.8f))
-        val digits = mapOf(0 to seven, 2 to one, 4 to four, 6 to one, 7 to seven)
-        ds.rotate(-4f, at(0.5f, 0.5f)) {
-            for (r in 0..2) for (c in 0..2) {
-                val i = r * 3 + c
-                val cx = 0.275f + c * step
-                val cy = 0.275f + r * step
-                val given = i == 4
-                val selected = i == 8
-                when {
-                    given -> tactile(tile(cx, cy, cell), p.inkDeep, lerp(p.inkDeep, Color.Black, 0.35f), depth * 0.5f)
-                    selected -> {
-                        paper(tile(cx, cy, cell))
-                        val ring = Path().apply {
-                            op(tile(cx, cy, cell * 0.86f, radius = cell * 0.17f), tile(cx, cy, cell * 0.62f, radius = cell * 0.1f), PathOperation.Difference)
-                        }
-                        flat(ring, p.ink)
-                    }
-                    else -> paper(tile(cx, cy, cell))
-                }
-                val glyph = digits[i] ?: continue
-                val h = cell * 0.3f
-                glyph.forEach { b ->
-                    flat(bar(cx + b[0] * h, cy + b[1] * h - 0.006f, cx + b[2] * h, cy + b[3] * h - 0.006f, t), if (given) p.paper else p.ink)
+        flat(rect(15f, 15f, 70f, 70f, 10f), deep)
+        val tile = 20f
+        val gap = 3.5f
+        val start = 50f - (tile * 3 + gap * 2) / 2
+        fun origin(c: Int, r: Int) = Offset(start + c * (tile + gap), start + r * (tile + gap) - 1.5f)
+        for (r in 0 until 3) for (c in 0 until 3) {
+            if (c == 2 && r == 0) continue
+            val o = origin(c, r)
+            piece(rect(o.x, o.y, tile, tile, 4.5f), paper, depth = 2.4f)
+        }
+        fun numeral(n: Int, o: Offset): Path {
+            fun seg(path: Path, x1: Float, y1: Float, x2: Float, y2: Float) {
+                path.moveTo(o.x + x1 * tile, o.y + y1 * tile)
+                path.lineTo(o.x + x2 * tile, o.y + y2 * tile)
+            }
+            return Path().apply {
+                when (n) {
+                    1 -> { seg(this, 0.54f, 0.24f, 0.54f, 0.76f); seg(this, 0.54f, 0.24f, 0.38f, 0.36f) }
+                    4 -> { seg(this, 0.36f, 0.24f, 0.32f, 0.56f); seg(this, 0.32f, 0.56f, 0.7f, 0.56f); seg(this, 0.6f, 0.3f, 0.6f, 0.76f) }
+                    else -> { seg(this, 0.32f, 0.26f, 0.68f, 0.26f); seg(this, 0.68f, 0.26f, 0.44f, 0.76f) }
                 }
             }
         }
+        val stroke = tile * 0.15f
+        lines(numeral(1, origin(0, 0)), accent, stroke)
+        lines(numeral(4, origin(1, 1)), accent, stroke)
+        lines(numeral(7, origin(0, 2)), accent, stroke)
+        // A tile being placed: lifted and tilted, with its numeral.
+        val o = origin(2, 0)
+        val lift = Offset(o.x, o.y - 6f)
+        val ccx = o.x + tile / 2
+        val ccy = o.y + tile / 2 - 6f
+        piece(rotate(rect(lift.x, lift.y, tile, tile, 4.5f), 12f, ccx, ccy), on, depth = 3.4f)
+        lines(rotate(numeral(7, lift), 12f, ccx, ccy), deep, stroke)
     }
 
-    // ---- Stackfall: three falling blocks, one landing ----
+    /** Three falling block shapes, one landing. */
     fun stackfall() {
-        val b = 0.12f
-        paper(bar(0.12f, 0.88f, 0.88f, 0.88f, 0.035f))
-        // Landed L on the floor.
-        blocks(listOf(0 to 1, 1 to 1, 2 to 1, 2 to 0), 0.16f, 0.6f, b, 0f) { paper(it) }
-        // Falling T, tilted, in deep ink.
-        blocks(listOf(0 to 0, 1 to 0, 2 to 0, 1 to 1), 0.47f, 0.3f, b, 14f) {
-            tactile(it, p.on, p.onLip, depth * 1.2f)
+        val u = 11.5f
+        val gap = 1.3f
+        fun shape(cells: List<Pair<Int, Int>>, x: Float, y: Float, color: Color, tilt: Float = 0f, depth: Float = 2.6f) {
+            val maxC = cells.maxOf { it.first } + 1
+            val maxR = cells.maxOf { it.second } + 1
+            val cx = x + maxC * u / 2
+            val cy = y + maxR * u / 2
+            val path = Path()
+            for ((c, r) in cells) path.addPath(rect(x + c * u + gap / 2, y + r * u + gap / 2, u - gap, u - gap, 2.6f))
+            piece(rotate(path, tilt, cx, cy), color, depth = depth)
         }
-        // Falling square, higher, tilted the other way.
-        blocks(listOf(0 to 0, 1 to 0, 0 to 1, 1 to 1), 0.12f, 0.1f, b, -10f) {
-            tactile(it, p.inkDeep, lerp(p.inkDeep, Color.Black, 0.35f), depth * 1.4f)
-        }
+        val floorY = 80f
+        shape(listOf(0 to 0, 1 to 0, 2 to 0, 5 to 0, 6 to 0), 10.5f, floorY, deep)
+        shape(listOf(0 to 0, 1 to 0), 10.5f, floorY - u, deep)
+        shape(listOf(0 to 0, 0 to 1, 1 to 1, 2 to 1), 10.5f + u * 3, floorY - u * 1.2f, paper, depth = 3f)
+        shape(listOf(0 to 0, 1 to 0, 2 to 0, 1 to 1), 16f, 16f, on, tilt = -14f, depth = 3f)
+        shape(listOf(1 to 0, 2 to 0, 0 to 1, 1 to 1), 56f, 32f, deeper, tilt = 12f, depth = 3f)
     }
 
-    private fun blocks(cells: List<Pair<Int, Int>>, x: Float, y: Float, size: Float, tilt: Float, draw: (Path) -> Unit) {
-        val cols = cells.maxOf { it.first } + 1
-        val rows = cells.maxOf { it.second } + 1
-        val pivot = at(x + cols * size / 2, y + rows * size / 2)
-        // Bottom rows first so upper lips overlap lower faces correctly.
-        cells.sortedBy { it.second }.forEach { (c, r) ->
-            draw(tile(x + c * size + size / 2, y + r * size + size / 2, size - 0.012f, radius = 0.028f).rotated(tilt, pivot))
-        }
-    }
-
-    // ---- WordHunch: a row of five tiles in three states ----
+    /** A row of five tiles in three states (hit, near, miss), without letters. */
     fun wordHunch() {
-        val size = 0.148f
-        val step = 0.168f
-        val x0 = 0.5f - step * 2
-        // hit, miss, near, hit, miss
-        val states = listOf(0, 2, 1, 0, 2)
-        states.forEachIndexed { i, s ->
-            val cx = x0 + i * step
-            val cy = 0.4f
-            val tilt = if (i == 2) 8f else 0f
-            when (s) {
-                0 -> paper(tile(cx, cy, size, tilt = tilt))
-                1 -> {
-                    val ringTile = Path().apply {
-                        op(tile(cx, cy, size, tilt = tilt), tile(cx, cy, size * 0.62f, radius = 0.02f, tilt = tilt), PathOperation.Difference)
-                    }
-                    onColor(ringTile, depth * 1.3f)
-                }
-                else -> tactile(tile(cx, cy, size), p.inkDeep, lerp(p.inkDeep, Color.Black, 0.35f), depth * 0.35f)
+        val tile = 15f
+        val gap = 2.6f
+        val x0 = 50f - (tile * 5 + gap * 4) / 2
+        val rows = floatArrayOf(24f, 43f, 62f)
+        rows.forEachIndexed { i, y ->
+            if (i == 1) return@forEachIndexed
+            for (c in 0 until 5) {
+                val x = x0 + c * (tile + gap)
+                flat(evenOdd(rect(x, y, tile, tile, 3.6f), rect(x + 1.8f, y + 1.8f, tile - 3.6f, tile - 3.6f, 2.2f)), deep.copy(alpha = 0.55f))
             }
         }
-        // The next row, waiting: sunken slots and one tile being typed.
-        for (i in 0..4) {
-            val cx = x0 + i * step
-            if (i == 0) paper(tile(cx, 0.62f, size)) else flat(tile(cx, 0.62f, size), p.inkShade.let { lerp(it, Color.Black, 0.14f) })
+        // The guessed row: hit, miss, near, hit, miss.
+        val y = rows[1]
+        for (c in 0 until 5) {
+            val x = x0 + c * (tile + gap)
+            when (c) {
+                2 -> piece(rotate(rect(x, y - 6f, tile, tile, 3.6f), 10f, x + tile / 2, y - 6f + tile / 2), paper, depth = 3.2f)
+                1, 4 -> flat(rect(x, y + 2f, tile, tile, 3.6f), deeper.copy(alpha = 0.6f))
+                else -> piece(rect(x, y, tile, tile, 3.6f), on, depth = 2.6f)
+            }
         }
+        val nx = x0 + 2 * (tile + gap) + tile / 2
+        flat(rotate(circle(nx, y - 6f + tile / 2, 2.6f), 10f, nx, y - 6f + tile / 2), accent)
     }
 
-    // ---- Minesweeper: raised tiles, a flag and an opened region of dots ----
+    /** A tile grid with a flag and one opened region shown as dots. */
     fun minesweeper() {
-        val size = 0.155f
-        val step = 0.18f
-        val x0 = 0.5f - step * 1.5f
-        val opened = setOf(0 to 2, 1 to 2, 0 to 3, 1 to 3, 2 to 3)
-        val counts = mapOf((1 to 2) to 1, (2 to 3) to 2, (1 to 3) to 1)
-        for (r in 0..3) for (c in 0..3) {
-            val cx = x0 + c * step
-            val cy = x0 + r * step
-            if (c to r in opened) {
-                flat(tile(cx, cy + 0.01f, size), p.inkDeep)
-                val n = counts[c to r] ?: 0
-                repeat(n) { k ->
-                    val dx = if (n == 1) 0f else (k - 0.5f) * 0.05f
-                    flat(circlePath(at(cx + dx, cy + 0.01f), u(0.019f)), p.paper)
+        val tile = 16f
+        val gap = 2.4f
+        val start = 50f - (tile * 4 + gap * 3) / 2
+        val opened = setOf(8, 12, 13, 9, 14)
+        val counts = mapOf(8 to 1, 9 to 2, 13 to 1, 14 to 3)
+        val flagged = 6
+        for (i in 0 until 16) {
+            val x = start + (i % 4) * (tile + gap)
+            val y = start + (i / 4) * (tile + gap) - 2f
+            if (i in opened) {
+                flat(rect(x, y + 2f, tile, tile, 3.4f), deep)
+                counts[i]?.let { n ->
+                    val dots = when (n) {
+                        1 -> listOf(0.5f to 0.5f)
+                        2 -> listOf(0.32f to 0.32f, 0.68f to 0.68f)
+                        else -> listOf(0.28f to 0.72f, 0.5f to 0.32f, 0.72f to 0.72f)
+                    }
+                    for ((u, v) in dots) flat(circle(x + u * tile, y + 2f + v * tile, 2.1f), on)
                 }
-            } else {
-                paper(tile(cx, cy, size))
+            } else if (i != flagged) {
+                piece(rect(x, y, tile, tile, 3.4f), paper, depth = 2.6f)
             }
         }
-        // Flag on tile (2, 1).
-        val fx = x0 + 2 * step
-        val fy = x0 + 1 * step
-        val pole = roundRectPath(box(fx + 0.025f, fy, 0.022f, 0.13f), u(0.011f))
-        val flag = polygonPath(listOf(at(fx + 0.03f, fy - 0.065f), at(fx - 0.055f, fy - 0.03f), at(fx + 0.03f, fy + 0.005f)))
-        tactile(Path().apply { op(pole, flag, PathOperation.Union) }.rotated(-6f, at(fx, fy)), p.ink, p.inkDeep, depth * 0.6f)
+        // The flagged tile, lifted, with a flag on it.
+        val fx = start + (flagged % 4) * (tile + gap)
+        val fy = start + (flagged / 4) * (tile + gap) - 6f
+        val pcx = fx + tile / 2
+        val pcy = fy + tile / 2
+        piece(rotate(rect(fx, fy, tile, tile, 3.4f), -8f, pcx, pcy), paper, depth = 3.4f)
+        val flag = union(
+            polygon(fx + 6.6f, fy + 2.6f, fx + 13.6f, fy + 5.8f, fx + 6.6f, fy + 9f),
+            rect(fx + 5.2f, fy + 2.4f, 1.8f, 10.4f, 0.9f),
+            rect(fx + 3.6f, fy + 11.6f, 7.6f, 2f, 1f),
+        )
+        piece(rotate(flag, -8f, pcx, pcy), p.danger, depth = 1f)
     }
 
-    // ---- Word Search: letter blocks with a translucent highlighter over the found word ----
+    /** A letter-block grid with a translucent highlighter stroke across a diagonal. */
     fun wordSearch() {
-        val size = 0.13f
-        val step = 0.17f
-        val x0 = 0.5f - step * 1.5f
-        fun center(r: Int, c: Int) = (x0 + c * step) to (x0 + r * step)
-        for (r in 0..3) for (c in 0..3) {
-            val (cx, cy) = center(r, c)
-            paper(tile(cx, cy, size, radius = 0.03f))
-        }
-        // The highlighter stroke sits on the blocks, under the letters.
-        flat(bar(x0, x0, x0 + 3 * step, x0 + 3 * step, 0.15f), p.ink.copy(alpha = 0.5f))
-        for (r in 0..3) for (c in 0..3) {
-            val (cx, cy) = center(r, c)
-            // A tiny glyph-like mark (not a letter) so blocks read as letters.
-            val mark = when ((r * 4 + c) % 3) {
-                0 -> bar(cx - 0.025f, cy, cx + 0.025f, cy, 0.022f)
-                1 -> circlePath(at(cx, cy), u(0.018f))
-                else -> bar(cx, cy - 0.025f, cx, cy + 0.025f, 0.022f)
+        val n = 5
+        val tile = 11.6f
+        val gap = 3f
+        val start = 50f - (tile * n + gap * (n - 1)) / 2
+        val span = tile * 5 + gap * 4
+        piece(rotate(rect(start - 5f, start - 5f, span + 10f, span + 10f, 9f), -4f, 50f, 50f), paper, depth = 3.4f)
+        val blockColor = CoverPalette.mixBlack(paper, 0.07f)
+        for (r in 0 until n) for (c in 0 until n) {
+            val x = start + c * (tile + gap)
+            val y = start + r * (tile + gap) - 1f
+            flat(rotate(rect(x, y, tile, tile, 2.6f), -4f, 50f, 50f), blockColor)
+            // An abstract glyph stroke instead of a letter.
+            val glyph = when ((r * 3 + c * 7) % 3) {
+                0 -> rect(x + 3.4f, y + tile / 2 - 1.1f, tile - 6.8f, 2.2f, 1.1f)
+                1 -> rect(x + tile / 2 - 1.1f, y + 3.2f, 2.2f, tile - 6.4f, 1.1f)
+                else -> circle(x + tile / 2, y + tile / 2, 2.1f)
             }
-            flat(mark, if (r == c) p.inkDeep else p.ink.copy(alpha = 0.55f))
+            val found = c == r && c <= 3
+            flat(rotate(glyph, -4f, 50f, 50f), if (found) deeper else accent.copy(alpha = 0.6f))
         }
+        // The highlighter: a translucent marigold pill over the found word.
+        val a = start + tile / 2 - 1f
+        val b = start + (tile + gap) * 3 + tile / 2 - 1f
+        val mid = (a + b) / 2
+        val len = (b - a) * sqrt(2f) + tile + 7f
+        val h = tile + 5f
+        val pill = rect(mid - len / 2, mid - h / 2, len, h, h / 2)
+        flat(rotate(rotate(pill, 45f, mid, mid), -4f, 50f, 50f), p.brand.copy(alpha = 0.55f))
     }
 
-    fun unknown() {
-        paper(tile(0.5f, 0.5f, 0.36f, tilt = -8f))
+    /** Unknown ids: a simple stack of tiles. */
+    fun fallback() {
+        piece(rotate(rect(26f, 30f, 48f, 48f, 10f), -8f, 50f, 54f), paper)
+        piece(rotate(rect(34f, 22f, 32f, 32f, 8f), 10f, 50f, 38f), on)
     }
 }

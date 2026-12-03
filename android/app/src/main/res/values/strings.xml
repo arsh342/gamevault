@@ -9,11 +9,15 @@
     <string name="back">Back</string>
 
     <!-- Home -->
-    <string name="home_greeting">Hi, %1$s. What are we playing?</string>
-    <string name="home_greeting_anonymous">What are we playing?</string>
+    <string name="home_greeting_morning">Good morning. Pick a game.</string>
+    <string name="home_greeting_afternoon">Good afternoon. Pick a game.</string>
+    <string name="home_greeting_evening">Good evening. Pick a game.</string>
+    <string name="home_greeting_morning_named">Good morning, %1$s. Pick a game.</string>
+    <string name="home_greeting_afternoon_named">Good afternoon, %1$s. Pick a game.</string>
+    <string name="home_greeting_evening_named">Good evening, %1$s. Pick a game.</string>
     <plurals name="home_streak">
-        <item quantity="one">%1$d win in a row</item>
-        <item quantity="other">%1$d wins in a row</item>
+        <item quantity="one">Streak %1$d</item>
+        <item quantity="other">Streak %1$d</item>
     </plurals>
     <string name="continue_title">Continue</string>
     <string name="continue_play_again">Play again</string>
@@ -21,7 +25,7 @@
     <string name="game_card_action">Open %1$s setup</string>
     <string name="game_card_coming_soon">%1$s, coming soon</string>
     <string name="coming_soon">Coming soon</string>
-    <string name="shelf_board">Board</string>
+    <string name="shelf_board">Board games</string>
     <string name="shelf_puzzles">Puzzles</string>
     <string name="shelf_words">Words</string>
     <string name="shelf_arcade">Arcade</string>
@@ -29,6 +33,7 @@
     <string name="chip_two_players">2 players</string>
     <string name="chip_solo">Solo</string>
     <string name="chip_daily">Daily</string>
+    <string name="chip_online">Online</string>
 
     <!-- Games on the shelf (fallbacks until the core lists them) -->
     <string name="game_tictactoe">Tic Tac Toe</string>
@@ -44,16 +49,16 @@
     <string name="game_minesweeper">Minesweeper</string>
     <string name="game_wordsearch">Word Search</string>
     <string name="tagline_tictactoe">Three in a row wins</string>
-    <string name="tagline_fourinarow">Drop four in a line</string>
+    <string name="tagline_fourinarow">Drop discs, connect four</string>
     <string name="tagline_ludo">Race your pawns home</string>
     <string name="tagline_checkers">Jump, capture, crown</string>
-    <string name="tagline_memory">Find every pair</string>
-    <string name="tagline_chess">The classic duel</string>
-    <string name="tagline_dotsboxes">Close the most boxes</string>
-    <string name="tagline_sudoku">Fill the grid, 1 to 9</string>
-    <string name="tagline_stackfall">Stack, clear, keep going</string>
+    <string name="tagline_memory">Find every matching pair</string>
+    <string name="tagline_chess">The classic battle of wits</string>
+    <string name="tagline_dotsboxes">Close a box, go again</string>
+    <string name="tagline_sudoku">Every row, column and box</string>
+    <string name="tagline_stackfall">Stack blocks, clear lines</string>
     <string name="tagline_wordhunch">Guess the word in six</string>
-    <string name="tagline_minesweeper">Clear the field safely</string>
+    <string name="tagline_minesweeper">Clear the field, flag the mines</string>
     <string name="tagline_wordsearch">Spot the hidden words</string>
 
     <!-- Setup sheet -->

@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -90,6 +91,7 @@ fun Plaque(
             .background(colors.surfaceRaised)
             .then(if (colors.isDark) Modifier.border(1.dp, colors.border, shape) else Modifier)
             .semantics(mergeDescendants = true) { if (stateLabel != null) stateDescription = stateLabel },
+        contentAlignment = Alignment.CenterStart,
     ) {
         Row(
             Modifier
@@ -102,11 +104,11 @@ fun Plaque(
             Column(Modifier.weight(1f)) {
                 Text(name, style = type.headline, color = colors.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 val detailHeight = with(LocalDensity.current) { type.caption.lineHeight.toDp() }
-                Box(Modifier.height(detailHeight), contentAlignment = Alignment.CenterStart) {
+                Box(Modifier.heightIn(min = detailHeight), contentAlignment = Alignment.CenterStart) {
                     if (thinking) {
                         ThinkingDots(colors.textSecondary)
                     } else {
-                        Text(detail, style = type.caption, color = colors.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(detail, style = type.caption, color = colors.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     }
                 }
             }

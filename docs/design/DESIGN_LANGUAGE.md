@@ -260,6 +260,7 @@ Text lives in each platform's localisation system (`String(localized:)` / `strin
 
 - **Shelf titles:** "Board games", "Puzzles", "Words", "Arcade".
 - **Mode chips:** "Vs AI", "2 players", "Solo", "Daily", "Online", "Coming soon".
+- **Streak chip:** "Streak N" (shown from 2 wins in a row).
 - **Greeting:** "Good morning/afternoon/evening. Pick a game.", or "Good evening, Ana. Pick a game." when a player name is set.
 - **Brand mark:**
   - A marigold slab tile, radius 26% of its size, with a lip.
