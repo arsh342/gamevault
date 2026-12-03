@@ -1,39 +1,39 @@
-# dependencies
-node_modules/
-android/
-ios/
+# Rust
+/target/
 
-# expo
-.expo/
-dist/
-web-build/
-expo-env.d.ts
+# Generated from the Rust core by scripts/build-apple.sh
+apple/Packages/GameVaultCore/GameVaultCoreFFI.xcframework/
+apple/Packages/GameVaultCore/Sources/GameVaultCore/GameVaultCore.swift
 
-# native
-*.orig.*
+# Generated from the Rust core by scripts/build-android.sh
+android/core/src/main/jniLibs/
+android/core/src/main/kotlin/app/gamevault/core/
+
+# Apple
+xcuserdata/
+*.xcuserstate
+DerivedData/
+.build/
+.swiftpm/
+
+# Android
+.gradle/
+android/**/build/
+android/local.properties
 *.jks
-*.p8
-*.p12
-*.key
-*.mobileprovision
+*.keystore
+captures/
+.kotlin/
 
-# metro
-.metro-health-check*
-
-# debug
-npm-debug.*
-yarn-debug.*
-yarn-error.*
-
-# macos
-.DS_Store
-*.pem
-
-# local env files
-.env*.local
-
-# typescript
-*.tsbuildinfo
-
+# Legacy React Native app (kept until 4.0 ships)
+legacy/rn/node_modules/
+legacy/rn/.expo/
+legacy/rn/android/
+legacy/rn/ios/
 google-services.json
 GoogleService-Info.plist
+
+# Misc
+.DS_Store
+*.pem
+.env*.local

@@ -1,0 +1,8 @@
+[bindings.swift]
+module_name = "GameVaultCore"
+ffi_module_name = "GameVaultCoreFFI"
+ffi_module_filename = "GameVaultCoreFFI"
+
+[bindings.kotlin]
+package_name = "app.gamevault.core"
+cdylib_name = "gv_ffi"
