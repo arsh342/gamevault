@@ -41,6 +41,13 @@ const CONVERTERS: &[(&str, Converter)] = &[
     ("@theme_mode", theme_mode),
     ("tic_tac_toe_sound", sound),
     ("tic_tac_toe_scores", tic_tac_toe_scores),
+    ("connect4_scores", connect4_scores),
+    ("checkers_scores", checkers_scores),
+    ("dotsboxes_scores", dots_boxes_scores),
+    ("memory_best_scores", memory_best_scores),
+    ("sudoku_scores_v1", sudoku_scores),
+    ("minesweeper_stats_v1", minesweeper_stats),
+    ("word-search-stats", word_search_stats),
 ];
 
 fn theme_mode(raw: &str, settings: &mut Settings, _: &mut Stats) {
@@ -90,6 +97,179 @@ fn tic_tac_toe_scores(raw: &str, _: &mut Settings, stats: &mut Stats) {
     local.played += s.multi.x + s.multi.o;
 }
 
+// Numbers saved by JavaScript may come back as floats, so counts are read as
+// f64 and anything negative or not finite counts as zero.
+
+fn count(n: f64) -> u32 {
+    if n.is_finite() && n > 0.0 { n.round().min(u32::MAX as f64) as u32 } else { 0 }
+}
+
+/// The old app's timers counted whole seconds; 0 or null meant "no best yet".
+fn seconds_to_ms(secs: Option<f64>) -> Option<u64> {
+    secs.map(count).filter(|&s| s > 0).map(|s| s as u64 * 1000)
+}
+
+/// Adds two-player win counts: `won` for seat 0, `lost` for seat 1. Draws
+/// were never counted.
+fn add_wins(stats: &mut Stats, game: &str, bucket: &str, won: f64, lost: f64) {
+    let (won, lost) = (count(won), count(lost));
+    if won + lost == 0 {
+        return;
+    }
+    let l = line(stats, game, bucket);
+    l.won += won;
+    l.lost += lost;
+    l.played += won + lost;
+}
+
+/// Adds a puzzle level's played and won counts and its best time.
+fn add_puzzle(
+    stats: &mut Stats,
+    game: &str,
+    bucket: &str,
+    played: f64,
+    won: f64,
+    best: Option<f64>,
+) {
+    // Some old versions counted only wins, so played is at least won.
+    let (played, won) = (count(played).max(count(won)), count(won));
+    let best = seconds_to_ms(best);
+    if played == 0 && best.is_none() {
+        return;
+    }
+    let l = line(stats, game, bucket);
+    l.played += played;
+    l.won += won;
+    l.lost += played - won;
+    if let Some(ms) = best {
+        l.offer_time(ms);
+    }
+}
+
+#[derive(Deserialize, Default)]
+#[serde(default)]
+struct Colors {
+    #[serde(rename = "Red")]
+    red: f64,
+    #[serde(rename = "Yellow")]
+    yellow: f64,
+}
+
+/// Connect 4: `{ai:{Red,Yellow}, multiplayer:{Red,Yellow}}` (win counts by colour).
+///
+/// The old app didn't save the player's colour or the difficulty per game.
+/// Red and Medium were the defaults, so vs-AI Red wins count as the player's
+/// wins against Medium. In two-player games Red is seat 0.
+fn connect4_scores(raw: &str, _: &mut Settings, stats: &mut Stats) {
+    #[derive(Deserialize)]
+    struct Scores {
+        #[serde(default)]
+        ai: Colors,
+        #[serde(default)]
+        multiplayer: Colors,
+    }
+    let Ok(s) = serde_json::from_str::<Scores>(raw) else { return };
+    add_wins(stats, "fourinarow", "ai:medium", s.ai.red, s.ai.yellow);
+    add_wins(stats, "fourinarow", "local", s.multiplayer.red, s.multiplayer.yellow);
+}
+
+/// Checkers: `{red, black}` win counts, vs-AI and two-player games together.
+/// Two-player was the default mode and the player was always Red, so the
+/// counts go to `local` with Red (seat 0) as "won".
+fn checkers_scores(raw: &str, _: &mut Settings, stats: &mut Stats) {
+    #[derive(Deserialize)]
+    struct Scores {
+        #[serde(default)]
+        red: f64,
+        #[serde(default)]
+        black: f64,
+    }
+    let Ok(s) = serde_json::from_str::<Scores>(raw) else { return };
+    add_wins(stats, "checkers", "local", s.red, s.black);
+}
+
+/// Dots & Boxes: `{blue, red}` win counts, vs-AI and two-player together.
+/// Vs AI on Medium was the default and the player was always Blue (seat 0),
+/// so Blue wins count as the player's wins against Medium.
+fn dots_boxes_scores(raw: &str, _: &mut Settings, stats: &mut Stats) {
+    #[derive(Deserialize)]
+    struct Scores {
+        #[serde(default)]
+        blue: f64,
+        #[serde(default)]
+        red: f64,
+    }
+    let Ok(s) = serde_json::from_str::<Scores>(raw) else { return };
+    add_wins(stats, "dotsboxes", "ai:medium", s.blue, s.red);
+}
+
+/// Memory Match: `{easy, medium, hard}`, the fewest moves of a solo game
+/// (0 = not set). Games played weren't saved.
+fn memory_best_scores(raw: &str, _: &mut Settings, stats: &mut Stats) {
+    let Ok(s) = serde_json::from_str::<BTreeMap<String, f64>>(raw) else { return };
+    for level in ["easy", "medium", "hard"] {
+        let moves = s.get(level).copied().map(count).unwrap_or(0);
+        if moves > 0 {
+            line(stats, "memory", level).offer_moves(moves);
+        }
+    }
+}
+
+/// Sudoku: `{easy|medium|hard|expert: {best, games, wins}}`; `best` in
+/// seconds (0 = not set). The old app only counted won games.
+fn sudoku_scores(raw: &str, _: &mut Settings, stats: &mut Stats) {
+    #[derive(Deserialize, Default)]
+    #[serde(default)]
+    struct Level {
+        best: Option<f64>,
+        games: f64,
+        wins: f64,
+    }
+    let Ok(s) = serde_json::from_str::<BTreeMap<String, Level>>(raw) else { return };
+    for level in ["easy", "medium", "hard", "expert"] {
+        if let Some(l) = s.get(level) {
+            add_puzzle(stats, "sudoku", level, l.games, l.wins, l.best);
+        }
+    }
+}
+
+/// Minesweeper: `{easy|medium|hard: {played, won, bestTime}}`; `bestTime` in
+/// seconds or null.
+fn minesweeper_stats(raw: &str, _: &mut Settings, stats: &mut Stats) {
+    #[derive(Deserialize, Default)]
+    #[serde(default)]
+    struct Level {
+        played: f64,
+        won: f64,
+        #[serde(rename = "bestTime")]
+        best_time: Option<f64>,
+    }
+    let Ok(s) = serde_json::from_str::<BTreeMap<String, Level>>(raw) else { return };
+    for level in ["easy", "medium", "hard"] {
+        if let Some(l) = s.get(level) {
+            add_puzzle(stats, "minesweeper", level, l.played, l.won, l.best_time);
+        }
+    }
+}
+
+/// Word Search: `{gamesPlayed, gamesWon, bestTime}`, one set for every
+/// difficulty; `bestTime` in seconds or null. Easy was the default, so it all
+/// goes to `easy`. (The old app only counted won games.)
+fn word_search_stats(raw: &str, _: &mut Settings, stats: &mut Stats) {
+    #[derive(Deserialize, Default)]
+    #[serde(default)]
+    struct All {
+        #[serde(rename = "gamesPlayed")]
+        played: f64,
+        #[serde(rename = "gamesWon")]
+        won: f64,
+        #[serde(rename = "bestTime")]
+        best_time: Option<f64>,
+    }
+    let Ok(s) = serde_json::from_str::<All>(raw) else { return };
+    add_puzzle(stats, "wordsearch", "easy", s.played, s.won, s.best_time);
+}
+
 #[cfg(test)]
 mod tests {
     use crate::store::{Store, ThemeMode};
@@ -128,6 +308,117 @@ mod tests {
         assert!(store.legacy_imported());
     }
 
+    /// Values shaped as the old stores saved them (PARITY.md).
+    fn seven_games() -> BTreeMap<String, String> {
+        pairs(&[
+            (
+                "connect4_scores",
+                r#"{"ai":{"Red":4,"Yellow":6},"multiplayer":{"Red":2,"Yellow":1}}"#,
+            ),
+            ("checkers_scores", r#"{"red":3,"black":5}"#),
+            ("dotsboxes_scores", r#"{"blue":7,"red":2}"#),
+            ("memory_best_scores", r#"{"easy":14,"medium":0,"hard":31}"#),
+            (
+                "sudoku_scores_v1",
+                r#"{"easy":{"best":312,"games":4,"wins":4},"medium":{"best":0,"games":0,"wins":0},"hard":{"best":905,"games":1,"wins":1},"expert":{"best":0,"games":0,"wins":0}}"#,
+            ),
+            (
+                "minesweeper_stats_v1",
+                r#"{"easy":{"played":9,"won":5,"bestTime":41},"medium":{"played":2,"won":0,"bestTime":null},"hard":{"played":0,"won":0,"bestTime":null}}"#,
+            ),
+            ("word-search-stats", r#"{"gamesPlayed":3,"gamesWon":3,"bestTime":95}"#),
+        ])
+    }
+
+    #[test]
+    fn imports_the_seven_ported_games() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = Store::open(dir.path()).unwrap();
+        assert_eq!(store.import_legacy(seven_games()).unwrap(), 7);
+
+        let wl = |game, bucket| {
+            let s = store.stat(game, bucket);
+            (s.played, s.won, s.lost)
+        };
+        assert_eq!(wl("fourinarow", "ai:medium"), (10, 4, 6));
+        assert_eq!(wl("fourinarow", "local"), (3, 2, 1));
+        assert_eq!(wl("checkers", "local"), (8, 3, 5));
+        assert_eq!(wl("dotsboxes", "ai:medium"), (9, 7, 2));
+
+        assert_eq!(store.stat("memory", "easy").fewest_moves, Some(14));
+        assert_eq!(store.stat("memory", "hard").fewest_moves, Some(31));
+        assert!(!store.stats_for("memory").contains_key("medium"), "0 means not set");
+
+        let easy = store.stat("sudoku", "easy");
+        assert_eq!((easy.played, easy.won, easy.best_time_ms), (4, 4, Some(312_000)));
+        assert_eq!(store.stat("sudoku", "hard").best_time_ms, Some(905_000));
+        assert!(!store.stats_for("sudoku").contains_key("medium"), "unplayed levels add nothing");
+
+        let mines = store.stat("minesweeper", "easy");
+        assert_eq!((mines.played, mines.won, mines.lost), (9, 5, 4));
+        assert_eq!(mines.best_time_ms, Some(41_000));
+        let medium = store.stat("minesweeper", "medium");
+        assert_eq!((medium.played, medium.lost, medium.best_time_ms), (2, 2, None));
+
+        let words = store.stat("wordsearch", "easy");
+        assert_eq!((words.played, words.won, words.best_time_ms), (3, 3, Some(95_000)));
+    }
+
+    #[test]
+    fn pending_conversions_run_when_the_store_opens() {
+        // A save file from a build that only knew Tic Tac Toe: the other
+        // games' keys were kept but not converted yet.
+        let dir = tempfile::tempdir().unwrap();
+        let mut legacy = seven_games();
+        legacy.insert(
+            "tic_tac_toe_scores".into(),
+            r#"{"single":{"X":1,"O":0},"multi":{"X":0,"O":0}}"#.into(),
+        );
+        let save = serde_json::json!({
+            "version": 1,
+            "stats": { "tictactoe": { "ai:hard": { "played": 1, "won": 1 } } },
+            "legacy": legacy,
+            "legacy_converted": ["tic_tac_toe_scores"],
+        });
+        std::fs::write(dir.path().join("gamevault.json"), save.to_string()).unwrap();
+
+        let store = Store::open(dir.path()).unwrap();
+        assert_eq!(store.stat("checkers", "local").played, 8);
+        assert_eq!(store.stat("sudoku", "easy").best_time_ms, Some(312_000));
+        assert_eq!(store.stat("tictactoe", "ai:hard").won, 1, "not converted twice");
+
+        // Saved straight away, and never converted again.
+        drop(store);
+        let store = Store::open(dir.path()).unwrap();
+        assert_eq!(store.stat("checkers", "local").played, 8);
+        assert_eq!(store.stat("fourinarow", "ai:medium").won, 4);
+    }
+
+    #[test]
+    fn legacy_bests_merge_with_existing_stats() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = Store::open(dir.path()).unwrap();
+        store.update_stat("sudoku", "easy", |s| s.offer_time(200_000)).unwrap();
+        store.update_stat("memory", "easy", |s| s.offer_moves(20)).unwrap();
+        store
+            .import_legacy(pairs(&[
+                ("sudoku_scores_v1", r#"{"easy":{"best":312.0,"games":2,"wins":2}}"#),
+                ("memory_best_scores", r#"{"easy":14}"#),
+                // Fewer games than wins (old counting): played is raised to match.
+                ("minesweeper_stats_v1", r#"{"easy":{"played":1,"won":3,"bestTime":-5}}"#),
+            ]))
+            .unwrap();
+        let sudoku = store.stat("sudoku", "easy");
+        assert_eq!(
+            (sudoku.played, sudoku.best_time_ms),
+            (2, Some(200_000)),
+            "keeps the better time"
+        );
+        assert_eq!(store.stat("memory", "easy").fewest_moves, Some(14));
+        let mines = store.stat("minesweeper", "easy");
+        assert_eq!((mines.played, mines.won, mines.lost, mines.best_time_ms), (3, 3, 0, None));
+    }
+
     #[test]
     fn bad_values_are_skipped() {
         let dir = tempfile::tempdir().unwrap();
@@ -136,9 +427,15 @@ mod tests {
             .import_legacy(pairs(&[
                 ("tic_tac_toe_scores", "garbage"),
                 ("tic_tac_toe_sound", "maybe"),
+                ("connect4_scores", "[1,2]"),
+                ("sudoku_scores_v1", r#"{"easy":"fast"}"#),
+                ("word-search-stats", "null"),
             ]))
             .unwrap();
         assert!(store.stats_for("tictactoe").is_empty());
+        assert!(store.stats_for("fourinarow").is_empty());
+        assert!(store.stats_for("sudoku").is_empty());
+        assert!(store.stats_for("wordsearch").is_empty());
         assert!(store.settings().sound);
     }
 }

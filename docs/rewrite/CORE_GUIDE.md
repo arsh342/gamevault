@@ -61,6 +61,38 @@ Stable forever: they key saved stats, colours in `design/tokens.json`, and the n
 - **Docs:** comments explain rules and move encoding for the people building the UI.
 - **Dependencies:** none beyond those already in `Cargo.toml` without asking the lead.
 
+## FFI surface (for the app developers)
+Everything is in `crates/gv_ffi`; the doc comments there are the reference. Rule of thumb: the UI draws snapshots and sends codes or actions. Rules, results and stats are decided in Rust.
+
+- **Catalog:**
+  - `game_catalog()` lists 8 games in Home order: Tic Tac Toe, Four in a Row, Checkers, Dots & Boxes, Sudoku, Minesweeper, Memory Match, Word Search.
+  - `GameKind::is_puzzle` tells which session object a game uses.
+  - `puzzle_levels(kind) -> [PuzzleLevel]` gives Easy/Medium/Hard, plus Expert for Sudoku. It's empty for turn-based games.
+- **`GameSession` (turn-based games):** unchanged for Tic Tac Toe.
+  - `with_options(kind, seats, seed, BoardOptions { rows, cols }, store)` sets the Dots & Boxes size (3–6 each, default 4).
+  - New `BoardView` variants:
+    - `FourInARow`: 42 cells, index `row*7+col` with row 0 at the bottom; `winning_cells`; and `last_row` for the drop animation.
+    - `Checkers`: 32 `CheckerSquare`s, `must_capture`, every legal move as `CheckersMoveView { code, path, captured, crowns }`, and the last move's path and captures. To build a multi-jump tap by tap, filter `moves` by path prefix.
+    - `DotsBoxes`: line and box owners (−1 means none), scores, and `last_completed`.
+  - Square and line numbering is documented on each variant.
+- **`PuzzleSession` (Sudoku, Minesweeper, Memory Match, Word Search):**
+  - **Create it** with `new(kind, level, mode, seed, store)`. `with_options` adds `PuzzleOptions { no_guess, question_marks, word_theme }`. `PuzzleMode::TwoPlayer` is for Memory only.
+  - **Threading:** building a puzzle (`new`, `with_options`, `restart`) can take tens of ms for Sudoku Hard/Expert, so call those off the main thread. The first Minesweeper reveal with `no_guess` is slow too.
+  - **Methods:**
+    - `snapshot(now_ms)`
+    - `act(PuzzleAction, now_ms)`
+    - `start`, `pause`, `resume` (each takes `now_ms`)
+    - `restart(seed, now_ms)`
+    - `resolve_mismatch(now_ms)` (Memory: call it ~800 ms after a `MemoryMismatch`)
+  - **Snapshot contents:** status (Ready/Playing/Paused/Won/Lost), `elapsed_ms` (paused time never counts), moves, hints, mistakes, revision, the action's `outcome` (drives sound and haptics; `NoAction` from `snapshot`) and a `PuzzleView` per game.
+- **Stats:** recorded once per finished game.
+  - Turn-based games use the buckets `ai:<difficulty>` or `local`.
+  - Puzzles use the level id, or `local` for two-player Memory.
+  - Puzzle wins also offer the best time; solo Memory wins also offer the fewest moves.
+  - Both session objects have `last_record() -> RecordUpdate` (bucket, streak before and after, new best time or fewest moves) for the result card.
+  - `VaultStore::all_stats()` returns every game's buckets in catalog order.
+- **Old data:** the 7 newly ported games' keys are converted as PARITY.md describes. Conversions still pending run when the store opens.
+
 ## Ownership during M1 (parallel agents share one working tree)
 | Area | Owner |
 |---|---|

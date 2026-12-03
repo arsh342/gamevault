@@ -140,6 +140,11 @@ impl Store {
         self.lock().stats.get(game).cloned().unwrap_or_default()
     }
 
+    /// Every game's buckets: game id -> bucket -> stats.
+    pub fn all_stats(&self) -> BTreeMap<String, BTreeMap<String, StatLine>> {
+        self.lock().stats.clone()
+    }
+
     /// Changes one stat line and saves. Returns what `f` returns
     /// (for example whether a new record was set).
     pub fn update_stat<T>(

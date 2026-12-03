@@ -9,14 +9,22 @@
 //!   it never blocks the UI. Pacing (a short pause before showing the AI's
 //!   move) is up to the UI.
 //! - Moves are `u32` codes; each game documents its encoding in [`BoardView`].
+//! - Puzzles use [`PuzzleSession`]: actions are [`PuzzleAction`]s, and time
+//!   is passed in as `now_ms` (the core never reads a clock).
+//! - Both session objects record the finished game in stats once, and report
+//!   what changed through `last_record()` for the result card.
 
 uniffi::setup_scaffolding!();
 
 mod catalog;
+mod puzzle;
+mod record;
 mod session;
 mod store;
 
 pub use catalog::*;
+pub use puzzle::*;
+pub use record::*;
 pub use session::*;
 pub use store::*;
 

@@ -36,6 +36,33 @@ pub struct StatEntry {
     pub fewest_moves: Option<u32>,
 }
 
+/// All stats buckets of one game.
+#[derive(Clone, Debug, PartialEq, Eq, uniffi::Record)]
+pub struct GameStats {
+    /// The game's stable id (see `GameInfo::id`).
+    pub game_id: String,
+    /// Sorted by bucket name. Empty if the game hasn't been played.
+    pub entries: Vec<StatEntry>,
+}
+
+fn entries(buckets: BTreeMap<String, gv_client::StatLine>) -> Vec<StatEntry> {
+    buckets
+        .into_iter()
+        .map(|(bucket, s)| StatEntry {
+            bucket,
+            played: s.played,
+            won: s.won,
+            lost: s.lost,
+            drawn: s.drawn,
+            current_streak: s.current_streak,
+            best_streak: s.best_streak,
+            best_time_ms: s.best_time_ms,
+            best_score: s.best_score,
+            fewest_moves: s.fewest_moves,
+        })
+        .collect()
+}
+
 #[derive(Debug, thiserror::Error, uniffi::Error)]
 pub enum StoreFailure {
     #[error("could not save data: {reason}")]
@@ -91,22 +118,26 @@ impl VaultStore {
 
     /// Every stats bucket for a game, sorted by bucket name.
     pub fn stats(&self, game: GameKind) -> Vec<StatEntry> {
-        self.inner
-            .stats_for(game.id())
-            .into_iter()
-            .map(|(bucket, s)| StatEntry {
-                bucket,
-                played: s.played,
-                won: s.won,
-                lost: s.lost,
-                drawn: s.drawn,
-                current_streak: s.current_streak,
-                best_streak: s.best_streak,
-                best_time_ms: s.best_time_ms,
-                best_score: s.best_score,
-                fewest_moves: s.fewest_moves,
+        entries(self.inner.stats_for(game.id()))
+    }
+
+    /// Stats for every game in one call, for the Stats screen: each catalog
+    /// game in catalog order (with empty `entries` if it has no stats yet),
+    /// then any other game id that has stats, by id.
+    pub fn all_stats(&self) -> Vec<GameStats> {
+        let mut all = self.inner.all_stats();
+        let mut out: Vec<GameStats> = GameKind::ALL
+            .iter()
+            .map(|k| GameStats {
+                game_id: k.id().to_owned(),
+                entries: entries(all.remove(k.id()).unwrap_or_default()),
             })
-            .collect()
+            .collect();
+        out.extend(
+            all.into_iter()
+                .map(|(game_id, buckets)| GameStats { game_id, entries: entries(buckets) }),
+        );
+        out
     }
 
     /// Clears all games' stats. Settings are kept.
