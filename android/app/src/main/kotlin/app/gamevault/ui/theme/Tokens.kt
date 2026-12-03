@@ -7,60 +7,80 @@ import androidx.compose.ui.unit.sp
 
 object Tokens {
     object Light {
-        val background = Color(0xFFF6F5F2)
-        val surface = Color(0xFFFFFFFF)
+        val background = Color(0xFFF4F0E6)
+        val surface = Color(0xFFFFFCF5)
         val surfaceRaised = Color(0xFFFFFFFF)
-        val surfaceSunken = Color(0xFFECEAE4)
-        val border = Color(0xFFE2DFD7)
-        val textPrimary = Color(0xFF16161D)
-        val textSecondary = Color(0xFF5B5B6B)
-        val textTertiary = Color(0xFF8E8E9C)
-        val brand = Color(0xFF5B4BFF)
-        val onBrand = Color(0xFFFFFFFF)
-        val success = Color(0xFF14A06A)
-        val warning = Color(0xFFD98A00)
-        val danger = Color(0xFFE0453A)
-        val focus = Color(0xFF5B4BFF)
+        val surfaceSunken = Color(0xFFE8E2D3)
+        val border = Color(0xFFDCD4C2)
+        val textPrimary = Color(0xFF1C1A16)
+        val textSecondary = Color(0xFF5C564A)
+        val textTertiary = Color(0xFF6E6757)
+        val brand = Color(0xFFF2B418)
+        val onBrand = Color(0xFF1C1A16)
+        val ink = Color(0xFF1C1A16)
+        val onInk = Color(0xFFFFFCF5)
+        val success = Color(0xFF1E8A4C)
+        val warning = Color(0xFFB86E00)
+        val danger = Color(0xFFC8372D)
+        val focus = Color(0xFF1C1A16)
     }
     object Dark {
-        val background = Color(0xFF0E0E14)
-        val surface = Color(0xFF17171F)
-        val surfaceRaised = Color(0xFF1F1F2A)
-        val surfaceSunken = Color(0xFF0A0A0F)
-        val border = Color(0xFF2A2A37)
-        val textPrimary = Color(0xFFF3F2F8)
-        val textSecondary = Color(0xFFA9A8BA)
-        val textTertiary = Color(0xFF73728A)
-        val brand = Color(0xFF8B7DFF)
-        val onBrand = Color(0xFF0E0E14)
-        val success = Color(0xFF3DD598)
+        val background = Color(0xFF131210)
+        val surface = Color(0xFF1C1A17)
+        val surfaceRaised = Color(0xFF25221E)
+        val surfaceSunken = Color(0xFF0C0B0A)
+        val border = Color(0xFF34302A)
+        val textPrimary = Color(0xFFF4EFE4)
+        val textSecondary = Color(0xFFB3AB9B)
+        val textTertiary = Color(0xFF8C8475)
+        val brand = Color(0xFFFFC53D)
+        val onBrand = Color(0xFF131210)
+        val ink = Color(0xFFF4EFE4)
+        val onInk = Color(0xFF131210)
+        val success = Color(0xFF4CC77F)
         val warning = Color(0xFFFFB547)
-        val danger = Color(0xFFFF6B5E)
-        val focus = Color(0xFF8B7DFF)
+        val danger = Color(0xFFFF6F61)
+        val focus = Color(0xFFFFC53D)
     }
 
     /** Accent colour per game id: Pair(light, dark). */
     val gameAccent: Map<String, Pair<Color, Color>> = mapOf(
-        "tictactoe" to (Color(0xFF5B4BFF) to Color(0xFF7C6CFF)),
-        "fourinarow" to (Color(0xFFE2367F) to Color(0xFFFF5C9E)),
-        "ludo" to (Color(0xFFE58A00) to Color(0xFFFFAA2B)),
-        "checkers" to (Color(0xFF7B4FE0) to Color(0xFF9D78FF)),
-        "memory" to (Color(0xFFE0453A) to Color(0xFFFF6B5E)),
-        "chess" to (Color(0xFF0E9F6E) to Color(0xFF2FCB8E)),
-        "dotsboxes" to (Color(0xFF0F9C93) to Color(0xFF2BC8BD)),
-        "sudoku" to (Color(0xFF2F6FEB) to Color(0xFF5B91FF)),
-        "stackfall" to (Color(0xFFA23FE6) to Color(0xFFC06BFF)),
-        "wordhunch" to (Color(0xFF1E9E52) to Color(0xFF3CCB73)),
-        "minesweeper" to (Color(0xFF4E5566) to Color(0xFF8D94A6)),
-        "wordsearch" to (Color(0xFFE8641B) to Color(0xFFFF8A47)),
+        "tictactoe" to (Color(0xFFE5533A) to Color(0xFFFF7A5C)),
+        "fourinarow" to (Color(0xFF2E5BD4) to Color(0xFF6B90FF)),
+        "ludo" to (Color(0xFFE09A00) to Color(0xFFFFB628)),
+        "checkers" to (Color(0xFFB3303E) to Color(0xFFF2606C)),
+        "memory" to (Color(0xFF0B7E74) to Color(0xFF2FC2B3)),
+        "chess" to (Color(0xFF7A5236) to Color(0xFFC8916A)),
+        "dotsboxes" to (Color(0xFF8549CC) to Color(0xFFB488FF)),
+        "sudoku" to (Color(0xFF1B78B0) to Color(0xFF4DB0EC)),
+        "stackfall" to (Color(0xFFCC3580) to Color(0xFFFF6BB0)),
+        "wordhunch" to (Color(0xFF347A22) to Color(0xFF6CCB4E)),
+        "minesweeper" to (Color(0xFF4D5868) to Color(0xFF98A3B3)),
+        "wordsearch" to (Color(0xFFD9661A) to Color(0xFFFF9447)),
+    )
+
+    /** Text/icon colour on each game's accent: Pair(light, dark). */
+    val gameOnAccent: Map<String, Pair<Color, Color>> = mapOf(
+        "tictactoe" to (Color(0xFF1C1A16) to Color(0xFF131210)),
+        "fourinarow" to (Color(0xFFFFFFFF) to Color(0xFF131210)),
+        "ludo" to (Color(0xFF1C1A16) to Color(0xFF131210)),
+        "checkers" to (Color(0xFFFFFFFF) to Color(0xFF131210)),
+        "memory" to (Color(0xFFFFFFFF) to Color(0xFF131210)),
+        "chess" to (Color(0xFFFFFFFF) to Color(0xFF131210)),
+        "dotsboxes" to (Color(0xFFFFFFFF) to Color(0xFF131210)),
+        "sudoku" to (Color(0xFFFFFFFF) to Color(0xFF131210)),
+        "stackfall" to (Color(0xFFFFFFFF) to Color(0xFF131210)),
+        "wordhunch" to (Color(0xFFFFFFFF) to Color(0xFF131210)),
+        "minesweeper" to (Color(0xFFFFFFFF) to Color(0xFF131210)),
+        "wordsearch" to (Color(0xFF1C1A16) to Color(0xFF131210)),
     )
 
     /** Player colours by seat index: Pair(light, dark). */
     val seat: List<Pair<Color, Color>> = listOf(
-        Color(0xFF2F6FEB) to Color(0xFF5B91FF),
-        Color(0xFFE0453A) to Color(0xFFFF6B5E),
-        Color(0xFFE58A00) to Color(0xFFFFAA2B),
-        Color(0xFF14A06A) to Color(0xFF3DD598),
+        Color(0xFF2E5BD4) to Color(0xFF6B90FF),
+        Color(0xFFE5533A) to Color(0xFFFF7A5C),
+        Color(0xFFE09A00) to Color(0xFFFFB628),
+        Color(0xFF0B7E74) to Color(0xFF2FC2B3),
     )
 
     object Space {
@@ -75,11 +95,21 @@ object Tokens {
     }
 
     object Radius {
-        val s = 8.dp
-        val m = 12.dp
-        val l = 20.dp
-        val xl = 28.dp
+        val s = 10.dp
+        val m = 14.dp
+        val l = 22.dp
+        val xl = 30.dp
         val pill = 999.dp
+    }
+
+    /** Raised, pressable slabs (see DESIGN_LANGUAGE.md, 'Tactile'). */
+    object Tactile {
+        val lipDepth = 4.dp
+        val lipDepthLarge = 6.dp
+        const val lipDarken = 0.22f
+        const val lipDarkenDark = 0.45f
+        const val highlightOpacity = 0.16f
+        val wellInset = 3.dp
     }
 
     object Motion {
@@ -88,18 +118,21 @@ object Tokens {
         const val standardMs = 240
         const val emphasizedMs = 420
         const val aiThinkingMinMs = 350
+        const val resultDelayMs = 450
         const val springResponse = 0.32f
         const val springDamping = 0.78f
+        const val pieceSpringResponseMs = 0.38
+        const val pieceSpringDampingMs = 0.62
     }
 
-    data class TextStyleToken(val size: androidx.compose.ui.unit.TextUnit, val weight: Int, val lineHeight: androidx.compose.ui.unit.TextUnit, val monospacedDigits: Boolean)
+    data class TextStyleToken(val size: androidx.compose.ui.unit.TextUnit, val weight: Int, val lineHeight: androidx.compose.ui.unit.TextUnit, val rounded: Boolean, val monospacedDigits: Boolean)
     object Typography {
-        val display = TextStyleToken(34.sp, 700, 40.sp, false)
-        val title = TextStyleToken(24.sp, 700, 30.sp, false)
-        val headline = TextStyleToken(18.sp, 600, 24.sp, false)
-        val body = TextStyleToken(16.sp, 400, 22.sp, false)
-        val callout = TextStyleToken(14.sp, 500, 20.sp, false)
-        val caption = TextStyleToken(12.sp, 500, 16.sp, false)
-        val numeric = TextStyleToken(20.sp, 600, 24.sp, true)
+        val display = TextStyleToken(34.sp, 800, 40.sp, true, false)
+        val title = TextStyleToken(24.sp, 700, 30.sp, true, false)
+        val headline = TextStyleToken(18.sp, 700, 24.sp, true, false)
+        val body = TextStyleToken(16.sp, 400, 22.sp, false, false)
+        val callout = TextStyleToken(14.sp, 500, 20.sp, false, false)
+        val caption = TextStyleToken(12.sp, 600, 16.sp, false, false)
+        val numeric = TextStyleToken(22.sp, 700, 26.sp, true, true)
     }
 }

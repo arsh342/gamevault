@@ -50,6 +50,13 @@ def swift():
         lines.append(f'        "{gid}": Color(light: {swift_color(v["light"])}, dark: {swift_color(v["dark"])}),')
     lines.append("    ]")
     lines.append("")
+    lines.append("    /// Text/icon colour on each game's accent (white or ink in light mode, the dark background in dark mode).")
+    lines.append("    static let gameOnAccent: [String: Color] = [")
+    for gid, v in clean(c["game"]).items():
+        on = "#FFFFFF" if v["on"] == "white" else c["light"]["textPrimary"]
+        lines.append(f'        "{gid}": Color(light: {swift_color(on)}, dark: {swift_color(c["dark"]["background"])}),')
+    lines.append("    ]")
+    lines.append("")
     lines.append("    /// Player colours by seat index.")
     lines.append("    static let seat: [Color] = [")
     for lo, dk in zip(c["seat"]["light"], c["seat"]["dark"]):
@@ -62,6 +69,13 @@ def swift():
             lines.append(f"        static let {k}: CGFloat = {v}")
         lines.append("    }")
     lines.append("")
+    lines.append("    /// Raised, pressable slabs (see DESIGN_LANGUAGE.md, 'Tactile').")
+    lines.append("    enum Tactile {")
+    for k, v in clean(TOKENS["tactile"]).items():
+        kind = "Double" if isinstance(v, float) else "CGFloat"
+        lines.append(f"        static let {k}: {kind} = {v}")
+    lines.append("    }")
+    lines.append("")
     lines.append("    enum Motion {")
     for k, v in clean(TOKENS["motion"]).items():
         if k.startswith("spring"):
@@ -70,13 +84,14 @@ def swift():
             lines.append(f"        static let {k}: Double = {v / 1000}  // seconds")
     lines.append("    }")
     lines.append("")
-    lines.append("    struct TextStyle { let size: CGFloat; let weight: Font.Weight; let lineHeight: CGFloat; let monospacedDigits: Bool }")
+    lines.append("    struct TextStyle { let size: CGFloat; let weight: Font.Weight; let lineHeight: CGFloat; let rounded: Bool; let monospacedDigits: Bool }")
     lines.append("    enum Typography {")
-    weights = {"regular": ".regular", "medium": ".medium", "semibold": ".semibold", "bold": ".bold"}
+    weights = {"regular": ".regular", "medium": ".medium", "semibold": ".semibold", "bold": ".bold", "heavy": ".heavy"}
     for k, v in clean(TOKENS["type"]).items():
         mono = "true" if v.get("monospacedDigits") else "false"
+        rounded = "true" if v.get("family") == "rounded" else "false"
         lines.append(
-            f"        static let {k} = TextStyle(size: {v['size']}, weight: {weights[v['weight']]}, lineHeight: {v['lineHeight']}, monospacedDigits: {mono})"
+            f"        static let {k} = TextStyle(size: {v['size']}, weight: {weights[v['weight']]}, lineHeight: {v['lineHeight']}, rounded: {rounded}, monospacedDigits: {mono})"
         )
     lines.append("    }")
     lines.append("}")
@@ -117,6 +132,13 @@ def kotlin():
         lines.append(f'        "{gid}" to ({kc(v["light"])} to {kc(v["dark"])}),')
     lines.append("    )")
     lines.append("")
+    lines.append("    /** Text/icon colour on each game's accent: Pair(light, dark). */")
+    lines.append("    val gameOnAccent: Map<String, Pair<Color, Color>> = mapOf(")
+    for gid, v in clean(c["game"]).items():
+        on = "#FFFFFF" if v["on"] == "white" else c["light"]["textPrimary"]
+        lines.append(f'        "{gid}" to ({kc(on)} to {kc(c["dark"]["background"])}),')
+    lines.append("    )")
+    lines.append("")
     lines.append("    /** Player colours by seat index: Pair(light, dark). */")
     lines.append("    val seat: List<Pair<Color, Color>> = listOf(")
     for lo, dk in zip(c["seat"]["light"], c["seat"]["dark"]):
@@ -129,6 +151,12 @@ def kotlin():
             lines.append(f"        val {k} = {v}.dp")
         lines.append("    }")
     lines.append("")
+    lines.append("    /** Raised, pressable slabs (see DESIGN_LANGUAGE.md, 'Tactile'). */")
+    lines.append("    object Tactile {")
+    for k, v in clean(TOKENS["tactile"]).items():
+        lines.append(f"        const val {k} = {v}f" if isinstance(v, float) else f"        val {k} = {v}.dp")
+    lines.append("    }")
+    lines.append("")
     lines.append("    object Motion {")
     for k, v in clean(TOKENS["motion"]).items():
         if k.startswith("spring"):
@@ -137,13 +165,14 @@ def kotlin():
             lines.append(f"        const val {k}Ms = {v}")
     lines.append("    }")
     lines.append("")
-    lines.append("    data class TextStyleToken(val size: androidx.compose.ui.unit.TextUnit, val weight: Int, val lineHeight: androidx.compose.ui.unit.TextUnit, val monospacedDigits: Boolean)")
+    lines.append("    data class TextStyleToken(val size: androidx.compose.ui.unit.TextUnit, val weight: Int, val lineHeight: androidx.compose.ui.unit.TextUnit, val rounded: Boolean, val monospacedDigits: Boolean)")
     lines.append("    object Typography {")
-    weights = {"regular": 400, "medium": 500, "semibold": 600, "bold": 700}
+    weights = {"regular": 400, "medium": 500, "semibold": 600, "bold": 700, "heavy": 800}
     for k, v in clean(TOKENS["type"]).items():
         mono = "true" if v.get("monospacedDigits") else "false"
+        rounded = "true" if v.get("family") == "rounded" else "false"
         lines.append(
-            f"        val {k} = TextStyleToken({v['size']}.sp, {weights[v['weight']]}, {v['lineHeight']}.sp, {mono})"
+            f"        val {k} = TextStyleToken({v['size']}.sp, {weights[v['weight']]}, {v['lineHeight']}.sp, {rounded}, {mono})"
         )
     lines.append("    }")
     lines.append("}")

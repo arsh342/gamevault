@@ -4,44 +4,62 @@ import SwiftUI
 enum Tokens {
     /// Semantic colours. Each resolves to its light or dark value.
     enum Palette {
-        static let background = Color(light: Color(red: 0.9647, green: 0.9608, blue: 0.9490), dark: Color(red: 0.0549, green: 0.0549, blue: 0.0784))
-        static let surface = Color(light: Color(red: 1.0000, green: 1.0000, blue: 1.0000), dark: Color(red: 0.0902, green: 0.0902, blue: 0.1216))
-        static let surfaceRaised = Color(light: Color(red: 1.0000, green: 1.0000, blue: 1.0000), dark: Color(red: 0.1216, green: 0.1216, blue: 0.1647))
-        static let surfaceSunken = Color(light: Color(red: 0.9255, green: 0.9176, blue: 0.8941), dark: Color(red: 0.0392, green: 0.0392, blue: 0.0588))
-        static let border = Color(light: Color(red: 0.8863, green: 0.8745, blue: 0.8431), dark: Color(red: 0.1647, green: 0.1647, blue: 0.2157))
-        static let textPrimary = Color(light: Color(red: 0.0863, green: 0.0863, blue: 0.1137), dark: Color(red: 0.9529, green: 0.9490, blue: 0.9725))
-        static let textSecondary = Color(light: Color(red: 0.3569, green: 0.3569, blue: 0.4196), dark: Color(red: 0.6627, green: 0.6588, blue: 0.7294))
-        static let textTertiary = Color(light: Color(red: 0.5569, green: 0.5569, blue: 0.6118), dark: Color(red: 0.4510, green: 0.4471, blue: 0.5412))
-        static let brand = Color(light: Color(red: 0.3569, green: 0.2941, blue: 1.0000), dark: Color(red: 0.5451, green: 0.4902, blue: 1.0000))
-        static let onBrand = Color(light: Color(red: 1.0000, green: 1.0000, blue: 1.0000), dark: Color(red: 0.0549, green: 0.0549, blue: 0.0784))
-        static let success = Color(light: Color(red: 0.0784, green: 0.6275, blue: 0.4157), dark: Color(red: 0.2392, green: 0.8353, blue: 0.5961))
-        static let warning = Color(light: Color(red: 0.8510, green: 0.5412, blue: 0.0000), dark: Color(red: 1.0000, green: 0.7098, blue: 0.2784))
-        static let danger = Color(light: Color(red: 0.8784, green: 0.2706, blue: 0.2275), dark: Color(red: 1.0000, green: 0.4196, blue: 0.3686))
-        static let focus = Color(light: Color(red: 0.3569, green: 0.2941, blue: 1.0000), dark: Color(red: 0.5451, green: 0.4902, blue: 1.0000))
+        static let background = Color(light: Color(red: 0.9569, green: 0.9412, blue: 0.9020), dark: Color(red: 0.0745, green: 0.0706, blue: 0.0627))
+        static let surface = Color(light: Color(red: 1.0000, green: 0.9882, blue: 0.9608), dark: Color(red: 0.1098, green: 0.1020, blue: 0.0902))
+        static let surfaceRaised = Color(light: Color(red: 1.0000, green: 1.0000, blue: 1.0000), dark: Color(red: 0.1451, green: 0.1333, blue: 0.1176))
+        static let surfaceSunken = Color(light: Color(red: 0.9098, green: 0.8863, blue: 0.8275), dark: Color(red: 0.0471, green: 0.0431, blue: 0.0392))
+        static let border = Color(light: Color(red: 0.8627, green: 0.8314, blue: 0.7608), dark: Color(red: 0.2039, green: 0.1882, blue: 0.1647))
+        static let textPrimary = Color(light: Color(red: 0.1098, green: 0.1020, blue: 0.0863), dark: Color(red: 0.9569, green: 0.9373, blue: 0.8941))
+        static let textSecondary = Color(light: Color(red: 0.3608, green: 0.3373, blue: 0.2902), dark: Color(red: 0.7020, green: 0.6706, blue: 0.6078))
+        static let textTertiary = Color(light: Color(red: 0.4314, green: 0.4039, blue: 0.3412), dark: Color(red: 0.5490, green: 0.5176, blue: 0.4588))
+        static let brand = Color(light: Color(red: 0.9490, green: 0.7059, blue: 0.0941), dark: Color(red: 1.0000, green: 0.7725, blue: 0.2392))
+        static let onBrand = Color(light: Color(red: 0.1098, green: 0.1020, blue: 0.0863), dark: Color(red: 0.0745, green: 0.0706, blue: 0.0627))
+        static let ink = Color(light: Color(red: 0.1098, green: 0.1020, blue: 0.0863), dark: Color(red: 0.9569, green: 0.9373, blue: 0.8941))
+        static let onInk = Color(light: Color(red: 1.0000, green: 0.9882, blue: 0.9608), dark: Color(red: 0.0745, green: 0.0706, blue: 0.0627))
+        static let success = Color(light: Color(red: 0.1176, green: 0.5412, blue: 0.2980), dark: Color(red: 0.2980, green: 0.7804, blue: 0.4980))
+        static let warning = Color(light: Color(red: 0.7216, green: 0.4314, blue: 0.0000), dark: Color(red: 1.0000, green: 0.7098, blue: 0.2784))
+        static let danger = Color(light: Color(red: 0.7843, green: 0.2157, blue: 0.1765), dark: Color(red: 1.0000, green: 0.4353, blue: 0.3804))
+        static let focus = Color(light: Color(red: 0.1098, green: 0.1020, blue: 0.0863), dark: Color(red: 1.0000, green: 0.7725, blue: 0.2392))
     }
 
     /// Accent colour for each game, keyed by GameInfo.id.
     static let gameAccent: [String: Color] = [
-        "tictactoe": Color(light: Color(red: 0.3569, green: 0.2941, blue: 1.0000), dark: Color(red: 0.4863, green: 0.4235, blue: 1.0000)),
-        "fourinarow": Color(light: Color(red: 0.8863, green: 0.2118, blue: 0.4980), dark: Color(red: 1.0000, green: 0.3608, blue: 0.6196)),
-        "ludo": Color(light: Color(red: 0.8980, green: 0.5412, blue: 0.0000), dark: Color(red: 1.0000, green: 0.6667, blue: 0.1686)),
-        "checkers": Color(light: Color(red: 0.4824, green: 0.3098, blue: 0.8784), dark: Color(red: 0.6157, green: 0.4706, blue: 1.0000)),
-        "memory": Color(light: Color(red: 0.8784, green: 0.2706, blue: 0.2275), dark: Color(red: 1.0000, green: 0.4196, blue: 0.3686)),
-        "chess": Color(light: Color(red: 0.0549, green: 0.6235, blue: 0.4314), dark: Color(red: 0.1843, green: 0.7961, blue: 0.5569)),
-        "dotsboxes": Color(light: Color(red: 0.0588, green: 0.6118, blue: 0.5765), dark: Color(red: 0.1686, green: 0.7843, blue: 0.7412)),
-        "sudoku": Color(light: Color(red: 0.1843, green: 0.4353, blue: 0.9216), dark: Color(red: 0.3569, green: 0.5686, blue: 1.0000)),
-        "stackfall": Color(light: Color(red: 0.6353, green: 0.2471, blue: 0.9020), dark: Color(red: 0.7529, green: 0.4196, blue: 1.0000)),
-        "wordhunch": Color(light: Color(red: 0.1176, green: 0.6196, blue: 0.3216), dark: Color(red: 0.2353, green: 0.7961, blue: 0.4510)),
-        "minesweeper": Color(light: Color(red: 0.3059, green: 0.3333, blue: 0.4000), dark: Color(red: 0.5529, green: 0.5804, blue: 0.6510)),
-        "wordsearch": Color(light: Color(red: 0.9098, green: 0.3922, blue: 0.1059), dark: Color(red: 1.0000, green: 0.5412, blue: 0.2784)),
+        "tictactoe": Color(light: Color(red: 0.8980, green: 0.3255, blue: 0.2275), dark: Color(red: 1.0000, green: 0.4784, blue: 0.3608)),
+        "fourinarow": Color(light: Color(red: 0.1804, green: 0.3569, blue: 0.8314), dark: Color(red: 0.4196, green: 0.5647, blue: 1.0000)),
+        "ludo": Color(light: Color(red: 0.8784, green: 0.6039, blue: 0.0000), dark: Color(red: 1.0000, green: 0.7137, blue: 0.1569)),
+        "checkers": Color(light: Color(red: 0.7020, green: 0.1882, blue: 0.2431), dark: Color(red: 0.9490, green: 0.3765, blue: 0.4235)),
+        "memory": Color(light: Color(red: 0.0431, green: 0.4941, blue: 0.4549), dark: Color(red: 0.1843, green: 0.7608, blue: 0.7020)),
+        "chess": Color(light: Color(red: 0.4784, green: 0.3216, blue: 0.2118), dark: Color(red: 0.7843, green: 0.5686, blue: 0.4157)),
+        "dotsboxes": Color(light: Color(red: 0.5216, green: 0.2863, blue: 0.8000), dark: Color(red: 0.7059, green: 0.5333, blue: 1.0000)),
+        "sudoku": Color(light: Color(red: 0.1059, green: 0.4706, blue: 0.6902), dark: Color(red: 0.3020, green: 0.6902, blue: 0.9255)),
+        "stackfall": Color(light: Color(red: 0.8000, green: 0.2078, blue: 0.5020), dark: Color(red: 1.0000, green: 0.4196, blue: 0.6902)),
+        "wordhunch": Color(light: Color(red: 0.2039, green: 0.4784, blue: 0.1333), dark: Color(red: 0.4235, green: 0.7961, blue: 0.3059)),
+        "minesweeper": Color(light: Color(red: 0.3020, green: 0.3451, blue: 0.4078), dark: Color(red: 0.5961, green: 0.6392, blue: 0.7020)),
+        "wordsearch": Color(light: Color(red: 0.8510, green: 0.4000, blue: 0.1020), dark: Color(red: 1.0000, green: 0.5804, blue: 0.2784)),
+    ]
+
+    /// Text/icon colour on each game's accent (white or ink in light mode, the dark background in dark mode).
+    static let gameOnAccent: [String: Color] = [
+        "tictactoe": Color(light: Color(red: 0.1098, green: 0.1020, blue: 0.0863), dark: Color(red: 0.0745, green: 0.0706, blue: 0.0627)),
+        "fourinarow": Color(light: Color(red: 1.0000, green: 1.0000, blue: 1.0000), dark: Color(red: 0.0745, green: 0.0706, blue: 0.0627)),
+        "ludo": Color(light: Color(red: 0.1098, green: 0.1020, blue: 0.0863), dark: Color(red: 0.0745, green: 0.0706, blue: 0.0627)),
+        "checkers": Color(light: Color(red: 1.0000, green: 1.0000, blue: 1.0000), dark: Color(red: 0.0745, green: 0.0706, blue: 0.0627)),
+        "memory": Color(light: Color(red: 1.0000, green: 1.0000, blue: 1.0000), dark: Color(red: 0.0745, green: 0.0706, blue: 0.0627)),
+        "chess": Color(light: Color(red: 1.0000, green: 1.0000, blue: 1.0000), dark: Color(red: 0.0745, green: 0.0706, blue: 0.0627)),
+        "dotsboxes": Color(light: Color(red: 1.0000, green: 1.0000, blue: 1.0000), dark: Color(red: 0.0745, green: 0.0706, blue: 0.0627)),
+        "sudoku": Color(light: Color(red: 1.0000, green: 1.0000, blue: 1.0000), dark: Color(red: 0.0745, green: 0.0706, blue: 0.0627)),
+        "stackfall": Color(light: Color(red: 1.0000, green: 1.0000, blue: 1.0000), dark: Color(red: 0.0745, green: 0.0706, blue: 0.0627)),
+        "wordhunch": Color(light: Color(red: 1.0000, green: 1.0000, blue: 1.0000), dark: Color(red: 0.0745, green: 0.0706, blue: 0.0627)),
+        "minesweeper": Color(light: Color(red: 1.0000, green: 1.0000, blue: 1.0000), dark: Color(red: 0.0745, green: 0.0706, blue: 0.0627)),
+        "wordsearch": Color(light: Color(red: 0.1098, green: 0.1020, blue: 0.0863), dark: Color(red: 0.0745, green: 0.0706, blue: 0.0627)),
     ]
 
     /// Player colours by seat index.
     static let seat: [Color] = [
-        Color(light: Color(red: 0.1843, green: 0.4353, blue: 0.9216), dark: Color(red: 0.3569, green: 0.5686, blue: 1.0000)),
-        Color(light: Color(red: 0.8784, green: 0.2706, blue: 0.2275), dark: Color(red: 1.0000, green: 0.4196, blue: 0.3686)),
-        Color(light: Color(red: 0.8980, green: 0.5412, blue: 0.0000), dark: Color(red: 1.0000, green: 0.6667, blue: 0.1686)),
-        Color(light: Color(red: 0.0784, green: 0.6275, blue: 0.4157), dark: Color(red: 0.2392, green: 0.8353, blue: 0.5961)),
+        Color(light: Color(red: 0.1804, green: 0.3569, blue: 0.8314), dark: Color(red: 0.4196, green: 0.5647, blue: 1.0000)),
+        Color(light: Color(red: 0.8980, green: 0.3255, blue: 0.2275), dark: Color(red: 1.0000, green: 0.4784, blue: 0.3608)),
+        Color(light: Color(red: 0.8784, green: 0.6039, blue: 0.0000), dark: Color(red: 1.0000, green: 0.7137, blue: 0.1569)),
+        Color(light: Color(red: 0.0431, green: 0.4941, blue: 0.4549), dark: Color(red: 0.1843, green: 0.7608, blue: 0.7020)),
     ]
 
     enum Space {
@@ -56,11 +74,21 @@ enum Tokens {
     }
 
     enum Radius {
-        static let s: CGFloat = 8
-        static let m: CGFloat = 12
-        static let l: CGFloat = 20
-        static let xl: CGFloat = 28
+        static let s: CGFloat = 10
+        static let m: CGFloat = 14
+        static let l: CGFloat = 22
+        static let xl: CGFloat = 30
         static let pill: CGFloat = 999
+    }
+
+    /// Raised, pressable slabs (see DESIGN_LANGUAGE.md, 'Tactile').
+    enum Tactile {
+        static let lipDepth: CGFloat = 4
+        static let lipDepthLarge: CGFloat = 6
+        static let lipDarken: Double = 0.22
+        static let lipDarkenDark: Double = 0.45
+        static let highlightOpacity: Double = 0.16
+        static let wellInset: CGFloat = 3
     }
 
     enum Motion {
@@ -69,19 +97,22 @@ enum Tokens {
         static let standard: Double = 0.24  // seconds
         static let emphasized: Double = 0.42  // seconds
         static let aiThinkingMin: Double = 0.35  // seconds
+        static let resultDelay: Double = 0.45  // seconds
         static let springResponse: Double = 0.32
         static let springDamping: Double = 0.78
+        static let pieceSpringResponse: Double = 0.00038  // seconds
+        static let pieceSpringDamping: Double = 0.00062  // seconds
     }
 
-    struct TextStyle { let size: CGFloat; let weight: Font.Weight; let lineHeight: CGFloat; let monospacedDigits: Bool }
+    struct TextStyle { let size: CGFloat; let weight: Font.Weight; let lineHeight: CGFloat; let rounded: Bool; let monospacedDigits: Bool }
     enum Typography {
-        static let display = TextStyle(size: 34, weight: .bold, lineHeight: 40, monospacedDigits: false)
-        static let title = TextStyle(size: 24, weight: .bold, lineHeight: 30, monospacedDigits: false)
-        static let headline = TextStyle(size: 18, weight: .semibold, lineHeight: 24, monospacedDigits: false)
-        static let body = TextStyle(size: 16, weight: .regular, lineHeight: 22, monospacedDigits: false)
-        static let callout = TextStyle(size: 14, weight: .medium, lineHeight: 20, monospacedDigits: false)
-        static let caption = TextStyle(size: 12, weight: .medium, lineHeight: 16, monospacedDigits: false)
-        static let numeric = TextStyle(size: 20, weight: .semibold, lineHeight: 24, monospacedDigits: true)
+        static let display = TextStyle(size: 34, weight: .heavy, lineHeight: 40, rounded: true, monospacedDigits: false)
+        static let title = TextStyle(size: 24, weight: .bold, lineHeight: 30, rounded: true, monospacedDigits: false)
+        static let headline = TextStyle(size: 18, weight: .bold, lineHeight: 24, rounded: true, monospacedDigits: false)
+        static let body = TextStyle(size: 16, weight: .regular, lineHeight: 22, rounded: false, monospacedDigits: false)
+        static let callout = TextStyle(size: 14, weight: .medium, lineHeight: 20, rounded: false, monospacedDigits: false)
+        static let caption = TextStyle(size: 12, weight: .semibold, lineHeight: 16, rounded: false, monospacedDigits: false)
+        static let numeric = TextStyle(size: 22, weight: .bold, lineHeight: 26, rounded: true, monospacedDigits: true)
     }
 }
 
