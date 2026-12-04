@@ -196,7 +196,9 @@ private func entry(_ bucket: String, won: UInt32 = 0, lost: UInt32 = 0, drawn: U
         let entries = ShelfEntry.entries(catalog: gameCatalog())
         #expect(entries.count == 12)
         #expect(Set(entries.map(\.id)).count == 12)
-        #expect(entries.filter(\.isPlayable).map(\.id) == ["tictactoe"])
+        let playable = Set(entries.filter(\.isPlayable).map(\.id))
+        #expect(playable.isSuperset(of: ["tictactoe", "fourinarow", "checkers", "dotsboxes"]))
+        #expect(!playable.contains("chess"))
         // Every game has a cover colour.
         #expect(entries.allSatisfy { Tokens.gameAccent[$0.id] != nil && Tokens.gameOnAccent[$0.id] != nil })
         // Shelves follow the design: 6 board games, 3 puzzles, 2 word games, 1 arcade.

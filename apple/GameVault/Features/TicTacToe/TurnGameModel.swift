@@ -39,7 +39,8 @@ final class TurnGameModel: Identifiable, Hashable {
         self.setup = setup
         self.aiMinimumDelay = aiMinimumDelay
         self.store = store
-        session = try GameSession(kind: setup.info.kind, seats: setup.seats(playerName: playerName), seed: seed, store: store)
+        session = try GameSession.withOptions(kind: setup.info.kind, seats: setup.seats(playerName: playerName),
+                                              seed: seed, options: setup.boardOptions, store: store)
         let first = session.snapshot()
         snapshot = first
         sessionWins = Array(repeating: 0, count: max(first.seats.count, 2))

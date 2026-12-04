@@ -9,6 +9,21 @@ struct GameSetup: Hashable {
     var difficulty: Difficulty = .medium
     /// One name per seat for local play.
     var localNames: [String]
+    /// Dots & Boxes only: boxes per side, 3–6.
+    var boardSize: Int = GameSetup.defaultBoardSize
+
+    static let defaultBoardSize = 4
+    static let boardSizes = [3, 4, 5, 6]
+
+    /// True when the game takes a board size (Dots & Boxes).
+    var hasBoardSize: Bool { info.kind == .dotsBoxes }
+
+    /// Extra options for the core session: the board size where the game has one.
+    var boardOptions: BoardOptions {
+        guard hasBoardSize else { return BoardOptions(rows: nil, cols: nil) }
+        let size = UInt8(min(max(boardSize, 3), 6))
+        return BoardOptions(rows: size, cols: size)
+    }
 
     init(info: GameInfo, playerName: String) {
         self.info = info

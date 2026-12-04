@@ -133,7 +133,7 @@ struct ShelfEntry: Identifiable, Hashable {
 
     /// Games this app has a screen for. A game is playable only when the core's
     /// catalog lists it and its id is here; everything else is "Coming soon".
-    static let implementedIds: Set<String> = ["tictactoe"]
+    static let implementedIds: Set<String> = ["tictactoe", "fourinarow", "checkers", "dotsboxes"]
 
     /// Every game in shelf order, matched against the core's catalog by id.
     static func entries(catalog: [GameInfo], implemented: Set<String> = implementedIds) -> [ShelfEntry] {
@@ -160,6 +160,29 @@ enum HowToPlay {
                 String(localized: "Get three of your pieces in a row, column or diagonal to win."),
                 String(localized: "If the grid fills up with no line, it's a draw."),
                 String(localized: "On a keyboard, press 1–9 to play a cell, reading left to right, top to bottom."),
+            ]
+        case "fourinarow":
+            [
+                String(localized: "Players take turns dropping a disc into one of the seven columns. Red goes first."),
+                String(localized: "The disc falls to the lowest free space in that column."),
+                String(localized: "Connect four of your discs in a row, column or diagonal to win."),
+                String(localized: "If the board fills up with no line, it's a draw."),
+                String(localized: "On a keyboard, press 1–7 to drop into a column."),
+            ]
+        case "checkers":
+            [
+                String(localized: "Move one piece diagonally forward onto a free dark square. Red goes first."),
+                String(localized: "Jump over an opponent's piece to capture it. If you can capture, you must."),
+                String(localized: "Keep jumping with the same piece while you can: tap each landing square in turn."),
+                String(localized: "A piece that reaches the far row is crowned king and can move backwards too."),
+                String(localized: "You win when your opponent has no pieces or no moves left."),
+            ]
+        case "dotsboxes":
+            [
+                String(localized: "Players take turns drawing a line between two neighbouring dots."),
+                String(localized: "Draw the fourth side of a box to claim it, then go again."),
+                String(localized: "When every line is drawn, the player with more boxes wins."),
+                String(localized: "Tap between two dots or drag along a line to draw it."),
             ]
         default:
             [String(localized: "Rules for this game are on their way.")]

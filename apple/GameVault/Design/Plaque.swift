@@ -11,6 +11,8 @@ struct Plaque: View {
     var isActive = false
     var isThinking = false
     var isWinner = false
+    /// What the score counts, for VoiceOver (default "N wins").
+    var scoreDescription: String?
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var scheme
@@ -73,7 +75,7 @@ struct Plaque: View {
     }
 
     private var accessibilityValue: Text {
-        let wins = Text("\(score) wins")
+        let wins = scoreDescription.map { Text($0) } ?? Text("\(score) wins")
         if isWinner { return Text("Winner, ") + wins }
         if isThinking { return Text("Thinking, ") + wins }
         if isActive { return Text("To move, ") + wins }

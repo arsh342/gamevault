@@ -74,7 +74,12 @@ struct HomeView: View {
         .navigationDestination(for: GameRoute.self) { route in
             switch route {
             case .turnGame(let model):
-                TicTacToeView(model: model) { changeSetup(for: model.info) }
+                switch model.info.kind {
+                case .fourInARow: FourInARowView(model: model) { changeSetup(for: model.info) }
+                case .checkers: CheckersView(model: model) { changeSetup(for: model.info) }
+                case .dotsBoxes: DotsBoxesView(model: model) { changeSetup(for: model.info) }
+                default: TicTacToeView(model: model) { changeSetup(for: model.info) }
+                }
             }
         }
         .sheet(item: $setupFor, onDismiss: {

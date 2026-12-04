@@ -57,6 +57,13 @@ struct GameSetupSheet: View {
                             }
                         }
                     }
+
+                    if setup.hasBoardSize {
+                        group("Board size") {
+                            SlabPicker(title: "Board size", selection: $setup.boardSize,
+                                       options: GameSetup.boardSizes, label: { "\($0)×\($0)" })
+                        }
+                    }
                 }
                 .padding(Tokens.Space.xl)
                 .animation(.gvStandard, value: setup.mode)

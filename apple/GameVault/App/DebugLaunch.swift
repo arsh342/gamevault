@@ -7,7 +7,14 @@ import SwiftUI
 ///   -gvGame tictactoe             which game -gvOpenGame / -gvSetup use
 ///   -gvDifficulty easy|medium|hard  difficulty for -gvOpenGame vsai
 ///   -gvSeat 1                     the seat you play vs the AI
-///   -gvMoves 4,0,8               plays these cells (local games; vs AI the AI replies)
+///   -gvMoves 4,0,8               plays these move codes (local games; vs AI the AI replies)
+///   -gvGame fourinarow|checkers|dotsboxes  opens a board game instead
+///   -gvSize 5                     Dots & Boxes board size (3–6)
+///   -gvAutoplay 12|end            after -gvMoves, plays this many seeded legal
+///                                 moves for whoever is to move (end = to the finish)
+///   -gvSeed 3                     seed for -gvAutoplay and -gvSeekJump
+///   -gvSeekJump YES               Checkers: plays seeded moves until the side to
+///                                 move has a multi-jump, then selects its first hop
 ///   -gvRecord YES                 records the debug game's result in stats
 ///   -gvSetup YES                  opens the game's setup sheet
 ///   -gvSeedStats 6                resets stats, then plays real games against the
@@ -43,13 +50,62 @@ enum DebugLaunch {
             setup.difficulty = difficulty
         }
         if defaults.object(forKey: "gvSeat") != nil { setup.humanSeat = defaults.integer(forKey: "gvSeat") }
+        if defaults.object(forKey: "gvSize") != nil { setup.boardSize = defaults.integer(forKey: "gvSize") }
         guard let model = try? TurnGameModel(setup: setup, playerName: app.settings.playerName,
                                              store: defaults.bool(forKey: "gvRecord") ? app.store : nil) else { return nil }
         model.onFinished = { [weak app] in app?.gameFinished() }
         let moves = (defaults.string(forKey: "gvMoves") ?? "")
             .split(separator: ",").compactMap { UInt32($0.trimmingCharacters(in: .whitespaces)) }
         for move in moves { model.play(move) }
+        autoplay(model)
         return model
+    }
+
+    /// A small seeded generator so debug positions are repeatable.
+    private struct SeededPicker {
+        var state: UInt64
+        mutating func next(_ count: Int) -> Int {
+            state = state &* 6364136223846793005 &+ 1442695040888963407
+            return Int((state >> 33) % UInt64(max(1, count)))
+        }
+    }
+
+    /// Plays `-gvAutoplay` moves, or seeks a Checkers multi-jump (`-gvSeekJump`).
+    @MainActor
+    private static func autoplay(_ model: TurnGameModel) {
+        var picker = SeededPicker(state: UInt64(max(1, defaults.integer(forKey: "gvSeed"))))
+        if defaults.bool(forKey: "gvSeekJump"), model.info.kind == .checkers {
+            for _ in 0..<40000 {
+                guard case let .checkers(_, _, moves, _, _) = model.snapshot.board else { break }
+                if model.acceptsInput, branchingJump(moves) != nil { break }
+                if model.isOver { model.restart(); continue }
+                guard model.acceptsInput, !model.snapshot.legalMoves.isEmpty else { break }
+                model.play(model.snapshot.legalMoves[picker.next(model.snapshot.legalMoves.count)])
+            }
+            return
+        }
+        guard let value = defaults.string(forKey: "gvAutoplay") else { return }
+        var remaining = value == "end" ? Int.max : (Int(value) ?? 0)
+        while remaining > 0, model.acceptsInput, !model.snapshot.legalMoves.isEmpty {
+            model.play(model.snapshot.legalMoves[picker.next(model.snapshot.legalMoves.count)])
+            remaining -= 1
+        }
+    }
+
+    /// With `-gvSeekJump`, the first two squares of a multi-jump to preselect.
+    static func checkersSelection(moves: [CheckersMoveView]) -> [UInt8]? {
+        guard defaults.bool(forKey: "gvSeekJump") else { return nil }
+        return branchingJump(moves)
+    }
+
+    /// The first hop of a multi-jump that still has more than one way to go
+    /// on, so selecting it shows a half-built path.
+    private static func branchingJump(_ moves: [CheckersMoveView]) -> [UInt8]? {
+        for move in moves where move.path.count >= 3 {
+            let prefix = Array(Array(move.path).prefix(2))
+            if moves.filter({ Array($0.path).starts(with: prefix) }).count >= 2 { return prefix }
+        }
+        return nil
     }
 
     /// Runs before the UI applies the other arguments.

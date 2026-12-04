@@ -9,6 +9,8 @@ struct LastPlayed: Codable, Equatable {
     /// "easy", "medium" or "hard".
     var difficulty: String
     var localNames: [String]
+    /// Dots & Boxes board size (absent in data saved before it existed).
+    var boardSize: Int?
 
     private static let key = "gv.lastPlayed"
 
@@ -18,6 +20,7 @@ struct LastPlayed: Codable, Equatable {
         humanSeat = setup.humanSeat
         difficulty = setup.difficulty.storageKey
         localNames = setup.localNames
+        boardSize = setup.hasBoardSize ? setup.boardSize : nil
     }
 
     static func load(from defaults: UserDefaults) -> LastPlayed? {
@@ -36,6 +39,7 @@ struct LastPlayed: Codable, Equatable {
         if let d = info.difficulties.first(where: { $0.storageKey == difficulty }) { setup.difficulty = d }
         if info.seatLabels.indices.contains(humanSeat) { setup.humanSeat = humanSeat }
         if localNames.count == setup.localNames.count { setup.localNames = localNames }
+        if let boardSize, GameSetup.boardSizes.contains(boardSize) { setup.boardSize = boardSize }
         return setup
     }
 

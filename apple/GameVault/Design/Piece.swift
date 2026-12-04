@@ -114,6 +114,7 @@ struct SeatToken: View {
         switch label {
         case "X": PieceView(kind: .x, color: Tokens.seatColor(seat))
         case "O": PieceView(kind: .o, color: Tokens.seatColor(seat))
+        case "Red", "Yellow", "Black": SidePiece(seat: seat, label: label)
         default:
             PieceView(kind: .disc, color: Tokens.seatColor(seat), markSymbol: Self.symbols[seat % Self.symbols.count],
                       markColor: Tokens.Palette.surface)
@@ -145,4 +146,45 @@ struct DropIn: ViewModifier {
 
 extension View {
     func dropIn(height: CGFloat) -> some View { modifier(DropIn(height: height)) }
+}
+
+// MARK: - Coloured sides (Four in a Row, Checkers)
+
+/// A disc for games whose sides are named by colour (Red, Yellow, Black), with
+/// an engraved shape so colour is never the only signal.
+struct SidePiece: View {
+    let seat: Int
+    let label: String
+    var king = false
+
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        let color = Self.color(label: label, seat: seat, scheme: scheme)
+        PieceView(kind: .disc, color: color, markSymbol: Self.symbol(label: label, king: king),
+                  markColor: Self.markColor(label: label, king: king, scheme: scheme))
+    }
+
+    /// The face colour for a side. Red and Yellow are seat inks; Black is ink
+    /// that stays dark in both themes (lifted a little in dark mode).
+    static func color(label: String, seat: Int, scheme: ColorScheme) -> Color {
+        switch label {
+        case "Red": Tokens.seatColor(1)
+        case "Yellow": Tokens.seatColor(2)
+        case "Black": scheme == .dark ? Tokens.Palette.border : Tokens.Palette.onBrand
+        default: Tokens.seatColor(seat)
+        }
+    }
+
+    /// Red: a ring; Yellow: a star; Black: a ring; kings: a crown.
+    static func symbol(label: String, king: Bool) -> String {
+        if king { return "crown.fill" }
+        return label == "Yellow" ? "star.fill" : "circle.circle"
+    }
+
+    static func markColor(label: String, king: Bool, scheme: ColorScheme) -> Color {
+        if king { return Tokens.Palette.brand }
+        if label == "Black" { return Color.white.opacity(0.28) }
+        return Color.black.opacity(scheme.lipDarken)
+    }
 }
