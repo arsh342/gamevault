@@ -1,132 +1,212 @@
- # Tic Tac Toe - React Native
+# GameVault
 
-A modern and optimized Tic Tac Toe game built with React Native and Expo, designed to provide a smooth and engaging user experience across various devices, including foldable phones and tablets.
+**68 offline games in one app — Android complete, iOS in progress.**
 
-## ✨ Features
+GameVault is an offline games suite: board games, puzzles, word games, arcade,
+cards and dice, all playable with no account, no server and no network. The
+rules, AI and puzzle generation live in a shared Rust core; each platform has
+its own native UI on top of it.
 
-*   **Single Player Mode:** Play against a challenging AI opponent.
-*   **Two Players Mode:** Play locally with a friend on the same device.
-*   **AI Difficulty Levels:** Choose between easy and hard AI difficulties.
-*   **Customizable Player Names:** Personalize player names for both X and O.
-*   **Theming Options:** Switch between light and dark themes.
-*   **Sound Effects:** Toggle in-game sound effects.
-*   **Score Tracking:** Keep track of wins for each player.
-*   **Move History:** View a log of all moves made during a game.
-*   **Game Reset & Undo:** Reset the game or undo the last move.
+## Highlights
 
-## 🚀 Optimizations & Enhancements
+- **68 games across 6 shelves** (see the catalog in
+  [`GameShelf.kt`](android/app/src/main/kotlin/app/gamevault/ui/home/GameShelf.kt)):
 
-This project has been significantly optimized for performance, user experience, and adaptability across different device types.
+  | Shelf   | Games | Examples                                  |
+  | ------- | ----- | ----------------------------------------- |
+  | Board   | 16    | Chess, Checkers, Ludo, Backgammon         |
+  | Puzzles | 19    | Sudoku, Minesweeper, Sokoban, 2048        |
+  | Words   | 9     | WordHunch, Word Search, Crossword, Hangman |
+  | Arcade  | 10    | Snake, Flappy, Breakout, Stacker          |
+  | Cards   | 11    | Blackjack, Klondike, FreeCell, Gin Rummy  |
+  | Dice    | 3     | Farkle, Yahtzee, Liar's Dice              |
 
-*   **Foldable Phone Optimization:**
-    *   Dynamic screen dimension tracking in the root layout.
-    *   Implementation of safe area insets to prevent content overlap with system UI.
-    *   Responsive layouts that adapt to both portrait and landscape orientations.
-    *   Optimized game board sizing to fit within screen bounds on foldable devices.
-*   **Tablet Orientation Support:**
-    *   Enabled automatic orientation changes for tablets by setting `orientation` to `"default"` in `app.json`.
-*   **Performance Optimization:**
-    *   Extensive use of `React.memo`, `useMemo`, and `useCallback` hooks across `app/game.tsx`, `app/settings.tsx`, and `app/(tabs)/index.tsx` to:
-        *   Reduce unnecessary component re-renders.
-        *   Memoize expensive calculations and object creations (e.g., theme `colors`, `boardSize`).
-        *   Provide stable function references for event handlers, improving the efficiency of child components.
-    *   Optimized image assets and font loading to minimize app footprint.
-*   **Animation Enhancements:**
-    *   Implemented `react-native-reanimated` for smooth and engaging animations.
-    *   **Home Screen:** Staggered `FadeInUp` and `FadeInLeft` animations for the title and game mode selection buttons.
-    *   **Game Screen:** Entry animations (`FadeInUp`, `FadeInLeft`, `FadeInRight`) for the game board, status text, header elements (Back button, Score container), and the "Play Again" button.
-    *   **Settings Screen:** Staggered `FadeInUp` animations for the title and each settings section, creating a dynamic entry effect.
-*   **Dark Mode Flash Fix:**
-    *   Ensured the root view's background color in `app/_layout.tsx` matches the theme from the very beginning, eliminating a brief white flash when opening the app in dark mode.
-*   **Navigation Bar Adjustment:**
-    *   The tab bar now correctly adjusts its bottom padding using `useSafeAreaInsets` to account for on-screen navigation buttons, ensuring it's always visible.
+- **Offline modes, per game:** Solo, Vs AI and local 2-player where the game
+  supports them, plus Daily variants for some solo games.
+- **Rust core architecture:** `crates/game_core` holds the pure game rules,
+  AI and puzzle generation (deterministic, no I/O); `crates/gv_ffi` is the
+  thin UniFFI boundary the native apps call.
+- **One UI–inspired Android design:** Jetpack Compose with a fixed One UI
+  colour scheme (light/dark) on Material 3, the system font, per-game covers
+  and per-game accent colours from the design tokens.
+- **On-device stats:** per-game played / won / drawn / lost and win rate,
+  stored locally, with a one-time import from the previous app version.
 
-## 🛠️ Technologies Used
+## Languages
 
-*   **React Native:** A framework for building native apps using React.
-*   **Expo:** A framework and platform for universal React applications.
-*   **Zustand:** A small, fast, and scalable bear-bones state-management solution.
-*   **React Native Reanimated:** A powerful animation library for React Native.
-*   **Expo Router:** File-system based routing for Expo and React Native.
-*   **Lucide Icons:** A set of beautiful and consistent open-source icons.
-*   **@expo-google-fonts/space-grotesk:** Google Fonts integration for Expo projects.
-*   **@react-native-async-storage/async-storage:** Persistent key-value storage.
-*   **react-native-safe-area-context:** API for consuming insets from safe area.
+The Android app follows the phone's system language. It ships 11 locales:
 
-## 📦 Setup Instructions
+- English
+- Español (Spanish)
+- Français (French)
+- Deutsch (German)
+- Português (Brasil) (Brazilian Portuguese)
+- हिन्दी (Hindi)
+- العربية (Arabic)
+- 日本語 (Japanese)
+- 简体中文 (Simplified Chinese)
+- Русский (Russian)
+- 한국어 (Korean)
+
+On Android 13 and newer you can choose a language just for GameVault under
+**Settings > Apps > GameVault > App language** (the app declares an Android
+`localeConfig`). UI strings and plurals are translated for every locale,
+following each language's plural rules (for example Russian's `one`/`few`/
+`many` forms and Arabic's six forms); Arabic uses a right-to-left layout.
+
+The word games' content stays English because the wordplay itself is English:
+dictionaries, word lists, crossword clues and emoji-guess answers are English
+word data, while their menus, rules, stats and other UI text are localized.
+
+## Screenshots
+
+<!-- Screenshots are not tracked in this repo yet. To add them: drop images
+     into a tracked folder (e.g. screenshots/) and reference them here with
+     relative Markdown image syntax. -->
+
+_Screenshots coming soon._
+
+## Architecture
+
+```
+Android app (Compose) ─┐
+                       ├─► gv_ffi (UniFFI) ─► game_core (rules / AI / generation)
+Apple app (SwiftUI)   ─┘        │
+                                └─► gv_client (settings & stats store, legacy import)
+```
+
+- [`crates/game_core`](crates/game_core) — pure Rust core: rules, AI and
+  puzzle generation for every game.
+- [`crates/gv_ffi`](crates/gv_ffi) — the UniFFI boundary (pinned UniFFI
+  0.32.2). It converts types and delegates to `game_core`/`gv_client`; the UI
+  never decides rules, results or stats.
+- [`crates/gv_client`](crates/gv_client) — client services shared by the
+  native apps: the settings/stats store and the one-time import of data from
+  the legacy React Native app. Offline-only; there is no online networking.
+- [`crates/uniffi-bindgen`](crates/uniffi-bindgen) — the small bindgen binary
+  the build scripts use to generate the Kotlin and Swift bindings.
+- The former online server crate has been removed: online play was dropped,
+  so there are no accounts and no server to run.
+- [`android/`](android/) — Kotlin/Compose app. `:app` is the UI; `:core`
+  carries the generated UniFFI Kotlin bindings and native libraries (both
+  generated by `scripts/build-android.sh` and gitignored).
+- [`apple/`](apple/) — SwiftUI app for iOS/macOS, in progress (see Status).
+  Its Rust FFI package is generated by `scripts/build-apple.sh`.
+- **Design tokens:** edit [`design/tokens.json`](design/tokens.json), then run
+  `python3 scripts/gen-tokens.py` to regenerate the Kotlin and Swift tokens
+  (including each game's accent colours). Don't edit the generated files.
+
+After changing the Rust API, regenerate the bindings: `scripts/build-android.sh`
+for Android, `scripts/build-apple.sh` for Apple.
+
+## Build from source
 
 ### Prerequisites
 
-*   Node.js (LTS version recommended)
-*   npm or yarn
-*   Expo CLI (`npm install -g expo-cli`)
+- Rust toolchain, plus `cargo-ndk` for the Android native build
+- Android SDK with an NDK (the script picks the newest installed NDK, or set
+  `ANDROID_NDK_HOME`)
+- JDK 17+ for Gradle — set `JAVA_HOME` to Android Studio's bundled JBR or
+  another JDK 17+ install
+- Python 3 (only for regenerating design tokens)
 
-### Installation
+### Android
 
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/your-username/tic-tac-toe-react-native.git
-    cd tic-tac-toe-react-native
-    ```
-2.  **Install dependencies:**
-    ```bash
-    npm install
-    # OR
-    yarn install
-    ```
+```sh
+# Rust core tests
+cargo test --locked -p game_core -p gv_ffi
 
-## 🏃‍♀️ Running the App
+# Native libraries + UniFFI Kotlin bindings on their own (release profile;
+# use PROFILE=dev for a debug build). The Gradle build below runs this
+# automatically before assembling, so this step is optional.
+scripts/build-android.sh
 
-### For Development
-
-```bash
-npm run dev
-# OR
-yarn dev
-```
-This will start the Expo development server. You can then:
-*   Scan the QR code with the Expo Go app on your phone.
-*   Press `a` to run on Android emulator.
-*   Press `i` to run on iOS simulator.
-*   Press `w` to run in a web browser.
-
-### For Production Builds
-
-```bash
-# Build for Android
-eas build -p android --profile production
-
-# Build for iOS
-eas build -p ios --profile production
-
-# Build for Web
-npm run build:web
-# OR
-yarn build:web
+# Android app (set JAVA_HOME first, see Prerequisites)
+cd android
+./gradlew :app:assembleDebug
+./gradlew :app:assembleRelease   # signing is configured outside this repo
 ```
 
-## 📂 Project Structure
+### Apple (in progress)
+
+Requires macOS with Xcode and the Rust Apple targets. Run
+`scripts/build-apple.sh` to build the core and generate the Swift package
+under `apple/Packages/GameVaultCore`, then open the project in
+`apple/GameVault.xcodeproj` (regenerate it with `xcodegen generate` in
+`apple/` if needed; see `apple/project.yml`).
+
+### Design tokens
+
+```sh
+python3 scripts/gen-tokens.py
+```
+
+## Project layout
 
 ```
 .
-├── app/                  # Main application screens and navigation
-│   ├── (tabs)/           # Tab-based navigation screens (Home, Leaderboard, Settings)
-│   │   ├── _layout.tsx   # Tab navigator configuration
-│   │   └── index.tsx     # Home screen (game mode selection)
-│   ├── _layout.tsx       # Root layout for the app (global configuration)
-│   ├── game.tsx          # Main Tic Tac Toe game logic and UI
-│   └── settings.tsx      # App settings screen
-├── assets/               # Static assets like images and fonts
-├── components/           # Reusable UI components
-├── hooks/                # Custom React hooks
-├── store/                # Zustand stores for state management (game logic, theme)
-├── .gitignore            # Git ignore file
-├── app.json              # Expo application configuration
-├── package.json          # Project dependencies and scripts
-├── tsconfig.json         # TypeScript configuration
-└── README.md             # Project documentation (this file)
+├── crates/
+│   ├── game_core/        # Rust rules, AI, puzzle generation
+│   ├── gv_ffi/           # UniFFI boundary for the native apps
+│   ├── gv_client/        # Settings/stats store + legacy data import
+│   └── uniffi-bindgen/   # Binding generator used by the build scripts
+├── android/              # Kotlin/Compose app (:app UI, :core generated FFI)
+├── apple/                # SwiftUI app (iOS/macOS, in progress)
+├── design/
+│   └── tokens.json       # Single source for colours, spacing, type, motion
+├── scripts/              # build-android.sh, build-apple.sh, gen-tokens.py
+└── Cargo.toml            # Rust workspace (edition 2024)
 ```
 
-## 🤝 Credits
+## Tech stack
 
-This project was built as a demonstration of a highly optimized and animated React Native application using modern best practices.
+| Layer        | Technology                                                                 |
+| ------------ | -------------------------------------------------------------------------- |
+| Game core    | Rust 2024 edition (`game_core`, pure/deterministic)                        |
+| FFI          | UniFFI 0.32.2 (`gv_ffi` → generated Kotlin/Swift bindings)                 |
+| Android      | Kotlin 2.5, Jetpack Compose (Material 3), AGP 9.5, minSdk 24, Java 17     |
+| Apple        | Swift 6, SwiftUI (iOS 17 / macOS 14) — in progress, 12-game shelf          |
+| Design       | `design/tokens.json` → `scripts/gen-tokens.py` → Kotlin/Swift tokens       |
+
+## Status
+
+- **Android:** complete — all 68 games, fully offline.
+- **Apple:** in progress — the shelf lists 12 games (see
+  [`GameShelf.swift`](apple/GameVault/Features/Home/GameShelf.swift)); the
+  remaining games are not yet ported.
+- **Online:** dropped. GameVault is offline-only: no accounts, no server.
+
+## Website
+
+The static website in [`website/`](website/) contains the GameVault home page
+and the public policies for Google Play:
+
+- Home: <https://arsh342.github.io/gamevault/>
+- Privacy policy: <https://arsh342.github.io/gamevault/privacy.html>
+- Terms of use: <https://arsh342.github.io/gamevault/terms.html>
+
+The site uses plain HTML and CSS and has no build-time dependencies. Preview it
+locally with:
+
+```sh
+python3 -m http.server 8000 --directory website
+```
+
+The GitHub Actions workflow at
+`.github/workflows/pages.yml` publishes the `website/` directory to GitHub
+Pages when it changes on `main`. Before the first deployment, set the
+repository’s **Settings > Pages > Build and deployment > Source** to
+**GitHub Actions**. The first successful workflow run makes the URLs above
+available.
+
+## Contributing
+
+Please keep new work offline-only (no accounts, server or network dependency),
+leave the Rust core pure, and run `cargo test --locked -p game_core -p gv_ffi`
+plus the relevant app build before submitting changes. If you touch the Rust
+API or `design/tokens.json`, regenerate the bindings/tokens as described above
+and include the regenerated output where it is tracked.
+
+## License
+
+License: TBD by owner — no `LICENSE` file is present in this repository yet.

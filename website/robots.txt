@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://arsh342.github.io/gamevault/sitemap.xml
