@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Per-site fallbacks (unknown / non-PuzzleException failures) -->
+    <string name="puzzle_error_action_failed">谜题操作失败</string>
+    <string name="puzzle_error_restart_failed">无法重新开始谜题</string>
+    <string name="puzzle_error_start_failed">无法开始谜题</string>
+    <string name="puzzle_error_pause_failed">无法暂停谜题</string>
+    <string name="puzzle_error_resume_failed">无法继续谜题</string>
+    <string name="puzzle_error_create_failed">无法创建谜题</string>
+    <string name="puzzle_error_timer_failed">无法更新谜题计时</string>
+    <string name="puzzle_error_mismatch_failed">无法处理不匹配的牌</string>
+
+    <!-- Rust PuzzleError kinds -->
+    <string name="puzzle_error_wrong_game">此操作适用于其他游戏</string>
+    <string name="puzzle_error_game_over">谜题已结束</string>
+    <string name="puzzle_error_paused">谜题已暂停</string>
+    <string name="puzzle_error_out_of_bounds">该格不在棋盘内</string>
+    <string name="puzzle_error_invalid_digit">数字为1到9</string>
+    <string name="puzzle_error_given_cell">该格是预填数字</string>
+    <string name="puzzle_error_cell_solved">该格已解出</string>
+    <string name="puzzle_error_cell_filled">笔记只能填在空格中</string>
+    <string name="puzzle_error_nothing_to_clear">没有可清除的内容</string>
+    <string name="puzzle_error_already_revealed">该格已打开</string>
+    <string name="puzzle_error_flagged">请先移除标记</string>
+    <string name="puzzle_error_not_hidden">只有隐藏格可以标记</string>
+    <string name="puzzle_error_cannot_chord">此处无法连点打开</string>
+    <string name="puzzle_error_not_face_down">该牌已面朝上</string>
+    <string name="puzzle_error_nothing_to_resolve">没有显示的不匹配牌对</string>
+    <string name="puzzle_error_not_straight">所选格必须在同一直线上</string>
+
+</resources>

@@ -1,11 +1,11 @@
-# GameVault
+# Pixels & Pawns
 
-**68 offline games in one app — Android complete, iOS in progress.**
+**68 classic offline games in one app — Android complete, iOS in progress.**
 
-GameVault is an offline games suite: board games, puzzles, word games, arcade,
-cards and dice, all playable with no account, no server and no network. The
-rules, AI and puzzle generation live in a shared Rust core; each platform has
-its own native UI on top of it.
+Pixels & Pawns is an offline games suite: board games, puzzles, word games,
+arcade, cards and dice, all playable with no account, no server and no network.
+The rules, AI and puzzle generation live in a shared Rust core; each platform
+has its own native UI on top of it.
 
 ## Highlights
 
@@ -48,8 +48,8 @@ The Android app follows the phone's system language. It ships 11 locales:
 - Русский (Russian)
 - 한국어 (Korean)
 
-On Android 13 and newer you can choose a language just for GameVault under
-**Settings > Apps > GameVault > App language** (the app declares an Android
+On Android 13 and newer you can choose a language just for Pixels & Pawns under
+**Settings > Apps > Pixels & Pawns > App language** (the app declares an Android
 `localeConfig`). UI strings and plurals are translated for every locale,
 following each language's plural rules (for example Russian's `one`/`few`/
 `many` forms and Arabic's six forms); Arabic uses a right-to-left layout.
@@ -174,11 +174,11 @@ python3 scripts/gen-tokens.py
 - **Apple:** in progress — the shelf lists 12 games (see
   [`GameShelf.swift`](apple/GameVault/Features/Home/GameShelf.swift)); the
   remaining games are not yet ported.
-- **Online:** dropped. GameVault is offline-only: no accounts, no server.
+- **Online:** dropped. Pixels & Pawns is offline-only: no accounts, no server.
 
 ## Website
 
-The static website in [`website/`](website/) contains the GameVault home page
+The static website in [`website/`](website/) contains the Pixels & Pawns home page
 and the public policies for Google Play:
 
 - Home: <https://arsh342.github.io/gamevault/>

@@ -116,30 +116,12 @@ a:focus-visible {
   white-space: nowrap;
 }
 
-.brand-mark {
-  display: grid;
+.brand-icon {
+  display: block;
+  flex: 0 0 auto;
   width: 1.8rem;
   height: 1.8rem;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.15rem;
-  transform: rotate(-7deg);
-}
-
-.brand-mark span {
-  border-radius: 0.18rem;
-  background: var(--brand);
-}
-
-.brand-mark span:nth-child(2) {
-  opacity: 0.72;
-}
-
-.brand-mark span:nth-child(3) {
-  opacity: 0.52;
-}
-
-.brand-mark span:nth-child(4) {
-  background: var(--ink);
+  object-fit: contain;
 }
 
 .nav-links {
@@ -563,7 +545,7 @@ h3 {
   font-size: 0.95rem;
 }
 
-.footer-brand .brand-mark {
+.footer-brand .brand-icon {
   width: 1.35rem;
   height: 1.35rem;
 }

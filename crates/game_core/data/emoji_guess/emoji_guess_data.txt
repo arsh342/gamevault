@@ -1,0 +1,433 @@
+Movies|The Lion King|🦁👑🌅
+Movies|Titanic|🚢🧊🌊
+Movies|Finding Nemo|🐠🔍🌊
+Movies|Frozen|❄️👸⛄
+Movies|Toy Story|🧸🤠🚀
+Movies|Kung Fu Panda|🐼🥋🍜
+Movies|Shrek|🧌🫏🌳
+Movies|Moana|🌊⛵🏝️
+Movies|Coco|🎸💀🌼
+Movies|Zootopia|🐰🦊🚓
+Movies|Inside Out|🧠😄😢😠
+Movies|Up|🎈🏠👴
+Movies|Ratatouille|🐀👨‍🍳🍲
+Movies|Despicable Me|💛👓🧪
+Movies|Guardians of the Galaxy|🚀🦝🎵
+Movies|Deadpool|⚔️😂🔴
+Movies|Jaws|🦈🏖️😱
+Movies|Jurassic Park|🦖🚙🌴
+Movies|Back to the Future|🚗⏰⚡
+Movies|Ghostbusters|👻🔫🕵️
+Movies|Home Alone|🏠👦🪤
+Movies|Godzilla|🦎🏙️🔥
+Movies|The Avengers|🦸‍♂️🦸‍♀️🌍
+Movies|E.T.|👽🚲🌙
+Movies|The Terminator|🤖🕶️⏰
+Movies|Spirited Away|👧🐷🏮
+Movies|Your Name|☄️🌠🔀
+Movies|My Neighbor Totoro|🌳☂️🌧️
+Movies|Princess Mononoke|🐺👸🌲
+Movies|Akira|🏍️💥🏙️
+Movies|One Piece|🏴‍☠️👒🌊
+Movies|Pokémon|🔴⚪🐭
+Movies|3 Idiots|🎓🤓🏫
+Movies|Dangal|🤼‍♂️🥇🏆
+Movies|Lagaan|🏏🌧️🌾
+Movies|Dilwale Dulhania Le Jayenge|🚆🌼❤️
+Movies|Baahubali|🏔️⚔️👑
+Movies|PK|🛸👽🏙️
+Movies|Chennai Express|🚂🌴😲
+Movies|Sholay|🤠🔫👬
+Movies|Don|🃏👑🔫
+Movies|Gully Boy|🎤🏙️🎧
+Movies|Andhadhun|🎹🙈🔫
+Movies|Amélie|🗼📸💚
+Movies|The Intouchables|👨‍🦼😂👬
+Movies|Pan's Labyrinth|🌀👧🧚📖
+Movies|Cinema Paradiso|🎬🍿👦
+Movies|Crouching Tiger, Hidden Dragon|🐅🐉⚔️
+Movies|Parasite|🏠🪨🔑
+Movies|City of God|🏙️👦🔫
+Movies|Life Is Beautiful|🎭😂❤️
+Movies|Roma|🌊🏠👩
+Movies|Central Station|🚉👩👦
+Movies|Luca|🛵🌊🏖️
+Places|New York City|🗽🏙️
+Places|Paris|🗼🥐
+Places|Great Wall of China|🐉🧱
+Places|London|🎡🕰️🌧️
+Places|Tokyo|🗼🌸🍣
+Places|Rome|🏛️🍕🏟️
+Places|Sydney|🎭⛵🌊
+Places|Cairo|🔺🐪🌴
+Places|Rio de Janeiro|⛰️🙏🏖️
+Places|Cape Town|⛰️🌊🚡
+Places|Marrakech|🕌🌶️🪔
+Places|Istanbul|🕌🌉⛴️
+Places|Dubai|🏗️🏙️🏜️
+Places|Bangkok|🛕🍜🛺
+Places|Hong Kong|⛴️🌃🏙️
+Places|Singapore|🦁🏙️🌳
+Places|Seoul|🏮🎤🏙️
+Places|Beijing|🏯🐉🌆
+Places|Shanghai|🌃🗼🌊
+Places|Mumbai|🌊🎬🚆
+Places|Delhi|🕌🏛️🚗
+Places|Taj Mahal|🏛️❤️🕌
+Places|Varanasi|🛕🕯️🌊
+Places|Kolkata|🚋🌉🎨
+Places|Himalayas|🏔️🧗❄️
+Places|Amazon Rainforest|🌳🌧️🐆
+Places|Sahara Desert|🏜️🐪☀️
+Places|Serengeti|🦁🦒🌅
+Places|Victoria Falls|💦🌈🏞️
+Places|Niagara Falls|💦⛵🌈
+Places|Mount Kilimanjaro|🗻❄️🦒
+Places|Antarctica|🧊🐧❄️
+Places|Venice|🛶🎭🏛️
+Places|Amsterdam|🚲🌷🏠
+Places|Barcelona|🏖️⚽🎨
+Places|Lisbon|🚋🌊🎶
+Places|Vienna|🎼🎻☕
+Places|Prague|🏰🌉🎻
+Places|Athens|🏛️🏺🌊
+Places|Santorini|🌋🏠🌊
+Places|Los Angeles|🌴🎬☀️
+Places|San Francisco|🌉🚋🌁
+Places|Grand Canyon|🏜️🌵🌄
+Places|Banff|🏔️🏞️🦌
+Places|Mexico City|🌮🌵🏛️
+Places|Machu Picchu|⛰️🦙🏔️
+Places|Buenos Aires|💃🥩⚽
+Places|Lima|🌊🍋🏙️
+Places|Easter Island|🗿🏝️🌊
+Places|Galápagos|🐢🏝️🌊
+Places|Kyoto|⛩️🌸🎎
+Places|Mount Fuji|🗻🌸☀️
+Places|Ha Long Bay|⛵🏝️🐉
+Places|Bali|🌺🛕🏄
+People & Characters|Sherlock Holmes|🔍🕵️📚
+People & Characters|Spider-Man|🕷️🧑🕸️
+People & Characters|Batman|🦇🌃🖤
+People & Characters|Superman|🦸‍♂️🔵🔴
+People & Characters|Wonder Woman|👸⚔️🛡️
+People & Characters|Iron Man|🔴🦾🕶️
+People & Characters|Hulk|🟢💪😡
+People & Characters|Thor|🔨⚡🌩️
+People & Characters|Captain America|🛡️⭐🧢
+People & Characters|Black Panther|🐆👑🌍
+People & Characters|Mona Lisa|🖼️👩🎨
+People & Characters|Albert Einstein|🧑‍🔬💡🧠
+People & Characters|Marie Curie|🧪👩‍🔬☢️
+People & Characters|Leonardo da Vinci|🎨🖼️✈️
+People & Characters|Isaac Newton|🍎🌍🔭
+People & Characters|Charles Darwin|🐢🌴📖
+People & Characters|Alexander the Great|⚔️👑🏛️
+People & Characters|Cleopatra|👑🐍🏺
+People & Characters|Julius Caesar|🏛️🗡️👑
+People & Characters|Genghis Khan|🐎🏹👑
+People & Characters|Nelson Mandela|✊🌈🕊️
+People & Characters|Mahatma Gandhi|🙏🕊️🧵
+People & Characters|Mother Teresa|🤲❤️🕊️
+People & Characters|Martin Luther King Jr.|🎤🕊️🌈
+People & Characters|Abraham Lincoln|🎩🏛️📜
+People & Characters|Amelia Earhart|✈️👩🧣
+People & Characters|Neil Armstrong|🚀🌕👨‍🚀
+People & Characters|Yuri Gagarin|🛰️🌍😊
+People & Characters|Serena Williams|🎾🏆💪
+People & Characters|Muhammad Ali|🥊🦋🏆
+People & Characters|Usain Bolt|⚡🏃‍♂️🥇
+People & Characters|Lionel Messi|⚽🏆🐐
+People & Characters|Cristiano Ronaldo|⚽💪🏆
+People & Characters|Sachin Tendulkar|🏏💯👑
+People & Characters|Virat Kohli|🏏🏆👑
+People & Characters|Shah Rukh Khan|🎬👑❤️
+People & Characters|Rajinikanth|🕶️🎬⭐
+People & Characters|Frida Kahlo|🌺🎨🖼️
+People & Characters|Pablo Picasso|🎨🟦🟧
+People & Characters|Vincent van Gogh|🌻🌃🎨
+People & Characters|William Shakespeare|🎭✍️📜
+People & Characters|Jane Austen|💌📚🎩
+People & Characters|Hercules|💪🦁🏛️
+People & Characters|Zeus|⚡🦅👑
+People & Characters|Krishna|🦚🪈💙
+People & Characters|Hanuman|🐒🏔️💪
+People & Characters|Buddha|🧘‍♂️🪷💡
+People & Characters|Confucius|📜🎓🧙‍♂️
+People & Characters|Sun Wukong|🐒👑🪄
+People & Characters|Mulan|⚔️👩🏮
+People & Characters|Robin Hood|🏹🌲💚
+People & Characters|Pikachu|⚡🐭🍎
+People & Characters|Doraemon|🤖🐱🎒
+People & Characters|Naruto|🍥🍜🥷
+People & Characters|Mickey Mouse|🐭🎩👂
+Books & Stories|Harry Potter|⚡🧙‍♂️🪄🏰
+Books & Stories|The Hobbit|🧙🐉💍
+Books & Stories|The Lord of the Rings|💍🌋👣
+Books & Stories|Alice's Adventures in Wonderland|🐇🕳️🫖
+Books & Stories|Pride and Prejudice|💌🎩👒
+Books & Stories|Jane Eyre|👰🏰🔥
+Books & Stories|Frankenstein|🧟⚡🔬
+Books & Stories|Dracula|🧛🦇🏰
+Books & Stories|Oliver Twist|👦🥣🏙️
+Books & Stories|A Tale of Two Cities|🗼🏙️✂️
+Books & Stories|Crime and Punishment|🔪😰📚
+Books & Stories|The Odyssey|⛵👁️🌊
+Books & Stories|The Iliad|🐴🛡️🏹
+Books & Stories|Ramayana|🐒🏹🌿
+Books & Stories|Mahabharata|🎲🏹👑
+Books & Stories|One Thousand and One Nights|🌙🪔🧞‍♂️
+Books & Stories|Journey to the West|🐒🍑📜
+Books & Stories|Les Misérables|🎵🚩🏙️
+Books & Stories|The Count of Monte Cristo|🏝️⛏️💰
+Books & Stories|Don Quixote|🌬️🐎🛡️
+Books & Stories|Hansel and Gretel|🍭🌲👧👦
+Books & Stories|Cinderella|👠🎃🕛
+Books & Stories|Snow White|🍎🪞👸
+Books & Stories|Sleeping Beauty|🌹😴👑
+Books & Stories|Rapunzel|👱‍♀️🏰🌼
+Books & Stories|Little Red Riding Hood|🧺🐺🌲
+Books & Stories|The Three Little Pigs|🐷🐷🐷🏠🐺
+Books & Stories|Goldilocks and the Three Bears|🐻🐻🐻🥣👧
+Books & Stories|Beauty and the Beast|🌹👹👸
+Books & Stories|The Little Mermaid|🧜‍♀️🦀🐚
+Books & Stories|Aladdin and the Magic Lamp|🪔🧞‍♂️🏙️
+Books & Stories|Panchatantra|🦊🐢📖
+Books & Stories|Jataka Tales|🦌🦚🙏
+Books & Stories|Aesop's Fables|🐢🐇🍇
+Books & Stories|Anansi Stories|🕷️🕸️🌍
+Books & Stories|Heidi|🏔️🐐👧
+Books & Stories|Pippi Longstocking|👧🐵🐴
+Books & Stories|The Chronicles of Narnia|🚪🦁❄️
+Books & Stories|Matilda|🔮📚👧
+Books & Stories|Charlie and the Chocolate Factory|🍫🎟️🏭
+Books & Stories|The Gruffalo|🐭🌰😱
+Books & Stories|Where the Wild Things Are|⛵👹👑
+Books & Stories|The Very Hungry Caterpillar|🐛🦋🍓
+Books & Stories|Green Eggs and Ham|🥚🟩🍖
+Books & Stories|The Cat in the Hat|🐱🎩🐠
+Books & Stories|Winnie-the-Pooh|🐻🍯🎈
+Books & Stories|Peter Pan|🧚🏝️🪶
+Books & Stories|The Jungle Book|🐅🐺🐻👦
+Books & Stories|Pinocchio|🪵🤥👃
+Books & Stories|Moby Dick|🐋⛵🪓
+Books & Stories|Treasure Island|🗺️🦜🏝️
+Books & Stories|Robinson Crusoe|🏝️🧔🌴
+Books & Stories|The Time Machine|⏰🌸🤖
+Books & Stories|James and the Giant Peach|🍑🐛🌍
+Songs & Music|Happy Birthday|🎂🥳🎉
+Songs & Music|Twinkle Twinkle Little Star|⭐🌙🎶
+Songs & Music|Old MacDonald Had a Farm|🚜🐄🐷
+Songs & Music|Baby Shark|🦈👶🎵
+Songs & Music|Jingle Bells|🔔🎄🛷
+Songs & Music|Row Row Row Your Boat|🚣🌊🎶
+Songs & Music|Wheels on the Bus|🚌🔄🎵
+Songs & Music|Itsy Bitsy Spider|🕷️🌧️☀️
+Songs & Music|London Bridge Is Falling Down|🌉💥🎶
+Songs & Music|Mary Had a Little Lamb|🐑👧🎒
+Songs & Music|Frère Jacques|🔔😴🎶
+Songs & Music|Au Clair de la Lune|🌕🎶🎹
+Songs & Music|La Vie en Rose|🌹🩷🎤
+Songs & Music|Despacito|🐌💃🎶
+Songs & Music|Señorita|💃❤️🎵
+Songs & Music|Havana|🏙️💃🎶
+Songs & Music|Macarena|💃🙌🎶
+Songs & Music|Gangnam Style|🐎🕺🎤
+Songs & Music|Waka Waka (This Time for Africa)|⚽🌍🥁
+Songs & Music|Jerusalema|🏠🕊️🎵
+Songs & Music|Imagine|🕊️🌍🎹
+Songs & Music|Hey Jude|😢🎶💌
+Songs & Music|Let It Be|🙏🎶🕯️
+Songs & Music|Yesterday|⌛😞🎵
+Songs & Music|Bohemian Rhapsody|👑🎭🎤
+Songs & Music|We Will Rock You|👏👣🏟️
+Songs & Music|Hotel California|🏨🏜️🎸
+Songs & Music|Stairway to Heaven|🪜☁️🎸
+Songs & Music|Billie Jean|🕺🌙🎤
+Songs & Music|Thriller|🧟🎃🎤
+Songs & Music|Uptown Funk|🕺🪩🎶
+Songs & Music|Shape of You|💃❤️🎤
+Songs & Music|Perfect|💑💃🎶
+Songs & Music|Rolling in the Deep|🌊💔🎤
+Songs & Music|Hello|📞👋🎶
+Songs & Music|Let It Go|❄️👸🎤
+Songs & Music|My Heart Will Go On|🚢❤️🎻
+Songs & Music|All of Me|❤️🎹💑
+Songs & Music|Shallow|🌊💑🎤
+Songs & Music|Hallelujah|🙏😢🎶
+Songs & Music|Silent Night|🌙🎄🎶
+Songs & Music|Feliz Navidad|🎅🎉🎶
+Songs & Music|Volare|💙🕊️🎤
+Songs & Music|La Bamba|💃🎸🎵
+Songs & Music|Cielito Lindo|🌙❤️🎤
+Songs & Music|The Girl from Ipanema|🏖️👩🎸
+Songs & Music|Kalinka|🍒🌲🎵
+Songs & Music|Arirang|🏔️😢🎶
+Songs & Music|Jasmine Flower|🌼👩🎵
+Songs & Music|Sakura|🌸🎤🎶
+Songs & Music|Habibi Ya Eini|❤️👁️🎶
+Songs & Music|Chaiyya Chaiyya|🚆🌧️💃
+Songs & Music|Jai Ho|🙏🏆🎶
+Songs & Music|Tum Hi Ho|❤️😢🎤
+Food & Drink|Pizza|🍕🍅🧀
+Food & Drink|Burger|🍔🧀🥓
+Food & Drink|Sushi|🍣🍚🐟
+Food & Drink|Ramen|🍜🥚🍥
+Food & Drink|Tacos|🌮🌶️🥩
+Food & Drink|Burrito|🌯🍚🫘
+Food & Drink|Pasta|🍝🍅🧀
+Food & Drink|Croissant|🥐☕🧈
+Food & Drink|Coffee|☕🫘🌅
+Food & Drink|Fondue|🫕🧀🍞
+Food & Drink|Paella|🥘🦐🌾
+Food & Drink|Sangria|🍷🍊🍓
+Food & Drink|Fish and Chips|🐟🍟🧂
+Food & Drink|Poutine|🍟🧀🟤
+Food & Drink|Maple Syrup|🍁🥞🫗
+Food & Drink|Pancakes|🥞🍓🍯
+Food & Drink|Waffles|🧇🍫🍓
+Food & Drink|Bagel|🥯🧀☕
+Food & Drink|Ice Cream|🍦🍒🍨
+Food & Drink|Chocolate|🍫🍬🤎
+Food & Drink|Bubble Tea|🧋🫧🥛
+Food & Drink|Matcha|🍵🌿🟢
+Food & Drink|Biryani|🍛🌶️🍗
+Food & Drink|Butter Chicken|🍗🧈🍅
+Food & Drink|Masala Dosa|🫓🥔🌶️
+Food & Drink|Samosa|🔺🥟🌶️
+Food & Drink|Paneer Tikka|🧀🍢🔥
+Food & Drink|Tandoori Chicken|🍗🔥🫓
+Food & Drink|Tea|🫖🍃🌿
+Food & Drink|Thali|🍛🥗🍲
+Food & Drink|Jalebi|🌀🍯🧡
+Food & Drink|Gulab Jamun|🟤🍯🌹
+Food & Drink|Peking Duck|🦆🥞🌿
+Food & Drink|Dumplings|🥟🥟🥢
+Food & Drink|Dim Sum|🧺🥟🍤
+Food & Drink|Hot Pot|🍲🥢🥩
+Food & Drink|Bibimbap|🍚🥚🥕
+Food & Drink|Kimchi|🌶️🥬🫙
+Food & Drink|Bulgogi|🥩🔥🐄
+Food & Drink|Pad Thai|🍜🦐🥜
+Food & Drink|Tom Yum|🍲🦐🍋
+Food & Drink|Pho|🍜🐂🌿
+Food & Drink|Banh Mi|🥖🌶️🥕
+Food & Drink|Nasi Goreng|🍚🍳🌶️
+Food & Drink|Satay|🍢🥜🍗
+Food & Drink|Falafel|🧆🥙🌿
+Food & Drink|Hummus|🥣🫘🫒
+Food & Drink|Kebab|🍢🍗🔥
+Food & Drink|Baklava|🍯🥜🥮
+Food & Drink|Couscous|🍚🐑🥕
+Food & Drink|Jollof Rice|🍚🍅🔥
+Food & Drink|Feijoada|🫘🐖🍊
+Food & Drink|Ceviche|🐟🍋🧅
+Food & Drink|Mole Poblano|🍗🍫🌶️
+Animals & Nature|Lion|🦁👑🌾
+Animals & Nature|Tiger|🐅🌿🐾
+Animals & Nature|Cheetah|🐆💨⚡
+Animals & Nature|Elephant|🐘🌳👂
+Animals & Nature|Giraffe|🦒🌿🍃
+Animals & Nature|Zebra|🦓🌾🐴
+Animals & Nature|Hippopotamus|🦛💦🌿
+Animals & Nature|Rhinoceros|🦏🛡️🌾
+Animals & Nature|Kangaroo|🦘🌾👛
+Animals & Nature|Koala|🐨🌿😴
+Animals & Nature|Panda|🐼🎋🖤
+Animals & Nature|Red Panda|🐼🟠🎋
+Animals & Nature|Polar Bear|🐻‍❄️🧊❄️
+Animals & Nature|Wolf|🐺🌕🌲
+Animals & Nature|Fox|🦊🍇🧀
+Animals & Nature|Dog|🐶🦴🐾
+Animals & Nature|Cat|🐱🐟😴
+Animals & Nature|Horse|🐎💨🏁
+Animals & Nature|Camel|🐪🏜️☀️
+Animals & Nature|Llama|🦙🏔️🧶
+Animals & Nature|Goat|🐐⛰️🧔
+Animals & Nature|Sheep|🐑🌾☁️
+Animals & Nature|Cow|🐄🥛🌿
+Animals & Nature|Monkey|🐒🍌🌳
+Animals & Nature|Pig|🐷🐽🫧
+Animals & Nature|Boar|🐗🌲🍄
+Animals & Nature|Deer|🦌🌿🍂
+Animals & Nature|Moose|🫎🌲🏔️
+Animals & Nature|Rabbit|🐰🥕🌷
+Animals & Nature|Mouse|🐭🧀🏠
+Animals & Nature|Crocodile|🐊💦🦷
+Animals & Nature|Bat|🦇🌙🕳️
+Animals & Nature|Owl|🦉📚🌙
+Animals & Nature|Eagle|🦅🪽👀
+Animals & Nature|Falcon|🦅💨🏹
+Animals & Nature|Duck|🦆💦🌾
+Animals & Nature|Butterfly|🦋🌸🌿
+Animals & Nature|Swan|🦢🌊🤍
+Animals & Nature|Peacock|🦚✨🌿
+Animals & Nature|Flamingo|🦩🩷🌴
+Animals & Nature|Penguin|🐧🧊🐟
+Animals & Nature|Parrot|🦜🗣️🍌
+Animals & Nature|Kiwi Bird|🥝🌙🪽
+Animals & Nature|Shark|🦈🦷🌊
+Animals & Nature|Blue Whale|🐋🔵💦
+Animals & Nature|Dolphin|🐬🫧😊
+Animals & Nature|Bee|🐝🍯🌼
+Animals & Nature|Seal|🦭🏖️🌊
+Animals & Nature|Walrus|🦭🧊🦷
+Animals & Nature|Octopus|🐙🫧🌊
+Animals & Nature|Squid|🦑💦🌊
+Animals & Nature|Jellyfish|🪼✨🌊
+Animals & Nature|Sea Turtle|🐢🐚🌊
+Animals & Nature|Frog|🐸🪷💧
+Sports & Games|Football|⚽🥅🏟️
+Sports & Games|Basketball|🏀⛹️‍♂️🏆
+Sports & Games|American Football|🏈🛡️💥
+Sports & Games|Baseball|⚾🧤🏟️
+Sports & Games|Ice Hockey|🏒🧊🥅
+Sports & Games|Field Hockey|🏑🌾🥅
+Sports & Games|Rugby|🏉💥🏆
+Sports & Games|Volleyball|🏐🕸️🏃
+Sports & Games|Tennis|🎾🕸️🌱
+Sports & Games|Badminton|🏸💨🕸️
+Sports & Games|Table Tennis|🏓🏓💨
+Sports & Games|Golf|⛳🏌️‍♂️🌳
+Sports & Games|Cricket|🏏🧢🏟️
+Sports & Games|Bowling|🎳💥🏆
+Sports & Games|Curling|🥌🧊🎯
+Sports & Games|Skiing|⛷️🏔️🎿
+Sports & Games|Snowboarding|🏂❄️🏔️
+Sports & Games|Figure Skating|⛸️🧊💃
+Sports & Games|Bobsled|🛷🧊💨
+Sports & Games|Cycling|🚴‍♂️💨🏁
+Sports & Games|Mountain Biking|🚵‍♂️🌲⛰️
+Sports & Games|Marathon|🏃‍♂️🏅🌆
+Sports & Games|Swimming|🏊‍♂️💦🏁
+Sports & Games|Surfing|🏄‍♂️🌊🏖️
+Sports & Games|Skateboarding|🛹💨🏙️
+Sports & Games|Boxing|🥊🛎️🏟️
+Sports & Games|Wrestling|🤼💪🏆
+Sports & Games|Judo|🥋🤲💥
+Sports & Games|Karate|🥋👊💥
+Sports & Games|Chess|♟️👑🏆
+Sports & Games|Checkers|🔴⚫👑
+Sports & Games|Go|⚫⚪🪨
+Sports & Games|Monopoly|🎩🏠💰
+Sports & Games|Scrabble|🔤🧱🏆
+Sports & Games|Clue|🔍🕯️🏰
+Sports & Games|Risk|🌍🪖🎲
+Sports & Games|Catan|🐑🌾🪵
+Sports & Games|Poker|🃏♠️💰
+Sports & Games|Blackjack|🃏2️⃣1️⃣💰
+Sports & Games|Uno|🃏🌈🔢
+Sports & Games|Mahjong|🀄🐉🟩
+Sports & Games|Minecraft|⛏️🧱🌳
+Sports & Games|Tetris|🟥🟦🟩⬇️
+Sports & Games|Pac-Man|🟡👻🍒
+Sports & Games|Super Mario|🍄⭐🏰
+Sports & Games|Sonic the Hedgehog|🦔💨🔵
+Sports & Games|The Legend of Zelda|🗡️🔺🧚
+Sports & Games|Fortnite|🦙🏝️⛏️
+Sports & Games|Among Us|🧑‍🚀🔴🔪
+Sports & Games|Roblox|🧱👦🎮
+Sports & Games|Kabaddi|🤼🫁🏆
+Sports & Games|Carrom|⚪⚫🎯
+Sports & Games|Mancala|🕳️🪨🫘
+Sports & Games|Ticket to Ride|🚂🗺️🎟️

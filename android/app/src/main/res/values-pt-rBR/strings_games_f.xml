@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Games batch F: cardbluff.
+         No common_* keys here (chrome batch owns those, reused where present);
+         per-game keys below are dedupe candidates if an identical string lands
+         in another batch. -->
+
+    <!-- Card Bluff -->
+    <string name="cardbluff_ai_label">IA</string>
+    <string name="cardbluff_rank_aces">Ases</string>
+    <string name="cardbluff_rank_jacks">Valetes</string>
+    <string name="cardbluff_rank_queens">Damas</string>
+    <string name="cardbluff_rank_kings">Reis</string>
+    <string name="cardbluff_rank_s_format">%1$ss</string>
+    <string name="cardbluff_bid_format">%1$d %2$s</string>
+    <string name="cardbluff_challenged_lost">%1$s desafiou %2$s — %3$s perdeu uma carta</string>
+    <string name="cardbluff_challenged">%1$s desafiou %2$s</string>
+    <string name="cardbluff_card_count">Cartas %1$d</string>
+    <string name="cardbluff_current_bid">Aposta atual %1$s</string>
+    <string name="cardbluff_current_bid_by">Aposta atual %1$s de %2$s</string>
+    <string name="cardbluff_no_bid_yet">Nenhuma aposta ainda</string>
+    <string name="cardbluff_current_bid_label">APOSTA ATUAL</string>
+    <string name="cardbluff_by_bidder">de %1$s</string>
+    <string name="cardbluff_no_cards">Sem cartas</string>
+    <string name="cardbluff_decrease_bid_count">Diminuir a quantidade da aposta</string>
+    <string name="cardbluff_increase_bid_count">Aumentar a quantidade da aposta</string>
+    <string name="cardbluff_bid_count">Quantidade da aposta %1$d</string>
+    <string name="cardbluff_bid_label">Apostar %1$d %2$s</string>
+    <string name="cardbluff_challenge_action">Desafie o blefe</string>
+    <string name="cardbluff_challenge">Desafiar</string>
+    <string name="cardbluff_bid_rank">Valor apostado %1$s</string>
+    <string name="cardbluff_opponent_card_of">Carta do oponente %1$d de %2$d, virada para baixo</string>
+</resources>

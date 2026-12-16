@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Hanoi -->
+    <string name="hanoi_status_solved_moves">已在%1$d步内解出</string>
+    <string name="hanoi_status_disc_selected">已选中圆盘%1$d · %2$d步</string>
+    <string name="hanoi_status_peg_selected">已选中柱%1$d · %2$d步</string>
+    <string name="hanoi_status_moves_best">%1$d步 · 最佳%2$d步</string>
+    <string name="hanoi_title_solved">解出了！</string>
+    <string name="hanoi_peg_empty">柱%1$d，空</string>
+    <string name="hanoi_peg_top">柱%1$d，顶部圆盘大小%2$d，圆盘%3$s</string>
+    <string name="hanoi_legal_target_suffix">，合法目标</string>
+    <string name="hanoi_peg_label">柱%1$d</string>
+
+    <!-- Higher or Lower -->
+    <string name="higherlower_status_win_streak">连续%1$d——你赢了！</string>
+    <string name="higherlower_status_out_of_lives">生命用尽——游戏结束</string>
+    <string name="higherlower_status_deck_exhausted">牌堆用尽——游戏结束</string>
+    <string name="higherlower_status_streak_lives">连续%1$d · %2$s</string>
+    <string name="higherlower_banner_correct">答对了！</string>
+    <string name="higherlower_banner_wrong">答错了</string>
+    <string name="higherlower_banner_tie">平局——连续重置</string>
+    <string name="higherlower_cards_left">还剩%1$d张牌</string>
+    <string name="higherlower_previous_card">上一张牌，%1$s</string>
+    <string name="higherlower_current_card">当前牌，%1$s</string>
+    <string name="higherlower_previous_label">上一张</string>
+    <string name="higherlower_higher">更高 ↑</string>
+    <string name="higherlower_lower">更低 ↓</string>
+    <string name="higherlower_streak">连续%1$d</string>
+    <string name="higherlower_streak_flames">连续%1$d %2$s</string>
+    <plurals name="higherlower_lives_count">
+        <item quantity="one">%1$s %2$d条命</item>
+        <item quantity="other">%1$s %2$d条命</item>
+    </plurals>
+
+    <!-- Klondike -->
+    <string name="klondike_waste_selected">已选中废牌%1$s</string>
+    <string name="klondike_tableau_selected">已选中桌面列%1$d，%2$s</string>
+    <string name="klondike_foundation_selected">已选中收牌堆%1$s</string>
+    <string name="klondike_status_solved">解出了！</string>
+    <string name="klondike_status_foundations">收牌堆 %1$d/52</string>
+    <string name="klondike_stock_description">牌堆，%1$d张牌，点按抽牌</string>
+    <string name="klondike_stock_empty_recycle">牌堆已空，废牌中有%1$d张牌，点按回收</string>
+    <string name="klondike_stock_empty">牌堆已空</string>
+    <string name="klondike_waste_card">废牌%1$s</string>
+    <string name="klondike_waste_empty">废牌堆，空</string>
+    <string name="klondike_foundation_top">收牌堆%1$s，%2$s，顶牌%3$s</string>
+    <string name="klondike_foundation_empty">收牌堆%1$s，空</string>
+    <string name="klondike_tableau_top">桌面列%1$d，%2$s，顶牌%3$s面朝上</string>
+    <string name="klondike_tableau_empty">桌面列%1$d，空</string>
+    <string name="klondike_move_to_foundation">移到收牌堆</string>
+    <string name="klondike_empty_tableau_column">空桌面列</string>
+    <string name="klondike_caption_solo_draw1">单人 · 每次抽1张</string>
+    <plurals name="klondike_cards">
+        <item quantity="one">%1$d张牌</item>
+        <item quantity="other">%1$d张牌</item>
+    </plurals>
+
+    <!-- Liar\'s Dice -->
+    <string name="liarsdice_number_one">一</string>
+    <string name="liarsdice_number_two">二</string>
+    <string name="liarsdice_number_three">三</string>
+    <string name="liarsdice_number_four">四</string>
+    <string name="liarsdice_number_five">五</string>
+    <string name="liarsdice_number_six">六</string>
+    <string name="liarsdice_number_seven">七</string>
+    <string name="liarsdice_number_eight">八</string>
+    <string name="liarsdice_number_nine">九</string>
+    <string name="liarsdice_number_ten">十</string>
+    <string name="liarsdice_bid_format">%1$s %2$d</string>
+    <string name="liarsdice_ai_label">AI</string>
+    <string name="liarsdice_challenged_lost">%1$s质疑%2$s——%3$s失去一颗骰子</string>
+    <string name="liarsdice_challenged">%1$s质疑%2$s</string>
+    <string name="liarsdice_dice_count">骰子 %1$d</string>
+    <string name="liarsdice_current_bid">当前叫牌 %1$s</string>
+    <string name="liarsdice_current_bid_by">当前叫牌 %1$s，出自%2$s</string>
+    <string name="liarsdice_no_bid_yet">尚无人叫牌</string>
+    <string name="liarsdice_current_bid_label">当前叫牌</string>
+    <string name="liarsdice_by_bidder">出自%1$s</string>
+    <string name="liarsdice_no_dice">没有骰子</string>
+    <string name="liarsdice_decrease_bid_count">减少叫牌数量</string>
+    <string name="liarsdice_increase_bid_count">增加叫牌数量</string>
+    <string name="liarsdice_bid_count">叫牌数量%1$d</string>
+    <string name="liarsdice_bid_label">叫牌 %1$s</string>
+    <string name="liarsdice_challenge_action">质疑叫牌，骗子</string>
+    <string name="liarsdice_challenge">质疑</string>
+    <string name="liarsdice_bid_face">叫牌面值%1$d</string>
+    <string name="liarsdice_die_showing">骰子显示%1$d</string>
+    <string name="liarsdice_face_down_die">背面朝上的骰子</string>
+
+    <!-- Lights Out -->
+    <string name="lightsout_status">%1$d盏灯亮着 · 已按%2$d次</string>
+    <string name="lightsout_cell_lit">第%1$d行，第%2$d列，亮着</string>
+    <string name="lightsout_cell_unlit">第%1$d行，第%2$d列，未亮</string>
+
+    <!-- Ludo -->
+    <string name="ludo_status_rolling">%1$s掷骰中…</string>
+    <string name="ludo_status_rolled">%1$s掷出%2$d</string>
+    <string name="ludo_status_to_roll">轮到%1$s掷骰</string>
+    <string name="ludo_finished">已到家</string>
+    <string name="ludo_home_count">%1$d/4已到家</string>
+    <string name="ludo_roll_die">掷骰子</string>
+    <string name="ludo_die_rolling_status">骰子滚动中 · %1$s</string>
+    <string name="ludo_die_showing_status">骰子显示%1$d · %2$s</string>
+    <string name="ludo_die_status">骰子 · %1$s</string>
+    <string name="ludo_pawn_description">座位%2$d（%3$s）的棋子%1$d，%4$s</string>
+    <string name="ludo_can_move_suffix">，可以移动</string>
+    <string name="ludo_position_yard">基地</string>
+    <string name="ludo_position_home">家</string>
+    <string name="ludo_position_home_lane">回家通道%1$d</string>
+    <string name="ludo_position_track">赛道第%1$d/52格</string>
+
+    <!-- Mahjong Solitaire -->
+    <string name="mahjongsolitaire_layout_turtle">龟形</string>
+    <string name="mahjongsolitaire_layout_fortress">堡垒形</string>
+    <string name="mahjongsolitaire_layout_temple">寺庙形</string>
+    <string name="mahjongsolitaire_status_board_cleared">棋盘已清除！</string>
+    <string name="mahjongsolitaire_status_no_moves">无步可走</string>
+    <string name="mahjongsolitaire_tile_selected">已选中%1$s</string>
+    <string name="mahjongsolitaire_status_hint_match">提示：两张高亮牌可以配对</string>
+    <string name="mahjongsolitaire_status_pairs_cleared">已清除%1$d/72对</string>
+    <string name="mahjongsolitaire_hint_button">提示</string>
+    <string name="mahjongsolitaire_caption_layout">单人 · %1$s布局</string>
+    <string name="mahjongsolitaire_face_dot">筒子%1$d</string>
+    <string name="mahjongsolitaire_face_bamboo">条子%1$d</string>
+    <string name="mahjongsolitaire_face_character">万子%1$d</string>
+    <string name="mahjongsolitaire_face_east_wind">东风</string>
+    <string name="mahjongsolitaire_face_south_wind">南风</string>
+    <string name="mahjongsolitaire_face_west_wind">西风</string>
+    <string name="mahjongsolitaire_face_north_wind">北风</string>
+    <string name="mahjongsolitaire_face_red_dragon">红中</string>
+    <string name="mahjongsolitaire_face_green_dragon">发财</string>
+    <string name="mahjongsolitaire_face_white_dragon">白板</string>
+    <string name="mahjongsolitaire_face_flower">花牌</string>
+    <string name="mahjongsolitaire_face_season">季牌</string>
+    <string name="mahjongsolitaire_face_unknown">未知麻将牌</string>
+    <string name="mahjongsolitaire_hint_suffix">，提示</string>
+    <string name="mahjongsolitaire_free_suffix">，自由</string>
+    <string name="mahjongsolitaire_blocked_suffix">，被挡住</string>
+
+    <!-- Mancala -->
+    <string name="mancala_status_to_move_again">%1$s再走一步</string>
+    <string name="mancala_pit_description">座位%2$d的坑%1$d，%3$s</string>
+    <string name="mancala_pit_can_sow_suffix">，可以播种</string>
+    <string name="mancala_pit_last_move_suffix">，上一步</string>
+    <string name="mancala_store_description">座位%1$d的仓库，%2$s</string>
+    <plurals name="mancala_stones">
+        <item quantity="one">%1$d颗石子</item>
+        <item quantity="other">%1$d颗石子</item>
+    </plurals>
+
+    <!-- Mastermind -->
+    <string name="mastermind_status_guesses_left_won">还剩猜测%1$d次 · 你破解了！</string>
+    <string name="mastermind_status_guesses_left_out">还剩猜测%1$d次 · 猜测用尽</string>
+    <string name="mastermind_status_guesses_left">还剩猜测%1$d次</string>
+    <string name="mastermind_tap_peg_hint">点按棋钉更换颜色</string>
+    <string name="mastermind_caption_pegs_guesses">%1$d颗棋钉 · 还剩%2$d次猜测</string>
+    <string name="mastermind_no_guesses_yet">尚无猜测</string>
+    <string name="mastermind_position_description">第%1$d位，%2$s</string>
+    <string name="mastermind_feedback_description">%1$d黑，%2$d白</string>
+    <string name="mastermind_code_label">密码</string>
+    <string name="mastermind_result_code_was_guesses">密码是%1$s、%2$s、%3$s、%4$s · 已用%5$d次猜测</string>
+    <string name="mastermind_long_press_change_back">长按改回</string>
+    <string name="mastermind_colors_in_order">颜色顺序：%1$s</string>
+    <string name="mastermind_submit_guess">提交猜测</string>
+
+    <!-- Match 3 Swap -->
+    <string name="match3swap_gem_amber">琥珀</string>
+    <string name="match3swap_gem_fallback">宝石</string>
+    <string name="match3swap_target_label">目标</string>
+    <string name="match3swap_moves_left_label">剩余步数</string>
+    <string name="match3swap_gem_description">%1$s宝石位于第%2$d行第%3$d列</string>
+
+    <!-- Memory -->
+    <string name="memory_caption_two_players">%1$s · Memory Match · 双人</string>
+    <string name="memory_caption_solo">%1$s · Memory Match · 单人</string>
+    <string name="memory_preparing_cards">正在准备牌…</string>
+    <string name="memory_board_unavailable">记忆棋盘不可用</string>
+    <string name="memory_result_title_won">所有牌对已找到</string>
+    <string name="memory_result_details_flips_time">%1$d次翻牌 · %2$d秒</string>
+    <string name="memory_result_details_scores_suffix"> · %1$d–%2$d对</string>
+    <string name="memory_result_details_best_suffix"> · 最高%1$d秒</string>
+    <string name="memory_pairs_score">%1$d – %2$d对</string>
+    <string name="memory_stats_time_flips">%1$d秒 · %2$d次翻牌</string>
+    <string name="memory_card_face_down">牌%1$d，背面朝上</string>
+    <string name="memory_card_revealed_symbol">牌%1$d，已翻开%2$s</string>
+    <string name="memory_card_revealed">牌%1$d，已翻开</string>
+    <string name="memory_card_matched_symbol">牌%1$d，%2$s，已配对</string>
+    <string name="memory_card_matched">牌%1$d，已配对</string>
+    <string name="memory_card_matched_symbol_by">牌%1$d，%2$s，已由%3$s配对</string>
+    <string name="memory_card_matched_by">牌%1$d，已由%2$s配对</string>
+    <plurals name="memory_pairs_left">
+        <item quantity="one">还剩%1$d对</item>
+        <item quantity="other">还剩%1$d对</item>
+    </plurals>
+
+    <!-- Minesweeper -->
+    <string name="minesweeper_caption">%1$s · Minesweeper</string>
+    <string name="minesweeper_caption_no_guess">%1$s · Minesweeper · 无需猜测</string>
+    <string name="minesweeper_preparing_board">正在准备棋盘…</string>
+    <string name="minesweeper_open_neighbors">打开邻格</string>
+    <string name="minesweeper_board_unavailable">Minesweeper棋盘不可用</string>
+    <string name="minesweeper_result_title_won">棋盘已清除</string>
+    <string name="minesweeper_result_title_lost">踩中地雷</string>
+    <string name="minesweeper_result_details_moves_time">%1$d步 · %2$d秒</string>
+    <string name="minesweeper_result_details_best_suffix"> · 最高%1$d秒</string>
+    <string name="minesweeper_mines_remaining">地雷 %1$d</string>
+    <string name="minesweeper_elapsed_seconds">%1$d秒</string>
+    <string name="minesweeper_no_guess_verified">已验证无需猜测</string>
+    <string name="minesweeper_no_guess_not_verified">未验证无需猜测</string>
+    <string name="minesweeper_reveal_action">翻开</string>
+    <string name="minesweeper_mark_flag_action">插旗标记</string>
+    <string name="minesweeper_remove_flag_action">移除标记</string>
+    <string name="minesweeper_cell_hidden">第%1$d行，第%2$d列，隐藏</string>
+    <string name="minesweeper_cell_flag">第%1$d行，第%2$d列，旗帜</string>
+    <string name="minesweeper_cell_question_mark">第%1$d行，第%2$d列，问号</string>
+    <string name="minesweeper_cell_clear">第%1$d行，第%2$d列，安全</string>
+    <string name="minesweeper_cell_adjacent_mines">第%1$d行，第%2$d列，周围有%3$d颗地雷</string>
+    <string name="minesweeper_cell_mine">第%1$d行，第%2$d列，地雷</string>
+    <string name="minesweeper_cell_exploded_mine">第%1$d行，第%2$d列，已爆炸的地雷</string>
+    <string name="minesweeper_cell_incorrect_flag">第%1$d行，第%2$d列，错误标记</string>
+
+    <!-- Nine Men\'s Morris -->
+    <string name="ninemensmorris_must_capture">%1$s必须吃子</string>
+    <string name="ninemensmorris_to_move_placing">轮到%1$s · 放子阶段</string>
+    <string name="ninemensmorris_to_move_flying">轮到%1$s · 飞行阶段</string>
+    <string name="ninemensmorris_hand_to_place">%1$s：待放%2$d颗 · %3$s：待放%4$d颗</string>
+    <string name="ninemensmorris_stones_on_board">%1$s：%2$d颗棋子 · %3$s：%4$d颗棋子</string>
+    <string name="ninemensmorris_point_empty">位置%1$d，空</string>
+    <string name="ninemensmorris_point_stone">位置%1$d，%2$s的棋子</string>
+    <string name="ninemensmorris_can_capture_suffix">，可以吃子</string>
+    <string name="ninemensmorris_can_move_suffix">，可以移动</string>
+    <string name="ninemensmorris_last_move_suffix">，上一步</string>
+</resources>

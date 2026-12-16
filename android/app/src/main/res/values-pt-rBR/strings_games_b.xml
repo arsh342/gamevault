@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Games batch B: doodlejump, dotsboxes, emojiguess, farkle, fifteenpuzzle,
+         flappy, flow, fourinarow, freecell, ginrummy, gofish, gomoku, hangman.
+         No common_* keys here (chrome batch owns those); per-game keys below are
+         dedupe candidates if chrome lands identical strings. -->
+
+    <!-- Doodle Jump -->
+    <string name="doodlejump_caption_score_height">Pontos %1$d · Altura %2$d</string>
+    <string name="doodlejump_height_label">Altura</string>
+    <string name="doodlejump_platforms_label">Plataformas</string>
+    <string name="doodlejump_a11y_steer_left">Vire para a esquerda</string>
+    <string name="doodlejump_a11y_steer_right">Vire para a direita</string>
+    <string name="doodlejump_a11y_pos_top">topo</string>
+    <string name="doodlejump_a11y_pos_upper_middle">meio superior</string>
+    <string name="doodlejump_a11y_pos_middle">meio</string>
+    <string name="doodlejump_a11y_pos_lower_middle">meio inferior</string>
+    <string name="doodlejump_a11y_pos_bottom">baixo</string>
+    <string name="doodlejump_a11y_motion_rising">subindo</string>
+    <string name="doodlejump_a11y_motion_falling">caindo</string>
+    <string name="doodlejump_a11y_motion_hovering">parado no ar</string>
+    <string name="doodlejump_a11y_no_platform_below">Nenhuma plataforma abaixo.</string>
+    <string name="doodlejump_a11y_platform_side">Plataforma %1$s.</string>
+    <string name="doodlejump_a11y_side_left">à esquerda</string>
+    <string name="doodlejump_a11y_side_right">à direita</string>
+    <string name="doodlejump_a11y_side_below_you">abaixo de você</string>
+    <string name="doodlejump_a11y_summary">Altura %1$d. Saltador %2$s, %3$s. %4$s</string>
+
+    <!-- Dots &amp; Boxes -->
+    <string name="dotsboxes_a11y_drawn_by">traçada por %1$s</string>
+    <string name="dotsboxes_a11y_empty">vazia</string>
+    <string name="dotsboxes_a11y_horizontal_line">Linha horizontal, aresta %1$d de %2$d, coluna da caixa %3$d, %4$s</string>
+    <string name="dotsboxes_a11y_vertical_line">Linha vertical, aresta %1$d de %2$d, linha da caixa %3$d, %4$s</string>
+    <string name="dotsboxes_a11y_can_draw_suffix">, pode traçar</string>
+
+    <!-- Emoji Guess (options/answers/category values are core data, not translated here) -->
+    <string name="emojiguess_feedback_correct">Correto!</string>
+    <string name="emojiguess_feedback_wrong">Errado</string>
+    <string name="emojiguess_feedback_it_was">Era %1$s</string>
+    <string name="emojiguess_pill_round">Rodada %1$d</string>
+    <string name="emojiguess_pill_streak">Sequência %1$d</string>
+    <string name="emojiguess_a11y_correct_answer">Resposta correta</string>
+    <string name="emojiguess_a11y_your_pick">Sua escolha</string>
+    <string name="emojiguess_a11y_not_picked">Não escolhida</string>
+
+    <!-- Farkle -->
+    <string name="farkle_notice_loses_turn">Farkle! %1$s perde a vez</string>
+    <string name="farkle_status_notice_to_roll">%1$s — %2$s a rolar</string>
+    <string name="farkle_status_doesnt_score">Essa seleção não pontua</string>
+    <string name="farkle_status_to_keep">%1$s a guardar</string>
+    <string name="farkle_status_kept">%1$s guardou %2$d</string>
+    <string name="farkle_status_to_roll">%1$s a rolar</string>
+    <string name="farkle_turn_total_label">TOTAL DA VEZ</string>
+    <string name="farkle_keep_selected_count">Guardar selecionados (%1$d)</string>
+    <string name="farkle_keep_selected">Guardar selecionados</string>
+    <string name="farkle_roll">Rolar</string>
+    <string name="farkle_bank_count">Guardar (%1$d)</string>
+    <string name="farkle_bank">Guardar</string>
+    <string name="farkle_a11y_die_kept">Dado mostrando %1$d, guardado</string>
+    <string name="farkle_a11y_die_selected">Dado mostrando %1$d, selecionado</string>
+    <string name="farkle_a11y_die_showing">Dado mostrando %1$d</string>
+    <string name="farkle_a11y_die_set_aside">Dado separado</string>
+    <string name="farkle_a11y_die_not_rolled">Dado, ainda não rolado</string>
+    <string name="farkle_a11y_kept">Guardado</string>
+    <string name="farkle_plaque_turn_total">Total da vez %1$d</string>
+    <string name="farkle_caption_vs_ai">Contra IA · %1$s · Primeiro a 1000</string>
+    <string name="farkle_caption_online">Online · Primeiro a 1000</string>
+    <string name="farkle_caption_offline">Offline · Primeiro a 1000</string>
+
+    <!-- 15 Puzzle -->
+    <string name="fifteenpuzzle_moves_label">Movimentos</string>
+    <string name="fifteenpuzzle_a11y_blank">Espaço vazio na linha %1$d, coluna %2$d</string>
+    <string name="fifteenpuzzle_a11y_tile">Peça %1$d na linha %2$d, coluna %3$d</string>
+    <string name="fifteenpuzzle_a11y_can_slide">%1$s, pode deslizar</string>
+
+    <!-- Flappy -->
+    <string name="flappy_caption_score_speed">Pontos %1$d · Velocidade %2$d</string>
+    <string name="flappy_speed_label">Velocidade</string>
+    <string name="flappy_a11y_pos_top">topo</string>
+    <string name="flappy_a11y_pos_upper_middle">meio superior</string>
+    <string name="flappy_a11y_pos_middle">meio</string>
+    <string name="flappy_a11y_pos_lower_middle">meio inferior</string>
+    <string name="flappy_a11y_pos_bottom">baixo</string>
+    <string name="flappy_a11y_motion_rising">subindo</string>
+    <string name="flappy_a11y_motion_falling">caindo</string>
+    <string name="flappy_a11y_motion_hovering">parado no ar</string>
+    <string name="flappy_a11y_no_pipe_ahead">Nenhum cano à frente.</string>
+    <string name="flappy_a11y_pipe_close_ahead">Cano perto à frente.</string>
+    <string name="flappy_a11y_pipe_ahead">Cano à frente.</string>
+    <string name="flappy_a11y_pipe_far_ahead">Cano longe à frente.</string>
+    <string name="flappy_a11y_summary">Pontos %1$d. Pássaro %2$s, %3$s. %4$s</string>
+
+    <!-- Flow -->
+    <string name="flow_status_connected">%1$d de %2$d cores conectadas</string>
+    <string name="flow_clear_path">Limpar caminho</string>
+    <string name="flow_caption">Solo · %1$d×%2$d · arraste de um ponto para traçar seu caminho</string>
+    <string name="flow_a11y_cell_endpoint">Linha %1$d, coluna %2$d, ponta de %3$s</string>
+    <string name="flow_a11y_cell_path">Linha %1$d, coluna %2$d, caminho %3$s</string>
+    <string name="flow_a11y_cell_empty">Linha %1$d, coluna %2$d, vazia</string>
+    <string name="flow_a11y_completed">concluído</string>
+    <string name="flow_a11y_tap_to_select_colour">toque para selecionar a cor</string>
+    <string name="flow_a11y_tap_to_extend_path">toque para estender o caminho</string>
+
+    <!-- Four in a Row -->
+    <string name="fourinarow_a11y_cell_empty">Coluna %1$d, linha %2$d, vazia</string>
+    <string name="fourinarow_a11y_cell_winning">Coluna %1$d, linha %2$d, ficha vencedora do assento %3$d</string>
+    <string name="fourinarow_a11y_cell_disc">Coluna %1$d, linha %2$d, ficha do assento %3$d</string>
+    <string name="fourinarow_a11y_will_land_suffix">, a ficha vai cair aqui</string>
+    <string name="fourinarow_a11y_drop_disc">Solte a ficha na coluna %1$d</string>
+
+    <!-- FreeCell -->
+    <string name="freecell_card_unknown">Carta desconhecida</string>
+    <string name="freecell_a11y_card_fallback">carta</string>
+    <string name="freecell_a11y_sequence_headed">Sequência de %1$d cartas liderada por %2$s</string>
+    <string name="freecell_hint_column_empty">A coluna %1$d está vazia</string>
+    <string name="freecell_hint_not_descending">Essa pilha não desce alternando cores</string>
+    <string name="freecell_hint_sequence_too_long">Essa sequência de %1$d cartas é longa demais para mover (capacidade %2$d)</string>
+    <string name="freecell_hint_cant_go_column">Isso não pode ir para a coluna %1$d</string>
+    <string name="freecell_hint_single_top_card">Só uma carta do topo pode ficar numa célula livre</string>
+    <string name="freecell_hint_free_cell_occupied">A célula livre %1$d está ocupada</string>
+    <string name="freecell_hint_free_cell_empty">A célula livre %1$d está vazia</string>
+    <string name="freecell_hint_cant_go_foundation">Isso não pode ir para a fundação de %1$s</string>
+    <string name="freecell_hint_foundation_empty">A fundação de %1$s está vazia</string>
+    <string name="freecell_status_solved">Resolvido! Todas as cartas no lugar.</string>
+    <string name="freecell_status_selected">%1$s selecionada</string>
+    <string name="freecell_caption_solo_home">Solo · %1$d de 52 no lugar</string>
+    <string name="freecell_a11y_column_empty">Coluna %1$d, vazia</string>
+    <string name="freecell_a11y_column_top_card">Coluna %1$d, carta do topo %2$s</string>
+    <string name="freecell_a11y_column_card">Coluna %1$d, %2$s</string>
+    <string name="freecell_a11y_free_cell_empty">Célula livre %1$d, vazia</string>
+    <string name="freecell_a11y_free_cell_card">Célula livre %1$d, %2$s</string>
+    <string name="freecell_a11y_move_to_foundation">Mover para a fundação</string>
+    <string name="freecell_a11y_foundation_empty">Fundação, %1$s, vazia</string>
+    <string name="freecell_a11y_foundation_top_card">Fundação, %1$s, carta do topo %2$s, %3$s</string>
+    <plurals name="freecell_cards">
+        <item quantity="zero">Nenhuma carta</item>
+        <item quantity="one">%1$d carta</item>
+        <item quantity="other">%1$d cartas</item>
+    </plurals>
+
+    <!-- Gin Rummy -->
+    <string name="ginrummy_status_deals_next">%1$s distribui a próxima mão…</string>
+    <string name="ginrummy_status_walled_hand">Mão fechada — sem pontos. %1$s distribui a próxima mão</string>
+    <string name="ginrummy_status_hand_over">Fim da mão</string>
+    <string name="ginrummy_status_hand_over_deals">Fim da mão — %1$s distribui a próxima mão</string>
+    <string name="ginrummy_status_to_draw">%1$s a comprar</string>
+    <string name="ginrummy_status_card_selected">%1$s selecionada</string>
+    <string name="ginrummy_pass_device_note">Passe o aparelho — as duas mãos estão visíveis</string>
+    <string name="ginrummy_label_deadwood">%1$s · pontos mortos %2$d</string>
+    <string name="ginrummy_label_deadwood_points">%1$s · pontos mortos %2$d · +%3$d nesta mão</string>
+    <string name="ginrummy_a11y_draw_from_stock">Comprar do monte, %1$d cartas</string>
+    <string name="ginrummy_a11y_stock">Monte, %1$d cartas</string>
+    <string name="ginrummy_badge_in_stock">%1$d no monte</string>
+    <string name="ginrummy_no_discard_yet">Nenhum descarte ainda</string>
+    <string name="ginrummy_draw_from_stock">Comprar do monte</string>
+    <string name="ginrummy_take_discard">Pegar do descarte</string>
+    <string name="ginrummy_discard_card">Descartar %1$s</string>
+    <string name="ginrummy_discard">Descartar</string>
+    <string name="ginrummy_knock">Bater</string>
+    <string name="ginrummy_next_hand">Próxima mão</string>
+    <string name="ginrummy_no_cards">Sem cartas</string>
+    <string name="ginrummy_a11y_opponent_card">Carta do oponente %1$d de %2$d, virada para baixo</string>
+    <string name="ginrummy_a11y_selected_for_discard">Selecionada para descarte</string>
+
+    <!-- Go Fish -->
+    <string name="gofish_rank_aces">Ases</string>
+    <string name="gofish_rank_jacks">Valetes</string>
+    <string name="gofish_rank_queens">Damas</string>
+    <string name="gofish_rank_kings">Reis</string>
+    <string name="gofish_rank_plural_num">%1$ds</string>
+    <string name="gofish_status_caught">%1$s pediu %2$s — pegou %3$d</string>
+    <string name="gofish_status_go_fish_drew">Vá pescar! %1$s comprou %2$s</string>
+    <string name="gofish_status_go_fish_nothing">Vá pescar! %1$s pediu %2$s — nada pegou</string>
+    <string name="gofish_status_drew">%1$s comprou %2$s</string>
+    <string name="gofish_no_cards">Sem cartas</string>
+    <string name="gofish_pass_device_note">Passe o aparelho após sua vez — as mãos ficam ocultas</string>
+    <string name="gofish_badge_books">Conjuntos %1$d</string>
+    <string name="gofish_a11y_pond">Lago, %1$d cartas</string>
+    <string name="gofish_pond_label">Lago</string>
+    <string name="gofish_a11y_ask_for">Peça %1$s, você tem %2$d</string>
+    <string name="gofish_chip_label">%1$s ×%2$d</string>
+    <string name="gofish_a11y_opponent_card">Carta do oponente %1$d de %2$d, virada para baixo</string>
+    <string name="gofish_drawn_a">um %1$s</string>
+    <string name="gofish_drawn_an">um %1$s</string>
+
+    <!-- Gomoku -->
+    <string name="gomoku_a11y_board_game_over">Tabuleiro de Gomoku, fim de jogo</string>
+    <string name="gomoku_a11y_board_status">Tabuleiro de Gomoku, %1$s a jogar, pedras %2$d a %3$d</string>
+    <string name="gomoku_status_played">%1$s jogou na linha %2$d, coluna %3$d</string>
+    <string name="gomoku_status_event_suffix"> · %1$s</string>
+    <string name="gomoku_a11y_winning_stone_suffix">, pedra vencedora</string>
+    <string name="gomoku_a11y_last_move_suffix">, último movimento</string>
+    <string name="gomoku_a11y_stone">Pedra de %1$s na linha %2$d, coluna %3$d%4$s</string>
+    <string name="gomoku_a11y_empty_can_move">Vazia na linha %1$d, coluna %2$d, pode jogar</string>
+
+    <!-- Hangman (word/letter values are game data, not translated here) -->
+    <string name="hangman_status_won">Erros restantes: %1$d · você acertou!</string>
+    <string name="hangman_status_lost">Erros restantes: %1$d · sem erros restantes</string>
+    <string name="hangman_status_misses_left">Erros restantes: %1$d</string>
+    <string name="hangman_caption">%1$d letras · restam %2$d erros</string>
+    <string name="hangman_a11y_gallows">Forca, %1$d de %2$d erros</string>
+    <string name="hangman_a11y_word">Palavra: %1$s</string>
+    <string name="hangman_a11y_blank">em branco</string>
+    <string name="hangman_a11y_letter_correct">Letra %1$s, acertada</string>
+    <string name="hangman_a11y_letter_incorrect">Letra %1$s, errada</string>
+    <string name="hangman_a11y_letter">Letra %1$s</string>
+
+    <string name="blockblast_rotate">Girar peça</string>
+    <string name="blockblast_flip">Virar peça</string>
+</resources>

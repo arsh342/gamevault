@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Shared PuzzleViewModel errors (sudoku, minesweeper, memory, wordsearch,
+         crossword). PuzzleUiError carries one of these ids; the screens resolve
+         it with stringResource at composition. The puzzle_error_* fallback keys
+         preserve the former per-site English literals; the kind keys localize
+         the Rust PuzzleError variants (gv_ffi puzzle.rs #[error] messages),
+         mapped in PuzzleViewModel by PuzzleException type. -->
+
+    <!-- Per-site fallbacks (unknown / non-PuzzleException failures) -->
+    <string name="puzzle_error_action_failed">पज़ल क्रिया विफल हुई</string>
+    <string name="puzzle_error_restart_failed">पज़ल फिर शुरू नहीं हो सका</string>
+    <string name="puzzle_error_start_failed">पज़ल शुरू नहीं हो सका</string>
+    <string name="puzzle_error_pause_failed">पज़ल रोकना विफल हुआ</string>
+    <string name="puzzle_error_resume_failed">पज़ल फिर शुरू करना विफल हुआ</string>
+    <string name="puzzle_error_create_failed">पज़ल बनाया नहीं जा सका</string>
+    <string name="puzzle_error_timer_failed">पज़ल टाइमर अपडेट नहीं हो सका</string>
+    <string name="puzzle_error_mismatch_failed">कार्ड बेमेल हल नहीं हो सका</string>
+
+    <!-- Rust PuzzleError kinds -->
+    <string name="puzzle_error_wrong_game">यह क्रिया दूसरे खेल की है</string>
+    <string name="puzzle_error_game_over">पज़ल समाप्त हो गया</string>
+    <string name="puzzle_error_paused">पज़ल रुका हुआ है</string>
+    <string name="puzzle_error_out_of_bounds">यह सेल बोर्ड से बाहर है</string>
+    <string name="puzzle_error_invalid_digit">अंक 1 से 9 तक होने चाहिए</string>
+    <string name="puzzle_error_given_cell">यह सेल पहले से दिया गया है</string>
+    <string name="puzzle_error_cell_solved">यह सेल पहले से हल हो चुका है</string>
+    <string name="puzzle_error_cell_filled">नोट केवल खाली सेल में जाते हैं</string>
+    <string name="puzzle_error_nothing_to_clear">साफ़ करने के लिए कुछ नहीं है</string>
+    <string name="puzzle_error_already_revealed">यह सेल पहले से खुला है</string>
+    <string name="puzzle_error_flagged">पहले झंडा हटाएँ</string>
+    <string name="puzzle_error_not_hidden">केवल छिपे सेल चिह्नित हो सकते हैं</string>
+    <string name="puzzle_error_cannot_chord">वहाँ कॉर्ड नहीं हो सकता</string>
+    <string name="puzzle_error_not_face_down">यह कार्ड पहले से सीधा है</string>
+    <string name="puzzle_error_nothing_to_resolve">कोई बेमेल जोड़ी दिखाई नहीं दे रही</string>
+    <string name="puzzle_error_not_straight">चयन सीधी रेखा में होना चाहिए</string>
+
+</resources>

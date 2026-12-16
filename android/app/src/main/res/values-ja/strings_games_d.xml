@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Games batch D: nonogram, numberguess, onitama, pegsolitaire, pig,
+         quoridor, reactionsprint, reversi, setgame, simon, snake, sokoban,
+         spellingbee, wordsearch.
+         No common_* keys here (chrome batch owns those); per-game keys below
+         are dedupe candidates if chrome lands identical strings.
+         Result-line Record(...) keys were already provided by loc-prep in
+         strings.xml (result_*); the screens below reuse those where the
+         status line is identical, plus generic mode_solo / difficulty_* /
+         cell_description / cell_empty / status_* / restart / menu_new_setup
+         and common_* keys. -->
+
+    <!-- Nonogram -->
+    <string name="nonogram_status_solved_filled">解決·%1$dマス塗布</string>
+    <string name="nonogram_status_filled_lines">%1$d塗布·%3$d行中%2$d行完了</string>
+    <string name="nonogram_caption_size">%1$d×%2$d</string>
+    <string name="nonogram_tool_fill">塗る</string>
+    <string name="nonogram_tool_cross">×</string>
+    <string name="nonogram_a11y_column_clues">%1$d列目の手がかり%2$s</string>
+    <string name="nonogram_a11y_row_clues">%1$d行目の手がかり%2$s</string>
+    <string name="nonogram_a11y_done">完了</string>
+    <string name="nonogram_a11y_in_progress">進行中</string>
+    <string name="nonogram_a11y_filled">塗りつぶし</string>
+    <string name="nonogram_a11y_cross">バツ</string>
+
+    <!-- Number Guess -->
+    <string name="numberguess_chip_low">低い</string>
+    <string name="numberguess_chip_high">高い</string>
+    <string name="numberguess_chip_correct">正解</string>
+    <string name="numberguess_feedback_too_low">低すぎます</string>
+    <string name="numberguess_feedback_too_high">高すぎます</string>
+    <string name="numberguess_feedback_correct">正解</string>
+    <string name="numberguess_display_too_low">低すぎます ↑</string>
+    <string name="numberguess_display_too_high">高すぎます ↓</string>
+    <string name="numberguess_display_correct">正解！</string>
+    <string name="numberguess_warmth_warmer">より近い</string>
+    <string name="numberguess_warmth_colder">より遠い</string>
+    <string name="numberguess_warmth_same">同じ距離</string>
+    <string name="numberguess_warmth_a11y_warmer">より近い</string>
+    <string name="numberguess_warmth_a11y_colder">より遠い</string>
+    <string name="numberguess_warmth_a11y_same">同じ距離</string>
+    <string name="numberguess_proximity_hot">熱い</string>
+    <string name="numberguess_proximity_warm">温かい</string>
+    <string name="numberguess_proximity_cold">冷たい</string>
+    <string name="numberguess_proximity_a11y_hot">熱い</string>
+    <string name="numberguess_proximity_a11y_warm">温かい</string>
+    <string name="numberguess_proximity_a11y_cold">冷たい</string>
+    <string name="numberguess_status_it_was_out_of_guesses">答えは%1$dでした·推測を使い切りました</string>
+    <string name="numberguess_status_out_of_guesses">推測を使い切りました</string>
+    <plurals name="numberguess_status_too_low_guesses_left">
+        <item quantity="one">低すぎます ↑·残り%1$d回の推測</item>
+        <item quantity="other">低すぎます ↑·残り%1$d回の推測</item>
+    </plurals>
+    <plurals name="numberguess_status_too_high_guesses_left">
+        <item quantity="one">高すぎます ↓·残り%1$d回の推測</item>
+        <item quantity="other">高すぎます ↓·残り%1$d回の推測</item>
+    </plurals>
+    <string name="numberguess_status_usage">%2$d中%1$d回の推測使用·残り%3$d回</string>
+    <plurals name="numberguess_caption_range_guesses_left">
+        <item quantity="one">%1$d–%2$d·残り%3$d回の推測</item>
+        <item quantity="other">%1$d–%2$d·残り%3$d回の推測</item>
+    </plurals>
+    <plurals name="numberguess_guesses_left">
+        <item quantity="one">残り%1$d回の推測</item>
+        <item quantity="other">残り%1$d回の推測</item>
+    </plurals>
+    <string name="numberguess_range">%1$d–%2$d</string>
+    <string name="numberguess_a11y_draft_guess">下書きの推測%1$d</string>
+    <string name="numberguess_a11y_one_less">1つ減らす</string>
+    <string name="numberguess_a11y_one_more">1つ増やす</string>
+    <string name="numberguess_guess_button">推測する</string>
+    <string name="numberguess_guesses_heading">推測</string>
+    <string name="numberguess_chip_label">%1$d·%2$s</string>
+    <string name="numberguess_a11y_guess">推測%1$d</string>
+
+    <!-- Onitama -->
+    <string name="onitama_card_boar">猪</string>
+    <string name="onitama_card_cobra">コブラ</string>
+    <string name="onitama_card_crab">蟹</string>
+    <string name="onitama_card_crane">鶴</string>
+    <string name="onitama_card_dragon">龍</string>
+    <string name="onitama_card_eel">鰻</string>
+    <string name="onitama_card_elephant">象</string>
+    <string name="onitama_card_frog">蛙</string>
+    <string name="onitama_card_goose">雁</string>
+    <string name="onitama_card_horse">馬</string>
+    <string name="onitama_card_mantis">蟷螂</string>
+    <string name="onitama_card_monkey">猿</string>
+    <string name="onitama_card_ox">牛</string>
+    <string name="onitama_card_rabbit">兎</string>
+    <string name="onitama_card_rooster">鶏</string>
+    <string name="onitama_card_tiger">虎</string>
+    <string name="onitama_card_fallback">カード%1$d</string>
+    <string name="onitama_player_number">プレイヤー%1$d</string>
+    <string name="onitama_a11y_king">キング</string>
+    <string name="onitama_a11y_pawn">ポーン</string>
+    <string name="onitama_a11y_moved">%1$sが移動</string>
+    <string name="onitama_a11y_moved_to">%1$d行目、%2$d列目へ</string>
+    <string name="onitama_a11y_moved_with">%1$sで</string>
+    <string name="onitama_a11y_passed_with">%1$sが%2$sでパス</string>
+    <string name="onitama_status_to_move_no_move">%1$sの番·移動できる駒なし</string>
+    <string name="onitama_status_choose_card">カードを選んでください</string>
+    <string name="onitama_a11y_spare_card">予備カード、%1$s</string>
+    <string name="onitama_a11y_choose_card">どのカードを使うか選んでください</string>
+    <string name="onitama_a11y_card_label">%1$sカード%2$s</string>
+    <string name="onitama_a11y_pass">パス</string>
+    <string name="onitama_card_pass">%1$s·パス</string>
+    <string name="onitama_a11y_seat_piece">%1$sの%2$s</string>
+    <string name="onitama_a11y_seat_1_shrine">シート1の祠</string>
+    <string name="onitama_a11y_seat_2_shrine">シート2の祠</string>
+    <string name="onitama_a11y_can_move">移動可</string>
+    <string name="onitama_a11y_can_move_here">ここへ移動可</string>
+    <string name="onitama_a11y_last_move">前回の手</string>
+    <string name="onitama_a11y_moved_from_here">ここから移動</string>
+
+    <!-- Peg Solitaire -->
+    <plurals name="pegsolitaire_pegs_left">
+        <item quantity="one">残りペグ%1$d個</item>
+        <item quantity="other">残りペグ%1$d個</item>
+    </plurals>
+    <plurals name="pegsolitaire_caption_pegs_jumps">
+        <item quantity="one">残りペグ%1$d個·%2$dジャンプ</item>
+        <item quantity="other">残りペグ%1$d個·%2$dジャンプ</item>
+    </plurals>
+    <string name="pegsolitaire_a11y_peg">ペグ</string>
+    <string name="pegsolitaire_a11y_can_jump">跳べます</string>
+    <string name="pegsolitaire_a11y_can_move_here">ここへ移動可</string>
+    <string name="pegsolitaire_a11y_jump_destination">ジャンプ先</string>
+
+    <!-- Pig -->
+    <string name="pig_status_rolled">%1$sが%2$dを振った·バンク%3$d</string>
+    <string name="pig_status_bust">1が出た — バースト！%1$sのロール番</string>
+    <string name="pig_status_to_roll">%1$sのロール番</string>
+    <string name="pig_bust">バースト！1が出た</string>
+    <string name="pig_turn_total_label">ターン合計</string>
+    <string name="pig_roll">振る</string>
+    <string name="pig_hold">ホールド</string>
+    <string name="pig_hold_amount">ホールド（%1$d）</string>
+    <string name="pig_a11y_die_showing">ダイス%1$d</string>
+    <string name="pig_a11y_die_not_rolled">ダイス、まだ振っていません</string>
+    <string name="pig_detail_turn_total">ターン合計%1$d</string>
+    <string name="pig_player_number">プレイヤー%1$d</string>
+
+    <!-- Quoridor -->
+    <string name="quoridor_a11y_board_game_over">Quoridor盤、ゲーム終了</string>
+    <string name="quoridor_a11y_board_anchor">Quoridor盤、%1$sの番、壁の位置%2$d行目、%3$d列目を選択中</string>
+    <string name="quoridor_a11y_board_to_move">Quoridor盤、%1$sの番</string>
+    <plurals name="quoridor_status_walls_left">
+        <item quantity="one">%1$sの番·残り壁%2$d枚</item>
+        <item quantity="other">%1$sの番·残り壁%2$d枚</item>
+    </plurals>
+    <string name="quoridor_a11y_last_move">前回の手</string>
+    <string name="quoridor_a11y_pawn">%1$sのコマ（%2$d行目、%3$d列目）</string>
+    <string name="quoridor_a11y_empty_can_move">%1$d行目、%2$d列目の空き、ここにコマを移動可</string>
+    <string name="quoridor_a11y_wall_anchor">壁の位置%1$d行目、%2$d列目</string>
+    <string name="quoridor_a11y_horizontal_wall_placed">横壁を配置済み</string>
+    <string name="quoridor_a11y_vertical_wall_placed">縦壁を配置済み</string>
+    <string name="quoridor_action_place_horizontal">ここに横壁を置く</string>
+    <string name="quoridor_action_place_vertical">ここに縦壁を置く</string>
+
+    <!-- Reaction Sprint -->
+    <string name="reactionsprint_caption_score_round">スコア%1$d·ラウンド%2$d/%3$d</string>
+    <string name="reactionsprint_label_round">ラウンド</string>
+    <string name="reactionsprint_label_best">ベスト</string>
+    <string name="reactionsprint_round_value">%1$d/%2$d</string>
+    <string name="reactionsprint_ms_value">%1$dミリ秒</string>
+    <string name="reactionsprint_round_of">%2$d中%1$dラウンド目</string>
+    <string name="reactionsprint_waiting">緑になるのを待つ…</string>
+    <string name="reactionsprint_a11y_waiting">緑になるのを待つ</string>
+    <string name="reactionsprint_a11y_tap_now">今タップ！</string>
+    <string name="reactionsprint_a11y_reaction_ms">%1$dミリ秒</string>
+    <string name="reactionsprint_too_soon">早すぎます！</string>
+    <string name="reactionsprint_a11y_done">完了</string>
+    <string name="reactionsprint_tap_exclaim">タップ！</string>
+    <string name="reactionsprint_now">今！</string>
+    <string name="reactionsprint_done_exclaim">完了！</string>
+    <string name="reactionsprint_best_ms">ベスト%1$dミリ秒</string>
+    <string name="reactionsprint_done_best_points">ベスト%1$dミリ秒·%2$dポイント</string>
+    <string name="reactionsprint_tap">タップ</string>
+
+    <!-- Reversi -->
+    <string name="reversi_a11y_can_move">移動可</string>
+    <string name="reversi_a11y_last_move">前回の手</string>
+    <string name="reversi_a11y_flipped_by_last_move">前回の手で裏返された</string>
+
+    <!-- Set -->
+    <string name="setgame_shape_diamond">ダイヤ</string>
+    <string name="setgame_shape_oval">楕円</string>
+    <string name="setgame_shape_squiggle">波形</string>
+    <string name="setgame_shading_filled">塗りつぶし</string>
+    <string name="setgame_shading_striped">縞模様</string>
+    <string name="setgame_shading_outline">輪郭</string>
+    <plurals name="setgame_status_sets_deck">
+        <item quantity="one">セット%1$d·デッキ%2$d</item>
+        <item quantity="other">セット%1$d·デッキ%2$d</item>
+    </plurals>
+    <plurals name="setgame_mistakes">
+        <item quantity="one">ミス：%1$d回。</item>
+        <item quantity="other">ミス：%1$d回。</item>
+    </plurals>
+    <string name="setgame_a11y_empty_slot">空のカードスロット</string>
+    <plurals name="setgame_card_description">
+        <item quantity="one">カード、%1$d%2$s%3$s、%4$s</item>
+        <item quantity="other">カード、%1$d%2$s%3$s、%4$s</item>
+    </plurals>
+
+    <!-- Simon -->
+    <string name="simon_pad_red">赤</string>
+    <string name="simon_pad_green">緑</string>
+    <string name="simon_pad_blue">青</string>
+    <string name="simon_pad_yellow">黄</string>
+    <string name="simon_pad_label">%1$sパッド</string>
+    <string name="simon_a11y_active">アクティブ</string>
+    <string name="simon_a11y_inactive">非アクティブ</string>
+    <string name="simon_status_completed_all">全%1$dラウンドを完了しました！</string>
+    <string name="simon_status_wrong_pad">間違ったパッド·%1$dラウンド完了</string>
+    <string name="simon_status_watching">見て…</string>
+    <string name="simon_round">ラウンド%1$d</string>
+
+    <!-- Snake -->
+    <string name="snake_caption_score_length">スコア%1$d·長さ%2$d</string>
+    <string name="snake_label_length">長さ</string>
+    <string name="snake_a11y_board_description">スネークのスコア%1$d、長さ%2$d、方向%3$s。エサ%4$s。</string>
+    <string name="snake_a11y_food_right">右</string>
+    <string name="snake_a11y_food_left">左</string>
+    <string name="snake_a11y_food_below">下</string>
+    <string name="snake_a11y_food_above">上</string>
+    <string name="snake_a11y_food_here">ここ</string>
+    <string name="snake_dir_up">上</string>
+    <string name="snake_dir_down">下</string>
+    <string name="snake_dir_left">左</string>
+    <string name="snake_dir_right">右</string>
+    <string name="snake_action_move_up">上へ移動</string>
+    <string name="snake_action_move_down">下へ移動</string>
+    <string name="snake_action_move_left">左へ移動</string>
+    <string name="snake_action_move_right">右へ移動</string>
+
+    <!-- Sokoban -->
+    <plurals name="sokoban_status_pushes_moves">
+        <item quantity="one">%1$dプッシュ·%2$d手</item>
+        <item quantity="other">%1$dプッシュ·%2$d手</item>
+    </plurals>
+    <string name="sokoban_result_title_all_boxes_home">すべてのボックス帰還！</string>
+    <string name="sokoban_a11y_wall">壁</string>
+    <string name="sokoban_a11y_box_on_goal">ゴール上のボックス、%1$d行目、%2$d列目</string>
+    <string name="sokoban_a11y_box">ボックス、%1$d行目、%2$d列目</string>
+    <string name="sokoban_a11y_you_on_goal">ゴール上のあなた、%1$d行目、%2$d列目</string>
+    <string name="sokoban_a11y_you">あなた、%1$d行目、%2$d列目</string>
+    <string name="sokoban_a11y_goal">ゴール、%1$d行目、%2$d列目</string>
+    <string name="sokoban_a11y_empty">空きマス、%1$d行目、%2$d列目</string>
+    <string name="sokoban_a11y_can_move">移動可</string>
+
+    <!-- Spelling Bee -->
+    <plurals name="spellingbee_status_score_words">
+        <item quantity="one">スコア%1$d·%2$d単語</item>
+        <item quantity="other">スコア%1$d·%2$d単語</item>
+    </plurals>
+    <plurals name="spellingbee_status_score_words_pangram">
+        <item quantity="one">スコア%1$d·%2$d単語·パングラム発見</item>
+        <item quantity="other">スコア%1$d·%2$d単語·パングラム発見</item>
+    </plurals>
+    <string name="spellingbee_a11y_no_word">まだ単語が始まっていません</string>
+    <string name="spellingbee_a11y_current_word">現在の単語%1$s</string>
+    <string name="spellingbee_feedback_too_short">短すぎます — 単語は少なくとも4文字必要です</string>
+    <string name="spellingbee_feedback_no_centre">すべての単語に中心文字が必要です</string>
+    <string name="spellingbee_feedback_outside_letter">ハイブの文字だけ使えます</string>
+    <string name="spellingbee_feedback_not_word">ハイブリストにない単語です</string>
+    <string name="spellingbee_feedback_already_found">すでに見つけています</string>
+    <string name="spellingbee_hint_still_out_there">ヒント：%1$d文字の単語がまだ残っています</string>
+    <string name="spellingbee_hint_first_letter">ヒント：%2$sで始まる%1$d文字の単語がまだ残っています</string>
+    <plurals name="spellingbee_hints_used">
+        <item quantity="one">ヒント%1$d回使用</item>
+        <item quantity="other">ヒント%1$d回使用</item>
+    </plurals>
+    <string name="spellingbee_delete">削除</string>
+    <string name="spellingbee_submit">提出</string>
+    <string name="spellingbee_finish">終了</string>
+    <string name="spellingbee_shuffle">シャッフル</string>
+    <string name="spellingbee_hint_button">ヒント（%1$d）</string>
+    <string name="spellingbee_found_words">見つけた単語</string>
+    <string name="spellingbee_no_words_found">まだ単語は見つかっていません</string>
+    <string name="spellingbee_a11y_centre_letter">中心文字%1$s</string>
+    <string name="spellingbee_a11y_outer_letter">外側の文字%1$s、ハイブ位置%2$d</string>
+    <string name="spellingbee_a11y_not_in_current_word">現在の単語に含まれていません</string>
+    <string name="spellingbee_a11y_used_once">現在の単語で1回使用</string>
+    <string name="spellingbee_a11y_used_times">現在の単語で%1$d回使用</string>
+    <string name="spellingbee_a11y_found_pangram">パングラム%1$sを発見</string>
+    <string name="spellingbee_a11y_found_word">単語%1$sを発見</string>
+
+    <!-- Word Search -->
+    <string name="wordsearch_theme_animals">動物</string>
+    <string name="wordsearch_theme_food">食べ物</string>
+    <string name="wordsearch_theme_space">宇宙</string>
+    <string name="wordsearch_theme_sports">スポーツ</string>
+    <string name="wordsearch_theme_nature">自然</string>
+    <string name="wordsearch_theme_ocean">海</string>
+    <string name="wordsearch_theme_weather">天気</string>
+    <string name="wordsearch_theme_music">音楽</string>
+    <string name="wordsearch_random_theme">ランダムテーマ</string>
+    <string name="wordsearch_level_easy">かんたん</string>
+    <string name="wordsearch_level_medium">ふつう</string>
+    <string name="wordsearch_level_hard">難しい</string>
+    <string name="wordsearch_preparing">単語盤を準備中…</string>
+    <string name="wordsearch_a11y_found">発見済み</string>
+    <string name="wordsearch_a11y_not_found">未発見</string>
+    <string name="wordsearch_a11y_word">%1$s、%2$s</string>
+    <string name="wordsearch_grid_unavailable">Word Search盤は利用できません</string>
+    <string name="wordsearch_result_complete">ワードサーチ完了</string>
+    <string name="wordsearch_result_over">ワードサーチ終了</string>
+    <plurals name="wordsearch_result_details">
+        <item quantity="one">%1$d回の選択·%2$d秒</item>
+        <item quantity="other">%1$d回の選択·%2$d秒</item>
+    </plurals>
+    <string name="wordsearch_result_best_suffix">"·ベスト%1$d秒"</string>
+    <string name="wordsearch_seconds">%1$d秒</string>
+    <string name="wordsearch_new_theme">新しいテーマ</string>
+    <string name="wordsearch_words_found">%2$d中%1$d発見</string>
+    <string name="wordsearch_a11y_in_found_word">発見済み単語内</string>
+    <string name="wordsearch_a11y_selected_as_start">開始位置として選択中</string>
+    <string name="simon_pad_purple">紫</string>
+    <string name="simon_pad_orange">オレンジ</string>
+    <string name="simon_pad_pink">ピンク</string>
+    <string name="simon_pad_teal">青緑</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Crop intro for ic_splash_mark: the clip starts as a centered 64x64
+     window over the scaled mark and reveals to the full viewport over 450ms.
+     Both rects use identical path commands so pathData interpolates.
+     Runs concurrently with splash_square/splash_circle (offset 0/50ms);
+     the existing mark animation still completes last, at 900ms. -->
+<set xmlns:android="http://schemas.android.com/apk/res/android">
+  <objectAnimator android:propertyName="pathData"
+      android:valueType="pathType"
+      android:valueFrom="M48,48 L112,48 L112,112 L48,112 Z"
+      android:valueTo="M0,0 L160,0 L160,160 L0,160 Z"
+      android:duration="450"
+      android:interpolator="@android:interpolator/decelerate_cubic" />
+</set>

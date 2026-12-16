@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Chrome batch: shared common_* keys are owned here for reuse by other batches. -->
+
+    <!-- Shared common -->
+    <string name="common_offline">Offline</string>
+    <string name="common_player">Player</string>
+    <string name="common_difficulty_expert">Expert</string>
+    <string name="common_board_unavailable">This game board isn\'t available right now.</string>
+    <string name="common_a11y_to_move">To move</string>
+    <string name="common_board_size_suffix">" · %1$d×%2$d"</string>
+
+    <!-- Setup sheet -->
+    <string name="setup_players">Players</string>
+    <string name="setup_theme">Theme</string>
+    <string name="setup_no_guess_boards">No-guess boards</string>
+    <string name="setup_question_mark_flags">Question-mark flags</string>
+    <string name="setup_dots_boxes_hint">%1$d × %2$d boxes</string>
+
+    <!-- Stats -->
+    <string name="stats_legend_won">%1$d won</string>
+    <string name="stats_legend_drawn">%1$d drawn</string>
+    <string name="stats_legend_lost">%1$d lost</string>
+
+    <!-- Dedupe canonical common_* (generic identical values) -->
+    <string name="common_pause">Pause</string>
+    <string name="common_resume">Resume</string>
+    <string name="common_game_over">Game over</string>
+    <string name="common_new_best_score">New best score!</string>
+    <string name="common_score_value">Score %1$d</string>
+    <string name="common_score_value_str">Score %1$s</string>
+    <string name="common_score_label">Score</string>
+    <string name="common_status_to_move">%1$s to move</string>
+    <string name="pass_to_player">Pass to %1$s</string>
+    <string name="pass_ready_hint">Tap when you\'re ready</string>
+    <string name="common_ai_thinking">AI thinking…</string>
+    <string name="common_your_turn">Your turn</string>
+    <string name="common_face_down_card">Face down card</string>
+    <string name="common_opponent_tile_of">Opponent tile %1$d of %2$d, face down</string>
+    <string name="common_opponent_die_of">Opponent die %1$d of %2$d, face down</string>
+    <string name="common_selected_suffix">, selected</string>
+    <string name="common_selected">Selected</string>
+    <string name="common_a11y_selected">selected</string>
+    <string name="common_not_selected">Not selected</string>
+    <string name="common_a11y_not_selected">not selected</string>
+    <string name="common_suit_spades">spades</string>
+    <string name="common_suit_hearts">hearts</string>
+    <string name="common_suit_diamonds">diamonds</string>
+    <string name="common_suit_clubs">clubs</string>
+    <string name="common_rank_ace">Ace</string>
+    <string name="common_rank_jack">Jack</string>
+    <string name="common_rank_queen">Queen</string>
+    <string name="common_rank_king">King</string>
+    <string name="common_rank_a">A</string>
+    <string name="common_rank_j">J</string>
+    <string name="common_rank_q">Q</string>
+    <string name="common_rank_k">K</string>
+    <string name="common_card_of">%1$s of %2$s</string>
+    <string name="common_color_red">red</string>
+    <string name="common_color_green">green</string>
+    <string name="common_color_blue">blue</string>
+    <string name="common_color_yellow">yellow</string>
+    <string name="common_color_black">black</string>
+    <string name="common_color_white">white</string>
+    <string name="common_color_purple">purple</string>
+    <string name="common_color_orange">orange</string>
+    <string name="common_color_pink">pink</string>
+    <string name="common_color_teal">teal</string>
+    <string name="common_caption_offline_pass_and_play">Offline · pass-and-play</string>
+    <string name="common_caption_online_two_players">Online · two players</string>
+    <string name="common_caption_online_solo">Online · solo</string>
+    <string name="common_seat_number">seat %1$d</string>
+    <string name="common_caption_vs_ai">Vs AI · %1$s</string>
+    <plurals name="common_lives_left">
+        <item quantity="one">%1$d life left</item>
+        <item quantity="other">%1$d lives left</item>
+    </plurals>
+</resources>

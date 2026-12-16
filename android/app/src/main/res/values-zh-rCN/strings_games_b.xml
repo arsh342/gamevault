@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Doodle Jump -->
+    <string name="doodlejump_caption_score_height">得分 %1$d · 高度 %2$d</string>
+    <string name="doodlejump_height_label">高度</string>
+    <string name="doodlejump_platforms_label">平台</string>
+    <string name="doodlejump_a11y_steer_left">向左移动</string>
+    <string name="doodlejump_a11y_steer_right">向右移动</string>
+    <string name="doodlejump_a11y_pos_top">顶部</string>
+    <string name="doodlejump_a11y_pos_upper_middle">中上部</string>
+    <string name="doodlejump_a11y_pos_middle">中部</string>
+    <string name="doodlejump_a11y_pos_lower_middle">中下部</string>
+    <string name="doodlejump_a11y_pos_bottom">底部</string>
+    <string name="doodlejump_a11y_motion_rising">上升中</string>
+    <string name="doodlejump_a11y_motion_falling">下落中</string>
+    <string name="doodlejump_a11y_motion_hovering">悬停中</string>
+    <string name="doodlejump_a11y_no_platform_below">下方没有平台。</string>
+    <string name="doodlejump_a11y_platform_side">平台%1$s。</string>
+    <string name="doodlejump_a11y_side_left">在左侧</string>
+    <string name="doodlejump_a11y_side_right">在右侧</string>
+    <string name="doodlejump_a11y_side_below_you">在你下方</string>
+    <string name="doodlejump_a11y_summary">高度%1$d。弹跳者%2$s，%3$s。%4$s</string>
+
+    <!-- Dots &amp; Boxes -->
+    <string name="dotsboxes_a11y_drawn_by">由%1$s画出</string>
+    <string name="dotsboxes_a11y_empty">空</string>
+    <string name="dotsboxes_a11y_horizontal_line">横线，第%1$d/%2$d条边，方格列%3$d，%4$s</string>
+    <string name="dotsboxes_a11y_vertical_line">竖线，第%1$d/%2$d条边，方格行%3$d，%4$s</string>
+    <string name="dotsboxes_a11y_can_draw_suffix">，可以画</string>
+
+    <!-- Emoji Guess (options/answers/category values are core data, not translated here) -->
+    <string name="emojiguess_feedback_correct">答对了！</string>
+    <string name="emojiguess_feedback_wrong">答错了</string>
+    <string name="emojiguess_feedback_it_was">答案是%1$s</string>
+    <string name="emojiguess_pill_round">第%1$d轮</string>
+    <string name="emojiguess_pill_streak">连续%1$d</string>
+    <string name="emojiguess_a11y_correct_answer">正确答案</string>
+    <string name="emojiguess_a11y_your_pick">你的选择</string>
+    <string name="emojiguess_a11y_not_picked">未选择</string>
+
+    <!-- Farkle -->
+    <string name="farkle_notice_loses_turn">Farkle！%1$s失去本回合</string>
+    <string name="farkle_status_notice_to_roll">%1$s——轮到%2$s掷骰</string>
+    <string name="farkle_status_doesnt_score">此选择不得分</string>
+    <string name="farkle_status_to_keep">轮到%1$s保留</string>
+    <string name="farkle_status_kept">%1$s保留了%2$d颗骰子</string>
+    <string name="farkle_status_to_roll">轮到%1$s掷骰</string>
+    <string name="farkle_turn_total_label">本回合总分</string>
+    <string name="farkle_keep_selected_count">保留已选（%1$d）</string>
+    <string name="farkle_keep_selected">保留已选</string>
+    <string name="farkle_roll">掷骰</string>
+    <string name="farkle_bank_count">存入（%1$d）</string>
+    <string name="farkle_bank">存入</string>
+    <string name="farkle_a11y_die_kept">骰子显示%1$d，已保留</string>
+    <string name="farkle_a11y_die_selected">骰子显示%1$d，已选中</string>
+    <string name="farkle_a11y_die_showing">骰子显示%1$d</string>
+    <string name="farkle_a11y_die_set_aside">骰子已放一边</string>
+    <string name="farkle_a11y_die_not_rolled">骰子，尚未掷出</string>
+    <string name="farkle_a11y_kept">已保留</string>
+    <string name="farkle_plaque_turn_total">本回合总分%1$d</string>
+    <string name="farkle_caption_vs_ai">对战AI · %1$s · 先达1000分</string>
+    <string name="farkle_caption_online">在线 · 先达1000分</string>
+    <string name="farkle_caption_offline">离线 · 先达1000分</string>
+
+    <!-- 15 Puzzle -->
+    <string name="fifteenpuzzle_moves_label">步数</string>
+    <string name="fifteenpuzzle_a11y_blank">空格位于第%1$d行第%2$d列</string>
+    <string name="fifteenpuzzle_a11y_tile">方块%1$d位于第%2$d行第%3$d列</string>
+    <string name="fifteenpuzzle_a11y_can_slide">%1$s，可以滑动</string>
+
+    <!-- Flappy -->
+    <string name="flappy_caption_score_speed">得分 %1$d · 速度 %2$d</string>
+    <string name="flappy_speed_label">速度</string>
+    <string name="flappy_a11y_pos_top">顶部</string>
+    <string name="flappy_a11y_pos_upper_middle">中上部</string>
+    <string name="flappy_a11y_pos_middle">中部</string>
+    <string name="flappy_a11y_pos_lower_middle">中下部</string>
+    <string name="flappy_a11y_pos_bottom">底部</string>
+    <string name="flappy_a11y_motion_rising">上升中</string>
+    <string name="flappy_a11y_motion_falling">下落中</string>
+    <string name="flappy_a11y_motion_hovering">悬停中</string>
+    <string name="flappy_a11y_no_pipe_ahead">前方没有管道。</string>
+    <string name="flappy_a11y_pipe_close_ahead">前方有近管道。</string>
+    <string name="flappy_a11y_pipe_ahead">前方有管道。</string>
+    <string name="flappy_a11y_pipe_far_ahead">前方有远管道。</string>
+    <string name="flappy_a11y_summary">得分 %1$d。小鸟%2$s，%3$s。%4$s</string>
+
+    <!-- Flow -->
+    <string name="flow_status_connected">已连接%1$d/%2$d种颜色</string>
+    <string name="flow_clear_path">清除路径</string>
+    <string name="flow_caption">单人 · %1$d×%2$d · 从圆点拖动画出路径</string>
+    <string name="flow_a11y_cell_endpoint">第%1$d行，第%2$d列，%3$s端点</string>
+    <string name="flow_a11y_cell_path">第%1$d行，第%2$d列，%3$s路径</string>
+    <string name="flow_a11y_cell_empty">第%1$d行，第%2$d列，空</string>
+    <string name="flow_a11y_completed">已完成</string>
+    <string name="flow_a11y_tap_to_select_colour">点按选择颜色</string>
+    <string name="flow_a11y_tap_to_extend_path">点按延长路径</string>
+
+    <!-- Four in a Row -->
+    <string name="fourinarow_a11y_cell_empty">第%1$d列第%2$d行，空</string>
+    <string name="fourinarow_a11y_cell_winning">第%1$d列第%2$d行，座位%3$d的获胜棋子</string>
+    <string name="fourinarow_a11y_cell_disc">第%1$d列第%2$d行，座位%3$d的棋子</string>
+    <string name="fourinarow_a11y_will_land_suffix">，棋子将落在此处</string>
+    <string name="fourinarow_a11y_drop_disc">在第%1$d列落子</string>
+
+    <!-- FreeCell -->
+    <string name="freecell_card_unknown">未知牌</string>
+    <string name="freecell_a11y_card_fallback">牌</string>
+    <string name="freecell_a11y_sequence_headed">%1$d张牌序列，首牌为%2$s</string>
+    <string name="freecell_hint_column_empty">第%1$d列为空</string>
+    <string name="freecell_hint_not_descending">该牌列无法按红黑交替递减排列</string>
+    <string name="freecell_hint_sequence_too_long">该%1$d张牌序列太长，无法移动（容量%2$d）</string>
+    <string name="freecell_hint_cant_go_column">该牌无法放到第%1$d列</string>
+    <string name="freecell_hint_single_top_card">只有单张顶牌可以停入空闲格</string>
+    <string name="freecell_hint_free_cell_occupied">空闲格%1$d已被占用</string>
+    <string name="freecell_hint_free_cell_empty">空闲格%1$d为空</string>
+    <string name="freecell_hint_cant_go_foundation">该牌无法放到%1$s收牌堆</string>
+    <string name="freecell_hint_foundation_empty">%1$s收牌堆为空</string>
+    <string name="freecell_status_solved">已解出！所有牌都归位了。</string>
+    <string name="freecell_status_selected">已选中%1$s</string>
+    <string name="freecell_caption_solo_home">单人 · 已归位%1$d/52张</string>
+    <string name="freecell_a11y_column_empty">第%1$d列，空</string>
+    <string name="freecell_a11y_column_top_card">第%1$d列，顶牌%2$s</string>
+    <string name="freecell_a11y_column_card">第%1$d列，%2$s</string>
+    <string name="freecell_a11y_free_cell_empty">空闲格%1$d，空</string>
+    <string name="freecell_a11y_free_cell_card">空闲格%1$d，%2$s</string>
+    <string name="freecell_a11y_move_to_foundation">移到收牌堆</string>
+    <string name="freecell_a11y_foundation_empty">收牌堆，%1$s，空</string>
+    <string name="freecell_a11y_foundation_top_card">收牌堆，%1$s，顶牌%2$s，%3$s</string>
+    <plurals name="freecell_cards">
+        <item quantity="one">1张牌</item>
+        <item quantity="other">%1$d张牌</item>
+    </plurals>
+
+    <!-- Gin Rummy -->
+    <string name="ginrummy_status_deals_next">%1$s正在发下一手牌…</string>
+    <string name="ginrummy_status_walled_hand">堵牌——不得分。%1$s发下一手牌</string>
+    <string name="ginrummy_status_hand_over">本局结束</string>
+    <string name="ginrummy_status_hand_over_deals">本局结束——%1$s发下一手牌</string>
+    <string name="ginrummy_status_to_draw">轮到%1$s抽牌</string>
+    <string name="ginrummy_status_card_selected">已选中%1$s</string>
+    <string name="ginrummy_pass_device_note">传递设备——双手牌面朝上</string>
+    <string name="ginrummy_label_deadwood">%1$s · 废牌%2$d分</string>
+    <string name="ginrummy_label_deadwood_points">%1$s · 废牌%2$d分 · 本局+%3$d分</string>
+    <string name="ginrummy_a11y_draw_from_stock">从牌堆抽牌，%1$d张牌</string>
+    <string name="ginrummy_a11y_stock">牌堆，%1$d张牌</string>
+    <string name="ginrummy_badge_in_stock">牌堆中%1$d张</string>
+    <string name="ginrummy_no_discard_yet">尚无弃牌</string>
+    <string name="ginrummy_draw_from_stock">从牌堆抽牌</string>
+    <string name="ginrummy_take_discard">拿取弃牌</string>
+    <string name="ginrummy_discard_card">弃掉%1$s</string>
+    <string name="ginrummy_discard">弃牌</string>
+    <string name="ginrummy_knock">敲牌</string>
+    <string name="ginrummy_next_hand">下一局</string>
+    <string name="ginrummy_no_cards">没有牌</string>
+    <string name="ginrummy_a11y_opponent_card">对手第%1$d/%2$d张牌，背面朝上</string>
+    <string name="ginrummy_a11y_selected_for_discard">已选为弃牌</string>
+
+    <!-- Go Fish -->
+    <string name="gofish_rank_aces">A</string>
+    <string name="gofish_rank_jacks">J</string>
+    <string name="gofish_rank_queens">Q</string>
+    <string name="gofish_rank_kings">K</string>
+    <string name="gofish_rank_plural_num">%1$d</string>
+    <string name="gofish_status_caught">%1$s要%2$s——抓到%3$d张</string>
+    <string name="gofish_status_go_fish_drew">Go Fish！%1$s抽了%2$s</string>
+    <string name="gofish_status_go_fish_nothing">Go Fish！%1$s要%2$s——什么也没抓到</string>
+    <string name="gofish_status_drew">%1$s抽了%2$s</string>
+    <string name="gofish_no_cards">没有牌</string>
+    <string name="gofish_pass_device_note">你的回合结束后传递设备——手牌保持隐藏</string>
+    <string name="gofish_badge_books">成套 %1$d</string>
+    <string name="gofish_a11y_pond">鱼塘，%1$d张牌</string>
+    <string name="gofish_pond_label">鱼塘</string>
+    <string name="gofish_a11y_ask_for">要%1$s，你有%2$d张</string>
+    <string name="gofish_chip_label">%1$s×%2$d</string>
+    <string name="gofish_a11y_opponent_card">对手第%1$d/%2$d张牌，背面朝上</string>
+    <string name="gofish_drawn_a">%1$s</string>
+    <string name="gofish_drawn_an">%1$s</string>
+
+    <!-- Gomoku -->
+    <string name="gomoku_a11y_board_game_over">Gomoku棋盘，游戏结束</string>
+    <string name="gomoku_a11y_board_status">Gomoku棋盘，轮到%1$s，棋子%2$d比%3$d</string>
+    <string name="gomoku_status_played">%1$s落在第%2$d行第%3$d列</string>
+    <string name="gomoku_status_event_suffix"> · %1$s</string>
+    <string name="gomoku_a11y_winning_stone_suffix">，获胜棋子</string>
+    <string name="gomoku_a11y_last_move_suffix">，上一步</string>
+    <string name="gomoku_a11y_stone">%1$s的棋子位于第%2$d行第%3$d列%4$s</string>
+    <string name="gomoku_a11y_empty_can_move">第%1$d行第%2$d列为空，可以落子</string>
+
+    <!-- Hangman (word/letter values are game data, not translated here) -->
+    <string name="hangman_status_won">还剩错误%1$d次 · 你猜对了！</string>
+    <string name="hangman_status_lost">还剩错误%1$d次 · 错误机会用尽</string>
+    <string name="hangman_status_misses_left">还剩错误%1$d次</string>
+    <string name="hangman_caption">%1$d个字母 · 还剩%2$d次错误</string>
+    <string name="hangman_a11y_gallows">绞架，已错%1$d/%2$d次</string>
+    <string name="hangman_a11y_word">单词：%1$s</string>
+    <string name="hangman_a11y_blank">空格</string>
+    <string name="hangman_a11y_letter_correct">字母%1$s，猜对了</string>
+    <string name="hangman_a11y_letter_incorrect">字母%1$s，猜错了</string>
+    <string name="hangman_a11y_letter">字母%1$s</string>
+
+    <string name="blockblast_rotate">旋转方块</string>
+    <string name="blockblast_flip">翻转方块</string>
+</resources>

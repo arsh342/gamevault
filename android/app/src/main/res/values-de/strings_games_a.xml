@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Games batch A. Shared identical literals reuse existing keys in
+         strings.xml / strings_chrome.xml where present (common_your_turn,
+         status_ai_thinking, difficulty_*, mode_*, cancel, default_player_name,
+         ai_name, default_local_name, cell_empty, result_you_won,
+         result_blackjack_dealer_wins, common_player, common_offline,
+         common_difficulty_expert, chess_in_check). -->
+
+    <!-- Anagram Rush -->
+    <string name="anagramrush_caption_score_time">Punkte %1$s · noch %2$s</string>
+    <string name="anagramrush_caption_solved_label">Gelöst</string>
+    <string name="anagramrush_caption_time_label">Zeit</string>
+    <string name="anagramrush_caption_streak_label">Serie</string>
+    <string name="anagramrush_a11y_letter_used">Buchstabe %1$s, Position %2$d, verwendet</string>
+    <string name="anagramrush_a11y_letter_unused">Buchstabe %1$s, Position %2$d, nicht verwendet</string>
+    <string name="anagramrush_a11y_clear_entry">Eingabe löschen</string>
+    <string name="anagramrush_action_clear">Leeren</string>
+    <string name="anagramrush_a11y_submit_entry">Eingabe absenden</string>
+    <string name="anagramrush_action_submit">Absenden</string>
+    <string name="anagramrush_action_skip_word">Überspringen</string>
+    <string name="anagramrush_a11y_entry_empty">Eingabe leer.</string>
+    <string name="anagramrush_a11y_entry">Eingabe: %1$s.</string>
+    <string name="anagramrush_a11y_board_description">Wort mit %1$d Buchstaben. %2$d von %3$d gelöst. Noch %4$d Sekunden. %5$s</string>
+
+    <!-- Backgammon -->
+    <string name="backgammon_status_bar_selected">Bar ausgewählt</string>
+    <string name="backgammon_status_point_selected">Punkt %1$d ausgewählt</string>
+    <string name="backgammon_status_dice_left">%1$s · Würfel übrig: %2$s</string>
+    <string name="backgammon_a11y_dice_and">" und "</string>
+    <string name="backgammon_a11y_roll_dice">Würfeln</string>
+    <string name="backgammon_a11y_dice_showing_moves">Würfel zeigen %1$s · noch %2$d Züge</string>
+    <string name="backgammon_a11y_dice_showing_status">Würfel zeigen %1$s · %2$s</string>
+    <string name="backgammon_a11y_point_empty">Punkt %1$d, leer</string>
+    <string name="backgammon_a11y_point_occupied">Punkt %1$d, %2$s von %3$s</string>
+    <plurals name="backgammon_checker">
+        <item quantity="one">%1$d Spielstein</item>
+        <item quantity="other">%1$d Spielsteine</item>
+    </plurals>
+    <string name="backgammon_a11y_suffix_can_move_here">, kann hierher ziehen</string>
+    <string name="backgammon_a11y_suffix_can_move">, kann ziehen</string>
+    <string name="backgammon_a11y_suffix_last_move">, letzter Zug</string>
+    <string name="backgammon_a11y_bar_empty">Bar, keine Steine von %1$s</string>
+    <string name="backgammon_a11y_bar_count">Bar, %1$s von %2$s</string>
+    <string name="backgammon_a11y_off_tray">Abtrag, %1$d von %2$s</string>
+    <string name="backgammon_a11y_suffix_bear_off">, tippe zum Abtragen</string>
+    <string name="backgammon_caption_bar">Bar</string>
+    <string name="backgammon_caption_off">Abtrag</string>
+    <string name="backgammon_result_gammon">Gammon</string>
+    <string name="backgammon_result_backgammon">Backgammon</string>
+    <string name="backgammon_result_with_type">%1$s · %2$s</string>
+
+    <!-- Battleship -->
+    <string name="battleship_ship_carrier">Träger</string>
+    <string name="battleship_ship_battleship">Schlachtschiff</string>
+    <string name="battleship_ship_cruiser">Kreuzer</string>
+    <string name="battleship_ship_submarine">U-Boot</string>
+    <string name="battleship_ship_destroyer">Zerstörer</string>
+    <string name="battleship_status_missed">%1$s daneben bei %2$s</string>
+    <string name="battleship_status_hit">%1$s traf ein Schiff bei %2$s</string>
+    <string name="battleship_status_sank">%1$s versenkte %2$s bei %3$s</string>
+    <string name="battleship_status_placing">%1$s platziert seine Flotte…</string>
+    <string name="battleship_status_place_fleet">Platziere deine Flotte</string>
+    <string name="battleship_status_ship_preview">Vorschau %1$s</string>
+    <string name="battleship_status_no_fit">Die Stelle passt nicht</string>
+    <string name="battleship_status_to_fire">%1$s feuert</string>
+    <string name="battleship_a11y_ship_preview">%1$s, Vorschau %2$s</string>
+    <string name="battleship_a11y_preview_no_fit">%1$s, Vorschau passt nicht</string>
+    <string name="battleship_a11y_own_hit">%1$s, dein %2$s, vom Gegner getroffen</string>
+    <string name="battleship_a11y_own_ship">%1$s, dein %2$s</string>
+    <string name="battleship_a11y_open_water_missed">%1$s, offenes Wasser, Gegner daneben</string>
+    <string name="battleship_a11y_open_water">%1$s, offenes Wasser</string>
+    <string name="battleship_a11y_enemy_hit">%1$s, Gegner %2$s, getroffen</string>
+    <string name="battleship_a11y_enemy_ship">%1$s, Gegner %2$s</string>
+    <string name="battleship_a11y_hit">%1$s, Treffer</string>
+    <string name="battleship_a11y_miss">%1$s, daneben</string>
+    <string name="battleship_a11y_unexplored">%1$s, unerforscht</string>
+    <string name="battleship_caption_pass_device">Gib das Gerät weiter</string>
+    <string name="battleship_action_show_board">Mein Brett zeigen</string>
+    <string name="battleship_caption_your_fleet">Deine Flotte</string>
+    <string name="battleship_caption_enemy_waters">Gegnergewässer</string>
+    <string name="battleship_caption_seat_waters">Gewässer von %1$s</string>
+    <string name="battleship_caption_seat_fleet">Flotte von %1$s</string>
+    <string name="battleship_caption_sunk_by_you">Von dir versenkt: %1$s</string>
+    <string name="battleship_caption_sunk_by_seat">Von %1$s versenkt: %2$s</string>
+    <string name="battleship_caption_lost">Verloren: %1$s</string>
+    <string name="battleship_hint_pass_play">Abwechselnd spielen — das Brett bleibt zwischen Zügen verborgen</string>
+    <string name="battleship_a11y_ship_placed">%1$s, Länge %2$d, platziert</string>
+    <string name="battleship_a11y_ship_select_selected">%1$s auswählen, Länge %2$d, ausgewählt</string>
+    <string name="battleship_a11y_ship_select">%1$s auswählen, Länge %2$d</string>
+    <string name="battleship_caption_ship_placed">%1$s ✓</string>
+    <string name="battleship_caption_ship_length">%1$s · %2$d</string>
+    <string name="battleship_action_vertical">Senkrecht</string>
+    <string name="battleship_action_horizontal">Waagerecht</string>
+    <string name="battleship_action_place">Platzieren</string>
+    <string name="battleship_action_place_ship">%1$s platzieren</string>
+    <string name="battleship_action_random">Zufällig</string>
+
+    <!-- Blackjack -->
+    <string name="blackjack_status_blackjack_win">Blackjack — du gewinnst!</string>
+    <string name="blackjack_status_bust_dealer_wins">Überkauft — Dealer gewinnt</string>
+    <string name="blackjack_status_push">Gleichstand — Unentschieden</string>
+    <string name="blackjack_status_hand_over">Hand beendet</string>
+    <string name="blackjack_status_dealer_plays">21 — Dealer spielt</string>
+    <string name="blackjack_caption_dealer_total">Dealer %1$d</string>
+    <string name="blackjack_caption_dealer_hidden">Dealer %1$d + ?</string>
+    <string name="blackjack_caption_player_blackjack">Spieler %1$d · Blackjack</string>
+    <string name="blackjack_caption_player_bust">Spieler %1$d · Überkauft</string>
+    <string name="blackjack_caption_player_total">Spieler %1$d</string>
+    <string name="blackjack_action_hit">Ziehen</string>
+    <string name="blackjack_action_stand">Halten</string>
+    <string name="blackjack_caption_online">Online · gegen den Dealer</string>
+    <string name="blackjack_caption_solo">Solo · gegen den Dealer</string>
+    <string name="blackjack_caption_offline">Offline · gegen den Dealer</string>
+
+    <!-- Block Blast -->
+    <string name="blockblast_caption_lines">Linien</string>
+    <string name="blockblast_caption_best">Bestleistung</string>
+    <string name="blockblast_a11y_cell_fits">Zeile %1$d, Spalte %2$d, Teil passt hier</string>
+    <string name="blockblast_a11y_cell_no_fit">Zeile %1$d, Spalte %2$d, Teil passt hier nicht</string>
+    <string name="blockblast_a11y_cell_empty">Leere Zelle in Zeile %1$d, Spalte %2$d</string>
+    <string name="blockblast_a11y_cell_filled">Gefüllte Zelle in Zeile %1$d, Spalte %2$d</string>
+    <string name="blockblast_a11y_place_suffix">, tippe, um das gewählte Teil zu platzieren</string>
+    <string name="blockblast_a11y_place_action">Teil in Zeile %1$d, Spalte %2$d platzieren</string>
+    <string name="blockblast_a11y_piece_used">Teil %1$d, verwendet</string>
+    <string name="blockblast_a11y_piece_selected">Teil %1$d, %2$d Blöcke, ausgewählt</string>
+    <string name="blockblast_a11y_piece">Teil %1$d, %2$d Blöcke</string>
+
+    <!-- Breakout -->
+    <string name="breakout_caption_score_level_lives">Punkte %1$s · Level %2$d/%3$d · %4$d Leben</string>
+    <string name="breakout_caption_lives">Leben</string>
+    <string name="breakout_caption_level">Level</string>
+    <string name="breakout_a11y_ball_on_paddle">Ball auf dem Schläger.</string>
+    <string name="breakout_a11y_ball_direction">Ball %1$s.</string>
+    <string name="breakout_a11y_board_description">Level %1$d von %2$d. Noch %3$d Steine, %4$d Leben. %5$s</string>
+    <string name="breakout_a11y_moving_up_right">bewegt sich nach oben rechts</string>
+    <string name="breakout_a11y_moving_up_left">bewegt sich nach oben links</string>
+    <string name="breakout_a11y_moving_down_right">bewegt sich nach unten rechts</string>
+    <string name="breakout_a11y_moving_down_left">bewegt sich nach unten links</string>
+    <string name="breakout_a11y_moving_up">bewegt sich nach oben</string>
+    <string name="breakout_a11y_moving_down">bewegt sich nach unten</string>
+    <string name="breakout_a11y_moving_right">bewegt sich nach rechts</string>
+    <string name="breakout_a11y_moving_left">bewegt sich nach links</string>
+    <string name="breakout_a11y_in_play">im Spiel</string>
+
+    <!-- Checkers -->
+    <string name="checkers_status_capture_required">Schlagen ist Pflicht</string>
+    <string name="checkers_a11y_row_col">Zeile %1$d, Spalte %2$d, %3$s</string>
+    <string name="checkers_a11y_red">Rot</string>
+    <string name="checkers_a11y_black">Schwarz</string>
+    <string name="checkers_a11y_piece_king">%1$s Dame</string>
+    <string name="checkers_a11y_piece_man">%1$s einfacher Stein</string>
+    <string name="checkers_a11y_suffix_can_move_here">, kann hierher ziehen</string>
+
+    <!-- Chess -->
+    <string name="chess_status_your_turn_seat">Du bist am Zug · %1$s</string>
+    <string name="chess_caption_promote_pawn">Bauer umwandeln</string>
+    <string name="chess_caption_white">Weiß</string>
+    <string name="chess_caption_black">Schwarz</string>
+    <string name="chess_a11y_captured">%1$s geschlagen:</string>
+    <string name="chess_a11y_none_suffix">" keine"</string>
+    <string name="chess_a11y_captured_piece_white">%1$s (weiß)</string>
+    <string name="chess_a11y_captured_piece_black">%1$s (schwarz)</string>
+    <string name="chess_a11y_square_empty_on">leer auf %1$s</string>
+    <string name="chess_a11y_square_piece_on">%1$s %2$s auf %3$s</string>
+    <string name="chess_a11y_suffix_can_move_here">, kann hierher ziehen</string>
+    <string name="chess_a11y_suffix_last_move">, letzter Zug</string>
+    <string name="chess_a11y_suffix_in_check">, im Schach</string>
+    <string name="chess_piece_pawn">Bauer</string>
+    <string name="chess_piece_knight">Springer</string>
+    <string name="chess_piece_bishop">Läufer</string>
+    <string name="chess_piece_rook">Turm</string>
+    <string name="chess_piece_queen">Dame</string>
+    <string name="chess_piece_king">König</string>
+    <string name="chess_piece_piece">Figur</string>
+    <string name="chess_promotion_rook">Turm</string>
+    <string name="chess_promotion_bishop">Läufer</string>
+    <string name="chess_promotion_knight">Springer</string>
+    <string name="chess_promotion_fallback">Umwandlung</string>
+
+    <!-- Connections -->
+    <string name="connections_status_all_sorted">Alle vier Gruppen sortiert!</string>
+    <string name="connections_status_out_of_mistakes">Keine Fehler mehr</string>
+    <plurals name="connections_mistakes">
+        <item quantity="one">noch %1$d Fehler</item>
+        <item quantity="other">noch %1$d Fehler</item>
+    </plurals>
+    <string name="connections_caption_groups_mistakes">4 Gruppen zu 4 · noch %1$d Fehler</string>
+    <string name="connections_caption_group">Gruppe %1$d</string>
+    <string name="connections_action_shuffle">Neu mischen</string>
+    <string name="connections_action_deselect_all">Alle abwählen</string>
+    <string name="connections_action_submit">Absenden</string>
+    <string name="connections_a11y_word">Wort %1$s</string>
+    <string name="connections_a11y_solved_group">Gelöste Gruppe %1$s: %2$s</string>
+
+    <!-- Crazy Eights -->
+    <string name="crazyeights_hint_cant_play">Diese Karte kann nicht gespielt werden</string>
+    <string name="crazyeights_status_eight_selected">8 ausgewählt</string>
+    <string name="crazyeights_status_no_match_no_draw">Keine Übereinstimmung und nichts zu ziehen</string>
+    <string name="crazyeights_status_no_matching_card">Keine passende Karte</string>
+    <string name="crazyeights_caption_hand_size">%1$s · %2$d Karten</string>
+    <string name="crazyeights_a11y_draw_card">Karte ziehen, %1$d im Stapel</string>
+    <string name="crazyeights_a11y_draw_pile">Ziehstapel, %1$d Karten</string>
+    <string name="crazyeights_caption_pile_count">%1$d im Stapel</string>
+    <string name="crazyeights_caption_match_suit">Passe %1$s %2$s an</string>
+    <string name="crazyeights_caption_last_played">Zuletzt gespielt %1$s</string>
+    <string name="crazyeights_action_draw">Ziehen</string>
+    <string name="crazyeights_action_pass">Passen</string>
+    <string name="crazyeights_caption_choose_suit">Wähle die neue Farbe</string>
+    <string name="crazyeights_a11y_choose_suit">Wähle %1$s als neue Farbe</string>
+    <string name="crazyeights_caption_no_cards">Keine Karten</string>
+    <string name="crazyeights_a11y_opponent_card">Gegnerkarte %1$d von %2$d, verdeckt</string>
+    <string name="crazyeights_a11y_playable">Spielbar</string>
+    <string name="crazyeights_a11y_not_playable">Nicht spielbar</string>
+    <string name="crazyeights_caption_solo_play">Solo-Spiel</string>
+
+    <!-- Crossword -->
+    <string name="crossword_caption_level">%1$s · Kreuzworträtsel</string>
+    <string name="crossword_status_preparing">Kreuzworträtsel wird vorbereitet…</string>
+    <string name="crossword_action_hint">Hinweis</string>
+    <string name="crossword_action_check">Prüfen</string>
+    <string name="crossword_action_reveal">Aufdecken</string>
+    <string name="crossword_caption_moves">%1$d Züge</string>
+    <string name="crossword_caption_elapsed_seconds">%1$d s</string>
+    <string name="crossword_caption_current_clue_across">%1$dW. %2$s</string>
+    <string name="crossword_caption_current_clue_down">%1$dS. %2$s</string>
+    <string name="crossword_status_unavailable">Kreuzworträtsel ist nicht verfügbar</string>
+    <string name="crossword_caption_reveal_title">Antwort aufdecken?</string>
+    <string name="crossword_hint_reveal_body">Dadurch wird das ganze Raster gefüllt und das Spiel beendet.</string>
+    <string name="crossword_result_complete_title">Kreuzworträtsel fertig</string>
+    <string name="crossword_result_revealed_title">Antwort aufgedeckt</string>
+    <string name="crossword_result_details_moves_time">%1$d Züge · %2$d s</string>
+    <plurals name="crossword_hint">
+        <item quantity="one">" · %1$d Hinweis"</item>
+        <item quantity="other">" · %1$d Hinweise"</item>
+    </plurals>
+    <string name="crossword_result_details_best">" · Bestleistung %1$d s"</string>
+    <string name="crossword_a11y_cell_position">Zeile %1$d, Spalte %2$d</string>
+    <string name="crossword_a11y_cell_clue_suffix">, Hinweis %1$d</string>
+    <string name="crossword_a11y_incorrect">falsch</string>
+    <string name="crossword_a11y_in_current_clue">in aktuellem Hinweis</string>
+    <string name="crossword_caption_across">Waagerecht</string>
+    <string name="crossword_caption_down">Senkrecht</string>
+    <string name="crossword_caption_clue_entry">%1$d. %2$s</string>
+    <string name="crossword_a11y_clue">%1$s %2$d: %3$s</string>
+
+    <!-- Dice Poker -->
+    <string name="dicepoker_category_high_card">Hohe Karte</string>
+    <string name="dicepoker_category_pair">Paar</string>
+    <string name="dicepoker_category_two_pair">Zwei Paare</string>
+    <string name="dicepoker_category_three_of_a_kind">Drilling</string>
+    <string name="dicepoker_category_straight">Straße</string>
+    <string name="dicepoker_category_full_house">Full House</string>
+    <string name="dicepoker_category_four_of_a_kind">Vierling</string>
+    <string name="dicepoker_category_five_of_a_kind">Fünfling</string>
+    <string name="dicepoker_status_round_drawn">Runde unentschieden · %1$s gegen %2$s</string>
+    <string name="dicepoker_status_you_win_round">Du gewinnst die Runde mit %1$s</string>
+    <string name="dicepoker_status_seat_wins_round">%1$s gewinnt die Runde mit %2$s</string>
+    <string name="dicepoker_status_your_turn_roll">Wurf %1$d von 3</string>
+    <string name="dicepoker_status_seat_to_roll">%1$s würfelt · Wurf %2$d von 3</string>
+    <string name="dicepoker_status_your_turn_last_roll">Letzter Wurf verbraucht</string>
+    <string name="dicepoker_status_seat_to_stand">%1$s hält · letzter Wurf verbraucht</string>
+    <string name="dicepoker_status_round">Runde %1$d</string>
+    <string name="dicepoker_caption_hidden_hand">%1$s · verdeckte Hand</string>
+    <string name="dicepoker_caption_seat_category">%1$s · %2$s</string>
+    <string name="dicepoker_a11y_round_roll">Runde %1$d, Wurf %2$d von 3</string>
+    <string name="dicepoker_caption_round_first_to">RUNDE %1$d · WER ZUERST 10 ERREICHT</string>
+    <string name="dicepoker_action_next_round">Nächste Runde</string>
+    <string name="dicepoker_caption_roll_of">Wurf %1$d von 3</string>
+    <string name="dicepoker_a11y_roll_again">Noch einmal würfeln, behalte %1$d Würfel</string>
+    <string name="dicepoker_action_roll">Würfeln</string>
+    <string name="dicepoker_a11y_stand_hand">Mit dieser Hand halten</string>
+    <string name="dicepoker_action_stand">Halten</string>
+    <string name="dicepoker_caption_no_dice">Keine Würfel</string>
+    <string name="dicepoker_a11y_opponent_die">Gegnerwürfel zeigt %1$d</string>
+    <string name="dicepoker_a11y_die_kept">Würfel %1$d zeigt %2$d, behalten</string>
+    <string name="dicepoker_a11y_die_not_kept">Würfel %1$d zeigt %2$d, nicht behalten</string>
+    <string name="dicepoker_a11y_kept">Behalten</string>
+    <string name="dicepoker_a11y_not_kept">Nicht behalten</string>
+    <string name="dicepoker_a11y_opponent_die_hidden">Gegnerwürfel, verdeckt</string>
+    <string name="dicepoker_hint_pass_device">Gib das Gerät weiter — beide Hände sind offen</string>
+
+    <!-- Dominoes -->
+    <string name="dominoes_status_played_start">%1$s spielte %2$s zum Start der Kette</string>
+    <string name="dominoes_status_played_left">%1$s spielte %2$s links</string>
+    <string name="dominoes_status_played_right">%1$s spielte %2$s rechts</string>
+    <string name="dominoes_status_played_plain">%1$s spielte %2$s</string>
+    <string name="dominoes_status_drew">%1$s zog einen Stein</string>
+    <string name="dominoes_status_passed">%1$s passte</string>
+    <string name="dominoes_status_domino_selected">Domino %1$s ausgewählt</string>
+    <string name="dominoes_status_no_matching_tile">Kein passender Stein</string>
+    <string name="dominoes_status_to_start">%1$s beginnt</string>
+    <string name="dominoes_status_to_play">%1$s ist am Zug</string>
+    <string name="dominoes_hint_pass_device">Gib das Gerät weiter — beide Hände sind offen</string>
+    <string name="dominoes_caption_tiles_count">Steine %1$d</string>
+    <string name="dominoes_caption_no_tiles_played">Noch keine Steine gespielt</string>
+    <string name="dominoes_caption_left_end">Linkes Ende %1$d</string>
+    <string name="dominoes_caption_right_end">Rechtes Ende %1$d</string>
+    <string name="dominoes_a11y_boneyard">Knochenfriedhof, %1$d Steine</string>
+    <string name="dominoes_caption_boneyard">Knochenfriedhof</string>
+    <string name="dominoes_action_pass">Passen</string>
+    <string name="dominoes_action_play_left">Links spielen (%1$d)</string>
+    <string name="dominoes_action_play_right">Rechts spielen (%1$d)</string>
+    <string name="dominoes_caption_no_tiles">Keine Steine</string>
+    <string name="dominoes_a11y_tile_plain">Domino %1$d durch %2$d</string>
+    <string name="dominoes_a11y_tile_double">Domino %1$d durch %2$d, doppelt</string>
+    <string name="dominoes_a11y_tile_can_play">Domino %1$d durch %2$d, spielbar</string>
+    <string name="dominoes_a11y_tile_double_can_play">Domino %1$d durch %2$d, doppelt, spielbar</string>
+    <string name="dominoes_a11y_face_down">Verdeckter Domino</string>
+</resources>

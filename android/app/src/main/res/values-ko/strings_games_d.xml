@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Games batch D: nonogram, numberguess, onitama, pegsolitaire, pig,
+         quoridor, reactionsprint, reversi, setgame, simon, snake, sokoban,
+         spellingbee, wordsearch.
+         No common_* keys here (chrome batch owns those); per-game keys below
+         are dedupe candidates if chrome lands identical strings.
+         Result-line Record(...) keys were already provided by loc-prep in
+         strings.xml (result_*); the screens below reuse those where the
+         status line is identical, plus generic mode_solo / difficulty_* /
+         cell_description / cell_empty / status_* / restart / menu_new_setup
+         and common_* keys. -->
+
+    <!-- Nonogram -->
+    <string name="nonogram_status_solved_filled">해결했어요 · 채운 칸 %1$d개</string>
+    <string name="nonogram_status_filled_lines">채운 칸 %1$d개 · %3$d줄 중 %2$d줄 완료</string>
+    <string name="nonogram_caption_size">%1$d×%2$d</string>
+    <string name="nonogram_tool_fill">채우기</string>
+    <string name="nonogram_tool_cross">X</string>
+    <string name="nonogram_a11y_column_clues">%1$d열 단서 %2$s</string>
+    <string name="nonogram_a11y_row_clues">%1$d행 단서 %2$s</string>
+    <string name="nonogram_a11y_done">완료됨</string>
+    <string name="nonogram_a11y_in_progress">진행 중</string>
+    <string name="nonogram_a11y_filled">채워짐</string>
+    <string name="nonogram_a11y_cross">X 표시</string>
+
+    <!-- Number Guess -->
+    <string name="numberguess_chip_low">낮음</string>
+    <string name="numberguess_chip_high">높음</string>
+    <string name="numberguess_chip_correct">정답</string>
+    <string name="numberguess_feedback_too_low">너무 낮아요</string>
+    <string name="numberguess_feedback_too_high">너무 높아요</string>
+    <string name="numberguess_feedback_correct">맞았어요</string>
+    <string name="numberguess_display_too_low">너무 낮아요 ↑</string>
+    <string name="numberguess_display_too_high">너무 높아요 ↓</string>
+    <string name="numberguess_display_correct">정답이에요!</string>
+    <string name="numberguess_warmth_warmer">더 가까워요</string>
+    <string name="numberguess_warmth_colder">더 멀어졌어요</string>
+    <string name="numberguess_warmth_same">같은 거리예요</string>
+    <string name="numberguess_warmth_a11y_warmer">더 가까워요</string>
+    <string name="numberguess_warmth_a11y_colder">더 멀어졌어요</string>
+    <string name="numberguess_warmth_a11y_same">같은 거리예요</string>
+    <string name="numberguess_proximity_hot">뜨거워요</string>
+    <string name="numberguess_proximity_warm">따뜻해요</string>
+    <string name="numberguess_proximity_cold">차가워요</string>
+    <string name="numberguess_proximity_a11y_hot">뜨거워요</string>
+    <string name="numberguess_proximity_a11y_warm">따뜻해요</string>
+    <string name="numberguess_proximity_a11y_cold">차가워요</string>
+    <string name="numberguess_status_it_was_out_of_guesses">정답은 %1$d · 추측을 다 썼어요</string>
+    <string name="numberguess_status_out_of_guesses">추측을 다 썼어요</string>
+    <plurals name="numberguess_status_too_low_guesses_left">
+        <item quantity="one">너무 낮아요 ↑ · 남은 추측 %1$d번</item>
+        <item quantity="other">너무 낮아요 ↑ · 남은 추측 %1$d번</item>
+    </plurals>
+    <plurals name="numberguess_status_too_high_guesses_left">
+        <item quantity="one">너무 높아요 ↓ · 남은 추측 %1$d번</item>
+        <item quantity="other">너무 높아요 ↓ · 남은 추측 %1$d번</item>
+    </plurals>
+    <string name="numberguess_status_usage">추측 %2$d번 중 %1$d번 사용 · %3$d번 남음</string>
+    <plurals name="numberguess_caption_range_guesses_left">
+        <item quantity="one">%1$d–%2$d · 남은 추측 %3$d번</item>
+        <item quantity="other">%1$d–%2$d · 남은 추측 %3$d번</item>
+    </plurals>
+    <plurals name="numberguess_guesses_left">
+        <item quantity="one">남은 추측 %1$d번</item>
+        <item quantity="other">남은 추측 %1$d번</item>
+    </plurals>
+    <string name="numberguess_range">%1$d–%2$d</string>
+    <string name="numberguess_a11y_draft_guess">작성 중인 추측 %1$d</string>
+    <string name="numberguess_a11y_one_less">하나 줄이기</string>
+    <string name="numberguess_a11y_one_more">하나 늘리기</string>
+    <string name="numberguess_guess_button">추측하기</string>
+    <string name="numberguess_guesses_heading">추측 목록</string>
+    <string name="numberguess_chip_label">%1$d · %2$s</string>
+    <string name="numberguess_a11y_guess">추측 %1$d</string>
+
+    <!-- Onitama -->
+    <string name="onitama_card_boar">멧돼지</string>
+    <string name="onitama_card_cobra">코브라</string>
+    <string name="onitama_card_crab">게</string>
+    <string name="onitama_card_crane">두루미</string>
+    <string name="onitama_card_dragon">용</string>
+    <string name="onitama_card_eel">뱀장어</string>
+    <string name="onitama_card_elephant">코끼리</string>
+    <string name="onitama_card_frog">개구리</string>
+    <string name="onitama_card_goose">거위</string>
+    <string name="onitama_card_horse">말</string>
+    <string name="onitama_card_mantis">사마귀</string>
+    <string name="onitama_card_monkey">원숭이</string>
+    <string name="onitama_card_ox">소</string>
+    <string name="onitama_card_rabbit">토끼</string>
+    <string name="onitama_card_rooster">수탉</string>
+    <string name="onitama_card_tiger">호랑이</string>
+    <string name="onitama_card_fallback">카드 %1$d</string>
+    <string name="onitama_player_number">플레이어 %1$d</string>
+    <string name="onitama_a11y_king">킹</string>
+    <string name="onitama_a11y_pawn">폰</string>
+    <string name="onitama_a11y_moved">%1$s 이동했어요</string>
+    <string name="onitama_a11y_moved_to">%1$d행, %2$d열로 이동했어요</string>
+    <string name="onitama_a11y_moved_with">%1$s 카드를 사용했어요</string>
+    <string name="onitama_a11y_passed_with">%1$s이(가) %2$s 카드로 패스했어요</string>
+    <string name="onitama_status_to_move_no_move">%1$s의 차례 · 움직일 말이 없어요</string>
+    <string name="onitama_status_choose_card">카드를 골라요</string>
+    <string name="onitama_a11y_spare_card">여분 카드, %1$s</string>
+    <string name="onitama_a11y_choose_card">어떤 카드를 사용할지 골라요</string>
+    <string name="onitama_a11y_card_label">%1$s 카드 %2$s</string>
+    <string name="onitama_a11y_pass">패스</string>
+    <string name="onitama_card_pass">%1$s · 패스</string>
+    <string name="onitama_a11y_seat_piece">%1$s %2$s</string>
+    <string name="onitama_a11y_seat_1_shrine">1번 자리 신사</string>
+    <string name="onitama_a11y_seat_2_shrine">2번 자리 신사</string>
+    <string name="onitama_a11y_can_move">이동할 수 있어요</string>
+    <string name="onitama_a11y_can_move_here">여기로 이동할 수 있어요</string>
+    <string name="onitama_a11y_last_move">마지막 이동</string>
+    <string name="onitama_a11y_moved_from_here">여기서 이동했어요</string>
+
+    <!-- Peg Solitaire -->
+    <plurals name="pegsolitaire_pegs_left">
+        <item quantity="one">남은 페그 %1$d개</item>
+        <item quantity="other">남은 페그 %1$d개</item>
+    </plurals>
+    <plurals name="pegsolitaire_caption_pegs_jumps">
+        <item quantity="one">남은 페그 %1$d개 · 점프 %2$d번</item>
+        <item quantity="other">남은 페그 %1$d개 · 점프 %2$d번</item>
+    </plurals>
+    <string name="pegsolitaire_a11y_peg">페그</string>
+    <string name="pegsolitaire_a11y_can_jump">점프할 수 있어요</string>
+    <string name="pegsolitaire_a11y_can_move_here">여기로 이동할 수 있어요</string>
+    <string name="pegsolitaire_a11y_jump_destination">점프 도착지</string>
+
+    <!-- Pig -->
+    <string name="pig_status_rolled">%1$s이(가) %2$d을(를) 굴렸어요 · 저장할 점수 %3$d점</string>
+    <string name="pig_status_bust">1을 굴렸어요 — 버스트! %1$s의 차례예요</string>
+    <string name="pig_status_to_roll">%1$s이(가) 굴릴 차례예요</string>
+    <string name="pig_bust">버스트! 1을 굴렸어요</string>
+    <string name="pig_turn_total_label">턴 합계</string>
+    <string name="pig_roll">굴리기</string>
+    <string name="pig_hold">저장하기</string>
+    <string name="pig_hold_amount">저장하기 (%1$d)</string>
+    <string name="pig_a11y_die_showing">눈 %1$d 주사위</string>
+    <string name="pig_a11y_die_not_rolled">주사위, 아직 굴리지 않음</string>
+    <string name="pig_detail_turn_total">턴 합계 %1$d</string>
+    <string name="pig_player_number">플레이어 %1$d</string>
+
+    <!-- Quoridor -->
+    <string name="quoridor_a11y_board_game_over">Quoridor 보드, 게임 종료</string>
+    <string name="quoridor_a11y_board_anchor">Quoridor 보드, %1$s의 차례, %2$d행 %3$d열의 벽 기준점 선택됨</string>
+    <string name="quoridor_a11y_board_to_move">Quoridor 보드, %1$s의 차례</string>
+    <plurals name="quoridor_status_walls_left">
+        <item quantity="one">%1$s의 차례 · 남은 벽 %2$d개</item>
+        <item quantity="other">%1$s의 차례 · 남은 벽 %2$d개</item>
+    </plurals>
+    <string name="quoridor_a11y_last_move">마지막 이동</string>
+    <string name="quoridor_a11y_pawn">%1$s의 말, %2$d행, %3$d열에 있어요</string>
+    <string name="quoridor_a11y_empty_can_move">%1$d행, %2$d열이 비어 있어요, 여기에 말을 둘 수 있어요</string>
+    <string name="quoridor_a11y_wall_anchor">벽 기준점 %1$d행, %2$d열</string>
+    <string name="quoridor_a11y_horizontal_wall_placed">가로 벽을 놓았어요</string>
+    <string name="quoridor_a11y_vertical_wall_placed">세로 벽을 놓았어요</string>
+    <string name="quoridor_action_place_horizontal">여기에 가로 벽 놓기</string>
+    <string name="quoridor_action_place_vertical">여기에 세로 벽 놓기</string>
+
+    <!-- Reaction Sprint -->
+    <string name="reactionsprint_caption_score_round">점수 %1$d · 라운드 %2$d/%3$d</string>
+    <string name="reactionsprint_label_round">라운드</string>
+    <string name="reactionsprint_label_best">최고 기록</string>
+    <string name="reactionsprint_round_value">%1$d/%2$d</string>
+    <string name="reactionsprint_ms_value">%1$d밀리초</string>
+    <string name="reactionsprint_round_of">라운드 %2$d 중 %1$d번째</string>
+    <string name="reactionsprint_waiting">초록색이 될 때까지 기다려요…</string>
+    <string name="reactionsprint_a11y_waiting">초록색을 기다려요</string>
+    <string name="reactionsprint_a11y_tap_now">지금 눌러요!</string>
+    <string name="reactionsprint_a11y_reaction_ms">%1$d밀리초</string>
+    <string name="reactionsprint_too_soon">너무 빨라요!</string>
+    <string name="reactionsprint_a11y_done">완료했어요</string>
+    <string name="reactionsprint_tap_exclaim">눌러요!</string>
+    <string name="reactionsprint_now">지금이에요!</string>
+    <string name="reactionsprint_done_exclaim">완료했어요!</string>
+    <string name="reactionsprint_best_ms">최고 기록 %1$d밀리초</string>
+    <string name="reactionsprint_done_best_points">최고 기록 %1$d밀리초 · %2$d점</string>
+    <string name="reactionsprint_tap">누르기</string>
+
+    <!-- Reversi -->
+    <string name="reversi_a11y_can_move">둘 수 있어요</string>
+    <string name="reversi_a11y_last_move">마지막 이동</string>
+    <string name="reversi_a11y_flipped_by_last_move">마지막 이동으로 뒤집혔어요</string>
+
+    <!-- Set -->
+    <string name="setgame_shape_diamond">다이아몬드</string>
+    <string name="setgame_shape_oval">타원형</string>
+    <string name="setgame_shape_squiggle">물결 모양</string>
+    <string name="setgame_shading_filled">채워짐</string>
+    <string name="setgame_shading_striped">줄무늬</string>
+    <string name="setgame_shading_outline">윤곽선만</string>
+    <plurals name="setgame_status_sets_deck">
+        <item quantity="one">세트 %1$d개 · 덱 %2$d장</item>
+        <item quantity="other">세트 %1$d개 · 덱 %2$d장</item>
+    </plurals>
+    <plurals name="setgame_mistakes">
+        <item quantity="one">실수: %1$d개.</item>
+        <item quantity="other">실수: %1$d개.</item>
+    </plurals>
+    <string name="setgame_a11y_empty_slot">빈 카드 칸</string>
+    <plurals name="setgame_card_description">
+        <item quantity="one">%1$d개 %2$s %3$s 카드, %4$s</item>
+        <item quantity="other">%1$d개 %2$s %3$s 카드, %4$s</item>
+    </plurals>
+
+    <!-- Simon -->
+    <string name="simon_pad_red">빨간색</string>
+    <string name="simon_pad_green">초록색</string>
+    <string name="simon_pad_blue">파란색</string>
+    <string name="simon_pad_yellow">노란색</string>
+    <string name="simon_pad_label">%1$s 패드</string>
+    <string name="simon_a11y_active">활성</string>
+    <string name="simon_a11y_inactive">비활성</string>
+    <string name="simon_status_completed_all">%1$d라운드를 모두 완료했어요!</string>
+    <string name="simon_status_wrong_pad">잘못된 패드예요 · 완료한 라운드 %1$d개</string>
+    <string name="simon_status_watching">잘 봐요…</string>
+    <string name="simon_round">라운드 %1$d</string>
+
+    <!-- Snake -->
+    <string name="snake_caption_score_length">점수 %1$d · 길이 %2$d</string>
+    <string name="snake_label_length">길이</string>
+    <string name="snake_a11y_board_description">Snake 점수 %1$d, 길이 %2$d, 방향 %3$s예요. 먹이는 %4$s에 있어요.</string>
+    <string name="snake_a11y_food_right">오른쪽</string>
+    <string name="snake_a11y_food_left">왼쪽</string>
+    <string name="snake_a11y_food_below">아래쪽</string>
+    <string name="snake_a11y_food_above">위쪽</string>
+    <string name="snake_a11y_food_here">여기</string>
+    <string name="snake_dir_up">위</string>
+    <string name="snake_dir_down">아래</string>
+    <string name="snake_dir_left">왼쪽</string>
+    <string name="snake_dir_right">오른쪽</string>
+    <string name="snake_action_move_up">위로 이동하기</string>
+    <string name="snake_action_move_down">아래로 이동하기</string>
+    <string name="snake_action_move_left">왼쪽으로 이동하기</string>
+    <string name="snake_action_move_right">오른쪽으로 이동하기</string>
+
+    <!-- Sokoban -->
+    <plurals name="sokoban_status_pushes_moves">
+        <item quantity="one">밀기 %1$d번 · 이동 %2$d번</item>
+        <item quantity="other">밀기 %1$d번 · 이동 %2$d번</item>
+    </plurals>
+    <string name="sokoban_result_title_all_boxes_home">모든 상자가 집에 도착했어요!</string>
+    <string name="sokoban_a11y_wall">벽</string>
+    <string name="sokoban_a11y_box_on_goal">목표 위의 상자, %1$d행, %2$d열에 있어요</string>
+    <string name="sokoban_a11y_box">상자, %1$d행, %2$d열에 있어요</string>
+    <string name="sokoban_a11y_you_on_goal">목표 위의 나, %1$d행, %2$d열에 있어요</string>
+    <string name="sokoban_a11y_you">나, %1$d행, %2$d열에 있어요</string>
+    <string name="sokoban_a11y_goal">목표, %1$d행, %2$d열에 있어요</string>
+    <string name="sokoban_a11y_empty">빈 칸, %1$d행, %2$d열에 있어요</string>
+    <string name="sokoban_a11y_can_move">이동할 수 있어요</string>
+
+    <!-- Spelling Bee -->
+    <plurals name="spellingbee_status_score_words">
+        <item quantity="one">점수 %1$d · 단어 %2$d개</item>
+        <item quantity="other">점수 %1$d · 단어 %2$d개</item>
+    </plurals>
+    <plurals name="spellingbee_status_score_words_pangram">
+        <item quantity="one">점수 %1$d · 단어 %2$d개 · 팽그램을 찾았어요</item>
+        <item quantity="other">점수 %1$d · 단어 %2$d개 · 팽그램을 찾았어요</item>
+    </plurals>
+    <string name="spellingbee_a11y_no_word">아직 시작한 단어가 없어요</string>
+    <string name="spellingbee_a11y_current_word">현재 단어 %1$s</string>
+    <string name="spellingbee_feedback_too_short">너무 짧아요 — 단어는 최소 4글자여야 해요</string>
+    <string name="spellingbee_feedback_no_centre">모든 단어는 가운데 글자를 사용해야 해요</string>
+    <string name="spellingbee_feedback_outside_letter">벌집 글자만 사용할 수 있어요</string>
+    <string name="spellingbee_feedback_not_word">벌집 목록에 없는 단어예요</string>
+    <string name="spellingbee_feedback_already_found">이미 찾았어요</string>
+    <string name="spellingbee_hint_still_out_there">힌트: %1$d글자 단어가 아직 남아 있어요</string>
+    <string name="spellingbee_hint_first_letter">힌트: 첫 글자가 %2$s인 %1$d글자 단어가 아직 남아 있어요</string>
+    <plurals name="spellingbee_hints_used">
+        <item quantity="one">힌트 %1$d개 사용</item>
+        <item quantity="other">힌트 %1$d개 사용</item>
+    </plurals>
+    <string name="spellingbee_delete">지우기</string>
+    <string name="spellingbee_submit">제출</string>
+    <string name="spellingbee_finish">완료</string>
+    <string name="spellingbee_shuffle">섞기</string>
+    <string name="spellingbee_hint_button">힌트 (%1$d)</string>
+    <string name="spellingbee_found_words">찾은 단어</string>
+    <string name="spellingbee_no_words_found">아직 찾은 단어가 없어요</string>
+    <string name="spellingbee_a11y_centre_letter">가운데 글자 %1$s</string>
+    <string name="spellingbee_a11y_outer_letter">바깥 글자 %1$s, 벌집 위치 %2$d</string>
+    <string name="spellingbee_a11y_not_in_current_word">현재 단어에 없음</string>
+    <string name="spellingbee_a11y_used_once">현재 단어에 한 번 사용됨</string>
+    <string name="spellingbee_a11y_used_times">현재 단어에 %1$d번 사용됨</string>
+    <string name="spellingbee_a11y_found_pangram">찾은 팽그램 %1$s</string>
+    <string name="spellingbee_a11y_found_word">찾은 단어 %1$s</string>
+
+    <!-- Word Search -->
+    <string name="wordsearch_theme_animals">동물</string>
+    <string name="wordsearch_theme_food">음식</string>
+    <string name="wordsearch_theme_space">우주</string>
+    <string name="wordsearch_theme_sports">스포츠</string>
+    <string name="wordsearch_theme_nature">자연</string>
+    <string name="wordsearch_theme_ocean">바다</string>
+    <string name="wordsearch_theme_weather">날씨</string>
+    <string name="wordsearch_theme_music">음악</string>
+    <string name="wordsearch_random_theme">무작위 테마</string>
+    <string name="wordsearch_level_easy">쉬움</string>
+    <string name="wordsearch_level_medium">보통</string>
+    <string name="wordsearch_level_hard">어려움</string>
+    <string name="wordsearch_preparing">단어 격자를 준비하고 있어요…</string>
+    <string name="wordsearch_a11y_found">찾았어요</string>
+    <string name="wordsearch_a11y_not_found">아직 찾지 못했어요</string>
+    <string name="wordsearch_a11y_word">%1$s, %2$s</string>
+    <string name="wordsearch_grid_unavailable">Word Search 격자를 사용할 수 없어요</string>
+    <string name="wordsearch_result_complete">Word Search 완료</string>
+    <string name="wordsearch_result_over">Word Search 종료</string>
+    <plurals name="wordsearch_result_details">
+        <item quantity="one">선택 %1$d번 · %2$d초</item>
+        <item quantity="other">선택 %1$d번 · %2$d초</item>
+    </plurals>
+    <string name="wordsearch_result_best_suffix">" · 최고 기록 %1$d초"</string>
+    <string name="wordsearch_seconds">%1$d초</string>
+    <string name="wordsearch_new_theme">새 테마</string>
+    <string name="wordsearch_words_found">%2$d개 중 %1$d개 찾았어요</string>
+    <string name="wordsearch_a11y_in_found_word">찾은 단어 안에 있어요</string>
+    <string name="wordsearch_a11y_selected_as_start">시작점으로 선택됨</string>
+    <string name="simon_pad_purple">보라색</string>
+    <string name="simon_pad_orange">주황색</string>
+    <string name="simon_pad_pink">분홍색</string>
+    <string name="simon_pad_teal">청록색</string>
+</resources>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Chrome batch: shared common_* keys are owned here for reuse by other batches. -->
+
+    <!-- Shared common -->
+    <string name="common_offline">غير متصل</string>
+    <string name="common_player">اللاعب</string>
+    <string name="common_difficulty_expert">خبير</string>
+    <string name="common_board_unavailable">لوحة هذه اللعبة غير متاحة حاليًا.</string>
+    <string name="common_a11y_to_move">للمتحرك</string>
+    <string name="common_board_size_suffix">" · %1$d×%2$d"</string>
+
+    <!-- Setup sheet -->
+    <string name="setup_players">اللاعبون</string>
+    <string name="setup_theme">السمة</string>
+    <string name="setup_no_guess_boards">لوحات بلا تخمين</string>
+    <string name="setup_question_mark_flags">أعلام علامة الاستفهام</string>
+    <string name="setup_dots_boxes_hint">%1$d × %2$d مربعات</string>
+
+    <!-- Stats -->
+    <string name="stats_legend_won">فاز %1$d</string>
+    <string name="stats_legend_drawn">تعادل %1$d</string>
+    <string name="stats_legend_lost">خسر %1$d</string>
+
+    <!-- Dedupe canonical common_* (generic identical values) -->
+    <string name="common_pause">إيقاف مؤقت</string>
+    <string name="common_resume">استئناف</string>
+    <string name="common_game_over">انتهت اللعبة</string>
+    <string name="common_new_best_score">أفضل نتيجة جديدة!</string>
+    <string name="common_score_value">النقاط %1$d</string>
+    <string name="common_score_value_str">النقاط %1$s</string>
+    <string name="common_score_label">النتيجة</string>
+    <string name="common_status_to_move">دور %1$s</string>
+    <string name="pass_to_player">مرّر إلى %1$s</string>
+    <string name="pass_ready_hint">انقر عندما تكون مستعدًا</string>
+    <string name="common_ai_thinking">AI يفكّر…</string>
+    <string name="common_your_turn">دورك</string>
+    <string name="common_face_down_card">بطاقة مقلوبة</string>
+    <string name="common_opponent_tile_of">قطعة الخصم %1$d من %2$d، مقلوبة</string>
+    <string name="common_opponent_die_of">نرد الخصم %1$d من %2$d، مقلوب</string>
+    <string name="common_selected_suffix">، محدد</string>
+    <string name="common_selected">محدد</string>
+    <string name="common_a11y_selected">محدد</string>
+    <string name="common_not_selected">غير محدد</string>
+    <string name="common_a11y_not_selected">غير محدد</string>
+    <string name="common_suit_spades">البستوني</string>
+    <string name="common_suit_hearts">القلوب</string>
+    <string name="common_suit_diamonds">الألماس</string>
+    <string name="common_suit_clubs">الصولجان</string>
+    <string name="common_rank_ace">آس</string>
+    <string name="common_rank_jack">ولد</string>
+    <string name="common_rank_queen">ملكة</string>
+    <string name="common_rank_king">ملك</string>
+    <string name="common_rank_a">A</string>
+    <string name="common_rank_j">J</string>
+    <string name="common_rank_q">Q</string>
+    <string name="common_rank_k">K</string>
+    <string name="common_card_of">%1$s من %2$s</string>
+    <string name="common_color_red">أحمر</string>
+    <string name="common_color_green">أخضر</string>
+    <string name="common_color_blue">أزرق</string>
+    <string name="common_color_yellow">أصفر</string>
+    <string name="common_color_black">أسود</string>
+    <string name="common_color_white">أبيض</string>
+    <string name="common_color_purple">بنفسجي</string>
+    <string name="common_color_orange">برتقالي</string>
+    <string name="common_color_pink">وردي</string>
+    <string name="common_color_teal">فيروزي</string>
+    <string name="common_caption_offline_pass_and_play">غير متصل · اللعب بالتمرير</string>
+    <string name="common_caption_online_two_players">عبر الإنترنت · لاعبان</string>
+    <string name="common_caption_online_solo">عبر الإنترنت · فردي</string>
+    <string name="common_seat_number">المقعد %1$d</string>
+    <string name="common_caption_vs_ai">ضد الذكاء الاصطناعي · %1$s</string>
+    <plurals name="common_lives_left">
+        <item quantity="zero">لم يتبقَّ أي روح</item>
+        <item quantity="one">تبقّت روح واحدة</item>
+        <item quantity="two">تبقّت روحان</item>
+        <item quantity="few">تبقّت %1$d أرواح</item>
+        <item quantity="many">تبقّت %1$d روح</item>
+        <item quantity="other">تبقّت %1$d روح</item>
+    </plurals>
+</resources>

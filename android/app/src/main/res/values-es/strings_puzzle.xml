@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Shared PuzzleViewModel errors (sudoku, minesweeper, memory, wordsearch,
+         crossword). PuzzleUiError carries one of these ids; the screens resolve
+         it with stringResource at composition. The puzzle_error_* fallback keys
+         preserve the former per-site English literals; the kind keys localize
+         the Rust PuzzleError variants (gv_ffi puzzle.rs #[error] messages),
+         mapped in PuzzleViewModel by PuzzleException type. -->
+
+    <!-- Per-site fallbacks (unknown / non-PuzzleException failures) -->
+    <string name="puzzle_error_action_failed">La acción del puzle falló</string>
+    <string name="puzzle_error_restart_failed">No se pudo reiniciar el puzle</string>
+    <string name="puzzle_error_start_failed">No se pudo iniciar el puzle</string>
+    <string name="puzzle_error_pause_failed">No se pudo pausar el puzle</string>
+    <string name="puzzle_error_resume_failed">No se pudo continuar el puzle</string>
+    <string name="puzzle_error_create_failed">No se pudo crear el puzle</string>
+    <string name="puzzle_error_timer_failed">No se pudo actualizar el temporizador del puzle</string>
+    <string name="puzzle_error_mismatch_failed">No se pudo resolver la pareja no coincidente</string>
+
+    <!-- Rust PuzzleError kinds -->
+    <string name="puzzle_error_wrong_game">Esa acción es de otro juego</string>
+    <string name="puzzle_error_game_over">El puzle ha terminado</string>
+    <string name="puzzle_error_paused">El puzle está en pausa</string>
+    <string name="puzzle_error_out_of_bounds">Esa casilla está fuera del tablero</string>
+    <string name="puzzle_error_invalid_digit">Los dígitos van del 1 al 9</string>
+    <string name="puzzle_error_given_cell">Esa casilla ya viene dada</string>
+    <string name="puzzle_error_cell_solved">Esa casilla ya está resuelta</string>
+    <string name="puzzle_error_cell_filled">Las notas solo van en casillas vacías</string>
+    <string name="puzzle_error_nothing_to_clear">No hay nada que borrar</string>
+    <string name="puzzle_error_already_revealed">Esa casilla ya está abierta</string>
+    <string name="puzzle_error_flagged">Quita primero la bandera</string>
+    <string name="puzzle_error_not_hidden">Solo las casillas ocultas se pueden marcar</string>
+    <string name="puzzle_error_cannot_chord">Ahí no se puede abrir en abanico</string>
+    <string name="puzzle_error_not_face_down">Esa carta ya está boca arriba</string>
+    <string name="puzzle_error_nothing_to_resolve">No se muestra ninguna pareja no coincidente</string>
+    <string name="puzzle_error_not_straight">Las selecciones deben formar líneas rectas</string>
+
+</resources>

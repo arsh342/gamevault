@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Games batch E: stacker, stackfall, sudoku, tangram, tictactoe, tile2048,
+         tripeaks, ultimatetictactoe, videopoker, watersort, whackamole, wordhunch,
+         wordladder, wordscramble, yahtzee.
+         No common_* keys here (chrome batch owns those, reused where present);
+         per-game keys below are dedupe candidates if an identical string lands
+         under another game prefix. Existing generic strings in strings.xml
+         (back, restart, menu_new_setup, mode_solo, difficulty_*, cell_*) and
+         result_* Record lines are reused instead of duplicating them. -->
+
+    <!-- Stacker -->
+    <string name="stacker_caption_score_layer">स्कोर %1$d · तह %2$d/%3$d</string>
+    <string name="stacker_layer_value">%1$d/%2$d</string>
+    <string name="stacker_layer_label">तह</string>
+    <string name="stacker_perfect_streak_label">उत्तम स्ट्रीक</string>
+    <string name="stacker_a11y_topbar">%1$s। %2$s</string>
+    <string name="stacker_a11y_dir_left">बाएँ</string>
+    <string name="stacker_a11y_dir_right">दाएँ</string>
+    <string name="stacker_a11y_game_over">खेल समाप्त। स्कोर %1$d। %2$s</string>
+    <plurals name="stacker_layers_stacked">
+        <item quantity="one">%1$d तह लगाई गई।</item>
+        <item quantity="few">%1$d तहें लगाई गईं।</item>
+        <item quantity="other">%1$d तहें लगाई गईं।</item>
+    </plurals>
+    <string name="stacker_a11y_layer_sliding">%2$d में से तह %1$d। ब्लॉक %3$s खिसक रहा है, चौड़ाई %4$d।</string>
+    <string name="stacker_perfect">उत्तम!</string>
+    <string name="stacker_place_layer">रखें · तह %1$d</string>
+
+    <!-- Stackfall (pause/resume/next/move/soft-drop already in strings.xml) -->
+    <string name="stackfall_caption_score_level">स्कोर %1$d · स्तर %2$d</string>
+    <plurals name="stackfall_lines">
+        <item quantity="one">%1$d पंक्ति</item>
+        <item quantity="few">%1$d पंक्तियाँ</item>
+        <item quantity="other">%1$d पंक्तियाँ</item>
+    </plurals>
+    <string name="stackfall_lines_label">पंक्तियाँ</string>
+    <string name="stackfall_level_label">स्तर</string>
+    <string name="stackfall_drop">गिराएँ</string>
+
+    <!-- Sudoku -->
+    <string name="sudoku_caption_level">%1$s · Sudoku</string>
+    <string name="sudoku_preparing">पज़ल तैयार कर रहे हैं…</string>
+    <string name="sudoku_paused_title">पज़ल रुका हुआ है</string>
+    <string name="sudoku_notes_on">नोट चालू</string>
+    <string name="sudoku_notes_off">नोट बंद</string>
+    <string name="sudoku_clear">साफ़ करें</string>
+    <string name="sudoku_hint">संकेत</string>
+    <string name="sudoku_result_complete">पज़ल पूर्ण</string>
+    <string name="sudoku_result_over">पज़ल समाप्त</string>
+    <string name="sudoku_result_details">%1$d प्रविष्टियाँ · %2$d संकेत · %3$d सेकंड</string>
+    <string name="sudoku_result_best_seconds"> · बेस्ट %1$d सेकंड</string>
+    <string name="sudoku_mistakes">गलतियाँ %1$d/%2$d</string>
+    <string name="sudoku_hints_count">संकेत %1$d</string>
+    <string name="sudoku_elapsed_seconds">%1$d सेकंड</string>
+    <string name="sudoku_compact_stats">गलतियाँ %1$d/%2$d · संकेत %3$d · %4$d सेकंड</string>
+    <string name="sudoku_remaining_value">%1$d:%2$d</string>
+    <string name="sudoku_digit_remaining">%2$d बचे, %1$d</string>
+    <string name="sudoku_cell_digit_given">पंक्ति %1$d, स्तंभ %2$d, %3$d, दिया गया</string>
+    <string name="sudoku_cell_digit_incorrect">पंक्ति %1$d, स्तंभ %2$d, %3$d, गलत</string>
+    <string name="sudoku_cell_digit_given_incorrect">पंक्ति %1$d, स्तंभ %2$d, %3$d, दिया गया, गलत</string>
+    <string name="sudoku_cell_empty">पंक्ति %1$d, स्तंभ %2$d, खाली</string>
+    <string name="sudoku_cell_notes">पंक्ति %1$d, स्तंभ %2$d, नोट %3$s</string>
+    <string name="sudoku_digit_button">अंक %1$d</string>
+    <string name="sudoku_digit_button_notes">अंक %1$d, नोट चालू/बंद करें</string>
+
+    <!-- Tangram -->
+    <string name="tangram_piece_large_triangle_a">बड़ा त्रिकोण A</string>
+    <string name="tangram_piece_large_triangle_b">बड़ा त्रिकोण B</string>
+    <string name="tangram_piece_medium_triangle">मध्यम त्रिकोण</string>
+    <string name="tangram_piece_small_triangle_a">छोटा त्रिकोण A</string>
+    <string name="tangram_piece_small_triangle_b">छोटा त्रिकोण B</string>
+    <string name="tangram_piece_square">वर्ग</string>
+    <string name="tangram_piece_parallelogram">समानांतर चतुर्भुज</string>
+    <string name="tangram_status_covered">%2$d में से %1$d रूपरेखा सेल ढके गए</string>
+    <string name="tangram_status_no_fit">वह जगह नहीं बैठती</string>
+    <string name="tangram_caption_solo">अकेले · %1$s</string>
+    <plurals name="tangram_moves">
+        <item quantity="one">%1$d चाल</item>
+        <item quantity="few">%1$d चालें</item>
+        <item quantity="other">%1$d चालें</item>
+    </plurals>
+    <string name="tangram_rotate">घुमाएँ</string>
+    <string name="tangram_flip">उलटें</string>
+    <string name="tangram_nudge_up">ऊपर खिसकाएँ</string>
+    <string name="tangram_nudge_left">बाएँ खिसकाएँ</string>
+    <string name="tangram_nudge_right">दाएँ खिसकाएँ</string>
+    <string name="tangram_nudge_down">नीचे खिसकाएँ</string>
+    <string name="tangram_a11y_cell_position">पंक्ति %1$d, स्तंभ %2$d</string>
+    <string name="tangram_a11y_cell_outline_suffix">, रूपरेखा</string>
+    <string name="tangram_a11y_cell_empty_suffix">, खाली</string>
+    <string name="tangram_a11y_cell_piece_suffix">, %1$s %2$s</string>
+    <string name="tangram_a11y_cell_overlapping_suffix">, अतिव्याप्त</string>
+    <string name="tangram_a11y_selected_piece">चयनित खंड</string>
+    <string name="tangram_a11y_in_tray">ट्रे में</string>
+    <string name="tangram_a11y_on_board">बोर्ड पर</string>
+    <string name="tangram_a11y_tray_state">%1$s, %2$s</string>
+
+    <!-- TicTacToe (already heavily resource-based; gaps only) -->
+    <string name="tictactoe_mode_vs_ai">%1$s · %2$s</string>
+
+    <!-- Tile2048 -->
+    <string name="tile2048_best_label">बेस्ट</string>
+    <string name="tile2048_a11y_board">2048 बोर्ड। टाइलें सरकाने के लिए बोर्ड स्वाइप करें, या चलने की क्रियाएँ इस्तेमाल करें।</string>
+    <string name="tile2048_a11y_cell_empty">पंक्ति %1$d, स्तंभ %2$d पर खाली सेल</string>
+    <string name="tile2048_a11y_cell_tile">पंक्ति %2$d, स्तंभ %3$d पर टाइल %1$d</string>
+    <string name="tile2048_move_up">ऊपर चलें</string>
+    <string name="tile2048_move_left">बाएँ चलें</string>
+    <string name="tile2048_move_down">नीचे चलें</string>
+    <string name="tile2048_move_right">दाएँ चलें</string>
+
+    <!-- TriPeaks -->
+    <string name="tripeaks_offset_top_card">सबसे ऊपर का कार्ड</string>
+    <string name="tripeaks_offset_middle_left">बीच बाएँ</string>
+    <string name="tripeaks_offset_middle_right">बीच दाएँ</string>
+    <string name="tripeaks_offset_base_left">आधार बाएँ</string>
+    <string name="tripeaks_offset_base_middle">आधार बीच</string>
+    <string name="tripeaks_offset_base_right">आधार दाएँ</string>
+    <string name="tripeaks_status_won">सभी चोटियाँ साफ़! स्कोर %1$d</string>
+    <string name="tripeaks_status_no_moves">कोई चाल नहीं बची — 18 में से %1$d साफ़, स्कोर %2$d</string>
+    <string name="tripeaks_status_game_over">खेल समाप्त — 18 में से %1$d साफ़, स्कोर %2$d</string>
+    <string name="tripeaks_status_play_card">बेकार ढेर से एक रैंक ऊपर या नीचे का सीधा कार्ड खेलें</string>
+    <string name="tripeaks_status_draw_stock">खेलने योग्य कार्ड नहीं — खींचने के लिए स्टॉक थपथपाएँ</string>
+    <string name="tripeaks_stock_empty">स्टॉक खाली</string>
+    <plurals name="tripeaks_stock_cards">
+        <item quantity="one">%1$d कार्ड बचा है</item>
+        <item quantity="few">%1$d कार्ड बचे हैं</item>
+        <item quantity="other">%1$d कार्ड बचे हैं</item>
+    </plurals>
+    <string name="tripeaks_a11y_stock">स्टॉक, %1$s, खींचने के लिए थपथपाएँ</string>
+    <string name="tripeaks_a11y_waste_top">बेकार ढेर %1$s, सबसे ऊपर का कार्ड</string>
+    <string name="tripeaks_a11y_waste_empty">बेकार ढेर, खाली</string>
+    <string name="tripeaks_stock_label">स्टॉक</string>
+    <string name="tripeaks_waste_label">बेकार ढेर</string>
+    <string name="tripeaks_cleared_value">%1$d/18 साफ़ हुए</string>
+    <string name="tripeaks_a11y_peak">चोटी %1$d</string>
+    <string name="tripeaks_a11y_slot">चोटी %1$d %2$s</string>
+    <string name="tripeaks_a11y_slot_removed">%1$s, हटाया गया</string>
+    <string name="tripeaks_a11y_slot_face_down">%1$s, उल्टा</string>
+    <string name="tripeaks_a11y_card_can_play_on">%1$s, %2$s, %3$s पर खेल सकते हैं</string>
+    <string name="tripeaks_a11y_card_can_play">%1$s, %2$s, खेल सकते हैं</string>
+    <string name="tripeaks_a11y_card_face_up">%1$s, %2$s, सीधा</string>
+    <string name="tripeaks_caption_solo">अकेले · चोटियाँ साफ़ करें</string>
+
+    <!-- Ultimate Tic Tac Toe -->
+    <string name="ultimatetictactoe_board_label">बोर्ड %1$d</string>
+    <string name="ultimatetictactoe_any_board">कोई भी बोर्ड</string>
+    <string name="ultimatetictactoe_status_to_move">%1$s की चाल · %2$s</string>
+    <string name="ultimatetictactoe_a11y_cell">बोर्ड %1$d, सेल %2$d, %3$s</string>
+    <string name="ultimatetictactoe_a11y_can_move_suffix">, चल सकते हैं</string>
+    <string name="ultimatetictactoe_a11y_winning_suffix">, जीतने वाली पंक्ति में बोर्ड</string>
+    <string name="ultimatetictactoe_a11y_won_by_x_suffix">, X ने बोर्ड जीता</string>
+    <string name="ultimatetictactoe_a11y_won_by_o_suffix">, O ने बोर्ड जीता</string>
+    <string name="ultimatetictactoe_a11y_drawn_suffix">, बोर्ड ड्रॉ</string>
+
+    <!-- Video Poker -->
+    <string name="videopoker_cat_no_win">कोई जीत नहीं</string>
+    <string name="videopoker_cat_jacks_or_better">Jacks or better</string>
+    <string name="videopoker_cat_two_pair">दो जोड़ियाँ</string>
+    <string name="videopoker_cat_three_of_a_kind">तीन एक जैसे</string>
+    <string name="videopoker_cat_straight">सीध</string>
+    <string name="videopoker_cat_flush">फ़्लश</string>
+    <string name="videopoker_cat_full_house">फ़ुल हाउस</string>
+    <string name="videopoker_cat_four_of_a_kind">चार एक जैसे</string>
+    <string name="videopoker_cat_straight_flush">सीधा फ़्लश</string>
+    <string name="videopoker_cat_royal_flush">शाही फ़्लश</string>
+    <string name="videopoker_pay_royal">शाही फ़्लश · 250</string>
+    <string name="videopoker_pay_royal_max">बेट 5 पर शाही · 4000</string>
+    <string name="videopoker_pay_straight_flush">सीधा फ़्लश · 50</string>
+    <string name="videopoker_pay_four_of_a_kind">चार एक जैसे · 25</string>
+    <string name="videopoker_pay_full_house">फ़ुल हाउस · 9</string>
+    <string name="videopoker_pay_flush">फ़्लश · 6</string>
+    <string name="videopoker_pay_straight">सीध · 4</string>
+    <string name="videopoker_pay_three_of_a_kind">तीन एक जैसे · 3</string>
+    <string name="videopoker_pay_two_pair">दो जोड़ियाँ · 2</string>
+    <string name="videopoker_pay_jacks_or_better">Jacks or better · 1</string>
+    <string name="videopoker_status_held">%1$d रोके गए</string>
+    <string name="videopoker_status_payout">%1$s · +%2$d क्रेडिट</string>
+    <string name="videopoker_status_bet_credits">बेट %1$d · %2$d क्रेडिट</string>
+    <string name="videopoker_caption_solo">अकेले · Jacks or Better</string>
+    <plurals name="videopoker_credits">
+        <item quantity="one">%1$d क्रेडिट</item>
+        <item quantity="few">%1$d क्रेडिट</item>
+        <item quantity="other">%1$d क्रेडिट</item>
+    </plurals>
+    <string name="videopoker_bet_value">बेट %1$d</string>
+    <string name="videopoker_draw_keep_all">खींचें · सभी रखें</string>
+    <string name="videopoker_draw_replace">खींचें · %1$d बदलें</string>
+    <string name="videopoker_a11y_bet_selected">बेट %1$d क्रेडिट, चयनित</string>
+    <string name="videopoker_a11y_bet">बेट %1$d क्रेडिट</string>
+    <string name="videopoker_deal_bet">बाँटें · %1$d</string>
+    <string name="videopoker_held_label">रोका गया</string>
+    <string name="videopoker_hold_label">रोकें</string>
+    <string name="videopoker_a11y_card_held">%1$s, %2$s का, रोका गया</string>
+    <string name="videopoker_a11y_card_not_held">%1$s, %2$s का, नहीं रोका गया</string>
+    <string name="videopoker_a11y_held">रोका गया</string>
+    <string name="videopoker_a11y_not_held">नहीं रोका गया</string>
+
+    <!-- Water Sort -->
+    <string name="watersort_status_solved">%1$d उँडेलों में हल हुआ</string>
+    <string name="watersort_status_no_pours">कोई उँडेल नहीं बचा · %1$d उँडेल</string>
+    <string name="watersort_status_tube_selected">ट्यूब %1$d चयनित · %3$d में से %2$d पूर्ण · %4$d उँडेल</string>
+    <string name="watersort_status_progress">%2$d में से %1$d पूर्ण · %3$d उँडेल</string>
+    <string name="watersort_result_title_sorted">क्रमबद्ध हो गया!</string>
+    <string name="watersort_a11y_tube_legal_suffix">, वैध लक्ष्य</string>
+    <string name="watersort_tube_label">ट्यूब %1$d</string>
+    <string name="watersort_a11y_tube_empty">ट्यूब %1$d, खाली</string>
+    <string name="watersort_a11y_tube_completed">ट्यूब %1$d, पूर्ण: %2$s</string>
+    <string name="watersort_a11y_tube_contents">ट्यूब %1$d, नीचे से ऊपर %2$s, सबसे ऊपर %3$s</string>
+
+    <!-- Whack-a-Mole -->
+    <string name="whackamole_caption_score_time">स्कोर %1$d · %2$s बचे</string>
+    <string name="whackamole_hits_value">%1$d/%2$d</string>
+    <string name="whackamole_hits_label">वार</string>
+    <string name="whackamole_time_label">समय</string>
+    <string name="whackamole_streak_label">स्ट्रीक</string>
+    <string name="whackamole_move_selection_left">चयन बाएँ ले जाएँ</string>
+    <string name="whackamole_move_selection_up">चयन ऊपर ले जाएँ</string>
+    <string name="whackamole_move_selection_down">चयन नीचे ले जाएँ</string>
+    <string name="whackamole_move_selection_right">चयन दाएँ ले जाएँ</string>
+    <string name="whackamole_a11y_press_hole">चयनित छेद दबाएँ</string>
+    <string name="whackamole_press_selected">चयनित दबाएँ</string>
+    <string name="whackamole_pos_centre">केंद्र</string>
+    <string name="whackamole_pos_top">सबसे ऊपर</string>
+    <string name="whackamole_pos_middle">बीच में</string>
+    <string name="whackamole_pos_bottom">सबसे नीचे</string>
+    <string name="whackamole_pos_left">बाएँ</string>
+    <string name="whackamole_pos_right">दाएँ</string>
+    <string name="whackamole_pos_combined">%1$s-%2$s</string>
+    <plurals name="whackamole_seconds_left">
+        <item quantity="one">%2$d में से %1$d वार हुआ, %3$d सेकंड बचा है।</item>
+        <item quantity="few">%2$d में से %1$d वार हुआ, %3$d सेकंड बचे हैं।</item>
+        <item quantity="other">%2$d में से %1$d वार हुआ, %3$d सेकंड बचे हैं।</item>
+    </plurals>
+    <string name="whackamole_a11y_mole">छछूँदर %1$s</string>
+    <string name="whackamole_a11y_golden_mole">सुनहरी छछूँदर %1$s</string>
+    <string name="whackamole_a11y_selected">%1$s चयनित।</string>
+    <string name="whackamole_a11y_no_moles">9 छेद। कोई छछूँदर ऊपर नहीं। %1$s %2$s</string>
+    <string name="whackamole_a11y_moles">9 छेद: %1$s। %2$s %3$s</string>
+
+    <!-- WordHunch -->
+    <string name="wordhunch_msg_enter_all">सभी %1$d अक्षर डालें</string>
+    <string name="wordhunch_msg_couldnt_submit">यह अनुमान जमा नहीं हो सका</string>
+    <string name="wordhunch_caption">%1$d अक्षर · 6 अनुमान</string>
+    <string name="wordhunch_complete">शब्द पूर्ण</string>
+    <string name="wordhunch_a11y_place">पंक्ति %1$d, स्थिति %2$d</string>
+    <string name="wordhunch_a11y_tile_letter">%1$s, %2$s%3$s</string>
+    <string name="wordhunch_a11y_empty_suffix">, खाली</string>
+    <string name="wordhunch_a11y_not_submitted_suffix">, अभी जमा नहीं हुआ</string>
+    <string name="wordhunch_a11y_correct_suffix">, सही स्थिति</string>
+    <string name="wordhunch_a11y_present_suffix">, शब्द में दूसरी स्थिति में</string>
+    <string name="wordhunch_a11y_absent_suffix">, शब्द में नहीं</string>
+    <string name="wordhunch_enter_key">एंटर</string>
+    <string name="wordhunch_give_up">हार मानें</string>
+    <string name="wordhunch_gave_up_word">शब्द था %1$s</string>
+
+    <!-- Word Ladder -->
+    <string name="wordladder_msg_change_one">%1$s से एक अक्षर बदलें</string>
+    <string name="wordladder_msg_already_used">%1$s पहले से उपयोग हो चुका है</string>
+    <string name="wordladder_msg_not_a_word">%1$s असली शब्द नहीं है</string>
+    <string name="wordladder_msg_change_only_one">%1$s से केवल एक अक्षर बदलें</string>
+    <string name="wordladder_status_step">%2$d में से कदम %1$d · पार %3$d</string>
+    <string name="wordladder_submit">जमा करें</string>
+    <string name="wordladder_caption">%1$s → %2$s · पार %3$d</string>
+    <string name="wordladder_a11y_start_target">आरंभ %1$s, लक्ष्य %2$s, पार %3$d</string>
+    <string name="wordladder_start_label">आरंभ</string>
+    <string name="wordladder_target_label">लक्ष्य</string>
+    <string name="wordladder_par_label">पार</string>
+    <string name="wordladder_a11y_current_word">मौजूदा शब्द: %1$s</string>
+    <string name="wordladder_a11y_slot">स्थिति %1$d, अक्षर %2$s</string>
+    <string name="wordladder_a11y_step">कदम %1$d: %2$s</string>
+    <string name="wordladder_step_label">कदम %1$d</string>
+    <string name="wordladder_a11y_letter_key">अक्षर %1$s</string>
+
+    <!-- Word Scramble -->
+    <string name="wordscramble_status_unscrambled">सुलझ गया!</string>
+    <string name="wordscramble_status_word_was">शब्द था %1$s</string>
+    <string name="wordscramble_status_out_of_checks">जाँचें समाप्त</string>
+    <string name="wordscramble_status_wrong_checks">%2$d में से %1$d गलत जाँचें</string>
+    <string name="wordscramble_caption">%1$d अक्षर · %2$d जाँचें बचीं</string>
+    <string name="wordscramble_check">जाँचें</string>
+    <string name="wordscramble_a11y_tile">स्थिति %1$d, अक्षर %2$s</string>
+
+    <!-- Yahtzee -->
+    <string name="yahtzee_cat_ones">इक्के</string>
+    <string name="yahtzee_cat_twos">दो के</string>
+    <string name="yahtzee_cat_threes">तीन के</string>
+    <string name="yahtzee_cat_fours">चार के</string>
+    <string name="yahtzee_cat_fives">पाँच के</string>
+    <string name="yahtzee_cat_sixes">छह के</string>
+    <string name="yahtzee_cat_three_of_a_kind">तीन एक जैसे</string>
+    <string name="yahtzee_cat_four_of_a_kind">चार एक जैसे</string>
+    <string name="yahtzee_cat_full_house">फ़ुल हाउस</string>
+    <string name="yahtzee_cat_small_straight">छोटी सीध</string>
+    <string name="yahtzee_cat_large_straight">बड़ी सीध</string>
+    <string name="yahtzee_cat_yahtzee">Yahtzee</string>
+    <string name="yahtzee_cat_chance">मौका</string>
+    <string name="yahtzee_status_complete">स्कोरकार्ड पूर्ण · स्कोर %1$d</string>
+    <string name="yahtzee_status_all_kept">सभी पासे रखे गए</string>
+    <string name="yahtzee_status_no_rolls">कोई फेंक नहीं बची</string>
+    <plurals name="yahtzee_rolls_left">
+        <item quantity="zero">कोई फेंक शेष नहीं</item>
+        <item quantity="one">%1$d फेंक बची है</item>
+        <item quantity="few">%1$d फेंक बची हैं</item>
+        <item quantity="other">%1$d फेंक बची हैं</item>
+    </plurals>
+    <string name="yahtzee_roll_button">फेंकें · %1$s</string>
+    <string name="yahtzee_caption_solo">अकेले · 13 श्रेणियाँ</string>
+    <string name="yahtzee_a11y_die_showing_kept">पासा %1$d दिखा रहा है, रखा गया</string>
+    <string name="yahtzee_a11y_die_showing_not_kept">पासा %1$d दिखा रहा है, नहीं रखा गया</string>
+    <string name="yahtzee_a11y_die_not_rolled">पासा, अभी फेंका नहीं गया</string>
+    <string name="yahtzee_a11y_kept">रखा गया</string>
+    <string name="yahtzee_a11y_not_kept">नहीं रखा गया</string>
+    <string name="yahtzee_a11y_not_rolled_yet">अभी फेंका नहीं गया</string>
+    <string name="yahtzee_upper_section">ऊपरी भाग</string>
+    <string name="yahtzee_lower_section">निचला भाग</string>
+    <plurals name="yahtzee_total_points">
+        <item quantity="zero">कुल, 0 अंक</item>
+        <item quantity="one">कुल, %1$d अंक</item>
+        <item quantity="few">कुल, %1$d अंक</item>
+        <item quantity="other">कुल, %1$d अंक</item>
+    </plurals>
+    <string name="yahtzee_total_label">कुल</string>
+    <string name="yahtzee_a11y_cat_open_score">%1$s, खुला, स्कोर करने के लिए थपथपाएँ</string>
+    <string name="yahtzee_a11y_cat_open">%1$s, खुला</string>
+    <plurals name="yahtzee_cat_points">
+        <item quantity="one">%1$s, 1 अंक</item>
+        <item quantity="few">%1$s, %2$d अंक</item>
+        <item quantity="other">%1$s, %2$d अंक</item>
+    </plurals>
+    <string name="yahtzee_a11y_open">खुला</string>
+    <string name="yahtzee_a11y_scored">%1$d अंक मिले</string>
+
+</resources>

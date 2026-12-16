@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Games batch D: nonogram, numberguess, onitama, pegsolitaire, pig,
+         quoridor, reactionsprint, reversi, setgame, simon, snake, sokoban,
+         spellingbee, wordsearch.
+         No common_* keys here (chrome batch owns those); per-game keys below
+         are dedupe candidates if chrome lands identical strings.
+         Result-line Record(...) keys were already provided by loc-prep in
+         strings.xml (result_*); the screens below reuse those where the
+         status line is identical, plus generic mode_solo / difficulty_* /
+         cell_description / cell_empty / status_* / restart / menu_new_setup
+         and common_* keys. -->
+
+    <!-- Nonogram -->
+    <string name="nonogram_status_solved_filled">حُلّت · مُلئت %1$d</string>
+    <string name="nonogram_status_filled_lines">مُلئت %1$d · اكتملت %2$d من %3$d خطوط</string>
+    <string name="nonogram_caption_size">%1$d×%2$d</string>
+    <string name="nonogram_tool_fill">املأ</string>
+    <string name="nonogram_tool_cross">X</string>
+    <string name="nonogram_a11y_column_clues">أدلة العمود %1$d %2$s</string>
+    <string name="nonogram_a11y_row_clues">أدلة الصف %1$d %2$s</string>
+    <string name="nonogram_a11y_done">مكتمل</string>
+    <string name="nonogram_a11y_in_progress">قيد التقدّم</string>
+    <string name="nonogram_a11y_filled">ممتلئة</string>
+    <string name="nonogram_a11y_cross">علامة خطأ</string>
+
+    <!-- Number Guess -->
+    <string name="numberguess_chip_low">منخفض</string>
+    <string name="numberguess_chip_high">مرتفع</string>
+    <string name="numberguess_chip_correct">صحيح</string>
+    <string name="numberguess_feedback_too_low">منخفض جدًا</string>
+    <string name="numberguess_feedback_too_high">مرتفع جدًا</string>
+    <string name="numberguess_feedback_correct">صحيح</string>
+    <string name="numberguess_display_too_low">منخفض جدًا ↑</string>
+    <string name="numberguess_display_too_high">مرتفع جدًا ↓</string>
+    <string name="numberguess_display_correct">صحيح!</string>
+    <string name="numberguess_warmth_warmer">أدفأ</string>
+    <string name="numberguess_warmth_colder">أبرد</string>
+    <string name="numberguess_warmth_same">المسافة نفسها</string>
+    <string name="numberguess_warmth_a11y_warmer">أدفأ</string>
+    <string name="numberguess_warmth_a11y_colder">أبرد</string>
+    <string name="numberguess_warmth_a11y_same">المسافة نفسها</string>
+    <string name="numberguess_proximity_hot">ساخن</string>
+    <string name="numberguess_proximity_warm">دافئ</string>
+    <string name="numberguess_proximity_cold">بارد</string>
+    <string name="numberguess_proximity_a11y_hot">ساخن</string>
+    <string name="numberguess_proximity_a11y_warm">دافئ</string>
+    <string name="numberguess_proximity_a11y_cold">بارد</string>
+    <string name="numberguess_status_it_was_out_of_guesses">كان %1$d · نفدت التخمينات</string>
+    <string name="numberguess_status_out_of_guesses">نفدت التخمينات</string>
+    <plurals name="numberguess_status_too_low_guesses_left">
+        <item quantity="zero">منخفض جدًا ↑ · لم يتبقَّ أي تخمين</item>
+        <item quantity="one">منخفض جدًا ↑ · تبقّى تخمين واحد</item>
+        <item quantity="two">منخفض جدًا ↑ · تبقّى تخمينان</item>
+        <item quantity="few">منخفض جدًا ↑ · تبقّى %1$d تخمينات</item>
+        <item quantity="many">منخفض جدًا ↑ · تبقّى %1$d تخمين</item>
+        <item quantity="other">منخفض جدًا ↑ · تبقّى %1$d تخمين</item>
+    </plurals>
+    <plurals name="numberguess_status_too_high_guesses_left">
+        <item quantity="zero">مرتفع جدًا ↓ · لم يتبقَّ أي تخمين</item>
+        <item quantity="one">مرتفع جدًا ↓ · تبقّى تخمين واحد</item>
+        <item quantity="two">مرتفع جدًا ↓ · تبقّى تخمينان</item>
+        <item quantity="few">مرتفع جدًا ↓ · تبقّى %1$d تخمينات</item>
+        <item quantity="many">مرتفع جدًا ↓ · تبقّى %1$d تخمين</item>
+        <item quantity="other">مرتفع جدًا ↓ · تبقّى %1$d تخمين</item>
+    </plurals>
+    <string name="numberguess_status_usage">اُستخدمت %1$d من %2$d تخمينات · تبقّى %3$d</string>
+    <plurals name="numberguess_caption_range_guesses_left">
+        <item quantity="zero">%1$d–%2$d · لم يتبقَّ أي تخمين</item>
+        <item quantity="one">%1$d–%2$d · تبقّى تخمين واحد</item>
+        <item quantity="two">%1$d–%2$d · تبقّى تخمينان</item>
+        <item quantity="few">%1$d–%2$d · تبقّى %3$d تخمينات</item>
+        <item quantity="many">%1$d–%2$d · تبقّى %3$d تخمين</item>
+        <item quantity="other">%1$d–%2$d · تبقّى %3$d تخمين</item>
+    </plurals>
+    <plurals name="numberguess_guesses_left">
+        <item quantity="zero">لم يتبقَّ أي تخمين</item>
+        <item quantity="one">تبقّى تخمين واحد</item>
+        <item quantity="two">تبقّى تخمينان</item>
+        <item quantity="few">تبقّى %1$d تخمينات</item>
+        <item quantity="many">تبقّى %1$d تخمين</item>
+        <item quantity="other">تبقّى %1$d تخمين</item>
+    </plurals>
+    <string name="numberguess_range">%1$d–%2$d</string>
+    <string name="numberguess_a11y_draft_guess">تخمين مسودة %1$d</string>
+    <string name="numberguess_a11y_one_less">أقل بواحد</string>
+    <string name="numberguess_a11y_one_more">أكثر بواحد</string>
+    <string name="numberguess_guess_button">خمّن</string>
+    <string name="numberguess_guesses_heading">التخمينات</string>
+    <string name="numberguess_chip_label">%1$d · %2$s</string>
+    <string name="numberguess_a11y_guess">التخمين %1$d</string>
+
+    <!-- Onitama -->
+    <string name="onitama_card_boar">خنزير بري</string>
+    <string name="onitama_card_cobra">كوبرا</string>
+    <string name="onitama_card_crab">سرطان</string>
+    <string name="onitama_card_crane">كركي</string>
+    <string name="onitama_card_dragon">تنين</string>
+    <string name="onitama_card_eel">ثعبان بحري</string>
+    <string name="onitama_card_elephant">فيل</string>
+    <string name="onitama_card_frog">ضفدع</string>
+    <string name="onitama_card_goose">إوزة</string>
+    <string name="onitama_card_horse">حصان</string>
+    <string name="onitama_card_mantis">فرس النبي</string>
+    <string name="onitama_card_monkey">قرد</string>
+    <string name="onitama_card_ox">ثور</string>
+    <string name="onitama_card_rabbit">أرنب</string>
+    <string name="onitama_card_rooster">ديك</string>
+    <string name="onitama_card_tiger">نمر</string>
+    <string name="onitama_card_fallback">البطاقة %1$d</string>
+    <string name="onitama_player_number">اللاعب %1$d</string>
+    <string name="onitama_a11y_king">ملك</string>
+    <string name="onitama_a11y_pawn">بيدق</string>
+    <string name="onitama_a11y_moved">تحرك %1$s</string>
+    <string name="onitama_a11y_moved_to">إلى الصف %1$d، العمود %2$d</string>
+    <string name="onitama_a11y_moved_with">بـ %1$s</string>
+    <string name="onitama_a11y_passed_with">%1$s مرّر بـ %2$s</string>
+    <string name="onitama_status_to_move_no_move">دور %1$s · لا قطعة يمكن تحريكها</string>
+    <string name="onitama_status_choose_card">اختر بطاقة</string>
+    <string name="onitama_a11y_spare_card">بطاقة احتياطية، %1$s</string>
+    <string name="onitama_a11y_choose_card">اختر أي بطاقة ستستخدمها</string>
+    <string name="onitama_a11y_card_label">بطاقة %1$s %2$s</string>
+    <string name="onitama_a11y_pass">مرّر</string>
+    <string name="onitama_card_pass">%1$s · مرّر</string>
+    <string name="onitama_a11y_seat_piece">%1$s %2$s</string>
+    <string name="onitama_a11y_seat_1_shrine">مذبح المقعد 1</string>
+    <string name="onitama_a11y_seat_2_shrine">مذبح المقعد 2</string>
+    <string name="onitama_a11y_can_move">يمكن التحرك</string>
+    <string name="onitama_a11y_can_move_here">يمكن التحرك إلى هنا</string>
+    <string name="onitama_a11y_last_move">الحركة الأخيرة</string>
+    <string name="onitama_a11y_moved_from_here">تحرك من هنا</string>
+
+    <!-- Peg Solitaire -->
+    <plurals name="pegsolitaire_pegs_left">
+        <item quantity="zero">لم يتبقَّ أي وتد</item>
+        <item quantity="one">تبقّى وتد واحد</item>
+        <item quantity="two">تبقّى وتدان</item>
+        <item quantity="few">تبقّى %1$d أوتاد</item>
+        <item quantity="many">تبقّى %1$d وتد</item>
+        <item quantity="other">تبقّى %1$d وتد</item>
+    </plurals>
+    <plurals name="pegsolitaire_caption_pegs_jumps">
+        <item quantity="zero">لم يتبقَّ أي وتد · %2$d قفزات</item>
+        <item quantity="one">تبقّى وتد واحد · %2$d قفزات</item>
+        <item quantity="two">تبقّى وتدان · %2$d قفزات</item>
+        <item quantity="few">تبقّى %1$d أوتاد · %2$d قفزات</item>
+        <item quantity="many">تبقّى %1$d وتد · %2$d قفزات</item>
+        <item quantity="other">تبقّى %1$d وتد · %2$d قفزات</item>
+    </plurals>
+    <string name="pegsolitaire_a11y_peg">وتد</string>
+    <string name="pegsolitaire_a11y_can_jump">يمكن القفز</string>
+    <string name="pegsolitaire_a11y_can_move_here">يمكن التحرك إلى هنا</string>
+    <string name="pegsolitaire_a11y_jump_destination">وجهة القفز</string>
+
+    <!-- Pig -->
+    <string name="pig_status_rolled">%1$s رمى %2$d · %3$d للحفظ</string>
+    <string name="pig_status_bust">رميت 1 — خسرت! دور %1$s في الرمي</string>
+    <string name="pig_status_to_roll">دور %1$s في الرمي</string>
+    <string name="pig_bust">خسرت! رميت 1</string>
+    <string name="pig_turn_total_label">مجموع الدور</string>
+    <string name="pig_roll">ارمِ النرد</string>
+    <string name="pig_hold">احتفظ</string>
+    <string name="pig_hold_amount">احتفظ (%1$d)</string>
+    <string name="pig_a11y_die_showing">النرد يظهر %1$d</string>
+    <string name="pig_a11y_die_not_rolled">النرد، لم يُرمَ بعد</string>
+    <string name="pig_detail_turn_total">مجموع الدور %1$d</string>
+    <string name="pig_player_number">اللاعب %1$d</string>
+
+    <!-- Quoridor -->
+    <string name="quoridor_a11y_board_game_over">لوحة Quoridor، انتهت اللعبة</string>
+    <string name="quoridor_a11y_board_anchor">لوحة Quoridor، دور %1$s، اُختير مرسى الجدار عند الصف %2$d، العمود %3$d</string>
+    <string name="quoridor_a11y_board_to_move">لوحة Quoridor، دور %1$s</string>
+    <plurals name="quoridor_status_walls_left">
+        <item quantity="zero">دور %1$s · لم يتبقَّ أي جدار</item>
+        <item quantity="one">دور %1$s · تبقّى جدار واحد</item>
+        <item quantity="two">دور %1$s · تبقّى جداران</item>
+        <item quantity="few">دور %1$s · تبقّى %2$d جدران</item>
+        <item quantity="many">دور %1$s · تبقّى %2$d جدار</item>
+        <item quantity="other">دور %1$s · تبقّى %2$d جدار</item>
+    </plurals>
+    <string name="quoridor_a11y_last_move">الحركة الأخيرة</string>
+    <string name="quoridor_a11y_pawn">قطعة %1$s عند الصف %2$d، العمود %3$d</string>
+    <string name="quoridor_a11y_empty_can_move">فارغ عند الصف %1$d، العمود %2$d، يمكن تحريك القطعة إلى هنا</string>
+    <string name="quoridor_a11y_wall_anchor">مرسى الجدار الصف %1$d، العمود %2$d</string>
+    <string name="quoridor_a11y_horizontal_wall_placed">وُضع جدار أفقي</string>
+    <string name="quoridor_a11y_vertical_wall_placed">وُضع جدار عمودي</string>
+    <string name="quoridor_action_place_horizontal">ضع جدارًا أفقيًا هنا</string>
+    <string name="quoridor_action_place_vertical">ضع جدارًا عموديًا هنا</string>
+
+    <!-- Reaction Sprint -->
+    <string name="reactionsprint_caption_score_round">النقاط %1$d · الجولة %2$d/%3$d</string>
+    <string name="reactionsprint_label_round">الجولة</string>
+    <string name="reactionsprint_label_best">الأفضل</string>
+    <string name="reactionsprint_round_value">%1$d/%2$d</string>
+    <string name="reactionsprint_ms_value">%1$d مللي ثانية</string>
+    <string name="reactionsprint_round_of">الجولة %1$d من %2$d</string>
+    <string name="reactionsprint_waiting">انتظر الأخضر…</string>
+    <string name="reactionsprint_a11y_waiting">انتظر الأخضر</string>
+    <string name="reactionsprint_a11y_tap_now">انقر الآن!</string>
+    <string name="reactionsprint_a11y_reaction_ms">%1$d مللي ثانية</string>
+    <string name="reactionsprint_too_soon">مبكر جدًا!</string>
+    <string name="reactionsprint_a11y_done">انتهى</string>
+    <string name="reactionsprint_tap_exclaim">انقر!</string>
+    <string name="reactionsprint_now">الآن!</string>
+    <string name="reactionsprint_done_exclaim">انتهى!</string>
+    <string name="reactionsprint_best_ms">الأفضل %1$d مللي ثانية</string>
+    <string name="reactionsprint_done_best_points">الأفضل %1$d مللي ثانية · %2$d نقاط</string>
+    <string name="reactionsprint_tap">انقر</string>
+
+    <!-- Reversi -->
+    <string name="reversi_a11y_can_move">يمكن التحرك</string>
+    <string name="reversi_a11y_last_move">الحركة الأخيرة</string>
+    <string name="reversi_a11y_flipped_by_last_move">قلبته الحركة الأخيرة</string>
+
+    <!-- Set -->
+    <string name="setgame_shape_diamond">ماسة</string>
+    <string name="setgame_shape_oval">بيضاوي</string>
+    <string name="setgame_shape_squiggle">متموج</string>
+    <string name="setgame_shading_filled">ممتلئة</string>
+    <string name="setgame_shading_striped">مخطط</string>
+    <string name="setgame_shading_outline">مفرّغ</string>
+    <plurals name="setgame_status_sets_deck">
+        <item quantity="zero">لا مجموعات · الرزمة %2$d</item>
+        <item quantity="one">مجموعة واحدة · الرزمة %2$d</item>
+        <item quantity="two">مجموعتان · الرزمة %2$d</item>
+        <item quantity="few">%1$d مجموعات · الرزمة %2$d</item>
+        <item quantity="many">%1$d مجموعة · الرزمة %2$d</item>
+        <item quantity="other">%1$d مجموعة · الرزمة %2$d</item>
+    </plurals>
+    <plurals name="setgame_mistakes">
+        <item quantity="zero">لا أخطاء.</item>
+        <item quantity="one">خطأ واحد.</item>
+        <item quantity="two">خطآن.</item>
+        <item quantity="few">%1$d أخطاء.</item>
+        <item quantity="many">%1$d خطأ.</item>
+        <item quantity="other">%1$d خطأ.</item>
+    </plurals>
+    <string name="setgame_a11y_empty_slot">خانة بطاقة فارغة</string>
+    <plurals name="setgame_card_description">
+        <item quantity="zero">بطاقة، %1$d %2$s %3$s، %4$s</item>
+        <item quantity="one">بطاقة، %1$d %2$s %3$s، %4$s</item>
+        <item quantity="two">بطاقة، %1$d %2$s %3$s، %4$s</item>
+        <item quantity="few">بطاقة، %1$d %2$s %3$s، %4$s</item>
+        <item quantity="many">بطاقة، %1$d %2$s %3$s، %4$s</item>
+        <item quantity="other">بطاقة، %1$d %2$s %3$s، %4$s</item>
+    </plurals>
+
+    <!-- Simon -->
+    <string name="simon_pad_red">أحمر</string>
+    <string name="simon_pad_green">أخضر</string>
+    <string name="simon_pad_blue">أزرق</string>
+    <string name="simon_pad_yellow">أصفر</string>
+    <string name="simon_pad_label">لوحة %1$s</string>
+    <string name="simon_a11y_active">نشط</string>
+    <string name="simon_a11y_inactive">غير نشط</string>
+    <string name="simon_status_completed_all">أكملت كل الجولات %1$d!</string>
+    <string name="simon_status_wrong_pad">لوحة خاطئة · اكتملت %1$d جولة</string>
+    <string name="simon_status_watching">راقب…</string>
+    <string name="simon_round">الجولة %1$d</string>
+
+    <!-- Snake -->
+    <string name="snake_caption_score_length">النقاط %1$d · الطول %2$d</string>
+    <string name="snake_label_length">الطول</string>
+    <string name="snake_a11y_board_description">نقاط الثعبان %1$d، الطول %2$d، الاتجاه %3$s. الطعام %4$s.</string>
+    <string name="snake_a11y_food_right">يمين</string>
+    <string name="snake_a11y_food_left">يسار</string>
+    <string name="snake_a11y_food_below">أسفل</string>
+    <string name="snake_a11y_food_above">أعلى</string>
+    <string name="snake_a11y_food_here">هنا</string>
+    <string name="snake_dir_up">أعلى</string>
+    <string name="snake_dir_down">أسفل</string>
+    <string name="snake_dir_left">يسار</string>
+    <string name="snake_dir_right">يمين</string>
+    <string name="snake_action_move_up">تحرك أعلى</string>
+    <string name="snake_action_move_down">تحرك أسفل</string>
+    <string name="snake_action_move_left">تحرك يسارًا</string>
+    <string name="snake_action_move_right">تحرك يمينًا</string>
+
+    <!-- Sokoban -->
+    <plurals name="sokoban_status_pushes_moves">
+        <item quantity="zero">لا دفعات · %2$d حركة</item>
+        <item quantity="one">دفعة واحدة · %2$d حركة</item>
+        <item quantity="two">دفعتان · %2$d حركة</item>
+        <item quantity="few">%1$d دفعات · %2$d حركة</item>
+        <item quantity="many">%1$d دفعة · %2$d حركة</item>
+        <item quantity="other">%1$d دفعة · %2$d حركة</item>
+    </plurals>
+    <string name="sokoban_result_title_all_boxes_home">كل الصناديق في مكانها!</string>
+    <string name="sokoban_a11y_wall">جدار</string>
+    <string name="sokoban_a11y_box_on_goal">صندوق على الهدف، الصف %1$d، العمود %2$d</string>
+    <string name="sokoban_a11y_box">صندوق، الصف %1$d، العمود %2$d</string>
+    <string name="sokoban_a11y_you_on_goal">أنت على الهدف، الصف %1$d، العمود %2$d</string>
+    <string name="sokoban_a11y_you">أنت، الصف %1$d، العمود %2$d</string>
+    <string name="sokoban_a11y_goal">الهدف، الصف %1$d، العمود %2$d</string>
+    <string name="sokoban_a11y_empty">خلية فارغة، الصف %1$d، العمود %2$d</string>
+    <string name="sokoban_a11y_can_move">يمكن التحرك</string>
+
+    <!-- Spelling Bee -->
+    <plurals name="spellingbee_status_score_words">
+        <item quantity="zero">النقاط %1$d · لا كلمات</item>
+        <item quantity="one">النقاط %1$d · كلمة واحدة</item>
+        <item quantity="two">النقاط %1$d · كلمتان</item>
+        <item quantity="few">النقاط %1$d · %2$d كلمات</item>
+        <item quantity="many">النقاط %1$d · %2$d كلمة</item>
+        <item quantity="other">النقاط %1$d · %2$d كلمة</item>
+    </plurals>
+    <plurals name="spellingbee_status_score_words_pangram">
+        <item quantity="zero">النقاط %1$d · لا كلمات · وُجد البانغرام</item>
+        <item quantity="one">النقاط %1$d · كلمة واحدة · وُجد البانغرام</item>
+        <item quantity="two">النقاط %1$d · كلمتان · وُجد البانغرام</item>
+        <item quantity="few">النقاط %1$d · %2$d كلمات · وُجد البانغرام</item>
+        <item quantity="many">النقاط %1$d · %2$d كلمة · وُجد البانغرام</item>
+        <item quantity="other">النقاط %1$d · %2$d كلمة · وُجد البانغرام</item>
+    </plurals>
+    <string name="spellingbee_a11y_no_word">لم تُبدأ كلمة بعد</string>
+    <string name="spellingbee_a11y_current_word">الكلمة الحالية %1$s</string>
+    <string name="spellingbee_feedback_too_short">قصير جدًا — الكلمات تحتاج 4 أحرف على الأقل</string>
+    <string name="spellingbee_feedback_no_centre">يجب أن تستخدم كل كلمة الحرف الأوسط</string>
+    <string name="spellingbee_feedback_outside_letter">يمكن استخدام أحرف الخلية فقط</string>
+    <string name="spellingbee_feedback_not_word">ليست كلمة في قائمة الخلية</string>
+    <string name="spellingbee_feedback_already_found">وُجدت من قبل</string>
+    <string name="spellingbee_hint_still_out_there">تلميح: توجد كلمة من %1$d أحرف لم تُوجد بعد</string>
+    <string name="spellingbee_hint_first_letter">تلميح: توجد كلمة من %1$d أحرف تبدأ بحرف %2$s لم تُوجد بعد</string>
+    <plurals name="spellingbee_hints_used">
+        <item quantity="zero">لم يُستخدم أي تلميح</item>
+        <item quantity="one">اُستخدم تلميح واحد</item>
+        <item quantity="two">اُستخدم تلميحان</item>
+        <item quantity="few">اُستخدمت %1$d تلميحات</item>
+        <item quantity="many">اُستخدم %1$d تلميح</item>
+        <item quantity="other">اُستخدم %1$d تلميح</item>
+    </plurals>
+    <string name="spellingbee_delete">احذف</string>
+    <string name="spellingbee_submit">أرسل</string>
+    <string name="spellingbee_finish">إنهاء</string>
+    <string name="spellingbee_shuffle">اخلط</string>
+    <string name="spellingbee_hint_button">تلميح (%1$d)</string>
+    <string name="spellingbee_found_words">الكلمات الموجودة</string>
+    <string name="spellingbee_no_words_found">لا كلمات وُجدت بعد</string>
+    <string name="spellingbee_a11y_centre_letter">الحرف الأوسط %1$s</string>
+    <string name="spellingbee_a11y_outer_letter">الحرف الخارجي %1$s، موضع الخلية %2$d</string>
+    <string name="spellingbee_a11y_not_in_current_word">ليس في الكلمة الحالية</string>
+    <string name="spellingbee_a11y_used_once">اُستخدم مرة في الكلمة الحالية</string>
+    <string name="spellingbee_a11y_used_times">اُستخدم %1$d مرات في الكلمة الحالية</string>
+    <string name="spellingbee_a11y_found_pangram">وُجد البانغرام %1$s</string>
+    <string name="spellingbee_a11y_found_word">وُجدت الكلمة %1$s</string>
+
+    <!-- Word Search -->
+    <string name="wordsearch_theme_animals">حيوانات</string>
+    <string name="wordsearch_theme_food">طعام</string>
+    <string name="wordsearch_theme_space">فضاء</string>
+    <string name="wordsearch_theme_sports">رياضة</string>
+    <string name="wordsearch_theme_nature">طبيعة</string>
+    <string name="wordsearch_theme_ocean">محيط</string>
+    <string name="wordsearch_theme_weather">طقس</string>
+    <string name="wordsearch_theme_music">موسيقى</string>
+    <string name="wordsearch_random_theme">سمة عشوائية</string>
+    <string name="wordsearch_level_easy">سهل</string>
+    <string name="wordsearch_level_medium">متوسط</string>
+    <string name="wordsearch_level_hard">صعب</string>
+    <string name="wordsearch_preparing">جارٍ تجهيز شبكة الكلمات…</string>
+    <string name="wordsearch_a11y_found">وُجدت</string>
+    <string name="wordsearch_a11y_not_found">لم تُوجد</string>
+    <string name="wordsearch_a11y_word">%1$s، %2$s</string>
+    <string name="wordsearch_grid_unavailable">شبكة Word Search غير متاحة</string>
+    <string name="wordsearch_result_complete">اكتمل بحث الكلمات</string>
+    <string name="wordsearch_result_over">انتهى بحث الكلمات</string>
+    <plurals name="wordsearch_result_details">
+        <item quantity="zero">لا اختيارات · %2$d ث</item>
+        <item quantity="one">اختيار واحد · %2$d ث</item>
+        <item quantity="two">اختياران · %2$d ث</item>
+        <item quantity="few">%1$d اختيارات · %2$d ث</item>
+        <item quantity="many">%1$d اختيار · %2$d ث</item>
+        <item quantity="other">%1$d اختيار · %2$d ث</item>
+    </plurals>
+    <string name="wordsearch_result_best_suffix">" · الأفضل %1$d ث"</string>
+    <string name="wordsearch_seconds">%1$d ث</string>
+    <string name="wordsearch_new_theme">سمة جديدة</string>
+    <string name="wordsearch_words_found">وُجدت %1$d / %2$d</string>
+    <string name="wordsearch_a11y_in_found_word">في كلمة وُجدت</string>
+    <string name="wordsearch_a11y_selected_as_start">محدد كبداية</string>
+    <string name="simon_pad_purple">بنفسجي</string>
+    <string name="simon_pad_orange">برتقالي</string>
+    <string name="simon_pad_pink">وردي</string>
+    <string name="simon_pad_teal">فيروزي</string>
+</resources>

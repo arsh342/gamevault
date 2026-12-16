@@ -1,0 +1,1241 @@
+APPLE	Fruit that keeps the doctor away
+BEACH	Sandy shore by the sea
+BREAD	Baked loaf staple
+BRICK	Clay building block
+CABIN	Small wooden house
+CABLE	Thick wire or rope
+CANDY	Sweet treat
+CANOE	Small boat you paddle
+CHAIR	Seat with a back
+CHALK	White writing stick
+CHARM	Lucky trinket
+CHASE	Run after
+CHEAP	Low in price
+CHEER	Happy shout
+CHESS	Board game with kings
+CHICK	Baby bird
+CHIEF	Main leader
+CHILD	Young person
+CHILL	Make cold
+CHIME	Ringing sound
+CIDER	Pressed apple drink
+CIVIC	Relating to a city
+CLAIM	Say something is true
+CLAMP	Tool that holds tight
+CLASH	Loud fight or noise
+CLASS	Group in school
+CLEAN	Spotless and tidy
+CLEAR	Obvious, easy to see
+CLERK	Office counter worker
+CLICK	Small sharp sound
+CLIFF	Steep rock face
+CLIMB	Go up
+CLING	Hold on tightly
+CLOCK	Tells you the time
+CLOSE	Near at hand
+CLOTH	Piece of fabric
+CLOUD	White puff in the sky
+CLOWN	Circus comedian
+COACH	Trains a team
+COAST	Seashore land
+COBRA	Hooded snake
+COUCH	Comfy sofa
+COUNT	Add numbers up
+COURT	Where a case is heard
+COVER	Put a lid on
+CRACK	A narrow split
+CRAFT	Skill, or a boat
+CRANE	Lifting machine, or a tall bird
+CRASH	Break with a bang
+CRAVE	Want something badly
+CRAWL	Move low and slow
+CRAZY	Mad, insane
+CREAM	Rich dairy topping
+CREED	Set of beliefs
+CREEK	Small stream
+CREEP	Move stealthily
+CRISP	Firm and crunchy
+CROWD	Big gathering of people
+CROWN	Royal headwear
+CRUDE	Raw or rude
+CRUEL	Harsh and mean
+CRUSH	Squeeze flat
+CRUST	Bread's outer layer
+CUBIC	Cube-shaped
+CYCLE	Ride a bike
+CYNIC	One who doubts motives
+DAILY	Every day
+DANCE	Move to the music
+DEALT	Gave out the cards
+DEBUT	First appearance
+DECAY	Rot slowly
+DECOY	False lure
+DELAY	Put off until later
+DELTA	River mouth deposit
+DEMON	Evil spirit
+DENSE	Thick and packed
+DEPTH	How deep it is
+DIARY	Personal daily record
+DIGIT	A finger, or a number
+DIMLY	Barely visible
+DINER	Small roadside restaurant
+DINGO	Wild Australian dog
+DINGY	Gloomy and shabby
+DIRTY	Not clean
+DISCO	Dance club music
+DITCH	Narrow trench
+DITTO	Same again
+DITTY	Short little song
+DIVER	One who plunges underwater
+DIZZY	Lightheaded feeling
+DODGE	Evade suddenly
+DOLLY	A wheeled platform
+DONOR	One who gives
+DONUT	Ring-shaped pastry
+DOPEY	Sleepy dwarf
+DOUBT	Uncertainty about truth
+DOUGH	Bread-to-be mixture
+DOUSE	Soak with water
+DOWEL	Small wooden pin
+DOWNY	Soft like feathers
+DRAFT	A current of air; a sketch
+DRAIN	Empty the water out
+DRAMA	Play full of conflict
+DREAD	Great fear
+DREAM	Vision in sleep
+DRESS	Gown; put clothes on
+DRIED	Dehydrated by air or heat
+DRIFT	Float along
+DRILL	Tool that makes holes
+DRINK	Sip from a cup
+DRIVE	Go by car
+DRONE	A male bee; a steady hum
+DROOL	Let saliva drip
+DROPS	Falls of liquid
+DROWN	Sink below water
+DRUID	Ancient Celtic priest
+DRUMS	Percussion instruments
+DRUNK	Intoxicated
+DUDES	Guys, informally
+DUNCE	Slow learner in a tall cap
+DUNES	Sand hills
+DUNKS	Plunges into liquid
+DUOMO	Italian cathedral
+DUPED	Tricked
+DWARF	Tiny tale person
+DWELT	Lived, resided
+BALLOON	Party float filled with air
+BICYCLE	Two-wheeled ride
+CABBAGE	Leafy green vegetable
+CAPTAIN	Skipper of a ship or team
+CAPTURE	Catch and hold
+CAREFUL	Cautious and attentive
+CARTOON	Animated drawing, often funny
+CASTLES	Fortresses of kings
+CHICKEN	Farmyard clucker
+CONCERT	Live music performance
+CURTAIN	Window drape
+CUSHION	Soft seat pad
+CYCLING	Riding a bike
+DIAMOND	Hardest sparkling gem
+DOLPHIN	Playful sea mammal
+EMERALD	Green gemstone
+FACTORY	Plant where goods are made
+FANTASY	Wild imagination world
+FEATHER	Bird's soft covering
+FORTUNE	Great wealth, or luck
+FREEDOM	Liberty to act
+GARDENS	Plots where flowers grow
+HARVEST	Gathered ripe crops
+HORIZON	Where earth meets sky
+HUNTERS	Those who pursue game
+KITCHEN	Room where meals are cooked
+LANTERN	Portable light in a case
+LAWYERS	Legal professionals
+LEGENDS	Tales passed down
+LIBRARY	Building full of books
+LOBSTER	Clawed sea delicacy
+MANAGER	One who runs the shop
+MANSION	Very large house
+MESSAGE	Note sent to someone
+MINUTES	Sixty-second spans; meeting notes
+MONITOR	Screen that shows the picture
+MORNING	Early part of the day
+MUSICAL	Show with songs and dancing
+MYSTERY	Something unexplained
+OCTOPUS	Eight-armed sea creature
+ODYSSEY	Long epic voyage
+ORCHARD	Fruit-tree grove
+OREGANO	Herb on pizza
+ORGANIC	Grown without chemicals
+OSTRICH	Flightless giant bird
+OUTBACK	Remote Australian bush
+PANCAKE	Flat breakfast cake
+PARTIAL	Incomplete, or biased
+PASTURE	Field where cattle graze
+PATIENT	Calm one in a doctor's care
+PEACOCK	Display-tailed bird
+PENALTY	Punishment for a foul
+PERFECT	Flawless, without fault
+POPULAR	Liked by many
+PRECISE	Exact and accurate
+PRESENT	Gift; current time
+PRIMATE	Monkey or ape
+PROCESS	Series of steps
+PRODUCE	Farm goods; to make
+PROFILE	Side view of a face
+PROMISE	Vow to do something
+PROTEIN	Nutrient in meat and beans
+QUALITY	How good something is
+QUARTER	Fourth part; a coin
+RAINBOW	Colorful arc after rain
+RECITAL	Performance of music or poetry
+REFLECT	Think deeply; bounce back light
+REGARDS	Greetings, or respects
+RELAXED	Calm and at ease
+RELIEVE	Ease pain or pressure
+RENEWAL	Act of starting again
+REPLETE	Completely filled
+RESPECT	Admire and honor
+RESTFUL	Peaceful and restful
+RETREAT	Withdraw; a quiet getaway
+REVENGE	Getting even
+REVERSE	Go the opposite way
+REVISED	Edited and updated
+RHUBARB	Tart pie stalk
+RICHEST	Most wealthy
+RIGIDLY	Stiffly, inflexibly
+RINGLET	Small curl of hair
+RIOTOUS	Wild and disorderly
+RIPENED	Became ready to eat
+RIVIERA	Sunny coastal resort strip
+ROAMING	Wandering around
+ROCKERY	Garden of decorative stones
+ROCKETS	Space vehicles; fast runners
+RODENTS	Mice and rats, gnawing mammals
+ROLLERS	Cylinders that flatten or move
+ROLLING	Moving by turning over
+ROMPING	Playing energetically
+ROOFING	Material covering a house top
+ROOKIES	First-year newcomers
+ROOSTER	Crowing farmyard male bird
+ROSEBUD	Closed rose flower
+ROSEHIP	Fruit left after a rose blooms
+ROSETTE	Rose-shaped ornament
+ROSTRUM	Speaker's platform
+ROUGHEN	Make less smooth
+ROUGHLY	About; not gently
+ROUNDUP	Gathering up cattle or news
+ROUTINE	Usual daily pattern
+ROUTING	Directing along a path
+ROYALLY	Regally; splendidly
+RUBDOWN	Massage with liniment
+RUBELLA	German measles virus
+RUBBERS	Overshoes for rain
+RUBBING	Friction for warmth or polish
+RUBBISH	Trash, junk
+RUFFLED	Ruffled feathers, disturbed
+RUINING	Spoiling something
+RULINGS	Judges' decisions
+RUBLE	Russian currency unit
+ADVENTURE	Exciting journey
+BACKPACKS	Travelers' carry bags
+BLACKBIRD	Songbird, or a spy plane
+BLACKJACK	Casino card game to 21
+BLUEBERRY	Small dark blue fruit
+BOOKSHELF	Furniture for books
+BREAKFAST	First meal of the day
+BUILDINGS	Structures with walls and roofs
+BUTTERFLY	Colorful winged insect
+CARPENTER	Woodworker who builds
+CHAMPAGNE	Bubbly celebratory wine
+CHOCOLATE	Cocoa candy bar
+CHRISTMAS	Dec 25 holiday
+CLASSROOM	Room where lessons happen
+COMMUNITY	Neighborhood of people
+CONTINUED	Went on without stopping
+DANGEROUS	Full of peril
+DELIGHTED	Very pleased
+DEMOCRACY	Rule by the people
+DETERMINE	Decide or figure out
+DISCOVERY	Finding something new
+FIREPLACE	Hearth for a cozy fire
+FOOTPRINT	Mark left by a foot
+HAPPINESS	State of being glad
+IMPORTANT	Great in significance
+LIBRARIAN	Keeper of the books
+MOUNTAINS	Lofty ranges of peaks
+NEWSPAPER	Daily printed news
+PINEAPPLE	Spiky tropical fruit
+SOMETHING	An unspecified thing
+SUNFLOWER	Tall yellow bloom
+WATERFALL	Cascading stream drop
+ABOUT	Approximately
+ABOVE	Overhead
+ACTOR	Stage performer
+ACUTE	Sharp, as pain or angle
+ADMIT	Confess to
+ADOPT	Take in as your own
+ADORE	Love deeply
+ADULT	Grown-up person
+AFTER	Later than
+AGAIN	Once more
+AGENT	Representative, or a spy
+AGILE	Nimble and quick
+AGING	Getting older
+AHEAD	In front
+ALARM	Warning signal
+ALBUM	Record collection
+ALERT	Wide awake
+ALIKE	Similar
+ALIVE	Living
+ALLOW	Let happen
+ALONE	By oneself
+ALOUD	Out loud
+ALPHA	First Greek letter
+ALTAR	Church offering table
+ALTER	Change
+AMBER	Golden fossil resin
+AMEND	Fix a text
+AMIGO	Friend
+AMISS	Wrong, off
+AMPLE	Plenty, abundant
+AMUSE	Entertain
+ANGEL	Winged messenger
+ANGER	Strong displeasure
+ANGLE	Corner measurement
+ANGRY	Mad
+ANKLE	Joint above the foot
+APART	Separated
+ASCOT	Formal necktie
+ASHEN	Pale as ashes
+ASIDE	To one side
+ASKEW	Crooked, tilted
+ASSET	A valuable thing owned
+ASTIR	Awake and moving
+ATOLL	Ring-shaped island
+ATONE	Make amends
+AUDIO	Sound recording
+AUDIT	Official check of accounts
+AVOID	Steer clear of
+AWAIT	Wait for
+AWAKE	Not asleep
+AWARD	A prize given
+AWARE	Conscious of
+AWFUL	Terrible
+AXIOM	Self-evident truth
+AZURE	Sky blue
+BACON	Breakfast strips
+BADGE	Sheriff's star
+BADLY	Poorly done
+BAGEL	Ring-shaped roll
+BAKER	Bread maker
+BALMY	Mild and soothing
+BANAL	Dull, trite
+BANJO	Folk string instrument
+BARGE	A large flat boat
+BARON	A noble rank
+BASAL	Base, fundamental
+BASED	Founded on
+BASIN	A wide bowl
+BASIS	A foundation
+BATCH	A group made together
+BATHE	Wash in water
+BATON	A conductor's stick
+BEADY	Small-eyed and sharp
+BEARD	Facial hair
+BEAST	A wild animal
+BEATS	Hits repeatedly
+BEBOP	A jazz style
+BEEFY	Muscular, meaty
+BEERS	Pub purchases, plural
+BEFIT	Be suitable for
+BEGAN	Started
+BEGET	Produce offspring (archaic)
+BEGIN	Start
+BEGOT	Fathered (archaic)
+BEGUN	Started, in perfect tense
+BEIGE	A pale sandy color
+BEING	A creature; existence
+BELAY	Secure a rope, nautically
+BELCH	Burp loudly
+BELIE	Contradict
+BELLS	Church ringers
+BELLY	Stomach area
+BELOW	Underneath
+BENCH	A long seat
+BENDS	Curves
+AMITY	Friendship
+ABILITY	A skill or talent
+ACCOUNT	A bank record; a story
+ACHIEVE	Accomplish a goal
+ACTRESS	A stage performer
+ADDRESS	Where mail is sent
+ADAPTED	Adjusted to fit
+ADJOURN	Postpone a meeting
+ADOPTED	Taken in as family
+ADVANCE	Move forward
+ADVERSE	Unfavorable, as conditions
+ADVISER	One who counsels
+ADVISOR	A counselor
+AERATOR	A device that aerates
+AEROBIC	Oxygen-using exercise
+AEROGEL	An ultra-light material
+AEROGEN	A gas-producing bacterium
+AEROSOL	A spray mist in a can
+AEROWAY	An aerial route
+AIRPORT	Where planes land
+ALGEBRA	Math with x and y
+ALCOHOL	Spirits in drinks
+ALMANAC	A yearly reference book
+ALREADY	By now
+ALTERED	Changed
+AMATEUR	A non-professional player
+AMAZING	Astonishing
+AMBIENT	Surrounding atmosphere
+AMIABLE	Friendly
+AMMETER	A current-measuring meter
+AMNESTY	An official pardon
+ANALOGY	A comparison of likenesses
+ANCIENT	Very old
+ANDROID	A humanoid robot
+ANEMONE	A sea flower, or a bloom
+ANGULAR	Sharp-cornered
+ANIMATE	Bring to life
+ANKLETS	Short socks or chains
+ANNEXED	Added on territory
+ANNOYED	Irritated
+ANNUALS	Yearly plants or reports
+ANOMALY	Something irregular
+ANOTHER	One more; a different one
+ANSWERS	Replies to questions
+ANTHEMS	Songs of praise
+ANTIQUE	Old and collectible
+ANXIETY	Worry and unease
+ANXIOUS	Worried, eager
+APARTMENT	Rented flat
+APOLOGY	Expression of regret
+APPEALS	Requests; pleas
+APPLIED	Put to use
+APPOINT	Name to a post
+APPREHEND	Arrest; grasp mentally
+APPRISE	Inform someone
+APPROVALS	Agreements, consents
+APPROVE	Agree, sanction
+APPROVERS	Sanctioners
+APPROVING	Sanctioning
+APSED	Having an apse
+APSES	Arched recesses
+BIRTHDAYS	Annual celebration days
+FAREWELLS	Goodbye send-offs
+FAVOURITE	Best-loved choice
+FESTIVALS	Celebration gatherings
+FIREWORKS	Sky displays that bang
+FOOTBALLS	Leather game balls
+GARDENING	Tending plants
+MAGICIANS	Trick performers
+PAINTINGS	Canvas artworks
+POLICEMAN	Officer on the beat
+QUESTIONS	Things asked
+TRIANGLES	Three-sided shapes
+VEGETABLE	A garden plant food
+WINDMILLS	Tower mills with sails
+WORKSHOPS	Hands-on classes
+NEIGHBOUR	Person next door
+SEPTEMBER	Month of back-to-school
+WEDNESDAY	Midweek day
+SOMEWHERE	In some place
+BACKSTAGE	Behind the stage
+BACKFIELD	Football's rear line
+BACKSLIDE	Relapse into old ways
+BACKWATER	Stagnant creek
+BADMINTON	Shuttlecock rally game
+BASKETFUL	A basket's worth
+BATTERIES	Power cells, plural
+BEEKEEPER	Honey farmer
+BLACKFISH	Pilot whale
+BLACKFOOT	Plains tribe
+BLACKLIST	Forbidden list
+BLACKNESS	Deep darkness of color
+BLACKOUTS	Power-loss events
+BLACKTAIL	Mule deer
+BLANKETED	Covered warmly
+BLISTERED	Covered with blisters
+BLUEBELLS	Bluebell flowers
+BLUECOATS	Police, historically
+BLUEGRASS	Music genre, and a lawn grass
+BLUEGREEN	Bluish-green
+BLUEMOONS	Rare events, once in a...
+BUTTERCUP	Yellow spring flower
+BUTTERIES	Pantries
+BUTTERING	Spreading butter
+BUTTERNUT	Squash variety
+ABIDE	Put up with quietly
+ABUSE	Treat cruelly or misuse
+ADAPT	Adjust to new conditions
+ADEPT	Highly skilled at a task
+AISLE	Passage between rows of seats
+ALIBI	Proof you were somewhere else
+ALLEY	Narrow lane between buildings
+APPLY	Make a formal request
+ARGUE	Disagree in words
+ARMOR	Strong protective battle clothing
+ARRAY	Neat arrangement on display
+ATLAS	Book of maps
+AVERT	Turn away or prevent something bad
+ALOOF	Cold and distant in manner
+BERET	Soft flat round hat
+BIGOT	Person intolerant of others' beliefs
+BIKER	Motorcycle rider
+BINGO	Game won by matching called numbers
+BLADE	Sharp cutting edge of a knife
+BLAND	Mild, plain and unexciting
+BLANK	Empty page with nothing written
+BLEED	Lose blood from a wound
+BLINK	Close and open eyes quickly
+BLOOD	Red fluid pumped by the heart
+BLOOM	Flower opened wide
+BONUS	Extra reward beyond the usual
+BOOST	Raise up or increase quickly
+BRAKE	Pedal that slows a car
+BRAVE	Ready to face danger without fear
+BRIDE	Woman in white on her wedding day
+CAMEL	Humped desert pack animal
+CANAL	Man-made waterway for boats
+CARGO	Load carried by a ship or truck
+CARRY	Transport something in your hands
+CATCH	Grab something thrown to you
+CHAIN	Row of linked metal rings
+CHAOS	Total disorder and confusion
+CHEAT	Win unfairly by breaking rules
+CHECK	Tick mark on a list
+CHILI	Spicy stew with beans and peppers
+CHOIR	Group singing together in church
+CHUNK	Thick irregular piece broken off
+CIVIL	Polite and well-mannered
+COMIC	Funny strip in the newspaper
+COMET	Icy visitor with a glowing tail
+CRIME	Act that breaks the law
+CROSS	Thing made of two bars for worship
+DAIRY	Milk products collectively
+DAISY	White-petalled garden flower
+DADDY	Father, in children's speech
+DEATH	End of life
+DELVE	Dig deeply into a subject
+DENIM	Tough cotton fabric for jeans
+DEVIL	Evil tempter with horns and tail
+DOZEN	Group of twelve items
+DICEY	Risky and uncertain
+DOWDY	Shabby and unfashionable
+DOWRY	Property a bride brings to marriage
+DUMMY	Fake practice copy or mannequin
+DUSTY	Covered in a layer of grey powder
+EAGER	Keen and excited to begin
+EAGLE	Large bird of prey with sharp eyes
+EARLY	Before the usual time
+EASEL	Tripod stand holding a painting
+EMPTY	With nothing inside
+ENEMY	Opponent in a fight or war
+ENJOY	Take pleasure in something
+ENTER	Go in through a door
+EQUAL	Same in amount or value
+ERROR	Mistake in a calculation
+ESSAY	Short piece of writing on a topic
+EVENT	Planned occasion like a race
+EXACT	Precise and correct in every detail
+EXTRA	Added beyond the usual amount
+EXERT	Use force or effort strongly
+FABLE	Short story teaching a moral lesson
+FAIRY	Tiny magical winged being
+FAITH	Trust or belief in something
+FALSE	Not true; lying
+FATAL	Causing death
+FEAST	Big celebratory meal
+FENCE	Yard barrier of posts and rails
+FERRY	Boat carrying people across water
+FETCH	Go and bring something back
+FEVER	High body temperature from illness
+FIELD	Open land or sports ground
+FIGHT	Battle or argue physically
+FIRST	Before all others in order
+GABBY	Talkative and fond of chatting
+GAMER	Person who plays video games
+GAUGE	Measure the level or amount
+GECKO	Small lizard with sticky feet
+GENRE	Category of film, book or music
+GHOST	Spirit of a dead person
+GIFTS	Presents given at celebrations
+GIZMO	Small gadget or device
+GLASS	Hard transparent material for windows
+GLIDE	Move smoothly through air or water
+GLOBE	Ball model of the Earth
+GLOOM	Darkness and sadness
+GLORY	Great fame and honour
+GLOSS	Shiny finish on paint
+GLOVE	Hand covering for cold weather
+GOATS	Farm animals with horns and beards
+HABIT	Customary routine behaviour
+HALVE	Cut in two equal parts
+HAPPY	Feeling joyful and pleased
+HASTY	Quick and rushed
+HATED	Strongly disliked
+HAVEN	Safe sheltered place
+HEART	Organ pumping blood, symbol of love
+HEAVY	Weighing a lot
+HEDGE	Boundary of closely grown shrubs
+HEFTY	Heavy and strongly built
+HELIX	Spiral shape like a coiled rope
+HELLO	Greeting when answering the phone
+HELPS	Gives assistance to someone
+HERBS	Plants used to flavour food
+HAUNT	Visit a place often, like a ghost
+HAWKS	Birds of prey; sells goods loudly
+ICING	Sweet topping on a cake
+IDIOM	Phrase whose meaning is not literal
+IMAGE	Picture or representation of something
+INCUR	Bring on oneself, like a debt
+INDEX	Alphabetical list at back of a book
+INERT	Inactive and not reacting chemically
+INFER	Deduce logically from evidence
+INLET	Narrow arm of the sea into land
+INPUT	Data entered into a computer
+IRATE	Furiously angry
+ITCHY	Needing a scratch on the skin
+ITEMS	Individual objects in a list
+JACKS	Lifting devices; small metal game pieces
+JAGGY	Uneven and rough-edged
+JEERS	Shouts of mockery at a speaker
+JELLY	Sweet fruit spread that wobbles
+JETTY	Harbour pier extending into water
+JEWEL	Precious gemstone
+JILTS	Abandons a lover suddenly
+JOINT	Place where two bones meet
+JOIST	Beam supporting a floor
+JOKER	Clown; playing card with a fool
+JOLTS	Sudden jerky shakes
+KARAT	Unit of gold purity in jewellery
+KELPS	Giant seaweeds of cold oceans
+KICKS	Thrills; recoil of a gun
+KILTS	Scottish pleated skirt garments
+KINKS	Twists in a hose or wire
+KNEAD	Press and fold dough by hand
+KNEES	Bent middle parts of the legs
+KNIFE	Bladed cutting tool
+KNOBS	Round door handles and lumps
+KNOCK	Hit with a sharp sound
+KNOTS	Tied tangles in rope or wood
+KRAAL	Fenced African village enclosure
+LABEL	Sticker with a name on it
+LADLE	Deep spoon for serving soup
+LAGER	Light beer brewed cold
+LAKES	Bodies of water surrounded by land
+LAMPS	Light devices with shades
+LANCE	Sharp spear-like weapon
+LARGE	Big in size or amount
+LASER	Beam device for cutting or measuring
+LASSO	Rope loop thrown by cowboys
+LASTS	Continues; endures in time
+LATCH	Door catch that snaps shut
+LAUGH	Sound of amusement
+LAYER	Sheet or coating on top
+LEARN	Gain knowledge by studying
+LEDGE	Shelf on a rock or wall
+MAGIC	Spell or trickery by a wizard
+MAGMA	Molten rock underground
+MAILS	Sends by postal service
+MAJOR	Big and important
+MAKES	Creates or manufactures
+MALES	Men and boy animals
+MANOR	Large country house estate
+MAPLE	Tree giving syrup and wood
+MATCH	Contest; stick for lighting fires
+MATES	Friends and partners
+MATHS	School subject of numbers, in Britain
+MATTE	Dull finish without shine
+MAVEN	Expert in a particular field
+MAXIM	Short saying expressing a rule
+NAILS	Metal pins; hard coverings of fingers
+NAIVE	Innocent and lacking experience
+NAKED	Unclothed and bare
+NASTY	Unpleasant and disgusting
+NAVAL	Relating to ships and navies
+NEEDS	Requires; lacks something vital
+NERVE	Anxiety, boldness; body fibre
+NESTS	Bird homes in trees or eaves
+NEVER	At no time in the past or future
+NEWLY	Recently, in a new way
+NEWSY	Full of gossip and recent happenings
+NIGHT	Time after sunset when it is dark
+NODDY	Silly and foolish, in Britain
+OASIS	Fertile spring in a desert
+OCEAN	Huge body of salt water
+OFTEN	Frequently; many times
+OKAYS	Approves; gives the go-ahead
+OLDER	More aged than another
+OLIVE	Green fruit and source of oil
+OMEGA	Last letter of the Greek alphabet
+ONION	Layered vegetable that makes eyes water
+ONSET	Beginning of an attack or illness
+OPERA	Musical play sung throughout
+OPTED	Chose one option over others
+OPTIC	Relating to the eye or a lens
+ORBIT	Path around a planet or star
+PHASE	Stage; shape of the moon
+PHONE	Device for talking at a distance
+PHONY	Fake and bogus
+PICKS	Chooses; tools for digging
+PIECE	Fragment; chess or music item
+PILOT	Aviator who flies a plane
+PINCH	Squeeze; steal informally
+PINGS	Short ringing sounds
+PINKY	Little finger used in promises
+PINTS	British measures of beer
+PIPES	Tubes; wind instruments
+PIVOT	Central pin turning an axle
+PIXEL	Smallest picture element on a screen
+PIZZA	Flat Italian bread with toppings
+PLANE	Flat surface; aircraft wing
+PLANK	Long flat board of wood
+PLANS	Intentions; maps for building
+PLANT	Green thing growing in soil
+PLATE	Flat dish for food
+PLAZA	Public square in a town
+PLEAD	Beg in court or earnestly
+PLEAT	Sharp fold pressed into fabric
+PLOTS	Pieces of land; story lines
+QUAKE	Tremble violently, as in an tremor
+QUALM	Nagging doubt or uneasy feeling
+QUEEN	Female monarch; chess piece
+QUEER	Strange and odd
+QUICK	Fast and speedy
+QUIET	Silent and calm, without noise
+QUILT	Patchwork bed cover
+QUIPS	Says witty jokes quickly
+QUIRK	Odd habit or peculiar trait
+QUITS	Leaves; stops or resigns
+RABBI	Jewish religious leader
+RACER	Fast competitor or racing car
+RACES	Competitions of speed
+RACKS	Shelves and frames
+RADAR	Detection system using radio waves
+RADIO	Broadcast receiver and sender
+RAFTS	Flat boats made of logs
+RAILS	Metal bars and train tracks
+RAINY	Wet with rain
+RATED	Judged and given a score
+RATES	Prices and speeds
+RAVEN	Glossy black crow-like bird
+RAVED	Praised enthusiastically
+REBEL	Rise against authority
+SACKS	Bags; dismissals from jobs
+SADLY	In a sorrowful way
+SAFER	More safe and secure
+SAGES	Wise people; herbs for cooking
+SAILS	Boats departure; canvas wings
+SAINT	Holy person in heaven
+SALAD	Dish of raw vegetables
+SALES	Figures for goods sold
+SALON	Beauty parlour for hair care
+SALSA	Spanish sauce or dance
+SALTY	Tasting of salt
+SALVE	Healing ointment for skin
+SAMBA	Brazilian dance and music
+SANDS	Grains on beaches
+TABLE	Flat furniture with legs for meals
+TARTS	Open pies with fruit filling
+THIGH	Upper leg between hip and knee
+THYME	Herb used to flavour food
+TITHE	Old tenth tax paid to church
+TOTAL	Complete amount; sum up
+TRACK	Path; rails for trains
+TRIBE	Group of people sharing ancestry
+TROPE	Common figurative device in writing
+TRUTH	Quality of being true and factual
+TUMOR	Abnormal growth, US spelling
+TWICE	Two times; double amount
+TYRES	Rubber rings around wheels, British
+ULTRA	Extreme; beyond in prefix
+ULCER	Open sore in skin or stomach
+UMBRA	Darkest part of a shadow
+UNCLE	Brother of a parent or aunt's husband
+UNCUT	Not cut; rough gemstone
+UNDER	Below; beneath something
+UNDUE	Excessive and unwarranted
+VAGUE	Not clear or definite
+VALET	Man servant; parking attendant
+VALID	Sound and legally binding
+VALOR	Great courage in battle
+VALUE	Worth in money or use
+VALVE	Device controlling flow in pipes
+WEARY	Tired and worn out
+WEDGE	Triangular piece for splitting
+WEEDS	Wild plants growing unwanted
+WEENY	Tiny and small, informal
+WEEPS	Cries with tears
+WEIRD	Strange and unnatural
+WELDS	Joins metal by heating
+WHALE	Huge sea mammal spouting water
+WHACK	Hit hard with a blow
+XENON	Heavy noble gas in lamps
+YACHT	Sailing boat for pleasure races
+YARDS	Enclosed grounds around houses
+YARNS	Stories; threads for knitting
+YAWNS	Opens mouth wide when tired
+YEAST	Fungus making bread rise
+YELLS	Shouts loudly
+YELPS	Sharp cries of pain or excitement
+YIELD	Produce crops; give way
+YIKES	Expression of fright or surprise
+YOUNG	Not old; in early life
+YOURS	Belonging to you
+YOUTH	Young person; early years
+YUCCA	Desert plant with spiky leaves
+YUMMY	Delicious and tasty
+ZEBRA	Striped horse-like animal
+ZESTY	Tangy and full of flavour
+ZESTS	Lemon peel flavourings
+ZILCH	Nothing at all, informal
+ZINGY	Sharp and lively, informal
+ZONAL	Relating to zones or belts
+ZONES	Areas or belts divided off
+ZONED	Divided into zones
+ABANDON	Leave behind completely
+ABSENCE	Not being present
+AGAINST	Opposed to; facing
+ALARMED	Frightened by danger
+ALLERGY	Reaction to pollen or dust
+AMENDED	Made a small change to
+ANYBODY	Any person at all
+ARRANGE	Put things in order
+ARRIVAL	Coming to a place
+ATTEMPT	Try to do something
+AVERAGE	Typical; usual amount
+AVIATOR	Airplane pilot
+BAGGAGE	Suitcases for a trip
+BANKING	Business of holding money
+BARRIER	Wall or fence that blocks a way
+BEDTIME	Time to go to sleep
+BENEFIT	Advantage or gain
+BIOLOGY	Study of living things
+BISHOPS	Chess pieces that move diagonally
+BLENDER	Kitchen machine that mixes drinks
+BLOOPER	Funny mistake in a performance
+BOARDED	Got on a plane or train
+BOILING	Bubbling at high heat
+BOOKLET	Small thin book
+CABINET	Cupboard; group of advisers
+CARPETS	Floor coverings
+CERAMIC	Baked clay object
+CHOICES	Options to pick from
+CLOTHES	Garments worn on the body
+COMFORT	Ease; relief from pain
+COMPLEX	Complicated; a group of buildings
+CONFUSE	Bewilder; mix up
+CONSULT	Seek advice from
+CONTOUR	Outline of a shape
+CORRODE	Rust away gradually
+COUNTED	Added up numbers
+COVETED	Desired strongly by others
+CRAGGED	Rough and rocky
+CRAWLED	Moved low on hands and knees
+CREEPER	Climbing plant
+CRISPER	Drawer for vegetables in a fridge
+CROQUET	Lawn game hitting balls through hoops
+CRUELTY	Deliberate harm to others
+CRYPTIC	Mysterious and hard to understand
+DANCING	Moving rhythmically to music
+DEFINED	Explained the meaning of
+DENIALS	Refusals to admit something
+DESIGNS	Patterns; plans drawn up
+DESTROY	Ruin completely
+DIGITAL	Computerized; using numbers on screens
+DISLIKE	Not like at all
+DIVIDED	Split into parts
+DOODLED	Scribbled casual drawings
+DRAGONS	Mythical fire-breathing creatures
+DREADED	Feared greatly
+DROWNED	Died after sinking underwater
+DURABLE	Strong and long-lasting
+DYNASTY	Series of rulers from one family
+EARRING	Jewel worn on an ear
+EDITORS	People who correct writing for publication
+EMBLEMS	Symbols representing something
+EMPOWER	Give power or confidence to
+ENDLESS	Without an end
+ENGAGED	Busy; promised to marry
+ENTERED	Went inside
+EPITOME	Perfect example
+ERUPTED	Exploded from a volcano
+ETHICAL	Following moral principles
+FACTUAL	Based on real facts
+FASHION	Popular style of clothes
+FATIGUE	Extreme tiredness
+FENCING	Sport of fighting with foils
+FIGHTER	Person who fights; a war plane
+FINANCE	Management of money
+FISHING	Catching fish for sport or food
+FLANKED	On both sides of something
+FLEXING	Bending a muscle to show strength
+FLOODED	Covered with water after rain
+FLUENCY	Smooth ability in a language
+FLYTRAP	Trap for catching insects
+GADGETS	Small useful electronic tools
+GASEOUS	In the form of a gas
+GENDERS	Categories of person by sex
+GESTURE	Movement to express an idea
+GIGGLED	Laughed in small bursts
+GINGHAM	Checked cotton fabric
+GLADDEN	Make happy
+GLIDERS	Engineless aircraft; porch swings
+GLOATED	Showed smug pleasure at winning
+GNAWING	Persistently troubling; chewing steadily
+HABITAT	Natural home of a plant or animal
+HARBOUR	Place where ships shelter
+HEALING	Getting better after injury or illness
+HEARING	Court session; sense of sound
+HECTARE	Land area of ten thousand square metres
+HEIRESS	Woman who inherits money or property
+HELMETS	Protective headgear for cyclists
+HONESTY	Truthfulness in words and actions
+HUGGING	Holding someone tightly in arms
+HUSKING	Removing the outer covering from corn
+ICEBERG	Mass of ice floating in the sea
+IMAGINE	Picture something in the mind
+IMPACTS	Strong effects; collisions
+IMPRESS	Make a strong effect on someone
+INCENSE	Strong-smelling smoke for worship
+INITIAL	First; relating to the beginning
+INSIGHT	Ability to understand deeply
+INTENSE	Strong and concentrated
+JACKETS	Coats fastened with zips or buttons
+JAVELIN	Long spear thrown in athletics
+JELLIES	Sweet fruit spreads
+JESTERS	Comic court fools in stories
+JIGSAWS	Puzzles of interlocking pieces
+JOCKEYS	Riders who race horses
+JOINTLY	Together with others
+JOSTLED	Pushed roughly in a crowd
+JOURNAL	Daily record; a newspaper
+JOYRIDE	Short reckless drive for fun
+KETTLES	Kitchen vessels for boiling water
+KEYHOLE	Hole where a key is inserted
+KEYWORD	Important word for searching online
+KIDDING	Teasing in jest; not serious
+KILLING	Murder; a very funny performance
+KINDLED	Lit a fire; sparked interest
+KINETIC	Relating to motion and energy
+KINGPIN	Main bolt; crime leader
+LADDERS	Frames for climbing
+LAGOONS	Shallow lakes by the sea
+LANYARD	Cord worn around the neck for a badge
+LARCENY	Theft of property
+LATCHED	Fastened with a catch
+LATRINE	Communal toilet in a camp
+LAUGHED	Let out a happy sound
+LEADING	In front; guiding others
+LEAVING	Departing a place
+LEISURE	Free time for rest and fun
+LEOPARD	Spotted big cat
+LIBERTY	Freedom to act
+LININGS	Inner layers of coats
+LIONESS	Female lion
+LOCALLY	In this area
+LOGGING	Cutting down trees for timber
+LONGING	Strong wish or desire
+LOOSELY	In a relaxed, imprecise way
+MASSIVE	Very large and heavy
+MAXIMUM	Largest possible amount
+MEASLES	Illness causing red spots
+MEASURE	Amount; to find size
+MELTING	Turning from solid to liquid
+MEMOIRS	Books telling a person's life
+MENTORS	Guides who help others learn
+MERMAID	Mythical sea woman with a fish tail
+MERRILY	Happily and cheerfully
+METHANE	Flammable gas in natural fuel
+MICROBE	Tiny living thing seen under a microscope
+NAPKINS	Cloth squares for wiping hands at meals
+NAPPIES	Baby cloths worn at the bottom
+NARRATE	Tell a story aloud
+NASCENT	Beginning to develop
+NESTING	Making a nest; fitting inside another
+NEUTRAL	Not taking sides in a dispute
+NEWBORN	Baby just born
+OBEYING	Following orders
+OBSCURE	Hard to understand; to hide
+OCEANIC	Relating to the ocean
+OFFERED	Gave something for acceptance
+OFFLINE	Not connected to the internet
+OMINOUS	Threatening; looking worrying
+ONSTAGE	On the stage performing
+OPERATE	Work a machine; run a business
+OPPOSED	Against something; disliking it
+OPTICAL	Relating to sight or lenses
+OUTFITS	Sets of clothes
+OUTRAGE	Anger at a shocking act
+OVERALL	In general; a protective garment
+OVERLAY	Place something on top
+PACKAGE	Parcel; to wrap for sending
+PAINTER	Artist who paints pictures
+PALETTE	Board for mixing paints
+PANTHER	Large wild cat
+PARENTS	Mothers and fathers
+PARROTS	Colourful talking birds
+PASSING	Going by; brief and short-lived
+PASSION	Strong feeling of love or anger
+PATCHED	Repaired with a small piece
+PATRIOT	Person who loves their country
+PAUSING	Stopping for a moment
+PEACHES	Soft fuzzy fruits
+PEANUTS	Small nuts in shells
+PEBBLES	Small smooth stones
+QUICKLY	Fast; without delay
+QUIETLY	Silently; without noise
+QUILTED	Padded with stitched layers
+QUIVERS	Shakes slightly; arrow cases
+QUOTING	Repeating someone's words exactly
+RABBITS	Long-eared hopping animals
+RADIANT	Shining brightly; joyful
+RAGGEDY	Shabby and untidy
+RAISINS	Dried grapes eaten as a snack
+RAMPAGE	Wild rush of anger or destruction
+RANGING	Varying between limits
+RANSACK	Search and steal from a place
+RAPPERS	Musicians who rap
+RASHERS	Bacon slices
+RATCHET	Toothed wheel preventing backward motion
+RATTLES	Toys babies shake
+RAVAGED	Devastated by war or disease
+SADDLES	Seats for horse riders
+SATISFY	Meet a need or desire
+SAYINGS	Short proverbs and phrases
+SCRATCH	Mark made by scraping with a claw
+SECURED	Obtained; made safe
+SENSING	Feeling or noticing something
+SEVERAL	More than a few, but not many
+SHAVING	Cutting hair close with a razor
+SHORTEN	Make shorter
+SIGNING	Writing one's name; joining a team
+SKIMMED	Glanced quickly; removed cream
+SLICING	Cutting into thin pieces
+SLURRED	Spoke indistinctly
+SMITTEN	Struck; strongly attracted
+STADIUM	Large sports arena with seats
+STARTLE	Surprise suddenly
+STEEPED	Soaked in liquid
+STINTED	Limited in amount
+STOPPER	Plug closing a bottle
+STRIKER	Football player who scores goals
+STUFFED	Filled tightly
+TABLETS	Pills taken by mouth
+TAPPING	Striking lightly
+TEACHER	Person who instructs students
+TERMITE	Small insect that eats wood
+TESTING	Trying out; examining
+THIRSTY	Needing a drink
+THREADS	Thin strands of cotton or wool
+THUMPED	Hit heavily
+TIDINGS	News brought to someone
+TILLING	Preparing soil for planting
+TINGLED	Felt a prickling sensation
+TISSUES	Soft paper for blowing noses
+TOGGLED	Switched on and off
+TOMCATS	Male cats
+TOOLBAR	Row of buttons on a screen
+TOOTHED	Having teeth
+UPGRADE	Improve to a better version
+UPLOADS	Files sent to a server
+UPRIGHT	Vertical; honest
+UPTIGHT	Anxious and tense
+UPWARDS	Towards a higher place
+VACANCY	Empty post waiting to be filled
+VACATED	Left empty
+VACCINE	Substance giving immunity to disease
+VACUUMS	Machines that suck up dust from floors
+WEEKEND	Saturday and Sunday together
+WHISPER	Speak very quietly
+WILLING	Happy to do something; ready
+WINNING	Victorious; successful
+WORKING	Operating; having a job
+WREATHS	Circular arrangements of flowers
+WRINKLE	Small crease in skin or paper
+WRITTEN	Recorded in words on paper
+YAWNING	Opening the mouth wide when tired
+YEARNED	Longed for something missed
+YIELDED	Gave in; produced a result
+DRAGONFLY	Long pond insect with four glassy wings
+FIREFLIES	Night insects that glow as they fly
+CENTIPEDE	Fast many-legged hunter
+MILLIPEDE	Slow many-legged crawler
+EARTHWORM	Soil worm that helps aerate gardens
+BUMBLEBEE	Fuzzy striped bee that buzzes
+DANDELION	Weed with yellow flowers and fluffy seeds
+DAFFODILS	Yellow trumpet-shaped spring flowers
+SNOWDROPS	White drooping early-spring flowers
+MARIGOLDS	Orange and yellow garden blooms
+MOONLIGHT	Pale glow lighting the night
+STARLIGHT	Glow from stars far away
+LIGHTNING	Bright flash during a storm
+SNOWFLAKE	Single icy crystal that falls as snow
+SNOWBALLS	Packed balls of snow for throwing
+TORNADOES	Violent spinning columns of wind
+WILDFIRES	Uncontrolled fires in the countryside
+AVALANCHE	Sudden rush of snow down a mountain
+LANDSLIDE	Sudden fall of earth down a slope
+RIVERSIDE	Land along a river's edge
+SHORELINE	Edge where land meets water
+COASTLINE	Long border between land and sea
+WOODLANDS	Large areas covered with trees
+GRASSLAND	Wide plains covered in grass
+HIGHLANDS	Elevated mountain regions
+FOOTHILLS	Low hills leading up to mountains
+VOLCANOES	Mountains that can erupt with lava
+SNOWSTORM	Storm with heavy snow and wind
+RAINSTORM	Storm with heavy, drenching rain
+STARLINGS	Glossy flocking garden birds
+FLAMINGOS	Pink long-legged wading birds
+ALBATROSS	Huge seabird with long wings
+SCORPIONS	Eight-legged hunters with stinging tails
+TARANTULA	Large hairy spider
+JELLYFISH	Soft stinging sea creature that drifts
+SEAHORSES	Small upright fish with curled tails
+KANGAROOS	Hopping marsupials with pouches
+HEDGEHOGS	Spiny nocturnal mammals
+PORCUPINE	Rodent covered in sharp quills
+ARMADILLO	Mammal in a banded bony shell
+LADYBIRDS	Small red spotted beetles
+RASPBERRY	Soft red fruit made of tiny bumps
+CRANBERRY	Tart red fruit from bogs
+TANGERINE	Small sweet orange-like citrus fruit
+NECTARINE	Smooth peach-like stone fruit
+CROISSANT	Flaky crescent-shaped pastry
+BAGUETTES	Very long crusty loaves
+SPAGHETTI	Long thin strands of pasta
+MEATBALLS	Rolled seasoned balls of minced meat
+HAMBURGER	Beef patty in a bun
+OMELETTES	Folded fried beaten eggs
+SHORTCAKE	Sweet crumbly cake served with fruit
+CORIANDER	Herb with citrusy leaves and seeds
+MUSHROOMS	Umbrella-capped fungi
+ASPARAGUS	Tender green spear-shaped stalks
+SWEETCORN	Pale yellow kernels, often on the cob
+PEPPERONI	Spicy cured sausage sliced on pizza
+SCRAMBLED	Cooked by stirring, as eggs
+MARGARINE	Spread used instead of butter
+ARMCHAIRS	Comfy seats with padded arms
+BOOKCASES	Tall furniture with shelves for books
+DOORBELLS	Buttons that ring at a front door
+WALLPAPER	Decorative covering pasted on walls
+STAIRCASE	Set of steps between floors
+BALCONIES	Raised platforms outside upper windows
+WARDROBES	Cupboards for hanging clothes
+BEDSPREAD	Cover laid over a bed
+FARMHOUSE	Country house on farmland
+WAREHOUSE	Big building for storing goods
+MICROWAVE	Countertop oven that heats in seconds
+FURNITURE	Tables, chairs and beds collectively
+KEYBOARDS	Computer input devices with letter keys
+COMPUTERS	Machines for processing data
+TELEPHONE	Device for talking at a distance
+TELESCOPE	Instrument for viewing distant stars
+SUITCASES	Hard cases for packing clothes on trips
+UMBRELLAS	Canopies that keep rain off
+NECKLACES	Chains worn around the neck
+BRACELETS	Bands worn on the wrist
+PAPERCLIP	Small bent-wire page holder
+CHECKLIST	List to tick off as jobs are done
+BASEBALLS	Balls stitched for bat-and-ball games
+DODGEBALL	Game of throwing balls to get opponents out
+SNOWBOARD	Board for riding down snowy slopes
+SURFBOARD	Board for riding ocean waves
+CROSSWORD	Grid puzzle with crossing words
+HARMONICA	Small mouth organ played by blowing
+TROMBONES	Low brass instruments with sliding tubes
+SAXOPHONE	Curved woodwind horn
+ACCORDION	Squeezable keyboard instrument with bellows
+MOTORBIKE	Two-wheeled motor vehicle
+TRICYCLES	Three-wheeled bikes for small children
+AMBULANCE	Vehicle that rushes patients to hospital
+SUBMARINE	Boat that travels underwater
+SAILBOATS	Boats moved by sails and wind
+HOUSEBOAT	Floating home moored on water
+SECRETARY	Office worker who handles letters and scheduling
+BARTENDER	Person who mixes drinks at a bar
+PRINCIPAL	Head of a school
+PROFESSOR	Senior university teacher
+PARAMEDIC	Emergency worker who treats patients on the spot
+PHYSICIAN	Medical doctor
+CAMERAMAN	Person filming with a camera
+MECHANICS	People who repair machines and cars
+ENGINEERS	People who apply science to build things
+DESIGNERS	People who sketch and style products
+MUSICIANS	People who play instruments
+COMPOSERS	People who write music
+VOLUNTEER	Offer to help without being paid
+PASSENGER	Person riding in a vehicle
+CUSTOMERS	People who buy goods or services
+COMMUTERS	People who travel daily to work
+MOTORISTS	People who drive cars
+EMPLOYEES	People paid to work for a company
+EMPLOYERS	Organizations that hire staff
+GARDENERS	People who tend gardens
+ACTRESSES	Women who perform on stage or screen
+NOVELISTS	Writers of long fictional stories
+EVERYBODY	All the people in a group
+YESTERDAY	The day before today
+AFTERNOON	Time from noon to evening
+BEAUTIFUL	Lovely to look at
+WONDERFUL	Amazing and pleasing
+FANTASTIC	Strange and imaginary, amazing
+EXCELLENT	Superb in quality
+ENJOYABLE	Pleasing to experience
+PRACTICAL	Useful rather than decorative
+NECESSARY	Required for a purpose
+DIFFERENT	Not the same
+AVAILABLE	Free to be used or obtained
+MEMORABLE	Worth remembering
+BRILLIANT	Very bright or clever
+ESSENTIAL	Absolutely needed
+CERTAINLY	Without doubt, surely
+GENERALLY	In most cases, usually
+NATURALLY	Of course, as expected
+REGULARLY	At even, repeated intervals
+CURRENTLY	At the present moment
+CELEBRATE	Hold a party or ceremony for
+INTRODUCE	Present something new to people
+ARRANGING	Putting things in order
+BREATHING	Taking air in and out
+LISTENING	Paying attention to hear
+PREPARING	Getting ready for something
+EXPECTING	Waiting for something to happen
+FINISHING	Bringing something to an end
+BEGINNING	Starting point of something
+BELIEVING	Holding something to be true
+WONDERING	Thinking with curiosity or doubt
+ANSWERING	Replying to a question
+REPEATING	Saying something again
+REMINDING	Making someone remember something
+STATEMENT	Something formally said or declared
+AGREEMENT	Mutual consent or deal
+ENJOYMENT	Pleasure taken in an activity
+TREATMENT	Care given to heal an illness
+ATTENTION	Focus given to something
+INTENTION	Plan or purpose in mind
+INVENTION	Newly created device or idea
+EDUCATION	Teaching and learning at school
+GRATITUDE	Thanks felt for kindness shown
+CONFUSION	State of being muddled
+CHARACTER	Personality traits making someone distinct
+KNOWLEDGE	Facts and understanding gained through learning
+AWARENESS	Knowing about something's existence
+TOLERANCE	Accepting beliefs different from yours
+SITUATION	Set of circumstances at a time
+CONDITION	State of health or readiness
+HEADACHES	Throbbing pains in the head
+HEARTBURN	Burning feeling in the chest after meals
+MEDICINES	Drugs used to treat illness
+CARDIGANS	Knitted jackets fastened down the front
+RAINCOATS	Waterproof coats for wet weather
+DEPARTURE	Act of leaving a place
+BEHAVIOUR	Way a person acts
+APOLOGIES	Expressions of regret for a mistake

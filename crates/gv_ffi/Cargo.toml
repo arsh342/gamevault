@@ -1,0 +1,15 @@
+[package]
+name = "gv_ffi"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["lib", "staticlib", "cdylib"]
+
+[dependencies]
+game_core = { version = "4.0.0", path = "../game_core" }
+gv_client = { version = "4.0.0", path = "../gv_client" }
+uniffi = "=0.32.2"
+thiserror = "2"
+oneshot = "0.1"

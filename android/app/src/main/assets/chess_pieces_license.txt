@@ -1,0 +1,70 @@
+Chess piece artwork (res/drawable-nodpi/chess_white_*.png,
+res/drawable-nodpi/chess_black_*.png — pawn, knight, bishop, rook,
+queen, king for each colour, 512x512 PNG renders)
+================================================================
+
+Source: Wikimedia Commons, the Cburnett transparent SVG chess pieces
+("Standard transparent", 45x45 SVG masters):
+
+  White (light, "l"): Chess_plt45.svg, Chess_nlt45.svg, Chess_blt45.svg,
+                      Chess_rlt45.svg, Chess_qlt45.svg, Chess_klt45.svg
+  Black (dark,  "d"): Chess_pdt45.svg, Chess_ndt45.svg, Chess_bdt45.svg,
+                      Chess_rdt45.svg, Chess_qdt45.svg, Chess_kdt45.svg
+
+  e.g. https://commons.wikimedia.org/wiki/File:Chess_qdt45.svg
+       https://commons.wikimedia.org/wiki/File:Chess_pdt45.svg
+  (category: https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces)
+
+Author: Colin M.L. Burnett (Wikimedia Commons user "Cburnett"), 2006;
+later revisions on Commons. PNGs here are renders of those SVG masters
+(Commons thumbnail renders, resized to 512x512); colours as authored —
+no runtime tint is applied by the app.
+
+Licence election
+----------------
+Each Commons file page for this set states that the author publishes
+the work under several licences and that the user "may select the
+license of your choice", including:
+
+  * GNU Free Documentation License 1.2 or later, and
+  * Creative Commons Attribution-ShareAlike 3.0 Unported, and
+  * the 3-clause BSD licence quoted below, and
+  * GNU GPL version 2 or later.
+
+GameVault elects the 3-clause BSD licence for these bundled assets.
+The GFDL and CC-BY-SA grants are NOT relied upon (share-alike terms
+are unsuitable for bundled app assets). The BSD conditions are:
+
+  Copyright (C) The author (Colin M.L. Burnett / Cburnett)
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions
+  are met:
+
+  1. Redistributions of source code must retain the above copyright
+     notice, this list of conditions and the following disclaimer.
+
+  2. Redistributions in binary form must reproduce the above copyright
+     notice, this list of conditions and the following disclaimer in
+     the documentation and/or other materials provided with the
+     distribution.
+
+  3. Neither the name of The author nor the names of its contributors
+     may be used to endorse or promote products derived from this
+     software without specific prior written permission.
+
+  THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS "AS IS"
+  AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
+  TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+  PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE AUTHOR
+  AND CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED
+  AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+  LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN
+  ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+  POSSIBILITY OF SUCH DAMAGE.
+
+This notice (in binary-form documentation/materials, i.e. this bundled
+assets file) satisfies BSD condition 2 for the PNG redistributions.

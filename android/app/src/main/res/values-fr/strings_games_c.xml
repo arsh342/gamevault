@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Games batch C: hanoi, higherlower, klondike, liarsdice, lightsout, ludo,
+         mahjongsolitaire, mancala, mastermind, match3swap, memory, minesweeper,
+         ninemensmorris. Identical pre-existing keys are reused instead of duplicated
+         (difficulty_*, status_*, mode_solo/mode_online, default_player_name,
+         default_local_name, undo/restart/menu_new_setup, result_game_complete,
+         cell_empty, planned common_* from strings_chrome.xml). Per-game keys below
+         that duplicate another game's identical text are dedupe candidates. -->
+
+    <!-- Hanoi -->
+    <string name="hanoi_status_solved_moves">Résolu en %1$d coups</string>
+    <string name="hanoi_status_disc_selected">Pion %1$d sélectionné · %2$d mouvements</string>
+    <string name="hanoi_status_peg_selected">Pion %1$d sélectionné · %2$d mouvements</string>
+    <string name="hanoi_status_moves_best">%1$d coups · meilleur %2$d</string>
+    <string name="hanoi_title_solved">Résolu !</string>
+    <string name="hanoi_peg_empty">Pion %1$d, vide</string>
+    <string name="hanoi_peg_top">Piquet %1$d, plus gros disque du dessus taille %2$d, disques %3$s</string>
+    <string name="hanoi_legal_target_suffix">, cible autorisée</string>
+    <string name="hanoi_peg_label">Pion %1$d</string>
+
+    <!-- Higher or Lower -->
+    <string name="higherlower_status_win_streak">Série %1$d — vous gagnez !</string>
+    <string name="higherlower_status_out_of_lives">Plus de vies — partie terminée</string>
+    <string name="higherlower_status_deck_exhausted">Paquet épuisé — partie terminée</string>
+    <string name="higherlower_status_streak_lives">Série %1$d · %2$s</string>
+    <string name="higherlower_banner_correct">Correct !</string>
+    <string name="higherlower_banner_wrong">Incorrect</string>
+    <string name="higherlower_banner_tie">Égalité — série réinitialisée</string>
+    <string name="higherlower_cards_left">%1$d cartes restantes</string>
+    <string name="higherlower_previous_card">Carte précédente, %1$s</string>
+    <string name="higherlower_current_card">Carte actuelle, %1$s</string>
+    <string name="higherlower_previous_label">Précédent</string>
+    <string name="higherlower_higher">Plus haut ↑</string>
+    <string name="higherlower_lower">Plus bas ↓</string>
+    <string name="higherlower_streak">Série %1$d</string>
+    <string name="higherlower_streak_flames">Série %1$d %2$s</string>
+    <plurals name="higherlower_lives_count">
+        <item quantity="one">%1$s : %2$d vie</item>
+        <item quantity="other">%1$s : %2$d vies</item>
+    </plurals>
+
+    <!-- Klondike -->
+    <string name="klondike_waste_selected">Défausse %1$s sélectionnée</string>
+    <string name="klondike_tableau_selected">Colonne de tableau %1$d, %2$s sélectionnée</string>
+    <string name="klondike_foundation_selected">Fondation %1$s sélectionnée</string>
+    <string name="klondike_status_solved">Résolu !</string>
+    <string name="klondike_status_foundations">Fondations %1$d/52</string>
+    <string name="klondike_stock_description">Réserve, %1$d cartes, touchez pour tirer</string>
+    <string name="klondike_stock_empty_recycle">Réserve vide, %1$d cartes dans la défausse, touchez pour recycler</string>
+    <string name="klondike_stock_empty">Réserve vide</string>
+    <string name="klondike_waste_card">Défausse %1$s</string>
+    <string name="klondike_waste_empty">Défausse, vide</string>
+    <string name="klondike_foundation_top">Fondation %1$s, %2$s, dessus %3$s</string>
+    <string name="klondike_foundation_empty">Fondation %1$s, vide</string>
+    <string name="klondike_tableau_top">Colonne de tableau %1$d, %2$s, dessus %3$s face visible</string>
+    <string name="klondike_tableau_empty">Colonne de tableau %1$d, vide</string>
+    <string name="klondike_move_to_foundation">Déplacer vers la fondation</string>
+    <string name="klondike_empty_tableau_column">Colonne de tableau vide</string>
+    <string name="klondike_caption_solo_draw1">Solo · tirez 1</string>
+    <plurals name="klondike_cards">
+        <item quantity="one">%1$d carte</item>
+        <item quantity="other">%1$d cartes</item>
+    </plurals>
+
+    <!-- Liar\'s Dice -->
+    <string name="liarsdice_number_one">Un</string>
+    <string name="liarsdice_number_two">Deux</string>
+    <string name="liarsdice_number_three">Trois</string>
+    <string name="liarsdice_number_four">Quatre</string>
+    <string name="liarsdice_number_five">Cinq</string>
+    <string name="liarsdice_number_six">Six</string>
+    <string name="liarsdice_number_seven">Sept</string>
+    <string name="liarsdice_number_eight">Huit</string>
+    <string name="liarsdice_number_nine">Neuf</string>
+    <string name="liarsdice_number_ten">Dix</string>
+    <string name="liarsdice_bid_format">%1$s %2$ds</string>
+    <string name="liarsdice_ai_label">IA</string>
+    <string name="liarsdice_challenged_lost">%1$s a contesté %2$s — %3$s a perdu un dé</string>
+    <string name="liarsdice_challenged">%1$s a contesté %2$s</string>
+    <string name="liarsdice_dice_count">Dé %1$d</string>
+    <string name="liarsdice_current_bid">Enchère actuelle %1$s</string>
+    <string name="liarsdice_current_bid_by">Enchère actuelle %1$s par %2$s</string>
+    <string name="liarsdice_no_bid_yet">Aucune enchère pour l’instant</string>
+    <string name="liarsdice_current_bid_label">ENCHÈRE ACTUELLE</string>
+    <string name="liarsdice_by_bidder">par %1$s</string>
+    <string name="liarsdice_no_dice">Aucun dé</string>
+    <string name="liarsdice_decrease_bid_count">Diminuer le nombre d’enchères</string>
+    <string name="liarsdice_increase_bid_count">Augmenter le nombre d’enchères</string>
+    <string name="liarsdice_bid_count">Nombre d’enchères %1$d</string>
+    <string name="liarsdice_bid_label">Enchère %1$s</string>
+    <string name="liarsdice_challenge_action">Contestez l’enchère, menteur</string>
+    <string name="liarsdice_challenge">Contestez</string>
+    <string name="liarsdice_bid_face">Face d’enchère %1$d</string>
+    <string name="liarsdice_die_showing">Dé affichant %1$d</string>
+    <string name="liarsdice_face_down_die">Dé face cachée</string>
+
+    <!-- Lights Out -->
+    <string name="lightsout_status">%1$d lumières allumées · %2$d appuis</string>
+    <string name="lightsout_cell_lit">Ligne %1$d, colonne %2$d, allumée</string>
+    <string name="lightsout_cell_unlit">Ligne %1$d, colonne %2$d, éteinte</string>
+
+    <!-- Ludo -->
+    <string name="ludo_status_rolling">%1$s lance les dés…</string>
+    <string name="ludo_status_rolled">%1$s a lancé %2$d</string>
+    <string name="ludo_status_to_roll">À %1$s de lancer les dés</string>
+    <string name="ludo_finished">Terminé</string>
+    <string name="ludo_home_count">%1$d/4 à la maison</string>
+    <string name="ludo_roll_die">Lancer le dé</string>
+    <string name="ludo_die_rolling_status">Dé en cours de lancer · %1$s</string>
+    <string name="ludo_die_showing_status">Dé affichant %1$d · %2$s</string>
+    <string name="ludo_die_status">Dé · %1$s</string>
+    <string name="ludo_pawn_description">Pion %1$d du joueur %2$d (%3$s), %4$s</string>
+    <string name="ludo_can_move_suffix">, peut bouger</string>
+    <string name="ludo_position_yard">Cour</string>
+    <string name="ludo_position_home">Domicile</string>
+    <string name="ludo_position_home_lane">Voie de retour %1$d</string>
+    <string name="ludo_position_track">Case de piste %1$d sur 52</string>
+
+    <!-- Mahjong Solitaire -->
+    <string name="mahjongsolitaire_layout_turtle">Tortue</string>
+    <string name="mahjongsolitaire_layout_fortress">Forteresse</string>
+    <string name="mahjongsolitaire_layout_temple">Temple</string>
+    <string name="mahjongsolitaire_status_board_cleared">Plateau dégagé !</string>
+    <string name="mahjongsolitaire_status_no_moves">Plus de coup</string>
+    <string name="mahjongsolitaire_tile_selected">%1$s sélectionné</string>
+    <string name="mahjongsolitaire_status_hint_match">Indice : les deux tuiles surlignées correspondent</string>
+    <string name="mahjongsolitaire_status_pairs_cleared">Paires dégagées %1$d/72</string>
+    <string name="mahjongsolitaire_hint_button">Indice</string>
+    <string name="mahjongsolitaire_caption_layout">Solo · disposition %1$s</string>
+    <string name="mahjongsolitaire_face_dot">Point %1$d</string>
+    <string name="mahjongsolitaire_face_bamboo">Bambou %1$d</string>
+    <string name="mahjongsolitaire_face_character">Personnage %1$d</string>
+    <string name="mahjongsolitaire_face_east_wind">Vent d’est</string>
+    <string name="mahjongsolitaire_face_south_wind">Vent du sud</string>
+    <string name="mahjongsolitaire_face_west_wind">Vent d’ouest</string>
+    <string name="mahjongsolitaire_face_north_wind">Vent du nord</string>
+    <string name="mahjongsolitaire_face_red_dragon">Dragon rouge</string>
+    <string name="mahjongsolitaire_face_green_dragon">Dragon vert</string>
+    <string name="mahjongsolitaire_face_white_dragon">Dragon blanc</string>
+    <string name="mahjongsolitaire_face_flower">Fleur</string>
+    <string name="mahjongsolitaire_face_season">Saison</string>
+    <string name="mahjongsolitaire_face_unknown">Tuile inconnue</string>
+    <string name="mahjongsolitaire_hint_suffix">, indice</string>
+    <string name="mahjongsolitaire_free_suffix">, libre</string>
+    <string name="mahjongsolitaire_blocked_suffix">, bloqué</string>
+
+    <!-- Mancala -->
+    <string name="mancala_status_to_move_again">À %1$s de rejouer</string>
+    <string name="mancala_pit_description">Fosse %1$d, joueur %2$d, %3$s</string>
+    <string name="mancala_pit_can_sow_suffix">, peut semer</string>
+    <string name="mancala_pit_last_move_suffix">, dernier coup</string>
+    <string name="mancala_store_description">Réserve joueur %1$d, %2$s</string>
+    <plurals name="mancala_stones">
+        <item quantity="one">%1$d pierre</item>
+        <item quantity="other">%1$d pierres</item>
+    </plurals>
+
+    <!-- Mastermind -->
+    <string name="mastermind_status_guesses_left_won">Propositions restantes : %1$d · vous avez trouvé !</string>
+    <string name="mastermind_status_guesses_left_out">Propositions restantes : %1$d · plus de propositions</string>
+    <string name="mastermind_status_guesses_left">Propositions restantes : %1$d</string>
+    <string name="mastermind_tap_peg_hint">Touchez un pion pour changer sa couleur</string>
+    <string name="mastermind_caption_pegs_guesses">%1$d pions · %2$d propositions restantes</string>
+    <string name="mastermind_no_guesses_yet">Aucune proposition pour l’instant</string>
+    <string name="mastermind_position_description">Position %1$d, %2$s</string>
+    <string name="mastermind_feedback_description">%1$d noirs, %2$d blancs</string>
+    <string name="mastermind_code_label">Code</string>
+    <string name="mastermind_result_code_was_guesses">Le code était %1$s, %2$s, %3$s, %4$s · %5$d propositions utilisées</string>
+    <string name="mastermind_long_press_change_back">Appui prolongé pour revenir en arrière</string>
+    <string name="mastermind_colors_in_order">Couleurs dans l’ordre : %1$s</string>
+    <string name="mastermind_submit_guess">Soumettre la proposition</string>
+
+    <!-- Match 3 Swap -->
+    <string name="match3swap_gem_amber">ambre</string>
+    <string name="match3swap_gem_fallback">gemme</string>
+    <string name="match3swap_target_label">Cible</string>
+    <string name="match3swap_moves_left_label">Coups restants</string>
+    <string name="match3swap_gem_description">%1$s, gemme ligne %2$d, colonne %3$d</string>
+
+    <!-- Memory -->
+    <string name="memory_caption_two_players">%1$s · Memory Match · 2 joueurs</string>
+    <string name="memory_caption_solo">%1$s · Memory Match · Solo</string>
+    <string name="memory_preparing_cards">Préparation des cartes…</string>
+    <string name="memory_board_unavailable">Le plateau mémoire est indisponible</string>
+    <string name="memory_result_title_won">Toutes les paires trouvées</string>
+    <string name="memory_result_details_flips_time">%1$d retournements · %2$ds</string>
+    <string name="memory_result_details_scores_suffix"> · %1$d–%2$d paires</string>
+    <string name="memory_result_details_best_suffix"> · Meilleur %1$ds</string>
+    <string name="memory_pairs_score">%1$d – %2$d paires</string>
+    <string name="memory_stats_time_flips">%1$ds · %2$d retournements</string>
+    <string name="memory_card_face_down">Carte %1$d, face cachée</string>
+    <string name="memory_card_revealed_symbol">Carte %1$d, %2$s révélée</string>
+    <string name="memory_card_revealed">Carte %1$d, révélée</string>
+    <string name="memory_card_matched_symbol">Carte %1$d, %2$s, appariée</string>
+    <string name="memory_card_matched">Carte %1$d, appariée</string>
+    <string name="memory_card_matched_symbol_by">Carte %1$d, %2$s, appariée par %3$s</string>
+    <string name="memory_card_matched_by">Carte %1$d, appariée par %2$s</string>
+    <plurals name="memory_pairs_left">
+        <item quantity="one">%1$d paire restante</item>
+        <item quantity="other">%1$d paires restantes</item>
+    </plurals>
+
+    <!-- Minesweeper -->
+    <string name="minesweeper_caption">%1$s · Minesweeper</string>
+    <string name="minesweeper_caption_no_guess">%1$s · Minesweeper · Sans devinette</string>
+    <string name="minesweeper_preparing_board">Préparation du plateau…</string>
+    <string name="minesweeper_open_neighbors">Voisins libres</string>
+    <string name="minesweeper_board_unavailable">Le plateau Minesweeper est indisponible</string>
+    <string name="minesweeper_result_title_won">Plateau dégagé</string>
+    <string name="minesweeper_result_title_lost">Mine touchée</string>
+    <string name="minesweeper_result_details_moves_time">%1$d coups · %2$ds</string>
+    <string name="minesweeper_result_details_best_suffix"> · Meilleur %1$ds</string>
+    <string name="minesweeper_mines_remaining">Mines %1$d</string>
+    <string name="minesweeper_elapsed_seconds">%1$ds</string>
+    <string name="minesweeper_no_guess_verified">Sans devinette vérifié</string>
+    <string name="minesweeper_no_guess_not_verified">Sans devinette non vérifié</string>
+    <string name="minesweeper_reveal_action">Révéler</string>
+    <string name="minesweeper_mark_flag_action">Marquer un drapeau</string>
+    <string name="minesweeper_remove_flag_action">Retirer le drapeau</string>
+    <string name="minesweeper_cell_hidden">Ligne %1$d, colonne %2$d, cachée</string>
+    <string name="minesweeper_cell_flag">Ligne %1$d, colonne %2$d, drapeau</string>
+    <string name="minesweeper_cell_question_mark">Ligne %1$d, colonne %2$d, point d’interrogation</string>
+    <string name="minesweeper_cell_clear">Ligne %1$d, colonne %2$d, dégagée</string>
+    <string name="minesweeper_cell_adjacent_mines">Ligne %1$d, colonne %2$d, %3$d mines adjacentes</string>
+    <string name="minesweeper_cell_mine">Ligne %1$d, colonne %2$d, mine</string>
+    <string name="minesweeper_cell_exploded_mine">Ligne %1$d, colonne %2$d, mine explosée</string>
+    <string name="minesweeper_cell_incorrect_flag">Ligne %1$d, colonne %2$d, drapeau incorrect</string>
+
+    <!-- Nine Men\'s Morris -->
+    <string name="ninemensmorris_must_capture">%1$s doit capturer</string>
+    <string name="ninemensmorris_to_move_placing">À %1$s de jouer · placement</string>
+    <string name="ninemensmorris_to_move_flying">À %1$s de jouer · en vol</string>
+    <string name="ninemensmorris_hand_to_place">%1$s : %2$d à placer · %3$s : %4$d à placer</string>
+    <string name="ninemensmorris_stones_on_board">%1$s : %2$d pierres · %3$s : %4$d pierres</string>
+    <string name="ninemensmorris_point_empty">Point %1$d, vide</string>
+    <string name="ninemensmorris_point_stone">Point %1$d, pierre %2$s</string>
+    <string name="ninemensmorris_can_capture_suffix">, peut capturer</string>
+    <string name="ninemensmorris_can_move_suffix">, peut bouger</string>
+    <string name="ninemensmorris_last_move_suffix">, dernier coup</string>
+</resources>

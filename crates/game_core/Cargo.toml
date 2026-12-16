@@ -1,0 +1,38 @@
+[package]
+name = "game_core"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+rand = "0.10.4"
+rand_chacha = "0.10.0"
+serde = { version = "1.0.229", features = ["derive"] }
+
+[dev-dependencies]
+criterion = "0.8.2"
+proptest = "1.12.0"
+
+[[bench]]
+name = "puzzle_sudoku"
+harness = false
+
+[[bench]]
+name = "board_four_in_a_row"
+harness = false
+
+[[bench]]
+name = "board_checkers"
+harness = false
+
+[[bench]]
+name = "board_dots_boxes"
+harness = false
+
+[[bench]]
+name = "puzzle_minesweeper"
+harness = false
+
+[[bench]]
+name = "puzzle_word_search"
+harness = false

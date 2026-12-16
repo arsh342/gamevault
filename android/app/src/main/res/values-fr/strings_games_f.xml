@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Games batch F: cardbluff.
+         No common_* keys here (chrome batch owns those, reused where present);
+         per-game keys below are dedupe candidates if an identical string lands
+         in another batch. -->
+
+    <!-- Card Bluff -->
+    <string name="cardbluff_ai_label">IA</string>
+    <string name="cardbluff_rank_aces">As</string>
+    <string name="cardbluff_rank_jacks">Valets</string>
+    <string name="cardbluff_rank_queens">Dames</string>
+    <string name="cardbluff_rank_kings">Rois</string>
+    <string name="cardbluff_rank_s_format">%1$ss</string>
+    <string name="cardbluff_bid_format">%1$d %2$s</string>
+    <string name="cardbluff_challenged_lost">%1$s a contesté %2$s — %3$s a perdu une carte</string>
+    <string name="cardbluff_challenged">%1$s a contesté %2$s</string>
+    <string name="cardbluff_card_count">Cartes %1$d</string>
+    <string name="cardbluff_current_bid">Enchère actuelle %1$s</string>
+    <string name="cardbluff_current_bid_by">Enchère actuelle %1$s par %2$s</string>
+    <string name="cardbluff_no_bid_yet">Aucune enchère pour l’instant</string>
+    <string name="cardbluff_current_bid_label">ENCHÈRE ACTUELLE</string>
+    <string name="cardbluff_by_bidder">par %1$s</string>
+    <string name="cardbluff_no_cards">Aucune carte</string>
+    <string name="cardbluff_decrease_bid_count">Diminuer le nombre d’enchères</string>
+    <string name="cardbluff_increase_bid_count">Augmenter le nombre d’enchères</string>
+    <string name="cardbluff_bid_count">Nombre d’enchères %1$d</string>
+    <string name="cardbluff_bid_label">Enchère %1$d %2$s</string>
+    <string name="cardbluff_challenge_action">Dénoncez le bluff</string>
+    <string name="cardbluff_challenge">Contestez</string>
+    <string name="cardbluff_bid_rank">Rang d’enchère : %1$s</string>
+    <string name="cardbluff_opponent_card_of">Carte de l’adversaire %1$d sur %2$d, face cachée</string>
+</resources>

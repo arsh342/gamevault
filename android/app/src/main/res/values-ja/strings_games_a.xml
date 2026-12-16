@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Games batch A. Shared identical literals reuse existing keys in
+         strings.xml / strings_chrome.xml where present (common_your_turn,
+         status_ai_thinking, difficulty_*, mode_*, cancel, default_player_name,
+         ai_name, default_local_name, cell_empty, result_you_won,
+         result_blackjack_dealer_wins, common_player, common_offline,
+         common_difficulty_expert, chess_in_check). -->
+
+    <!-- Anagram Rush -->
+    <string name="anagramrush_caption_score_time">スコア%1$s·残り%2$s</string>
+    <string name="anagramrush_caption_solved_label">解決済み</string>
+    <string name="anagramrush_caption_time_label">時間</string>
+    <string name="anagramrush_caption_streak_label">連続</string>
+    <string name="anagramrush_a11y_letter_used">文字%1$s、%2$d番目、使用済み</string>
+    <string name="anagramrush_a11y_letter_unused">文字%1$s、%2$d番目、未使用</string>
+    <string name="anagramrush_a11y_clear_entry">入力を消去</string>
+    <string name="anagramrush_action_clear">消去</string>
+    <string name="anagramrush_a11y_submit_entry">入力を提出</string>
+    <string name="anagramrush_action_submit">提出</string>
+    <string name="anagramrush_action_skip_word">スキップ</string>
+    <string name="anagramrush_a11y_entry_empty">入力は空です。</string>
+    <string name="anagramrush_a11y_entry">入力：%1$s。</string>
+    <string name="anagramrush_a11y_board_description">%1$d文字の単語。%2$d/%3$dを解決済み。残り%4$d秒。%5$s</string>
+
+    <!-- Backgammon -->
+    <string name="backgammon_status_bar_selected">バーを選択中</string>
+    <string name="backgammon_status_point_selected">%1$dポイントを選択中</string>
+    <string name="backgammon_status_dice_left">%1$s·残りダイス：%2$s</string>
+    <string name="backgammon_a11y_dice_and">と</string>
+    <string name="backgammon_a11y_roll_dice">ダイスを振る</string>
+    <string name="backgammon_a11y_dice_showing_moves">ダイスは%1$s·残り%2$d手</string>
+    <string name="backgammon_a11y_dice_showing_status">ダイスは%1$s·%2$s</string>
+    <string name="backgammon_a11y_point_empty">%1$dポイント、空</string>
+    <string name="backgammon_a11y_point_occupied">%1$dポイント、%3$sの%2$s</string>
+    <plurals name="backgammon_checker">
+        <item quantity="one">チェッカー%1$d個</item>
+        <item quantity="other">チェッカー%1$d個</item>
+    </plurals>
+    <string name="backgammon_a11y_suffix_can_move_here">、ここへ移動可</string>
+    <string name="backgammon_a11y_suffix_can_move">、移動可</string>
+    <string name="backgammon_a11y_suffix_last_move">、前回の手</string>
+    <string name="backgammon_a11y_bar_empty">バー、%1$sのチェッカーなし</string>
+    <string name="backgammon_a11y_bar_count">バー、%2$sの%1$s</string>
+    <string name="backgammon_a11y_off_tray">ベアオフ済み、%1$d/%2$s個</string>
+    <string name="backgammon_a11y_suffix_bear_off">、タップしてベアオフ</string>
+    <string name="backgammon_caption_bar">バー</string>
+    <string name="backgammon_caption_off">オフ</string>
+    <string name="backgammon_result_gammon">Gammon</string>
+    <string name="backgammon_result_backgammon">Backgammon</string>
+    <string name="backgammon_result_with_type">%1$s · %2$s</string>
+
+    <!-- Battleship -->
+    <string name="battleship_ship_carrier">空母</string>
+    <string name="battleship_ship_battleship">戦艦</string>
+    <string name="battleship_ship_cruiser">巡洋艦</string>
+    <string name="battleship_ship_submarine">潜水艦</string>
+    <string name="battleship_ship_destroyer">駆逐艦</string>
+    <string name="battleship_status_missed">%1$sは%2$sで外れ</string>
+    <string name="battleship_status_hit">%1$sは%2$sで艦に命中</string>
+    <string name="battleship_status_sank">%1$sが%3$sで%2$sを沈没させた</string>
+    <string name="battleship_status_placing">%1$sが艦隊を配置中…</string>
+    <string name="battleship_status_place_fleet">艦隊を配置してください</string>
+    <string name="battleship_status_ship_preview">%1$sのプレビュー</string>
+    <string name="battleship_status_no_fit">その位置には入りません</string>
+    <string name="battleship_status_to_fire">%1$sの砲撃番</string>
+    <string name="battleship_a11y_ship_preview">%1$s、%2$sのプレビュー</string>
+    <string name="battleship_a11y_preview_no_fit">%1$s、プレビューが入りません</string>
+    <string name="battleship_a11y_own_hit">%1$s、あなたの%2$s、敵に命中されている</string>
+    <string name="battleship_a11y_own_ship">%1$s、あなたの%2$s</string>
+    <string name="battleship_a11y_open_water_missed">%1$s、海域、敵がここで外れた</string>
+    <string name="battleship_a11y_open_water">%1$s、海域</string>
+    <string name="battleship_a11y_enemy_hit">%1$s、敵の%2$s、命中</string>
+    <string name="battleship_a11y_enemy_ship">%1$s、敵の%2$s</string>
+    <string name="battleship_a11y_hit">%1$s、命中</string>
+    <string name="battleship_a11y_miss">%1$s、外れ</string>
+    <string name="battleship_a11y_unexplored">%1$s、未探査</string>
+    <string name="battleship_caption_pass_device">端末を回してください</string>
+    <string name="battleship_action_show_board">自分の盤を表示</string>
+    <string name="battleship_caption_your_fleet">あなたの艦隊</string>
+    <string name="battleship_caption_enemy_waters">敵の海域</string>
+    <string name="battleship_caption_seat_waters">%1$sの海域</string>
+    <string name="battleship_caption_seat_fleet">%1$sの艦隊</string>
+    <string name="battleship_caption_sunk_by_you">あなたが沈めた艦：%1$s</string>
+    <string name="battleship_caption_sunk_by_seat">%1$sが沈めた艦：%2$s</string>
+    <string name="battleship_caption_lost">失った艦：%1$s</string>
+    <string name="battleship_hint_pass_play">パス＆プレイ — ターン間は盤が隠れます</string>
+    <string name="battleship_a11y_ship_placed">%1$s、長さ%2$d、配置済み</string>
+    <string name="battleship_a11y_ship_select_selected">%1$sを選択、長さ%2$d、選択中</string>
+    <string name="battleship_a11y_ship_select">%1$sを選択、長さ%2$d</string>
+    <string name="battleship_caption_ship_placed">%1$s ✓</string>
+    <string name="battleship_caption_ship_length">%1$s·%2$d</string>
+    <string name="battleship_action_vertical">縦</string>
+    <string name="battleship_action_horizontal">横</string>
+    <string name="battleship_action_place">配置</string>
+    <string name="battleship_action_place_ship">%1$sを置く</string>
+    <string name="battleship_action_random">ランダム</string>
+
+    <!-- Blackjack -->
+    <string name="blackjack_status_blackjack_win">ブラックジャック — あなたの勝ち！</string>
+    <string name="blackjack_status_bust_dealer_wins">バースト — ディーラーの勝ち</string>
+    <string name="blackjack_status_push">プッシュ — 引き分けです</string>
+    <string name="blackjack_status_hand_over">ハンド終了</string>
+    <string name="blackjack_status_dealer_plays">21 — ディーラーの番</string>
+    <string name="blackjack_caption_dealer_total">ディーラー%1$d</string>
+    <string name="blackjack_caption_dealer_hidden">ディーラー%1$d＋？</string>
+    <string name="blackjack_caption_player_blackjack">プレイヤー%1$d·ブラックジャック</string>
+    <string name="blackjack_caption_player_bust">プレイヤー%1$d·バースト</string>
+    <string name="blackjack_caption_player_total">プレイヤー%1$d</string>
+    <string name="blackjack_action_hit">ヒット</string>
+    <string name="blackjack_action_stand">スタンド</string>
+    <string name="blackjack_caption_online">オンライン·ディーラー対戦</string>
+    <string name="blackjack_caption_solo">ソロ·ディーラー対戦</string>
+    <string name="blackjack_caption_offline">オフライン·ディーラー対戦</string>
+
+    <!-- Block Blast -->
+    <string name="blockblast_caption_lines">ライン</string>
+    <string name="blockblast_caption_best">ベスト</string>
+    <string name="blockblast_a11y_cell_fits">%1$d行目、%2$d列目、ピースが入ります</string>
+    <string name="blockblast_a11y_cell_no_fit">%1$d行目、%2$d列目、ピースが入りません</string>
+    <string name="blockblast_a11y_cell_empty">%1$d行目、%2$d列目の空きマス</string>
+    <string name="blockblast_a11y_cell_filled">%1$d行目、%2$d列目の埋まったマス</string>
+    <string name="blockblast_a11y_place_suffix">、タップして選択中のピースを置く</string>
+    <string name="blockblast_a11y_place_action">%1$d行目、%2$d列目にピースを置く</string>
+    <string name="blockblast_a11y_piece_used">ピース%1$d、使用済み</string>
+    <string name="blockblast_a11y_piece_selected">ピース%1$d、%2$dブロック、選択中</string>
+    <string name="blockblast_a11y_piece">ピース%1$d、%2$dブロック</string>
+
+    <!-- Breakout -->
+    <string name="breakout_caption_score_level_lives">スコア%1$s·レベル%2$d/%3$d·残りライフ%4$d</string>
+    <string name="breakout_caption_lives">ライフ</string>
+    <string name="breakout_caption_level">レベル</string>
+    <string name="breakout_a11y_ball_on_paddle">ボールはパドル上です。</string>
+    <string name="breakout_a11y_ball_direction">ボール%1$s。</string>
+    <string name="breakout_a11y_board_description">レベル%1$d/%2$d。残りブロック%3$d個、残りライフ%4$d。%5$s</string>
+    <string name="breakout_a11y_moving_up_right">右上へ移動中</string>
+    <string name="breakout_a11y_moving_up_left">左上へ移動中</string>
+    <string name="breakout_a11y_moving_down_right">右下へ移動中</string>
+    <string name="breakout_a11y_moving_down_left">左下へ移動中</string>
+    <string name="breakout_a11y_moving_up">上へ移動中</string>
+    <string name="breakout_a11y_moving_down">下へ移動中</string>
+    <string name="breakout_a11y_moving_right">右へ移動中</string>
+    <string name="breakout_a11y_moving_left">左へ移動中</string>
+    <string name="breakout_a11y_in_play">プレイ中</string>
+
+    <!-- Checkers -->
+    <string name="checkers_status_capture_required">取らなければなりません</string>
+    <string name="checkers_a11y_row_col">%1$d行目、%2$d列目、%3$s</string>
+    <string name="checkers_a11y_red">赤</string>
+    <string name="checkers_a11y_black">黒</string>
+    <string name="checkers_a11y_piece_king">%1$sのキング</string>
+    <string name="checkers_a11y_piece_man">%1$sのマン</string>
+    <string name="checkers_a11y_suffix_can_move_here">、ここへ移動可</string>
+
+    <!-- Chess -->
+    <string name="chess_status_your_turn_seat">あなたの番·%1$s</string>
+    <string name="chess_caption_promote_pawn">ポーンを昇格</string>
+    <string name="chess_caption_white">白</string>
+    <string name="chess_caption_black">黒</string>
+    <string name="chess_a11y_captured">%1$sが取った駒：</string>
+    <string name="chess_a11y_none_suffix">"なし"</string>
+    <string name="chess_a11y_captured_piece_white">白の%1$s</string>
+    <string name="chess_a11y_captured_piece_black">黒の%1$s</string>
+    <string name="chess_a11y_square_empty_on">%1$sは空き</string>
+    <string name="chess_a11y_square_piece_on">%3$sに%1$sの%2$s</string>
+    <string name="chess_a11y_suffix_can_move_here">、ここへ移動可</string>
+    <string name="chess_a11y_suffix_last_move">、前回の手</string>
+    <string name="chess_a11y_suffix_in_check">、チェック中</string>
+    <string name="chess_piece_pawn">ポーン</string>
+    <string name="chess_piece_knight">ナイト</string>
+    <string name="chess_piece_bishop">ビショップ</string>
+    <string name="chess_piece_rook">ルーク</string>
+    <string name="chess_piece_queen">クイーン</string>
+    <string name="chess_piece_king">キング</string>
+    <string name="chess_piece_piece">駒</string>
+    <string name="chess_promotion_rook">ルーク</string>
+    <string name="chess_promotion_bishop">ビショップ</string>
+    <string name="chess_promotion_knight">ナイト</string>
+    <string name="chess_promotion_fallback">昇格</string>
+
+    <!-- Connections -->
+    <string name="connections_status_all_sorted">4グループすべて分類完了！</string>
+    <string name="connections_status_out_of_mistakes">ミスを使い切りました</string>
+    <plurals name="connections_mistakes">
+        <item quantity="one">残りミス%1$d</item>
+        <item quantity="other">残りミス%1$d</item>
+    </plurals>
+    <string name="connections_caption_groups_mistakes">4×4の4グループ·残りミス%1$d</string>
+    <string name="connections_caption_group">グループ%1$d</string>
+    <string name="connections_action_shuffle">シャッフル</string>
+    <string name="connections_action_deselect_all">すべて解除</string>
+    <string name="connections_action_submit">提出</string>
+    <string name="connections_a11y_word">単語%1$s</string>
+    <string name="connections_a11y_solved_group">解決済みグループ%1$s：%2$s</string>
+
+    <!-- Crazy Eights -->
+    <string name="crazyeights_hint_cant_play">そのカードは出せません</string>
+    <string name="crazyeights_status_eight_selected">8を選択中</string>
+    <string name="crazyeights_status_no_match_no_draw">合うカードがなく、引くカードもありません</string>
+    <string name="crazyeights_status_no_matching_card">合うカードがありません</string>
+    <string name="crazyeights_caption_hand_size">%1$s·%2$d枚</string>
+    <string name="crazyeights_a11y_draw_card">カードを引く、山札に%1$d枚</string>
+    <string name="crazyeights_a11y_draw_pile">山札、%1$d枚</string>
+    <string name="crazyeights_caption_pile_count">山札に%1$d枚</string>
+    <string name="crazyeights_caption_match_suit">%2$sの%1$sに合わせる</string>
+    <string name="crazyeights_caption_last_played">最後に出したカード%1$s</string>
+    <string name="crazyeights_action_draw">引く</string>
+    <string name="crazyeights_action_pass">パス</string>
+    <string name="crazyeights_caption_choose_suit">新しいスートを選んでください</string>
+    <string name="crazyeights_a11y_choose_suit">%1$sを新しいスートに選ぶ</string>
+    <string name="crazyeights_caption_no_cards">カードなし</string>
+    <string name="crazyeights_a11y_opponent_card">相手のカード%1$d/%2$d枚目、裏向き</string>
+    <string name="crazyeights_a11y_playable">出せます</string>
+    <string name="crazyeights_a11y_not_playable">出せません</string>
+    <string name="crazyeights_caption_solo_play">ソロプレイ</string>
+
+    <!-- Crossword -->
+    <string name="crossword_caption_level">%1$s·Crossword</string>
+    <string name="crossword_status_preparing">クロスワードを準備中…</string>
+    <string name="crossword_action_hint">ヒント</string>
+    <string name="crossword_action_check">チェック</string>
+    <string name="crossword_action_reveal">答えを表示</string>
+    <string name="crossword_caption_moves">%1$d手</string>
+    <string name="crossword_caption_elapsed_seconds">%1$d秒</string>
+    <string name="crossword_caption_current_clue_across">%1$dA．%2$s</string>
+    <string name="crossword_caption_current_clue_down">%1$dD．%2$s</string>
+    <string name="crossword_status_unavailable">クロスワードは利用できません</string>
+    <string name="crossword_caption_reveal_title">答えを表示しますか？</string>
+    <string name="crossword_hint_reveal_body">盤全体が埋まってゲームが終了します。</string>
+    <string name="crossword_result_complete_title">クロスワード完了</string>
+    <string name="crossword_result_revealed_title">答えを表示しました</string>
+    <string name="crossword_result_details_moves_time">%1$d手·%2$d秒</string>
+    <plurals name="crossword_hint">
+        <item quantity="one">·ヒント%1$d個</item>
+        <item quantity="other">·ヒント%1$d個</item>
+    </plurals>
+    <string name="crossword_result_details_best">·ベスト%1$d秒</string>
+    <string name="crossword_a11y_cell_position">%1$d行目、%2$d列目</string>
+    <string name="crossword_a11y_cell_clue_suffix">、手がかり%1$d</string>
+    <string name="crossword_a11y_incorrect">不正解</string>
+    <string name="crossword_a11y_in_current_clue">現在の手がかり内</string>
+    <string name="crossword_caption_across">横</string>
+    <string name="crossword_caption_down">縦</string>
+    <string name="crossword_caption_clue_entry">%1$d．%2$s</string>
+    <string name="crossword_a11y_clue">%1$s%2$d：%3$s</string>
+
+    <!-- Dice Poker -->
+    <string name="dicepoker_category_high_card">ハイカード</string>
+    <string name="dicepoker_category_pair">ワンペア</string>
+    <string name="dicepoker_category_two_pair">ツーペア</string>
+    <string name="dicepoker_category_three_of_a_kind">スリーカード</string>
+    <string name="dicepoker_category_straight">ストレート</string>
+    <string name="dicepoker_category_full_house">フルハウス</string>
+    <string name="dicepoker_category_four_of_a_kind">フォーカード</string>
+    <string name="dicepoker_category_five_of_a_kind">ファイブカード</string>
+    <string name="dicepoker_status_round_drawn">ラウンド引き分け·%1$s対%2$s</string>
+    <string name="dicepoker_status_you_win_round">%1$sでラウンド勝利</string>
+    <string name="dicepoker_status_seat_wins_round">%2$sで%1$sがラウンド勝利</string>
+    <string name="dicepoker_status_your_turn_roll">%1$d回目/3回のロール</string>
+    <string name="dicepoker_status_seat_to_roll">%1$sの番·%2$d回目/3回</string>
+    <string name="dicepoker_status_your_turn_last_roll">最後のロールを使用済み</string>
+    <string name="dicepoker_status_seat_to_stand">%1$s·最後のロール使用済み、スタンド番</string>
+    <string name="dicepoker_status_round">ラウンド%1$d</string>
+    <string name="dicepoker_caption_hidden_hand">%1$s·隠れた手</string>
+    <string name="dicepoker_caption_seat_category">%1$s·%2$s</string>
+    <string name="dicepoker_a11y_round_roll">ラウンド%1$d、%2$d回目/3回</string>
+    <string name="dicepoker_caption_round_first_to">ラウンド%1$d·先に10勝</string>
+    <string name="dicepoker_action_next_round">次のラウンド</string>
+    <string name="dicepoker_caption_roll_of">%1$d回目/3回</string>
+    <string name="dicepoker_a11y_roll_again">再ロール、%1$d個保持</string>
+    <string name="dicepoker_action_roll">振る</string>
+    <string name="dicepoker_a11y_stand_hand">この手でスタンド</string>
+    <string name="dicepoker_action_stand">スタンド</string>
+    <string name="dicepoker_caption_no_dice">ダイスなし</string>
+    <string name="dicepoker_a11y_opponent_die">相手のダイスは%1$d</string>
+    <string name="dicepoker_a11y_die_kept">ダイス%1$dは%2$d、保持中</string>
+    <string name="dicepoker_a11y_die_not_kept">ダイス%1$dは%2$d、保持せず</string>
+    <string name="dicepoker_a11y_kept">保持中</string>
+    <string name="dicepoker_a11y_not_kept">保持せず</string>
+    <string name="dicepoker_a11y_opponent_die_hidden">相手のダイス、隠れている</string>
+    <string name="dicepoker_hint_pass_device">端末を回してください — 両方の手は表向きです</string>
+
+    <!-- Dominoes -->
+    <string name="dominoes_status_played_start">%1$sが%2$sを出して連鎖を開始</string>
+    <string name="dominoes_status_played_left">%1$sが左に%2$sを出した</string>
+    <string name="dominoes_status_played_right">%1$sが右に%2$sを出した</string>
+    <string name="dominoes_status_played_plain">%1$sが%2$sを出した</string>
+    <string name="dominoes_status_drew">%1$sがタイルを引いた</string>
+    <string name="dominoes_status_passed">%1$sがパスした</string>
+    <string name="dominoes_status_domino_selected">ドミノ%1$sを選択中</string>
+    <string name="dominoes_status_no_matching_tile">合うタイルがありません</string>
+    <string name="dominoes_status_to_start">%1$sから開始</string>
+    <string name="dominoes_status_to_play">%1$sの番</string>
+    <string name="dominoes_hint_pass_device">端末を回してください — 両方の手は表向きです</string>
+    <string name="dominoes_caption_tiles_count">タイル%1$d枚</string>
+    <string name="dominoes_caption_no_tiles_played">まだタイルが出されていません</string>
+    <string name="dominoes_caption_left_end">左端%1$d</string>
+    <string name="dominoes_caption_right_end">右端%1$d</string>
+    <string name="dominoes_a11y_boneyard">ボーンヤード、%1$d枚</string>
+    <string name="dominoes_caption_boneyard">ボーンヤード</string>
+    <string name="dominoes_action_pass">パス</string>
+    <string name="dominoes_action_play_left">左に出す（%1$d）</string>
+    <string name="dominoes_action_play_right">右に出す（%1$d）</string>
+    <string name="dominoes_caption_no_tiles">タイルなし</string>
+    <string name="dominoes_a11y_tile_plain">ドミノ%1$d×%2$d</string>
+    <string name="dominoes_a11y_tile_double">ドミノ%1$d×%2$d、ダブル</string>
+    <string name="dominoes_a11y_tile_can_play">ドミノ%1$d×%2$d、出せます</string>
+    <string name="dominoes_a11y_tile_double_can_play">ドミノ%1$d×%2$d、ダブル、出せます</string>
+    <string name="dominoes_a11y_face_down">裏向きドミノ</string>
+</resources>

@@ -1,0 +1,478 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Rules sheet section labels -->
+    <string name="rules_goal">लक्ष्य</string>
+    <string name="rules_how_to_play">कैसे खेलें</string>
+    <string name="rules_tips">सुझाव</string>
+
+    <!-- tictactoe -->
+    <string name="rules_tictactoe_goal">अपने तीन निशान एक पंक्ति में लाने वाले पहले बनें।</string>
+    <string name="rules_tictactoe_step_1">3x3 ग्रिड के खाली सेल में बारी-बारी अपना निशान (X या O) रखें।</string>
+    <string name="rules_tictactoe_step_2">जीतने के लिए अपने निशानों की पंक्ति, स्तंभ या विकर्ण पूरा करें।</string>
+    <string name="rules_tictactoe_step_3">यदि बोर्ड तीन की किसी पंक्ति के बिना भर जाए, तो खेल ड्रॉ होता है।</string>
+    <string name="rules_tictactoe_tip_1">प्रतिद्वंद्वी के पास दो निशान एक पंक्ति में हों तो उन्हें रोकें।</string>
+
+    <!-- fourinarow -->
+    <string name="rules_fourinarow_goal">अपनी चार डिस्क एक पंक्ति में जोड़ने वाले पहले बनें।</string>
+    <string name="rules_fourinarow_step_1">अपनी डिस्क गिराने के लिए किसी स्तंभ को थपथपाएँ।</string>
+    <string name="rules_fourinarow_step_2">यह उस स्तंभ के सबसे निचले खाली सेल में गिरती है, नीचे से ऊपर जमते हुए।</string>
+    <string name="rules_fourinarow_step_3">जीतने के लिए चार डिस्क क्षैतिज, ऊर्ध्व या विकर्ण में जोड़ें।</string>
+    <string name="rules_fourinarow_tip_1">डिस्क हमेशा अपने स्तंभ के नीचे गिरती है — योजना बनाएँ कि कहाँ गिरेगी।</string>
+
+    <!-- checkers -->
+    <string name="rules_checkers_goal">प्रतिद्वंद्वी की सभी गोटियाँ पकड़ें या रोकें।</string>
+    <string name="rules_checkers_step_1">एक गोटी को एक वर्ग आगे विकर्ण में चलाएँ।</string>
+    <string name="rules_checkers_step_2">पकड़ने के लिए आसन्न प्रतिद्वंद्वी गोटी के ऊपर कूदें। पकड़ना अनिवार्य है, और जब तक कर सकें कूदते रहें।</string>
+    <string name="rules_checkers_step_3">पीछे चलने की शक्ति पाने के लिए दूर पंक्ति तक पहुँचकर बादशाह बनें।</string>
+    <string name="rules_checkers_step_4">प्रतिद्वंद्वी की सभी गोटियाँ पकड़कर या उन्हें कोई वैध चाल न देकर जीतें।</string>
+
+    <!-- dotsboxes -->
+    <string name="rules_dotsboxes_goal">ग्रिड भरने तक प्रतिद्वंद्वी से अधिक बॉक्स अपने नाम करें।</string>
+    <string name="rules_dotsboxes_step_1">हर बारी में पड़ोसी दो बिंदुओं के बीच एक रेखा खींचें।</string>
+    <string name="rules_dotsboxes_step_2">बॉक्स का चौथा किनारा पूरा करके उसे अपने नाम करें, और फिर चलें।</string>
+    <string name="rules_dotsboxes_step_3">जब ग्रिड भर जाए, तो जिसके पास अधिक बॉक्स हों वही जीतता है।</string>
+    <string name="rules_dotsboxes_tip_1">बॉक्स अपने नाम करने से अतिरिक्त बारी मिलती है — चलते रहने के लिए बॉक्सों की शृंखला बनाएँ।</string>
+
+    <!-- ludo -->
+    <string name="rules_ludo_goal">अपनी चारों गोटियाँ बोर्ड के चारों ओर दौड़ाकर सबसे पहले घर लाएँ।</string>
+    <string name="rules_ludo_step_1">पासा फेंकें और मिलती गोटी को बोर्ड पर चलाएँ।</string>
+    <string name="rules_ludo_step_2">छह फेंककर गोटी को आधार से ट्रैक पर लाएँ।</string>
+    <string name="rules_ludo_step_3">प्रतिद्वंद्वी की गोटी पर उतरकर उसे वापस आधार भेजें।</string>
+    <string name="rules_ludo_step_4">चारों गोटियाँ सुरक्षित घर लाकर जीतें।</string>
+
+    <!-- chess -->
+    <string name="rules_chess_goal">प्रतिद्वंद्वी के बादशाह को शहमात दें।</string>
+    <string name="rules_chess_step_1">8x8 बोर्ड पर बारी-बारी एक मोहरा चलाएँ, प्रतिद्वंद्वी मोहरों पर उतरकर उन्हें पकड़ें।</string>
+    <string name="rules_chess_step_2">दूर पंक्ति तक पहुँचने पर प्यादे को बढ़ाएँ।</string>
+    <string name="rules_chess_step_3">कैसलिंग जैसी विशेष चालें अनुमति प्राप्त हैं।</string>
+    <string name="rules_chess_step_4">शहमात — बादशाह को शह में छोड़कर, बिना बचने का रास्ता — देकर जीतें।</string>
+
+    <!-- reversi -->
+    <string name="rules_reversi_goal">खेल समाप्त होने पर बोर्ड पर प्रतिद्वंद्वी से अधिक डिस्क रखें।</string>
+    <string name="rules_reversi_step_1">ऐसी डिस्क रखें जो प्रतिद्वंद्वी डिस्कों की पंक्ति को आपकी एक डिस्क से घेरे।</string>
+    <string name="rules_reversi_step_2">घेरी गई सभी डिस्क आपके रंग में पलट जाती हैं।</string>
+    <string name="rules_reversi_step_3">यदि आपकी कोई वैध चाल न हो, तो आपकी बारी छोड़ दी जाती है।</string>
+    <string name="rules_reversi_step_4">जब कोई खिलाड़ी न चल सके, तो जिसके पास अधिक डिस्क हों वही जीतता है।</string>
+
+    <!-- gomoku -->
+    <string name="rules_gomoku_goal">पाँच या अधिक पत्थरों की अटूट पंक्ति बनाने वाले पहले बनें।</string>
+    <string name="rules_gomoku_step_1">15x15 बोर्ड के किसी खाली बिंदु पर बारी-बारी एक पत्थर रखें।</string>
+    <string name="rules_gomoku_step_2">रखे पत्थर वहीं रहते हैं — खेला गया हर पत्थर स्थायी है।</string>
+    <string name="rules_gomoku_step_3">जीतने के लिए अपने पत्थरों की पाँच या अधिक की क्षैतिज, ऊर्ध्व या विकर्ण पंक्ति बनाएँ।</string>
+
+    <!-- mancala -->
+    <string name="rules_mancala_goal">खेल समाप्त होने पर अपने भंडार में प्रतिद्वंद्वी से अधिक पत्थर रखें।</string>
+    <string name="rules_mancala_step_1">अपने किसी गड्ढे से सभी पत्थर उठाएँ और उन्हें बोर्ड के चारों ओर एक-एक करके बोएँ।</string>
+    <string name="rules_mancala_step_2">बोते समय प्रतिद्वंद्वी का भंडार छोड़ें।</string>
+    <string name="rules_mancala_step_3">अपना अंतिम पत्थर अपने भंडार में उतारकर एक और बारी पाएँ, या अपने पक्ष के खाली गड्ढे में उतारकर वह पत्थर और सामने वाला गड्ढा पकड़ें।</string>
+    <string name="rules_mancala_step_4">जब एक पक्ष खाली हो जाए तो खेल समाप्त होता है और बचे पत्थर भंडारों में डाल दिए जाते हैं — भरे भंडार वाला जीतता है।</string>
+    <string name="rules_mancala_tip_1">आगे गिनें: आपका अंतिम पत्थर कहाँ उतरता है, यह पकड़ और अतिरिक्त बारियाँ तय करता है।</string>
+
+    <!-- pig -->
+    <string name="rules_pig_goal">100 अंक जमा करने वाले पहले खिलाड़ी बनें।</string>
+    <string name="rules_pig_step_1">पासा बार-बार फेंकें, हर फेंक अपने बारी-योग में जोड़ते हुए।</string>
+    <string name="rules_pig_step_2">एक फेंकने पर आप बस्ट होते हैं और पूरा बारी-योग खो देते हैं।</string>
+    <string name="rules_pig_step_3">अपना बारी-योग सुरक्षित जमा करने के लिए रोकें।</string>
+    <string name="rules_pig_step_4">100 अंक सबसे पहले जमा करने वाला खिलाड़ी जीतता है।</string>
+    <string name="rules_pig_tip_1">जल्दी जमा करने से छोटा योग सुरक्षित रहता है; आगे बढ़ना सब खोने का जोखिम रखता है।</string>
+
+    <!-- sudoku -->
+    <string name="rules_sudoku_goal">9x9 ग्रिड भरें ताकि हर पंक्ति, स्तंभ और 3x3 बॉक्स में अंक 1 से 9 एक बार हों।</string>
+    <string name="rules_sudoku_step_1">कोई सेल थपथपाएँ और 1 से 9 तक का अंक डालें।</string>
+    <string name="rules_sudoku_step_2">हर पंक्ति, स्तंभ और 3x3 बॉक्स में हर अंक ठीक एक बार होना चाहिए।</string>
+    <string name="rules_sudoku_step_3">गलत अंक गलती गिना जाता है — तीन गलतियाँ खेल हराती हैं।</string>
+    <string name="rules_sudoku_step_4">पूरा ग्रिड पूरा करके जीतें।</string>
+    <string name="rules_sudoku_tip_1">उन अंकों से शुरू करें जो पंक्ति, स्तंभ या बॉक्स में सबसे अधिक बार दिखते हैं।</string>
+
+    <!-- memory -->
+    <string name="rules_memory_goal">कार्डों की हर मिलती जोड़ी खोजें। दो-खिलाड़ी खेलों में, प्रतिद्वंद्वी से अधिक जोड़ियाँ लेकर समाप्त करें।</string>
+    <string name="rules_memory_step_1">प्रकट करने के लिए एक समय में दो उल्टे कार्ड पलटें।</string>
+    <string name="rules_memory_step_2">मिलती जोड़ियाँ सीधी रहती हैं — दो-खिलाड़ी खेलों में, आप फिर चलते हैं।</string>
+    <string name="rules_memory_step_3">न मेल खाती जोड़ियाँ वापस पलट जाती हैं।</string>
+    <string name="rules_memory_step_4">सभी जोड़ियाँ साफ़ करके खेल समाप्त करें।</string>
+
+    <!-- wordsearch -->
+    <string name="rules_wordsearch_goal">अक्षर ग्रिड में छिपा हर शब्द खोजें।</string>
+    <string name="rules_wordsearch_step_1">शब्द चुनने के लिए अक्षरों पर सीधी रेखा में खींचें।</string>
+    <string name="rules_wordsearch_step_2">शब्द क्षैतिज, नीचे या विकर्ण में चल सकते हैं — और कठिन स्तरों पर उल्टे भी।</string>
+    <string name="rules_wordsearch_step_3">सूची का हर शब्द खोजकर जीतें।</string>
+
+    <!-- crossword -->
+    <string name="rules_crossword_goal">हर सफ़ेद सेल को सही अक्षर से भरें।</string>
+    <string name="rules_crossword_step_1">कोई संकेत चुनें, फिर उसके खाने में कोई सेल थपथपाएँ।</string>
+    <string name="rules_crossword_step_2">उत्तर अक्षर-दर-अक्षर लिखें।</string>
+    <string name="rules_crossword_step_3">ग्रिड पूरा करने के लिए हर सफ़ेद सेल सही भरें।</string>
+    <string name="rules_crossword_tip_1">क्रॉसिंग उत्तर अक्षर पक्के करते हैं — उन्हें अपने अनुमान जाँचने के लिए उपयोग करें।</string>
+
+    <!-- minesweeper -->
+    <string name="rules_minesweeper_goal">सुरंग खोले बिना हर सुरक्षित सेल प्रकट करें।</string>
+    <string name="rules_minesweeper_step_1">प्रकट करने के लिए सेल थपथपाएँ — अंक बताता है कि उस सेल को कितनी सुरंगें छूती हैं।</string>
+    <string name="rules_minesweeper_step_2">जिन सेल में सुरंग होने का विश्वास हो, उन पर झंडे लगाएँ।</string>
+    <string name="rules_minesweeper_step_3">सुरंग खोलने से खेल हार जाते हैं।</string>
+    <string name="rules_minesweeper_step_4">हर सुरक्षित सेल प्रकट करके जीतें।</string>
+    <string name="rules_minesweeper_tip_1">अंक विकर्णों सहित सभी छूते सेल गिनते हैं — सबसे बड़े अंकों से शुरू करें।</string>
+
+    <!-- wordhunch -->
+    <string name="rules_wordhunch_goal">छह अनुमानों में छिपा पाँच-अक्षर शब्द खोजें।</string>
+    <string name="rules_wordhunch_step_1">अपने अनुमान के रूप में असली पाँच-अक्षर शब्द डालें।</string>
+    <string name="rules_wordhunch_step_2">हरा का अर्थ है सही जगह पर सही अक्षर; पीला का अर्थ है ग़लत जगह पर सही अक्षर; धूसर का अर्थ है यह शब्द में नहीं है।</string>
+    <string name="rules_wordhunch_step_3">छह अनुमानों के भीतर अक्षर संकीर्ण करने के लिए रंगों का उपयोग करें।</string>
+    <string name="rules_wordhunch_tip_1">तेज़ी से परखने के लिए पुष्ट अक्षरों को नई स्थितियों में दोबारा उपयोग करें।</string>
+
+    <!-- stackfall -->
+    <string name="rules_stackfall_goal">ढेर सबसे ऊपर पहुँचने से पहले पंक्तियाँ साफ़ करके सबसे ऊँचा स्कोर पाएँ।</string>
+    <string name="rules_stackfall_step_1">हर गिरते खंड को बाएँ-दाएँ चलाएँ, घुमाएँ, और कुएँ में डालें।</string>
+    <string name="rules_stackfall_step_2">पूरी पंक्तियाँ पूरी करके उन्हें साफ़ करें और स्कोर करें।</string>
+    <string name="rules_stackfall_step_3">ढेर सबसे ऊपर पहुँचने पर खेल समाप्त होता है, इसलिए सबसे ऊँचे स्कोर का पीछा करें।</string>
+
+    <!-- hanoi -->
+    <string name="rules_hanoi_goal">पूरी डिस्क-ढेरी को क्रम से दूर खूँटे पर ले जाएँ।</string>
+    <string name="rules_hanoi_step_1">एक समय में एक डिस्क खूँटे से खूँटे चलाएँ।</string>
+    <string name="rules_hanoi_step_2">कभी बड़ी डिस्क को छोटी डिस्क के ऊपर न रखें।</string>
+    <string name="rules_hanoi_step_3">पूरी ढेरी को अंतिम खूँटे पर क्रम से फिर 쌓कर जीतें।</string>
+    <string name="rules_hanoi_tip_1">बीच के खूँटे को अस्थायी भंडार के रूप में उपयोग करें — डिस्क आकार आगे से तय करें।</string>
+
+    <!-- tile2048 -->
+    <string name="rules_tile2048_goal">2048 मूल्य की टाइल बनाएँ।</string>
+    <string name="rules_tile2048_step_1">सभी टाइलें एक दिशा में सरकाने के लिए स्वाइप करें या तीरों का उपयोग करें।</string>
+    <string name="rules_tile2048_step_2">बराबर पड़ोसी टाइलें अपने योग में मिल जाती हैं।</string>
+    <string name="rules_tile2048_step_3">कुछ भी चलाने वाली हर स्लाइड के बाद एक नई टाइल दिखती है।</string>
+    <string name="rules_tile2048_step_4">2048 टाइल बनाकर जीतें।</string>
+    <string name="rules_tile2048_tip_1">अपनी सबसे बड़ी टाइल किसी कोने में रखें और उसके चारों ओर बनाएँ।</string>
+
+    <!-- ninemensmorris -->
+    <string name="rules_ninemensmorris_goal">प्रतिद्वंद्वी को तीन पत्थरों से नीचे लाएँ, या उन्हें रोकें ताकि वे न चल सकें।</string>
+    <string name="rules_ninemensmorris_step_1">अपने नौ पत्थर, हर बारी में एक, खाली बिंदुओं पर रखें।</string>
+    <string name="rules_ninemensmorris_step_2">फिर पत्थरों को रेखाओं के साथ आसन्न खाली बिंदुओं पर सरकाएँ।</string>
+    <string name="rules_ninemensmorris_step_3">एक प्रतिद्वंद्वी पत्थर हटाने के लिए तीन की मिल बनाएँ।</string>
+    <string name="rules_ninemensmorris_step_4">केवल तीन पत्थर बचने पर, आप किसी भी खाली बिंदु पर उड़ सकते हैं।</string>
+    <string name="rules_ninemensmorris_step_5">प्रतिद्वंद्वी को तीन से कम पत्थर देकर, या कोई वैध चाल न देकर जीतें।</string>
+
+    <!-- backgammon -->
+    <string name="rules_backgammon_goal">अपनी पंद्रहों गोटियाँ सबसे पहले बाहर निकालें।</string>
+    <string name="rules_backgammon_step_1">दो पासे फेंकें और गोटियों को फेंके अंकों के अनुसार बोर्ड पर अपने घर पक्ष की ओर चलाएँ।</string>
+    <string name="rules_backgammon_step_2">अकेली प्रतिद्वंद्वी गोटी पर उतरकर उसे वापस बार भेजें।</string>
+    <string name="rules_backgammon_step_3">सभी गोटियाँ घर लाएँ और उन्हें बाहर निकालें।</string>
+    <string name="rules_backgammon_step_4">अपनी पंद्रहों गोटियाँ बाहर निकालकर जीतें।</string>
+
+    <!-- ultimatetictactoe -->
+    <string name="rules_ultimatetictactoe_goal">बड़े बोर्ड पर तीन छोटे बोर्ड एक पंक्ति में जीतें।</string>
+    <string name="rules_ultimatetictactoe_step_1">तीन एक पंक्ति में करके छोटा 3x3 बोर्ड जीतें।</string>
+    <string name="rules_ultimatetictactoe_step_2">जिस खाली सेल में आप खेलते हैं वही तय करता है कि प्रतिद्वंद्वी आगे किस छोटे बोर्ड में खेलेगा।</string>
+    <string name="rules_ultimatetictactoe_step_3">यदि वह बोर्ड समाप्त हो, तो प्रतिद्वंद्वी कोई भी अधूरा बोर्ड चुन सकता है।</string>
+    <string name="rules_ultimatetictactoe_step_4">खेल लेने के लिए बड़े बोर्ड पर तीन छोटे बोर्ड एक पंक्ति में जीतें।</string>
+
+    <!-- hangman -->
+    <string name="rules_hangman_goal">छह ग़लत अनुमानों से पहले छिपा शब्द प्रकट करें।</string>
+    <string name="rules_hangman_step_1">अक्षर थपथपाकर छिपे शब्द का एक समय में एक अक्षर अनुमान लगाएँ।</string>
+    <string name="rules_hangman_step_2">सही अनुमान वह हर जगह प्रकट करता है जहाँ वह अक्षर आता है।</string>
+    <string name="rules_hangman_step_3">छह ग़लत अनुमानों से पहले पूरा शब्द प्रकट करके जीतें।</string>
+
+    <!-- blackjack -->
+    <string name="rules_blackjack_goal">21 से ऊपर जाए बिना डीलर के योग को हराएँ।</string>
+    <string name="rules_blackjack_step_1">आपको डीलर के दो कार्डों के मुकाबले दो कार्ड दिए जाते हैं।</string>
+    <string name="rules_blackjack_step_2">ज़्यादा ज़्यादा कार्ड खींचने के लिए कार्ड लें, या अपना योग रखने के लिए रुकें।</string>
+    <string name="rules_blackjack_step_3">21 से ऊपर जाने पर आप बस्ट होते हैं और हाथ हारते हैं।</string>
+    <string name="rules_blackjack_step_4">बस्ट हुए बिना डीलर के योग को हराकर हाथ जीतें।</string>
+
+    <!-- farkle -->
+    <string name="rules_farkle_goal">1000 अंक जमा करने वाले पहले खिलाड़ी बनें।</string>
+    <string name="rules_farkle_step_1">पाँच पासे फेंकें।</string>
+    <string name="rules_farkle_step_2">स्कोर करने वाले पासे अलग रखें, फिर बचे फिर फेंकें या अपना बारी-योग जमा करें।</string>
+    <string name="rules_farkle_step_3">शून्य स्कोर करने वाली फेंक फ़ार्कल है और बारी-योग खो देती है।</string>
+    <string name="rules_farkle_step_4">1000 अंक सबसे पहले जमा करने वाला खिलाड़ी जीतता है।</string>
+
+    <!-- nonogram -->
+    <string name="rules_nonogram_goal">पंक्ति और स्तंभ अंकों के अनुसार सेल भरकर छिपी तस्वीर रंगें।</string>
+    <string name="rules_nonogram_step_1">हर पंक्ति और स्तंभ के बगल के अंक उस रेखा में भरे अनुक्रमों की लंबाइयाँ क्रम से बताते हैं।</string>
+    <string name="rules_nonogram_step_2">सेल भरे हुए रंगें, या जब निश्चित हों कि वे खाली रहेंगे तो उन्हें क्रॉस से चिह्नित करें।</string>
+    <string name="rules_nonogram_step_3">भरे सेल तस्वीर से ठीक मिलाकर जीतें।</string>
+    <string name="rules_nonogram_tip_1">सबसे लंबे अंकों से शुरू करें — वे सबसे कम संभावनाएँ छोड़ते हैं।</string>
+
+    <!-- lightsout -->
+    <string name="rules_lightsout_goal">हर बत्ती बंद करें।</string>
+    <string name="rules_lightsout_step_1">बत्ती चालू/बंद करने के लिए उसे थपथपाएँ।</string>
+    <string name="rules_lightsout_step_2">इसके लंबवत पड़ोसी — ऊपर, नीचे, बाएँ और दाएँ — उसके साथ चालू/बंद होते हैं।</string>
+    <string name="rules_lightsout_step_3">हर बत्ती बंद करके जीतें।</string>
+    <string name="rules_lightsout_tip_1">बत्ती को दो बार थपथपाना उसे रद्द कर देता है — केवल यह मायने रखता है कि आप किन बत्तियों को एक बार थपथपाते हैं।</string>
+
+    <!-- pegsolitaire -->
+    <string name="rules_pegsolitaire_goal">बोर्ड पर एक अकेला खूँटा खड़ा छोड़ें।</string>
+    <string name="rules_pegsolitaire_step_1">खूँटे को आसन्न खूँटे के ऊपर खाली छेद में कूदाएँ; कूदाया गया खूँटा हट जाता है।</string>
+    <string name="rules_pegsolitaire_step_2">जब तक कर सकें कूदते रहें।</string>
+    <string name="rules_pegsolitaire_step_3">एक अकेला खूँटा खड़ा छोड़कर जीतें।</string>
+
+    <!-- fifteenpuzzle -->
+    <string name="rules_fifteenpuzzle_goal">टाइलें 1 से 15 तक के क्रम में लगाएँ, खाली जगह नीचे-दाएँ कोने में।</string>
+    <string name="rules_fifteenpuzzle_step_1">खाली जगह के बगल की टाइल को खाली जगह में सरकाने के लिए थपथपाएँ या स्वाइप करें।</string>
+    <string name="rules_fifteenpuzzle_step_2">टाइलों को पंक्ति-दर-पंक्ति उनके अंकित क्रम में लाएँ।</string>
+    <string name="rules_fifteenpuzzle_step_3">1 से 15 तक की टाइलें जगह पर और खाली जगह नीचे-दाएँ कोने में समाप्त करें।</string>
+    <string name="rules_fifteenpuzzle_tip_1">पहले सबसे ऊपर की पंक्ति हल करें, फिर नीचे काम करें — अंतिम पंक्तियाँ सबसे मुश्किल हैं।</string>
+
+    <!-- flow -->
+    <string name="rules_flow_goal">मिलते रंगों के बिंदुओं की हर जोड़ी जोड़ें।</string>
+    <string name="rules_flow_step_1">रंगीन बिंदु थपथपाएँ, फिर उसका पथ बढ़ाने के लिए सटे खाली सेल थपथपाएँ।</string>
+    <string name="rules_flow_step_2">हर पथ को दूसरी जोड़ी का रास्ता काटे बिना उसके मिलते बिंदु तक ले जाएँ।</string>
+    <string name="rules_flow_step_3">पथ कभी सेल साझा नहीं करते और किसी अन्य जोड़ी के सिरे में नहीं घुसते।</string>
+    <string name="rules_flow_step_4">जीतने के लिए सभी जोड़ियाँ जोड़ें — इस संस्करण में आपको हर सेल भरना नहीं है।</string>
+    <string name="rules_flow_tip_1">पथ के सिरे के पीछे वाला सेल थपथपाकर एक सेल पीछे जाएँ।</string>
+
+    <!-- wordscramble -->
+    <string name="rules_wordscramble_goal">शब्द को सही ढंग से सुलझाएँ।</string>
+    <string name="rules_wordscramble_step_1">शब्द बनाने के लिए अक्षर टाइलें इधर-उधर बदलें।</string>
+    <string name="rules_wordscramble_step_2">सिर्फ़ बदलना जीत नहीं देता — उत्तर बन जाने पर जाँचें दबाएँ।</string>
+    <string name="rules_wordscramble_step_3">तीन ग़लत जाँचें हराती हैं।</string>
+
+    <!-- wordladder -->
+    <string name="rules_wordladder_goal">12 कदमों के भीतर आरंभ शब्द से लक्ष्य शब्द तक पहुँचें।</string>
+    <string name="rules_wordladder_step_1">हर कदम मौजूदा शब्द का ठीक एक अक्षर बदलें।</string>
+    <string name="rules_wordladder_step_2">हर कदम असली शब्द होना चाहिए, और कोई शब्द दो बार उपयोग नहीं हो सकता।</string>
+    <string name="rules_wordladder_step_3">12 कदमों के भीतर लक्ष्य शब्द तक पहुँचकर जीतें।</string>
+
+    <!-- gofish -->
+    <string name="rules_gofish_goal">सबसे अधिक किताबें इकट्ठा करें — एक रैंक के सभी चार कार्ड।</string>
+    <string name="rules_gofish_step_1">प्रतिद्वंद्वी से वह रैंक माँगें जो आपके पास है।</string>
+    <string name="rules_gofish_step_2">यदि उनके पास उस रैंक का कोई कार्ड हो, तो सभी लें और फिर माँगें।</string>
+    <string name="rules_gofish_step_3">अन्यथा, मछली पकड़ने जाएँ और तालाब से खींचें।</string>
+    <string name="rules_gofish_step_4">चार एक जैसे कार्ड किताब के रूप में रखे जाते हैं; सबसे अधिक किताबों वाला खिलाड़ी जीतता है।</string>
+
+    <!-- crazyeights -->
+    <string name="rules_crazyeights_goal">सबसे पहले अपना हाथ खाली करें।</string>
+    <string name="rules_crazyeights_step_1">त्याग ढेर से सूट या रैंक में मेल खाता कार्ड खेलें — या किसी भी समय 8 खेलें।</string>
+    <string name="rules_crazyeights_step_2">आठ वाइल्ड हैं और आपको मेल के लिए सूट चुनने देते हैं।</string>
+    <string name="rules_crazyeights_step_3">आप केवल तभी खींच सकते हैं जब आपके पास कोई खेलने योग्य कार्ड न हो, और खींचा कार्ड उस बारी में नहीं खेला जाता।</string>
+    <string name="rules_crazyeights_step_4">अपना हाथ खाली करके जीतें।</string>
+    <string name="rules_crazyeights_tip_1">यदि हो सके तो 8 रोककर रखें — यह किसी पर भी खेला जा सकता है और सूट बदल देता है।</string>
+
+    <!-- mastermind -->
+    <string name="rules_mastermind_goal">दस अनुमानों के भीतर छिपा चार-खूँटा कोड तोड़ें।</string>
+    <string name="rules_mastermind_step_1">चार रंगीन खूँटों के छिपे कोड का अनुमान लगाएँ — रंग दोहराए जा सकते हैं।</string>
+    <string name="rules_mastermind_step_2">काले खूँटे का अर्थ है सही जगह पर सही रंग; सफ़ेद खूँटे का अर्थ है ग़लत जगह पर सही रंग।</string>
+    <string name="rules_mastermind_step_3">दस अनुमानों के भीतर कोड तोड़कर जीतें।</string>
+    <string name="rules_mastermind_tip_1">हर दौर आपको ज़्यादा बताए, इसके लिए एक समय में एक खूँटा बदलें।</string>
+
+    <!-- yahtzee -->
+    <string name="rules_yahtzee_goal">पूरे स्कोरकार्ड में सबसे ऊँचा कुल स्कोर करें।</string>
+    <string name="rules_yahtzee_step_1">आपके पास 13 बारियाँ हैं, हर स्कोरिंग श्रेणी के लिए एक।</string>
+    <string name="rules_yahtzee_step_2">हर बारी में, तीन बार तक पासे फेंकें, फेंकों के बीच चाहे जाने वाले पासे रखते हुए।</string>
+    <string name="rules_yahtzee_step_3">किसी खुली श्रेणी में स्कोर करें, फिर पूरा स्कोरकार्ड भरकर समाप्त करें।</string>
+
+    <!-- liarsdice -->
+    <string name="rules_liarsdice_goal">पासे पकड़े रहने वाले अंतिम खिलाड़ी बनें।</string>
+    <string name="rules_liarsdice_step_1">हर खिलाड़ी पाँच पासे छिपाता है।</string>
+    <string name="rules_liarsdice_step_2">अपनी बारी में, या तो बोली बढ़ाएँ — यह दावा करते हुए कि खेल में सभी पासों में अधिक अंक कोई अंक दिखाते हैं — या खड़ी बोली को चुनौती दें।</string>
+    <string name="rules_liarsdice_step_3">बोलियाँ बढ़ती रहनी चाहिए। चुनौती हारने वाला एक पासा खोता है।</string>
+    <string name="rules_liarsdice_step_4">पासे बचे रहने वाला अंतिम खिलाड़ी जीतता है।</string>
+
+    <!-- setgame -->
+    <string name="rules_setgame_goal">जितने हो सकें तीन कार्डों के सेट खोजें।</string>
+    <string name="rules_setgame_step_1">उन्हें अपने नाम करने के लिए किन्हीं तीन कार्डों को थपथपाएँ।</string>
+    <string name="rules_setgame_step_2">तीन कार्ड सेट बनाते हैं जब हर विशेषता — जैसे रंग, आकृति, छाया और संख्या — तीनों पर या तो समान हो या तीनों पर भिन्न हो।</string>
+    <string name="rules_setgame_step_3">जितने हो सकें सेट खोजें; ग़लत दावा गलती गिना जाता है।</string>
+
+    <!-- klondike -->
+    <string name="rules_klondike_goal">हर कार्ड को चार आधारों पर ले जाएँ।</string>
+    <string name="rules_klondike_step_1">हर सूट में इक्के से बादशाह तक चार आधार ढेर बनाएँ।</string>
+    <string name="rules_klondike_step_2">टेबलो ढेर बारी-बारी रंगों में नीचे बनते हैं, और केवल बादशाह खाली स्तंभ में जा सकता है।</string>
+    <string name="rules_klondike_step_3">स्टॉक से एक समय में एक कार्ड खींचें।</string>
+    <string name="rules_klondike_step_4">हर कार्ड आधारों पर ले जाकर जीतें।</string>
+
+    <!-- freecell -->
+    <string name="rules_freecell_goal">सभी 52 कार्डों को चार आधारों पर ले जाएँ।</string>
+    <string name="rules_freecell_step_1">सभी कार्ड आठ टेबलो स्तंभों में सीधे शुरू होते हैं।</string>
+    <string name="rules_freecell_step_2">अकेले कार्ड चार मुक्त सेल में रखें।</string>
+    <string name="rules_freecell_step_3">हर सूट में इक्के से बादशाह तक आधार बनाएँ; स्तंभ बारी-बारी रंगों में नीचे बनते हैं।</string>
+    <string name="rules_freecell_step_4">सभी 52 कार्ड आधारों पर ले जाकर जीतें।</string>
+
+    <!-- simon -->
+    <string name="rules_simon_goal">हर रंग क्रम को दोहराकर सभी 20 दौर पूरे करें।</string>
+    <string name="rules_simon_step_1">रंगों के क्रम को चमकते हुए देखें।</string>
+    <string name="rules_simon_step_2">उसे उसी क्रम में वापस दोहराएँ।</string>
+    <string name="rules_simon_step_3">पूरा किया हर दौर क्रम में एक और रंग जोड़ता है।</string>
+    <string name="rules_simon_step_4">ग़लत रंग दबाने से खेल समाप्त होता है; जीतने के लिए सभी 20 दौर पूरे करें।</string>
+
+    <!-- reactionsprint -->
+    <string name="rules_reactionsprint_goal">बिना झूठी शुरुआत के सभी पाँच दौर पूरे करें।</string>
+    <string name="rules_reactionsprint_step_1">संकेत के हरे होने की प्रतीक्षा करें।</string>
+    <string name="rules_reactionsprint_step_2">फिर जितनी तेज़ी से हो सके थपथपाएँ।</string>
+    <string name="rules_reactionsprint_step_3">बहुत जल्दी थपथपाना झूठी शुरुआत है, इसलिए जल्दबाज़ी न करें।</string>
+    <string name="rules_reactionsprint_step_4">स्प्रिंट पूरा करने के लिए सभी पाँच दौर समाप्त करें।</string>
+
+    <!-- whackamole -->
+    <string name="rules_whackamole_goal">घड़ी ख़त्म होने से पहले लक्ष्‍ित वार संख्या तक पहुँचें।</string>
+    <string name="rules_whackamole_step_1">छछूँदरों के वापस नीचे जाने से पहले उन्हें थपथपाएँ।</string>
+    <string name="rules_whackamole_step_2">सुनहरी छछूँदरें अधिक मूल्यवान हैं, और खाली छेद थपथपाने से अंक घटते हैं।</string>
+    <string name="rules_whackamole_step_3">घड़ी ख़त्म होने से पहले लक्ष्य वार संख्या तक पहुँचकर जीतें।</string>
+
+    <!-- snake -->
+    <string name="rules_snake_goal">सबसे ऊँचे स्कोर के लिए, दुर्घटना हुए बिना जितना हो सके खाएँ।</string>
+    <string name="rules_snake_step_1">भोजन खाने और लंबे होने के लिए स्वाइपों या ऑन-स्क्रीन नियंत्रणों से साँप चलाएँ।</string>
+    <string name="rules_snake_step_2">आप रुक नहीं सकते, अपने ऊपर वापस नहीं मुड़ सकते, या दीवार से नहीं टकरा सकते।</string>
+    <string name="rules_snake_step_3">ऊँचे स्कोर का पीछा करने के लिए, बिना दुर्घटना हुए जितना हो सके खाएँ।</string>
+
+    <!-- stacker -->
+    <string name="rules_stacker_goal">मीनार गिरे बिना ब्लॉकों को सबसे ऊपर की तह तक 쌓ें।</string>
+    <string name="rules_stacker_step_1">हर तह पर ब्लॉक आगे-पीछे खिसकता है — गिराने के लिए दबाएँ।</string>
+    <string name="rules_stacker_step_2">केवल नीचे की तह से अतिव्याप्त भाग रहता है; निकला हुआ भाग काट दिया जाता है।</string>
+    <string name="rules_stacker_step_3">साफ़ उतरना उत्तम रूप से स्नैप करके ब्लॉक फिर बढ़ा सकता है।</string>
+    <string name="rules_stacker_step_4">पूरी तरह चूकने पर मीनार गिरती है; जीतने के लिए सबसे ऊपर की तह तक 쌓ें।</string>
+
+    <!-- flappy -->
+    <string name="rules_flappy_goal">सबसे ऊँचे स्कोर के लिए चिड़िया को पाइप अंतरालों से निकालें।</string>
+    <string name="rules_flappy_step_1">चढ़ने के लिए फड़फड़ाने को थपथपाएँ, और गिरने के लिए थपथपाना बंद करें।</string>
+    <string name="rules_flappy_step_2">पाइप या ज़मीन से टकराए बिना चिड़िया को पाइपों के अंतरालों से निकालें।</string>
+    <string name="rules_flappy_step_3">साफ़ किया हर अंतराल एक अंक देता है, इसलिए सबसे ऊँचे स्कोर का पीछा करें।</string>
+
+    <!-- breakout -->
+    <string name="rules_breakout_goal">गेंद को अपने पैडल से आगे न जाने देकर ईंटें साफ़ करें।</string>
+    <string name="rules_breakout_step_1">गेंद को ऊपर की ईंट दीवार में उछालने के लिए पैडल बाएँ-दाएँ चलाएँ।</string>
+    <string name="rules_breakout_step_2">गेंद पैडल पर टिकी हो तो सर्विस के लिए Launch दबाएँ।</string>
+    <string name="rules_breakout_step_3">स्तर आगे बढ़ाने के लिए ईंटें साफ़ करें।</string>
+    <string name="rules_breakout_step_4">गेंद को अपने पैडल से आगे न जाने दें, वरना एक जीवन खोएँगे।</string>
+
+    <!-- numberguess -->
+    <string name="rules_numberguess_goal">अपनी कठिनाई की अनुमान सीमा के भीतर गुप्त अंक खोजें।</string>
+    <string name="rules_numberguess_step_1">गुप्त अंक खोजने के लिए अनुमान डालें।</string>
+    <string name="rules_numberguess_step_2">आपको बताया जाता है कि हर अनुमान बहुत ज़्यादा है या बहुत कम, और आप गर्म हो रहे हैं या ठंडे।</string>
+    <string name="rules_numberguess_step_3">अपनी कठिनाई की अनुमान सीमा के भीतर उसे खोजकर जीतें।</string>
+
+    <!-- higherorlower -->
+    <string name="rules_higherorlower_goal">दस सही कॉलों की स्ट्रीक बनाएँ।</string>
+    <string name="rules_higherorlower_step_1">मौजूदा कार्ड देखें, जो इक्के (कम) से बादशाह (ऊँचा) तक गिना जाता है।</string>
+    <string name="rules_higherorlower_step_2">बताएँ कि अगला कार्ड ऊँचा होगा या नीचा।</string>
+    <string name="rules_higherorlower_step_3">बराबरी आपकी स्ट्रीक रीसेट करती है लेकिन कोई जीवन नहीं लेती; ग़लत कॉल आपके तीन जीवनों में से एक लेती है।</string>
+    <string name="rules_higherorlower_step_4">दस सही कॉलों की स्ट्रीक जीत दिलाती है।</string>
+
+    <!-- sokoban -->
+    <string name="rules_sokoban_goal">हर बक्से को लक्ष्य वर्ग पर धकेलें।</string>
+    <string name="rules_sokoban_step_1">स्वाइपों, पड़ोसी वर्ग पर टैपों, या तीरों से चलें।</string>
+    <string name="rules_sokoban_step_2">बक्से को एक वर्ग धकेलने के लिए उसमें चलें — लेकिन आप बक्सा कभी खींच नहीं सकते।</string>
+    <string name="rules_sokoban_step_3">स्तर समाप्त करने के लिए हर बक्से को लक्ष्य वर्ग पर धकेलें।</string>
+    <string name="rules_sokoban_tip_1">कोने में फँसे बक्से से बचने के लिए पूर्ववत का उपयोग करें — बक्से कभी वापस खींचे नहीं जा सकते।</string>
+
+    <!-- tripeaks -->
+    <string name="rules_tripeaks_goal">तीनों चोटियाँ साफ़ करें।</string>
+    <string name="rules_tripeaks_step_1">बेकार कार्ड से एक रैंक ऊँचा या नीचा सीधा कार्ड थपथपाकर उसे हटाएँ और नीचे के कार्ड खोलें।</string>
+    <string name="rules_tripeaks_step_2">फँसने पर नया बेकार कार्ड खींचने के लिए स्टॉक थपथपाएँ — इस संस्करण में स्टॉक कभी दोबारा नहीं घूमता।</string>
+    <string name="rules_tripeaks_step_3">तीनों चोटियाँ साफ़ करके जीतें।</string>
+    <string name="rules_tripeaks_tip_1">रैंक घूमते हैं: बादशाह इक्के पर खेलता है, और इक्का बादशाह पर।</string>
+
+    <!-- dominoes -->
+    <string name="rules_dominoes_goal">सबसे पहले अपना हाथ खाली करें।</string>
+    <string name="rules_dominoes_step_1">वहाँ मौजूद अंक से मेल मिलाकर, शृंखला के किसी खुले सिरे पर अपने हाथ से टाइल खेलें।</string>
+    <string name="rules_dominoes_step_2">यदि आपके पास मेल खाती टाइल न हो, तो बोनीआर्ड से एक टाइल खींचें और आपकी बारी छोड़ दी जाती है।</string>
+    <string name="rules_dominoes_step_3">अपना हाथ खाली करके जीतें।</string>
+
+    <!-- dicepoker -->
+    <string name="rules_dicepoker_goal">10 दौर जीतने वाले पहले खिलाड़ी बनें।</string>
+    <string name="rules_dicepoker_step_1">हर दौर में, दोनों खिलाड़ी पाँच पासे फेंकते हैं।</string>
+    <string name="rules_dicepoker_step_2">कुल तीन फेंकों के लिए, दो बार तक और कोई भी पासे फिर फेंकें — फिर मुकाबले के लिए रुकें।</string>
+    <string name="rules_dicepoker_step_3">बेहतर पोकर हाथ दौर जीतता है; 10 दौर सबसे पहले जीतने वाला खिलाड़ी खेल जीतता है।</string>
+
+    <!-- tangram -->
+    <string name="rules_tangram_goal">सातों खंडों को छाया-आकृति के अंदर ठीक-ठीक लगाएँ।</string>
+    <string name="rules_tangram_step_1">सात खंडों में से एक चुनें, फिर नियंत्रणों से उसे चलाएँ, घुमाएँ और उलटें।</string>
+    <string name="rules_tangram_step_2">हर खंड अतिव्यापनों और अंतरालों के बिना रूपरेखा के अंदर होना चाहिए।</string>
+    <string name="rules_tangram_step_3">सातों टैनों को आकृति में ठीक-ठीक लगाकर जीतें।</string>
+
+    <!-- anagramrush -->
+    <string name="rules_anagramrush_goal">उलटी गिनती दौड़ समाप्त करने से पहले जितने हो सकें शब्द हल करें।</string>
+    <string name="rules_anagramrush_step_1">हर शब्द को जितनी तेज़ी से हो सके सुलझाएँ।</string>
+    <string name="rules_anagramrush_step_2">हल किया हर शब्द आपके स्कोर में जुड़ता है।</string>
+    <string name="rules_anagramrush_step_3">समय ख़त्म होने से पहले जितने हो सकें हल करें।</string>
+
+    <!-- blockblast -->
+    <string name="rules_blockblast_goal">पंक्तियाँ साफ़ करने के लिए खंड रखें और जितना हो सके चलते रहें।</string>
+    <string name="rules_blockblast_step_1">तीन की ट्रे से कोई खंड थपथपाएँ, फिर 8x8 बोर्ड पर जहाँ वह जाएगा वहाँ थपथपाएँ।</string>
+    <string name="rules_blockblast_step_2">पूरी पंक्तियाँ और स्तंभ साफ़ होते हैं और स्कोर देते हैं।</string>
+    <string name="rules_blockblast_step_3">ट्रे केवल तीनों खंड उपयोग होने पर फिर भरती है।</string>
+    <string name="rules_blockblast_step_4">जब कोई बचा खंड कहीं फिट न हो तो खेल समाप्त होता है।</string>
+
+    <!-- connections -->
+    <string name="rules_connections_goal">16 शब्दों को उनके चार छिपे चार-के समूहों में क्रमबद्ध करें।</string>
+    <string name="rules_connections_step_1">चार शब्द थपथपाएँ और उन्हें समूह के रूप में जमा करें।</string>
+    <string name="rules_connections_step_2">सही समूह हल होता है; ग़लत जमा चार गलतियों में से एक लेता है, और समाप्त होने पर हारते हैं।</string>
+    <string name="rules_connections_step_3">चारों समूह हल करके जीतें।</string>
+
+    <!-- watersort -->
+    <string name="rules_watersort_goal">रंगों को क्रमबद्ध करें ताकि हर ट्यूब में एक ही रंग हो।</string>
+    <string name="rules_watersort_step_1">चुनने के लिए ट्यूब थपथपाएँ, फिर उँडेलने के लिए दूसरी ट्यूब थपथपाएँ।</string>
+    <string name="rules_watersort_step_2">आप केवल सबसे ऊपर का रंग उसी रंग पर या खाली ट्यूब में उँडेल सकते हैं।</string>
+    <string name="rules_watersort_step_3">रंगों को क्रमबद्ध करें ताकि हर ट्यूब में एक ही रंग हो।</string>
+
+    <!-- battleship -->
+    <string name="rules_battleship_goal">शत्रु के पाँचों जहाज़ डुबोएँ।</string>
+    <string name="rules_battleship_step_1">अपने पाँच जहाज़, लंबाई पाँच से दो तक, बिना अतिव्याप्त हुए सीधी क्षैतिज या ऊर्ध्व रेखाओं में छिपाएँ।</string>
+    <string name="rules_battleship_step_2">विरोधी ग्रिड पर बारी-बारी गोली चलाएँ; हर गोली, लगे या चूके, बारी आगे बढ़ाती है।</string>
+    <string name="rules_battleship_step_3">शत्रु के पाँचों जहाज़ डुबोकर जीतें।</string>
+
+    <!-- match3swap -->
+    <string name="rules_match3swap_goal">चालें ख़त्म होने से पहले लक्ष्य स्कोर तक पहुँचें।</string>
+    <string name="rules_match3swap_step_1">तीन या अधिक मेल खाते रत्नों की क्षैतिज या ऊर्ध्व पंक्ति बनाने के लिए पड़ोसी दो रत्न बदलें।</string>
+    <string name="rules_match3swap_step_2">मेल साफ़ होते हैं, ऊपर के रत्न गिरते हैं, और नए रत्न ऊपर से भरते हैं, जिससे झरना बन सकता है।</string>
+    <string name="rules_match3swap_step_3">चालें ख़त्म होने से पहले लक्ष्य स्कोर तक पहुँचकर जीतें।</string>
+
+    <!-- ginrummy -->
+    <string name="rules_ginrummy_goal">100 अंक तक पहुँचने वाले पहले खिलाड़ी बनें।</string>
+    <string name="rules_ginrummy_step_1">स्टॉक या त्याग ढेर से खींचें, फिर एक कार्ड त्यागें।</string>
+    <string name="rules_ginrummy_step_2">तीन या चार एक जैसे के मेल, या किसी सूट में तीन या अधिक का अनुक्रम बनाएँ।</string>
+    <string name="rules_ginrummy_step_3">जब आपके बचे बेमेल कार्ड दस या कम हों तो दस्तक दें, या शून्य के लिए जीन जाएँ।</string>
+    <string name="rules_ginrummy_step_4">100 अंक सबसे पहले पहुँचने वाला खिलाड़ी जीतता है।</string>
+
+    <!-- quoridor -->
+    <string name="rules_quoridor_goal">अपनी गोटी को 9x9 बोर्ड के दूर पक्ष तक दौड़ाएँ।</string>
+    <string name="rules_quoridor_step_1">हर बारी में दूर पक्ष की ओर एक वर्ग लंबवत चलें।</string>
+    <string name="rules_quoridor_step_2">प्रतिद्वंद्वी के आमने-सामने, उनके ऊपर सीधे कूदें, या कूद अवरुद्ध हो तो उनके बगल में विकर्ण कदम रखें।</string>
+    <string name="rules_quoridor_step_3">आपके पास रास्ते रोकने के लिए दस दीवारें हैं, लेकिन दीवार कभी किसी भी गोटी को उसके लक्ष्य तक रास्ता लिए बिना नहीं छोड़ सकती।</string>
+
+    <!-- spellingbee -->
+    <string name="rules_spellingbee_goal">सात छत्ते अक्षरों से जितने हो सकें शब्द बनाएँ।</string>
+    <string name="rules_spellingbee_step_1">कम से कम चार अक्षरों के शब्द बनाने के लिए छत्ते अक्षर क्रम से थपथपाएँ।</string>
+    <string name="rules_spellingbee_step_2">हर शब्द में केंद्र अक्षर होना चाहिए, असली शब्द होना चाहिए, और पहले मिले शब्द को दोहराना नहीं चाहिए।</string>
+    <string name="rules_spellingbee_step_3">चार-अक्षर शब्द एक अंक देते हैं और लंबे शब्द प्रति अक्षर स्कोर देते हैं, सभी सात अक्षरों वाले पैनग्राम के लिए बोनस के साथ।</string>
+    <string name="rules_spellingbee_step_4">पूरा होने पर जब चाहें समाप्त करें दबाएँ।</string>
+
+    <!-- emojiguess -->
+    <string name="rules_emojiguess_goal">इमोजी पढ़ें और बताएँ कि वे किस फ़िल्म, जगह, व्यक्ति या चीज़ का संकेत देते हैं।</string>
+    <string name="rules_emojiguess_step_1">इमोजी और श्रेणी संकेत देखें।</string>
+    <string name="rules_emojiguess_step_2">वह लिखित नाम चुनें जो आपको लगता है कि इमोजी इंगित करते हैं।</string>
+    <string name="rules_emojiguess_step_3">सही चयन अंक देता है और आपकी स्ट्रीक बढ़ाता है; ग़लत चयन आपके तीन जीवनों में से एक लेता है।</string>
+    <string name="rules_emojiguess_step_4">जीवन ख़त्म होने तक चलते रहें, और नया बेस्ट स्कोर बनाने का पीछा करें।</string>
+    <string name="rules_emojiguess_tip_1">इमोजी बाएँ से दाएँ पढ़ें — क्रम में रंग, क्रियाएँ और वस्तुएँ आमतौर पर नाम बनाती हैं।</string>
+    <string name="rules_emojiguess_tip_2">श्रेणी का उपयोग करें: जगह फ़िल्म नहीं होती।</string>
+
+    <!-- videopoker -->
+    <string name="rules_videopoker_goal">Jacks or better के हाथों से अपने आरंभिक क्रेडिट को भुगतानों में बदलें।</string>
+    <string name="rules_videopoker_step_1">बेट रखें — आप 100 क्रेडिट से शुरू करते हैं।</string>
+    <string name="rules_videopoker_step_2">आपको पाँच कार्ड दिए जाते हैं; चाहे जाने वाले कार्ड रोकने के लिए उन्हें थपथपाएँ।</string>
+    <string name="rules_videopoker_step_3">बाकियों के लिए बदले कार्ड खींचें।</string>
+    <string name="rules_videopoker_step_4">Jacks or better के हाथों के भुगतान आपके शेष में क्रेडिट जोड़ते हैं। क्रेडिट ख़त्म होने पर दौड़ समाप्त होती है।</string>
+
+    <!-- onitama -->
+    <string name="rules_onitama_goal">शत्रु बादशाह को पकड़ें, या अपने बादशाह को शत्रु मंदिर पर ले जाएँ।</string>
+    <string name="rules_onitama_step_1">अपने दो चल कार्डों में से एक चुनें और अपने दृष्टिकोण से उसके चिह्नित वर्गों में से किसी एक से अपना एक मोहरा चलाएँ। शत्रु मोहरा पकड़ना अनुमति प्राप्त है।</string>
+    <string name="rules_onitama_step_2">आपके द्वारा उपयोग किया कार्ड तटस्थ कार्ड से बदल दिया जाता है।</string>
+    <string name="rules_onitama_step_3">शत्रु बादशाह को पकड़कर या अपने बादशाह को शत्रु मंदिर पर ले जाकर जीतें।</string>
+
+    <!-- mahjongsolitaire -->
+    <string name="rules_mahjongsolitaire_goal">पूरा लेआउट साफ़ करें।</string>
+    <string name="rules_mahjongsolitaire_step_1">मुक्त टाइल चुनने के लिए उसे थपथपाएँ, फिर जोड़ी हटाने के लिए उसकी मेल खाती मुक्त टाइल थपथपाएँ।</string>
+    <string name="rules_mahjongsolitaire_step_2">टाइल तभी मुक्त है जब उसे कुछ न ढके और उसके बाएँ या दाएँ पक्षों में से कम से कम एक खुला हो।</string>
+    <string name="rules_mahjongsolitaire_step_3">पूरा लेआउट साफ़ करके जीतें।</string>
+
+    <!-- doodlejump -->
+    <string name="rules_doodlejump_goal">गिरे बिना जितना ऊँचा हो सके चढ़ें।</string>
+    <string name="rules_doodlejump_step_1">कूदने वाला अपने आप उछलता है, इसलिए ऊपर के हर प्लेटफ़ॉर्म पर उतरने के लिए बाएँ-दाएँ चलाएँ।</string>
+    <string name="rules_doodlejump_step_2">ऊपर उछलते रहें और स्क्रीन के नीचे से नीचे न गिरें।</string>
+    <string name="rules_doodlejump_step_3">बड़ा स्कोर बनाने का पीछा करने के लिए जितना ऊँचा हो सके चढ़ें।</string>
+
+    <!-- cardbluff -->
+    <string name="rules_cardbluff_goal">कार्ड पकड़े रहने वाले अंतिम खिलाड़ी बनें।</string>
+    <string name="rules_cardbluff_step_1">फेंटे गए ताश के पत्तों से हर खिलाड़ी को पाँच छिपे कार्ड मिलते हैं।</string>
+    <string name="rules_cardbluff_step_2">अपनी बारी में, या तो बोली बढ़ाएँ — यह दावा करते हुए कि खेल में सभी कार्डों में से कम से कम उतने कार्ड एक ही रैंक के हैं — या खड़ी बोली को चुनौती दें।</string>
+    <string name="rules_cardbluff_step_3">बोलियाँ बढ़ती रहनी चाहिए। जब बोली को चुनौती दी जाती है, दोनों हाथ दिखा दिए जाते हैं: यदि बोली सही है, तो चुनौती देने वाला एक कार्ड खोता है; नहीं तो बोली लगाने वाला एक कार्ड खोता है।</string>
+    <string name="rules_cardbluff_step_4">चुनौती हारने वाला एक कार्ड खोता है और अगला दौर शुरू करता है। कार्ड बचे रहने वाला अंतिम खिलाड़ी जीतता है।</string>
+    <string name="rules_cardbluff_tip_1">पहले अपने ही किसी रैंक के कार्ड गिनें — वे आप निश्चित रूप से जानते हैं।</string>
+    <string name="rules_cardbluff_tip_2">छोटी बढ़ोतरी आपका खेल बताए बिना दबाव बनाए रखती है।</string>
+    <string name="rules_cardbluff_tip_3">ताश में हर रैंक के केवल चार कार्ड होते हैं।</string>
+</resources>

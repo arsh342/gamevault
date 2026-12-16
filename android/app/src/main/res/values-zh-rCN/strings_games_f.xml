@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Games batch F: cardbluff.
+         No common_* keys here (chrome batch owns those, reused where present);
+         per-game keys below are dedupe candidates if an identical string lands
+         in another batch. -->
+
+    <!-- Card Bluff -->
+    <string name="cardbluff_ai_label">AI</string>
+    <string name="cardbluff_rank_aces">A</string>
+    <string name="cardbluff_rank_jacks">J</string>
+    <string name="cardbluff_rank_queens">Q</string>
+    <string name="cardbluff_rank_kings">K</string>
+    <string name="cardbluff_rank_s_format">%1$s</string>
+    <string name="cardbluff_bid_format">%1$d张%2$s</string>
+    <string name="cardbluff_challenged_lost">%1$s质疑%2$s——%3$s失去一张牌</string>
+    <string name="cardbluff_challenged">%1$s质疑%2$s</string>
+    <string name="cardbluff_card_count">牌 %1$d</string>
+    <string name="cardbluff_current_bid">当前叫牌 %1$s</string>
+    <string name="cardbluff_current_bid_by">当前叫牌 %1$s，出自%2$s</string>
+    <string name="cardbluff_no_bid_yet">尚无人叫牌</string>
+    <string name="cardbluff_current_bid_label">当前叫牌</string>
+    <string name="cardbluff_by_bidder">出自%1$s</string>
+    <string name="cardbluff_no_cards">没有牌</string>
+    <string name="cardbluff_decrease_bid_count">减少叫牌数量</string>
+    <string name="cardbluff_increase_bid_count">增加叫牌数量</string>
+    <string name="cardbluff_bid_count">叫牌数量%1$d</string>
+    <string name="cardbluff_bid_label">叫牌 %1$d张%2$s</string>
+    <string name="cardbluff_challenge_action">揭穿谎言</string>
+    <string name="cardbluff_challenge">质疑</string>
+    <string name="cardbluff_bid_rank">叫牌点数 %1$s</string>
+    <string name="cardbluff_opponent_card_of">对手的牌%1$d/%2$d，背面朝上</string>
+</resources>

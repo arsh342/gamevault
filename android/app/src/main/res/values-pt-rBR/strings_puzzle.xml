@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Shared PuzzleViewModel errors (sudoku, minesweeper, memory, wordsearch,
+         crossword). PuzzleUiError carries one of these ids; the screens resolve
+         it with stringResource at composition. The puzzle_error_* fallback keys
+         preserve the former per-site English literals; the kind keys localize
+         the Rust PuzzleError variants (gv_ffi puzzle.rs #[error] messages),
+         mapped in PuzzleViewModel by PuzzleException type. -->
+
+    <!-- Per-site fallbacks (unknown / non-PuzzleException failures) -->
+    <string name="puzzle_error_action_failed">Falha na ação do quebra-cabeça</string>
+    <string name="puzzle_error_restart_failed">Não foi possível reiniciar o quebra-cabeça</string>
+    <string name="puzzle_error_start_failed">Não foi possível iniciar o quebra-cabeça</string>
+    <string name="puzzle_error_pause_failed">Não foi possível pausar o quebra-cabeça</string>
+    <string name="puzzle_error_resume_failed">Não foi possível continuar o quebra-cabeça</string>
+    <string name="puzzle_error_create_failed">Não foi possível criar o quebra-cabeça</string>
+    <string name="puzzle_error_timer_failed">Não foi possível atualizar o cronômetro do quebra-cabeça</string>
+    <string name="puzzle_error_mismatch_failed">Não foi possível resolver a diferença entre as cartas</string>
+
+    <!-- Rust PuzzleError kinds -->
+    <string name="puzzle_error_wrong_game">Essa ação é para outro jogo</string>
+    <string name="puzzle_error_game_over">O quebra-cabeça acabou</string>
+    <string name="puzzle_error_paused">O quebra-cabeça está pausado</string>
+    <string name="puzzle_error_out_of_bounds">Essa célula está fora do tabuleiro</string>
+    <string name="puzzle_error_invalid_digit">Os dígitos são de 1 a 9</string>
+    <string name="puzzle_error_given_cell">Essa célula já vem preenchida</string>
+    <string name="puzzle_error_cell_solved">Essa célula já está resolvida</string>
+    <string name="puzzle_error_cell_filled">As notas só vão em células vazias</string>
+    <string name="puzzle_error_nothing_to_clear">Não há nada para limpar</string>
+    <string name="puzzle_error_already_revealed">Essa célula já está aberta</string>
+    <string name="puzzle_error_flagged">Remova a bandeira antes</string>
+    <string name="puzzle_error_not_hidden">Só células ocultas podem ser marcadas</string>
+    <string name="puzzle_error_cannot_chord">Não dá para fazer corda ali</string>
+    <string name="puzzle_error_not_face_down">Essa carta já está virada para cima</string>
+    <string name="puzzle_error_nothing_to_resolve">Nenhum par diferente está visível</string>
+    <string name="puzzle_error_not_straight">As seleções devem ser linhas retas</string>
+
+</resources>

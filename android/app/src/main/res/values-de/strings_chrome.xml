@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Chrome batch: shared common_* keys are owned here for reuse by other batches. -->
+
+    <!-- Shared common -->
+    <string name="common_offline">Offline</string>
+    <string name="common_player">Spieler</string>
+    <string name="common_difficulty_expert">Experte</string>
+    <string name="common_board_unavailable">Dieses Spielbrett ist gerade nicht verfügbar.</string>
+    <string name="common_a11y_to_move">am Zug</string>
+    <string name="common_board_size_suffix">" · %1$d×%2$d"</string>
+
+    <!-- Setup sheet -->
+    <string name="setup_players">Spieler</string>
+    <string name="setup_theme">Design</string>
+    <string name="setup_no_guess_boards">Bretter ohne Raten</string>
+    <string name="setup_question_mark_flags">Fragezeichen-Flaggen</string>
+    <string name="setup_dots_boxes_hint">%1$d × %2$d Kästchen</string>
+
+    <!-- Stats -->
+    <string name="stats_legend_won">%1$d gewonnen</string>
+    <string name="stats_legend_drawn">%1$d unentschieden</string>
+    <string name="stats_legend_lost">%1$d verloren</string>
+
+    <!-- Dedupe canonical common_* (generic identical values) -->
+    <string name="common_pause">Pause</string>
+    <string name="common_resume">Weiter</string>
+    <string name="common_game_over">Spiel vorbei</string>
+    <string name="common_new_best_score">Neuer Rekord!</string>
+    <string name="common_score_value">Punkte %1$d</string>
+    <string name="common_score_value_str">Punkte %1$s</string>
+    <string name="common_score_label">Punktestand</string>
+    <string name="common_status_to_move">%1$s ist am Zug</string>
+    <string name="pass_to_player">Gib an %1$s weiter</string>
+    <string name="pass_ready_hint">Tippe, wenn du bereit bist</string>
+    <string name="common_ai_thinking">KI denkt nach…</string>
+    <string name="common_your_turn">Du bist am Zug</string>
+    <string name="common_face_down_card">Verdeckte Karte</string>
+    <string name="common_opponent_tile_of">Gegnerstein %1$d von %2$d, verdeckt</string>
+    <string name="common_opponent_die_of">Gegnerwürfel %1$d von %2$d, verdeckt</string>
+    <string name="common_selected_suffix">, ausgewählt</string>
+    <string name="common_selected">Ausgewählt</string>
+    <string name="common_a11y_selected">ausgewählt</string>
+    <string name="common_not_selected">Nicht ausgewählt</string>
+    <string name="common_a11y_not_selected">nicht ausgewählt</string>
+    <string name="common_suit_spades">Pik</string>
+    <string name="common_suit_hearts">Herz</string>
+    <string name="common_suit_diamonds">Karo</string>
+    <string name="common_suit_clubs">Kreuz</string>
+    <string name="common_rank_ace">Ass</string>
+    <string name="common_rank_jack">Bube</string>
+    <string name="common_rank_queen">Dame</string>
+    <string name="common_rank_king">König</string>
+    <string name="common_rank_a">A</string>
+    <string name="common_rank_j">J</string>
+    <string name="common_rank_q">Q</string>
+    <string name="common_rank_k">K</string>
+    <string name="common_card_of">%1$s von %2$s</string>
+    <string name="common_color_red">rot</string>
+    <string name="common_color_green">grün</string>
+    <string name="common_color_blue">blau</string>
+    <string name="common_color_yellow">gelb</string>
+    <string name="common_color_black">schwarz</string>
+    <string name="common_color_white">weiß</string>
+    <string name="common_color_purple">violett</string>
+    <string name="common_color_orange">orange</string>
+    <string name="common_color_pink">rosa</string>
+    <string name="common_color_teal">türkis</string>
+    <string name="common_caption_offline_pass_and_play">Offline · abwechselnd spielen</string>
+    <string name="common_caption_online_two_players">Online · zwei Spieler</string>
+    <string name="common_caption_online_solo">Online · solo</string>
+    <string name="common_seat_number">Sitz %1$d</string>
+    <string name="common_caption_vs_ai">Gegen KI · %1$s</string>
+    <plurals name="common_lives_left">
+        <item quantity="one">%1$d Leben übrig</item>
+        <item quantity="other">%1$d Leben übrig</item>
+    </plurals>
+</resources>

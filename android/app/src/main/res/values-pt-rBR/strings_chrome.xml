@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Chrome batch: shared common_* keys are owned here for reuse by other batches. -->
+
+    <!-- Shared common -->
+    <string name="common_offline">Offline</string>
+    <string name="common_player">Jogador</string>
+    <string name="common_difficulty_expert">Especialista</string>
+    <string name="common_board_unavailable">Este tabuleiro não está disponível agora.</string>
+    <string name="common_a11y_to_move">a jogar</string>
+    <string name="common_board_size_suffix">" · %1$d×%2$d"</string>
+
+    <!-- Setup sheet -->
+    <string name="setup_players">Jogadores</string>
+    <string name="setup_theme">Tema</string>
+    <string name="setup_no_guess_boards">Tabuleiros sem chute</string>
+    <string name="setup_question_mark_flags">Bandeiras com ponto de interrogação</string>
+    <string name="setup_dots_boxes_hint">%1$d × %2$d caixas</string>
+
+    <!-- Stats -->
+    <string name="stats_legend_won">%1$d vitórias</string>
+    <string name="stats_legend_drawn">%1$d empates</string>
+    <string name="stats_legend_lost">%1$d derrotas</string>
+
+    <!-- Dedupe canonical common_* (generic identical values) -->
+    <string name="common_pause">Pausar</string>
+    <string name="common_resume">Continuar</string>
+    <string name="common_game_over">Fim de jogo</string>
+    <string name="common_new_best_score">Novo recorde de pontos!</string>
+    <string name="common_score_value">Pontos %1$d</string>
+    <string name="common_score_value_str">Pontos %1$s</string>
+    <string name="common_score_label">Pontuação</string>
+    <string name="common_status_to_move">%1$s a jogar</string>
+    <string name="pass_to_player">Passe para %1$s</string>
+    <string name="pass_ready_hint">Toque quando estiver pronto</string>
+    <string name="common_ai_thinking">IA pensando…</string>
+    <string name="common_your_turn">Sua vez</string>
+    <string name="common_face_down_card">Carta virada para baixo</string>
+    <string name="common_opponent_tile_of">Pedra do oponente %1$d de %2$d, virada para baixo</string>
+    <string name="common_opponent_die_of">Dado do oponente %1$d de %2$d, virado para baixo</string>
+    <string name="common_selected_suffix">, selecionada</string>
+    <string name="common_selected">Selecionada</string>
+    <string name="common_a11y_selected">selecionada</string>
+    <string name="common_not_selected">Não selecionada</string>
+    <string name="common_a11y_not_selected">não selecionada</string>
+    <string name="common_suit_spades">espadas</string>
+    <string name="common_suit_hearts">copas</string>
+    <string name="common_suit_diamonds">ouros</string>
+    <string name="common_suit_clubs">paus</string>
+    <string name="common_rank_ace">Ás</string>
+    <string name="common_rank_jack">Valete</string>
+    <string name="common_rank_queen">Dama</string>
+    <string name="common_rank_king">Rei</string>
+    <string name="common_rank_a">A</string>
+    <string name="common_rank_j">J</string>
+    <string name="common_rank_q">Q</string>
+    <string name="common_rank_k">K</string>
+    <string name="common_card_of">%1$s de %2$s</string>
+    <string name="common_color_red">vermelho</string>
+    <string name="common_color_green">verde</string>
+    <string name="common_color_blue">azul</string>
+    <string name="common_color_yellow">amarelo</string>
+    <string name="common_color_black">preto</string>
+    <string name="common_color_white">branco</string>
+    <string name="common_color_purple">roxo</string>
+    <string name="common_color_orange">laranja</string>
+    <string name="common_color_pink">rosa</string>
+    <string name="common_color_teal">verde-azulado</string>
+    <string name="common_caption_offline_pass_and_play">Offline · no mesmo aparelho</string>
+    <string name="common_caption_online_two_players">Online · dois jogadores</string>
+    <string name="common_caption_online_solo">Online · solo</string>
+    <string name="common_seat_number">assento %1$d</string>
+    <string name="common_caption_vs_ai">Contra IA · %1$s</string>
+    <plurals name="common_lives_left">
+        <item quantity="one">Resta %1$d vida</item>
+        <item quantity="other">Restam %1$d vidas</item>
+    </plurals>
+</resources>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Chrome batch: shared common_* keys are owned here for reuse by other batches. -->
+    <!-- Shared common -->
+    <string name="common_offline">Оффлайн</string>
+    <string name="common_player">Игрок</string>
+    <string name="common_difficulty_expert">Эксперт</string>
+    <string name="common_board_unavailable">Эта игровая доска сейчас недоступна.</string>
+    <string name="common_a11y_to_move">ходит</string>
+    <string name="common_board_size_suffix">" · %1$d×%2$d"</string>
+    <!-- Setup sheet -->
+    <string name="setup_players">Игроки</string>
+    <string name="setup_theme">Тема</string>
+    <string name="setup_no_guess_boards">Доски без угадывания</string>
+    <string name="setup_question_mark_flags">Флаги со знаком вопроса</string>
+    <string name="setup_dots_boxes_hint">%1$d × %2$d квадратов</string>
+    <!-- Stats -->
+    <string name="stats_legend_won">Побед: %1$d</string>
+    <string name="stats_legend_drawn">Ничьих: %1$d</string>
+    <string name="stats_legend_lost">Поражений: %1$d</string>
+    <!-- Dedupe canonical common_* (generic identical values) -->
+    <string name="common_pause">Пауза</string>
+    <string name="common_resume">Продолжить</string>
+    <string name="common_game_over">Игра окончена</string>
+    <string name="common_new_best_score">Новый рекорд!</string>
+    <string name="common_score_value">Очки: %1$d</string>
+    <string name="common_score_value_str">Очки: %1$s</string>
+    <string name="common_score_label">Счёт</string>
+    <string name="common_status_to_move">Ходит %1$s</string>
+    <string name="pass_to_player">Передайте %1$s</string>
+    <string name="pass_ready_hint">Нажмите, когда будете готовы</string>
+    <string name="common_ai_thinking">ИИ думает…</string>
+    <string name="common_your_turn">Ваш ход</string>
+    <string name="common_face_down_card">Карта рубашкой вниз</string>
+    <string name="common_opponent_tile_of">Плитка соперника %1$d из %2$d, рубашкой вниз</string>
+    <string name="common_opponent_die_of">Кость соперника %1$d из %2$d, рубашкой вниз</string>
+    <string name="common_selected_suffix">, выбрано</string>
+    <string name="common_selected">Выбрано</string>
+    <string name="common_a11y_selected">выбрано</string>
+    <string name="common_not_selected">Не выбрано</string>
+    <string name="common_a11y_not_selected">не выбрано</string>
+    <string name="common_suit_spades">пики</string>
+    <string name="common_suit_hearts">черви</string>
+    <string name="common_suit_diamonds">бубны</string>
+    <string name="common_suit_clubs">трефы</string>
+    <string name="common_rank_ace">Туз</string>
+    <string name="common_rank_jack">Валет</string>
+    <string name="common_rank_queen">Дама</string>
+    <string name="common_rank_king">Король</string>
+    <string name="common_rank_a">Т</string>
+    <string name="common_rank_j">В</string>
+    <string name="common_rank_q">Д</string>
+    <string name="common_rank_k">К</string>
+    <string name="common_card_of">%1$s %2$s</string>
+    <string name="common_color_red">красный</string>
+    <string name="common_color_green">зелёный</string>
+    <string name="common_color_blue">синий</string>
+    <string name="common_color_yellow">жёлтый</string>
+    <string name="common_color_black">чёрный</string>
+    <string name="common_color_white">белый</string>
+    <string name="common_color_purple">фиолетовый</string>
+    <string name="common_color_orange">оранжевый</string>
+    <string name="common_color_pink">розовый</string>
+    <string name="common_color_teal">бирюзовый</string>
+    <string name="common_caption_offline_pass_and_play">Оффлайн · передавайте устройство</string>
+    <string name="common_caption_online_two_players">Онлайн · два игрока</string>
+    <string name="common_caption_online_solo">Онлайн · соло</string>
+    <string name="common_seat_number">место %1$d</string>
+    <string name="common_caption_vs_ai">Против ИИ · %1$s</string>
+    <plurals name="common_lives_left">
+        <item quantity="one">Осталась %1$d жизнь</item>
+        <item quantity="few">Осталось %1$d жизни</item>
+        <item quantity="many">Осталось %1$d жизней</item>
+        <item quantity="other">Осталось %1$d жизни</item>
+    </plurals>
+</resources>

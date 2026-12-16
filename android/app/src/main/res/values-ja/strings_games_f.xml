@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Games batch F: cardbluff.
+         No common_* keys here (chrome batch owns those, reused where present);
+         per-game keys below are dedupe candidates if an identical string lands
+         in another batch. -->
+
+    <!-- Card Bluff -->
+    <string name="cardbluff_ai_label">AI</string>
+    <string name="cardbluff_rank_aces">エース</string>
+    <string name="cardbluff_rank_jacks">ジャック</string>
+    <string name="cardbluff_rank_queens">クイーン</string>
+    <string name="cardbluff_rank_kings">キング</string>
+    <string name="cardbluff_rank_s_format">%1$s</string>
+    <string name="cardbluff_bid_format">%2$sが%1$d枚</string>
+    <string name="cardbluff_challenged_lost">%1$sが%2$sに挑戦 — %3$sがカードを1枚失った</string>
+    <string name="cardbluff_challenged">%1$sが%2$sに挑戦した</string>
+    <string name="cardbluff_card_count">カード%1$d枚</string>
+    <string name="cardbluff_current_bid">現在の宣言%1$s</string>
+    <string name="cardbluff_current_bid_by">現在の宣言%1$s（%2$s）</string>
+    <string name="cardbluff_no_bid_yet">まだ宣言はありません</string>
+    <string name="cardbluff_current_bid_label">現在の宣言</string>
+    <string name="cardbluff_by_bidder">%1$sが宣言</string>
+    <string name="cardbluff_no_cards">カードなし</string>
+    <string name="cardbluff_decrease_bid_count">宣言数を減らす</string>
+    <string name="cardbluff_increase_bid_count">宣言数を増やす</string>
+    <string name="cardbluff_bid_count">宣言数%1$d</string>
+    <string name="cardbluff_bid_label">宣言%2$sが%1$d枚</string>
+    <string name="cardbluff_challenge_action">ブラフを見破る</string>
+    <string name="cardbluff_challenge">挑戦</string>
+    <string name="cardbluff_bid_rank">宣言ランク%1$s</string>
+    <string name="cardbluff_opponent_card_of">相手のカード%1$d/%2$d、裏向き</string>
+</resources>

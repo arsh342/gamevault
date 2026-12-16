@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Games batch F: cardbluff.
+         No common_* keys here (chrome batch owns those, reused where present);
+         per-game keys below are dedupe candidates if an identical string lands
+         in another batch. -->
+
+    <!-- Card Bluff -->
+    <string name="cardbluff_ai_label">AI</string>
+    <string name="cardbluff_rank_aces">Aces</string>
+    <string name="cardbluff_rank_jacks">Jacks</string>
+    <string name="cardbluff_rank_queens">Queens</string>
+    <string name="cardbluff_rank_kings">Kings</string>
+    <string name="cardbluff_rank_s_format">%1$ss</string>
+    <string name="cardbluff_bid_format">%1$d %2$s</string>
+    <string name="cardbluff_challenged_lost">%1$s challenged %2$s — %3$s lost a card</string>
+    <string name="cardbluff_challenged">%1$s challenged %2$s</string>
+    <string name="cardbluff_card_count">Cards %1$d</string>
+    <string name="cardbluff_current_bid">Current bid %1$s</string>
+    <string name="cardbluff_current_bid_by">Current bid %1$s by %2$s</string>
+    <string name="cardbluff_no_bid_yet">No bid yet</string>
+    <string name="cardbluff_current_bid_label">CURRENT BID</string>
+    <string name="cardbluff_by_bidder">by %1$s</string>
+    <string name="cardbluff_no_cards">No cards</string>
+    <string name="cardbluff_decrease_bid_count">Decrease bid count</string>
+    <string name="cardbluff_increase_bid_count">Increase bid count</string>
+    <string name="cardbluff_bid_count">Bid count %1$d</string>
+    <string name="cardbluff_bid_label">Bid %1$d %2$s</string>
+    <string name="cardbluff_challenge_action">Call the bluff</string>
+    <string name="cardbluff_challenge">Challenge</string>
+    <string name="cardbluff_bid_rank">Bid rank %1$s</string>
+    <string name="cardbluff_opponent_card_of">Opponent card %1$d of %2$d, face down</string>
+</resources>

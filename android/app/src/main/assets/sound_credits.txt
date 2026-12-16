@@ -1,0 +1,35 @@
+GameVault sound bank — credits and licenses (fixH56)
+
+All downloaded audio is CC0 1.0. No attribution is required; this file
+records sources for transparency. Synthesized sounds are original
+generated audio released as CC0/public domain.
+
+Source packs (Kenney.nl, CC0 — License.txt embedded in each ZIP):
+- Interface Sounds — https://kenney.nl/assets/interface-sounds
+  Used: select (select_007.ogg)
+- Music Jingles — https://kenney.nl/assets/music-jingles
+  Used: victory (jingles_PIZZI02.ogg), defeat (jingles_PIZZI11.ogg),
+        draw (jingles_PIZZI08.ogg)
+- Impact Sounds — https://kenney.nl/assets/impact-sounds
+  Used: move (impactWood_medium_000.ogg),
+        thud (impactSoft_heavy_000.ogg), bell (impactBell_heavy_002.ogg)
+- Casino Audio — https://kenney.nl/assets/casino-audio
+  Used: dice_roll (dice-shake-2.ogg), dice_land (dice-throw-3.ogg),
+        card_flip (card-slide-7.ogg), card_place (card-place-1.ogg),
+        shuffle (card-shuffle.ogg), chip (chip-lay-1.ogg)
+- RPG Audio — https://kenney.nl/assets/rpg-audio
+  Used: coin (handleCoins.ogg), swoosh (knifeSlice.ogg)
+
+Freesound (CC0 1.0, verified on each sound page):
+- pour — "Pouring Water Short Free" by AardsReal (842163)
+  https://freesound.org/people/AardsReal/sounds/842163/
+- splash — "Water Splash" by AardsReal (829676)
+  https://freesound.org/people/AardsReal/sounds/829676/
+
+License: Creative Commons Zero 1.0 (CC0 1.0) —
+http://creativecommons.org/publicdomain/zero/1.0/
+
+Synthesized original audio (CC0/public domain, python3 stdlib):
+- reject (quiet 165 Hz buzz), simon0–simon3 (C4/E4/G4/C5 pad tones),
+  pop, bounce
+Note: Simon pads 4–7 currently reuse simon0–simon3 samples.

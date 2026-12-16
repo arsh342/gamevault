@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Games batch C: hanoi, higherlower, klondike, liarsdice, lightsout, ludo,
+         mahjongsolitaire, mancala, mastermind, match3swap, memory, minesweeper,
+         ninemensmorris. Identical pre-existing keys are reused instead of duplicated
+         (difficulty_*, status_*, mode_solo/mode_online, default_player_name,
+         default_local_name, undo/restart/menu_new_setup, result_game_complete,
+         cell_empty, planned common_* from strings_chrome.xml). Per-game keys below
+         that duplicate another game's identical text are dedupe candidates. -->
+    <!-- Hanoi -->
+    <string name="hanoi_status_solved_moves">Решено за %1$d ходов</string>
+    <string name="hanoi_status_disc_selected">Выбран диск %1$d · ходов: %2$d</string>
+    <string name="hanoi_status_peg_selected">Выбран штырёк %1$d · ходов: %2$d</string>
+    <string name="hanoi_status_moves_best">%1$d ходов · рекорд: %2$d</string>
+    <string name="hanoi_title_solved">Решено!</string>
+    <string name="hanoi_peg_empty">Штырёк %1$d, пустой</string>
+    <string name="hanoi_peg_top">Штырёк %1$d, верхний диск размера %2$d, дисков: %3$s</string>
+    <string name="hanoi_legal_target_suffix">, допустимая цель</string>
+    <string name="hanoi_peg_label">Штырёк %1$d</string>
+    <!-- Higher or Lower -->
+    <string name="higherlower_status_win_streak">Серия %1$d — вы победили!</string>
+    <string name="higherlower_status_out_of_lives">Жизни закончились — игра окончена</string>
+    <string name="higherlower_status_deck_exhausted">Колода закончилась — игра окончена</string>
+    <string name="higherlower_status_streak_lives">Серия %1$d · %2$s</string>
+    <string name="higherlower_banner_correct">Правильно!</string>
+    <string name="higherlower_banner_wrong">Неверно</string>
+    <string name="higherlower_banner_tie">Ничья — серия сброшена</string>
+    <string name="higherlower_cards_left">Осталось карт: %1$d</string>
+    <string name="higherlower_previous_card">Предыдущая карта, %1$s</string>
+    <string name="higherlower_current_card">Текущая карта, %1$s</string>
+    <string name="higherlower_previous_label">Предыдущая</string>
+    <string name="higherlower_higher">Выше ↑</string>
+    <string name="higherlower_lower">Ниже ↓</string>
+    <string name="higherlower_streak">Серия %1$d</string>
+    <string name="higherlower_streak_flames">Серия %1$d %2$s</string>
+    <plurals name="higherlower_lives_count">
+        <item quantity="one">%1$s %2$d жизнь</item>
+        <item quantity="few">%1$s %2$d жизни</item>
+        <item quantity="many">%1$s %2$d жизней</item>
+        <item quantity="other">%1$s %2$d жизни</item>
+    </plurals>
+    <!-- Klondike -->
+    <string name="klondike_waste_selected">Сброс %1$s выбран</string>
+    <string name="klondike_tableau_selected">Игровой столбец %1$d, выбрано: %2$s</string>
+    <string name="klondike_foundation_selected">Выбрана база: %1$s</string>
+    <string name="klondike_status_solved">Решено!</string>
+    <string name="klondike_status_foundations">На базах: %1$d/52</string>
+    <string name="klondike_stock_description">Колода, карт: %1$d, нажмите, чтобы взять</string>
+    <string name="klondike_stock_empty_recycle">Колода пуста, в сбросе карт: %1$d, нажмите, чтобы вернуть</string>
+    <string name="klondike_stock_empty">Колода пуста</string>
+    <string name="klondike_waste_card">Сброс: %1$s</string>
+    <string name="klondike_waste_empty">Сброс, пусто</string>
+    <string name="klondike_foundation_top">База %1$s, %2$s, верхняя карта %3$s</string>
+    <string name="klondike_foundation_empty">База %1$s, пустая</string>
+    <string name="klondike_tableau_top">Игровой столбец %1$d, %2$s, верхняя карта %3$s лицом вверх</string>
+    <string name="klondike_tableau_empty">Игровой столбец %1$d, пустой</string>
+    <string name="klondike_move_to_foundation">Переместить в базу</string>
+    <string name="klondike_empty_tableau_column">Пустой игровой столбец</string>
+    <string name="klondike_caption_solo_draw1">Соло · брать по 1</string>
+    <plurals name="klondike_cards">
+        <item quantity="one">%1$d карта</item>
+        <item quantity="few">%1$d карты</item>
+        <item quantity="many">%1$d карт</item>
+        <item quantity="other">%1$d карты</item>
+    </plurals>
+    <!-- Liar\'s Dice -->
+    <string name="liarsdice_number_one">Один</string>
+    <string name="liarsdice_number_two">Два</string>
+    <string name="liarsdice_number_three">Три</string>
+    <string name="liarsdice_number_four">Четыре</string>
+    <string name="liarsdice_number_five">Пять</string>
+    <string name="liarsdice_number_six">Шесть</string>
+    <string name="liarsdice_number_seven">Семь</string>
+    <string name="liarsdice_number_eight">Восемь</string>
+    <string name="liarsdice_number_nine">Девять</string>
+    <string name="liarsdice_number_ten">Десять</string>
+    <string name="liarsdice_bid_format">%2$d × %1$s</string>
+    <string name="liarsdice_ai_label">ИИ</string>
+    <string name="liarsdice_challenged_lost">%1$s оспорил ставку %2$s — %3$s потерял кость</string>
+    <string name="liarsdice_challenged">%1$s оспорил ставку %2$s</string>
+    <string name="liarsdice_dice_count">Костей: %1$d</string>
+    <string name="liarsdice_current_bid">Текущая ставка: %1$s</string>
+    <string name="liarsdice_current_bid_by">Текущая ставка %1$s от игрока %2$s</string>
+    <string name="liarsdice_no_bid_yet">Ставок ещё нет</string>
+    <string name="liarsdice_current_bid_label">ТЕКУЩАЯ СТАВКА</string>
+    <string name="liarsdice_by_bidder">от игрока %1$s</string>
+    <string name="liarsdice_no_dice">Нет костей</string>
+    <string name="liarsdice_decrease_bid_count">Уменьшить количество в ставке</string>
+    <string name="liarsdice_increase_bid_count">Увеличить количество в ставке</string>
+    <string name="liarsdice_bid_count">Количество в ставке: %1$d</string>
+    <string name="liarsdice_bid_label">Ставка: %1$s</string>
+    <string name="liarsdice_challenge_action">Оспорить ставку, лгун!</string>
+    <string name="liarsdice_challenge">Оспорить</string>
+    <string name="liarsdice_bid_face">Грань ставки: %1$d</string>
+    <string name="liarsdice_die_showing">Кость показывает %1$d</string>
+    <string name="liarsdice_face_down_die">Кость рубашкой вниз</string>
+    <!-- Lights Out -->
+    <string name="lightsout_status">%1$d огней включено · нажатий: %2$d</string>
+    <string name="lightsout_cell_lit">Строка %1$d, столбец %2$d, горит</string>
+    <string name="lightsout_cell_unlit">Строка %1$d, столбец %2$d, не горит</string>
+    <!-- Ludo -->
+    <string name="ludo_status_rolling">%1$s бросает…</string>
+    <string name="ludo_status_rolled">%1$s бросил %2$d</string>
+    <string name="ludo_status_to_roll">%1$s бросает</string>
+    <string name="ludo_finished">Дошёл до финиша</string>
+    <string name="ludo_home_count">%1$d/4 дома</string>
+    <string name="ludo_roll_die">Бросить кость</string>
+    <string name="ludo_die_rolling_status">Кость катится · %1$s</string>
+    <string name="ludo_die_showing_status">Кость показывает %1$d · %2$s</string>
+    <string name="ludo_die_status">Кость · %1$s</string>
+    <string name="ludo_pawn_description">Пешка %1$d, место %2$d (%3$s), %4$s</string>
+    <string name="ludo_can_move_suffix">, можно ходить</string>
+    <string name="ludo_position_yard">База</string>
+    <string name="ludo_position_home">Дом</string>
+    <string name="ludo_position_home_lane">Домашняя дорожка %1$d</string>
+    <string name="ludo_position_track">Клетка трассы %1$d из 52</string>
+    <!-- Mahjong Solitaire -->
+    <string name="mahjongsolitaire_layout_turtle">Черепаха</string>
+    <string name="mahjongsolitaire_layout_fortress">Крепость</string>
+    <string name="mahjongsolitaire_layout_temple">Храм</string>
+    <string name="mahjongsolitaire_status_board_cleared">Доска расчищена!</string>
+    <string name="mahjongsolitaire_status_no_moves">Ходов не осталось</string>
+    <string name="mahjongsolitaire_tile_selected">Выбрана плитка: %1$s</string>
+    <string name="mahjongsolitaire_status_hint_match">Подсказка: две подсвеченные плитки совпадают</string>
+    <string name="mahjongsolitaire_status_pairs_cleared">Убрано пар: %1$d/72</string>
+    <string name="mahjongsolitaire_hint_button">Подсказка</string>
+    <string name="mahjongsolitaire_caption_layout">Соло · раскладка: %1$s</string>
+    <string name="mahjongsolitaire_face_dot">Точка %1$d</string>
+    <string name="mahjongsolitaire_face_bamboo">Бамбук %1$d</string>
+    <string name="mahjongsolitaire_face_character">Иероглиф %1$d</string>
+    <string name="mahjongsolitaire_face_east_wind">Восточный ветер</string>
+    <string name="mahjongsolitaire_face_south_wind">Южный ветер</string>
+    <string name="mahjongsolitaire_face_west_wind">Западный ветер</string>
+    <string name="mahjongsolitaire_face_north_wind">Северный ветер</string>
+    <string name="mahjongsolitaire_face_red_dragon">Красный дракон</string>
+    <string name="mahjongsolitaire_face_green_dragon">Зелёный дракон</string>
+    <string name="mahjongsolitaire_face_white_dragon">Белый дракон</string>
+    <string name="mahjongsolitaire_face_flower">Цветок</string>
+    <string name="mahjongsolitaire_face_season">Время года</string>
+    <string name="mahjongsolitaire_face_unknown">Неизвестная плитка</string>
+    <string name="mahjongsolitaire_hint_suffix">, подсказка</string>
+    <string name="mahjongsolitaire_free_suffix">, свободна</string>
+    <string name="mahjongsolitaire_blocked_suffix">, заблокирована</string>
+    <!-- Mancala -->
+    <string name="mancala_status_to_move_again">%1$s ходит снова</string>
+    <string name="mancala_pit_description">Лунка %1$d, место %2$d, %3$s</string>
+    <string name="mancala_pit_can_sow_suffix">, можно сеять</string>
+    <string name="mancala_pit_last_move_suffix">, последний ход</string>
+    <string name="mancala_store_description">Склад места %1$d, %2$s</string>
+    <plurals name="mancala_stones">
+        <item quantity="one">%1$d камень</item>
+        <item quantity="few">%1$d камня</item>
+        <item quantity="many">%1$d камней</item>
+        <item quantity="other">%1$d камня</item>
+    </plurals>
+    <!-- Mastermind -->
+    <string name="mastermind_status_guesses_left_won">Осталось попыток: %1$d · вы взломали код!</string>
+    <string name="mastermind_status_guesses_left_out">Осталось попыток: %1$d · попытки закончились</string>
+    <string name="mastermind_status_guesses_left">Осталось попыток: %1$d</string>
+    <string name="mastermind_tap_peg_hint">Нажмите на колышек, чтобы сменить цвет</string>
+    <string name="mastermind_caption_pegs_guesses">Колышков: %1$d · осталось попыток: %2$d</string>
+    <string name="mastermind_no_guesses_yet">Попыток ещё не было</string>
+    <string name="mastermind_position_description">Позиция %1$d, %2$s</string>
+    <string name="mastermind_feedback_description">Чёрных: %1$d, белых: %2$d</string>
+    <string name="mastermind_code_label">Код</string>
+    <string name="mastermind_result_code_was_guesses">Код был %1$s, %2$s, %3$s, %4$s · использовано попыток: %5$d</string>
+    <string name="mastermind_long_press_change_back">Нажмите и удерживайте, чтобы вернуть назад</string>
+    <string name="mastermind_colors_in_order">Цвета по порядку: %1$s</string>
+    <string name="mastermind_submit_guess">Отправить попытку</string>
+    <!-- Match 3 Swap -->
+    <string name="match3swap_gem_amber">янтарный</string>
+    <string name="match3swap_gem_fallback">самоцвет</string>
+    <string name="match3swap_target_label">Цель</string>
+    <string name="match3swap_moves_left_label">Ходов осталось</string>
+    <string name="match3swap_gem_description">Самоцвет: %1$s в строке %2$d, столбце %3$d</string>
+    <!-- Memory -->
+    <string name="memory_caption_two_players">%1$s · Memory Match · Два игрока</string>
+    <string name="memory_caption_solo">%1$s · Memory Match · Соло</string>
+    <string name="memory_preparing_cards">Подготовка карт…</string>
+    <string name="memory_board_unavailable">Доска памяти недоступна</string>
+    <string name="memory_result_title_won">Все пары найдены</string>
+    <string name="memory_result_details_flips_time">%1$d переворотов · %2$d с</string>
+    <string name="memory_result_details_scores_suffix">" · %1$d–%2$d пар"</string>
+    <string name="memory_result_details_best_suffix">" · Рекорд: %1$d с"</string>
+    <string name="memory_pairs_score">%1$d – %2$d пар</string>
+    <string name="memory_stats_time_flips">%1$d с · %2$d переворотов</string>
+    <string name="memory_card_face_down">Карта %1$d, рубашкой вниз</string>
+    <string name="memory_card_revealed_symbol">Карта %1$d, открыта: %2$s</string>
+    <string name="memory_card_revealed">Карта %1$d, открыта</string>
+    <string name="memory_card_matched_symbol">Карта %1$d, %2$s, совпала</string>
+    <string name="memory_card_matched">Карта %1$d, совпала</string>
+    <string name="memory_card_matched_symbol_by">Карта %1$d, %2$s, совпала, игрок %3$s</string>
+    <string name="memory_card_matched_by">Карта %1$d, совпала, игрок %2$s</string>
+    <plurals name="memory_pairs_left">
+        <item quantity="one">Осталась %1$d пара</item>
+        <item quantity="few">Осталось %1$d пары</item>
+        <item quantity="many">Осталось %1$d пар</item>
+        <item quantity="other">Осталось %1$d пары</item>
+    </plurals>
+    <!-- Minesweeper -->
+    <string name="minesweeper_caption">%1$s · Minesweeper</string>
+    <string name="minesweeper_caption_no_guess">%1$s · Minesweeper · без угадывания</string>
+    <string name="minesweeper_preparing_board">Подготовка доски…</string>
+    <string name="minesweeper_open_neighbors">Открыть соседние</string>
+    <string name="minesweeper_board_unavailable">Доска сапёра недоступна</string>
+    <string name="minesweeper_result_title_won">Доска расчищена</string>
+    <string name="minesweeper_result_title_lost">Подрыв на мине</string>
+    <string name="minesweeper_result_details_moves_time">%1$d ходов · %2$d с</string>
+    <string name="minesweeper_result_details_best_suffix">" · Рекорд: %1$d с"</string>
+    <string name="minesweeper_mines_remaining">Мин: %1$d</string>
+    <string name="minesweeper_elapsed_seconds">%1$d с</string>
+    <string name="minesweeper_no_guess_verified">Проверено: без угадывания</string>
+    <string name="minesweeper_no_guess_not_verified">Без угадывания не проверено</string>
+    <string name="minesweeper_reveal_action">Открыть</string>
+    <string name="minesweeper_mark_flag_action">Поставить флаг</string>
+    <string name="minesweeper_remove_flag_action">Снять флаг</string>
+    <string name="minesweeper_cell_hidden">Строка %1$d, столбец %2$d, скрыта</string>
+    <string name="minesweeper_cell_flag">Строка %1$d, столбец %2$d, флаг</string>
+    <string name="minesweeper_cell_question_mark">Строка %1$d, столбец %2$d, знак вопроса</string>
+    <string name="minesweeper_cell_clear">Строка %1$d, столбец %2$d, безопасно</string>
+    <string name="minesweeper_cell_adjacent_mines">Строка %1$d, столбец %2$d, соседних мин: %3$d</string>
+    <string name="minesweeper_cell_mine">Строка %1$d, столбец %2$d, мина</string>
+    <string name="minesweeper_cell_exploded_mine">Строка %1$d, столбец %2$d, взорвавшаяся мина</string>
+    <string name="minesweeper_cell_incorrect_flag">Строка %1$d, столбец %2$d, неверный флаг</string>
+    <!-- Nine Men\'s Morris -->
+    <string name="ninemensmorris_must_capture">%1$s должен захватить</string>
+    <string name="ninemensmorris_to_move_placing">Ходит %1$s · расстановка</string>
+    <string name="ninemensmorris_to_move_flying">Ходит %1$s · полёт</string>
+    <string name="ninemensmorris_hand_to_place">%1$s: поставить %2$d · %3$s: поставить %4$d</string>
+    <string name="ninemensmorris_stones_on_board">%1$s: камней %2$d · %3$s: камней %4$d</string>
+    <string name="ninemensmorris_point_empty">Пункт %1$d, пустой</string>
+    <string name="ninemensmorris_point_stone">Пункт %1$d, камень игрока %2$s</string>
+    <string name="ninemensmorris_can_capture_suffix">, можно захватить</string>
+    <string name="ninemensmorris_can_move_suffix">, можно ходить</string>
+    <string name="ninemensmorris_last_move_suffix">, последний ход</string>
+</resources>

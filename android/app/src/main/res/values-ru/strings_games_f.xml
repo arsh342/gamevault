@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Games batch F: cardbluff.
+         No common_* keys here (chrome batch owns those, reused where present);
+         per-game keys below are dedupe candidates if an identical string lands
+         in another batch. -->
+
+    <!-- Card Bluff -->
+    <string name="cardbluff_ai_label">ИИ</string>
+    <string name="cardbluff_rank_aces">Тузы</string>
+    <string name="cardbluff_rank_jacks">Валеты</string>
+    <string name="cardbluff_rank_queens">Дамы</string>
+    <string name="cardbluff_rank_kings">Короли</string>
+    <string name="cardbluff_rank_s_format">%1$s</string>
+    <string name="cardbluff_bid_format">%1$d × %2$s</string>
+    <string name="cardbluff_challenged_lost">%1$s оспорил ставку %2$s — %3$s потерял карту</string>
+    <string name="cardbluff_challenged">%1$s оспорил ставку %2$s</string>
+    <string name="cardbluff_card_count">Карт: %1$d</string>
+    <string name="cardbluff_current_bid">Текущая ставка: %1$s</string>
+    <string name="cardbluff_current_bid_by">Текущая ставка %1$s от игрока %2$s</string>
+    <string name="cardbluff_no_bid_yet">Ставок ещё нет</string>
+    <string name="cardbluff_current_bid_label">ТЕКУЩАЯ СТАВКА</string>
+    <string name="cardbluff_by_bidder">от игрока %1$s</string>
+    <string name="cardbluff_no_cards">Нет карт</string>
+    <string name="cardbluff_decrease_bid_count">Уменьшить количество в ставке</string>
+    <string name="cardbluff_increase_bid_count">Увеличить количество в ставке</string>
+    <string name="cardbluff_bid_count">Количество в ставке: %1$d</string>
+    <string name="cardbluff_bid_label">Ставка: %1$d × %2$s</string>
+    <string name="cardbluff_challenge_action">Уличайте во лжи</string>
+    <string name="cardbluff_challenge">Оспорить</string>
+    <string name="cardbluff_bid_rank">Ранг ставки: %1$s</string>
+    <string name="cardbluff_opponent_card_of">Карта соперника %1$d из %2$d, рубашкой вниз</string>
+</resources>

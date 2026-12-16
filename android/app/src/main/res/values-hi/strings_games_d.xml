@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Games batch D: nonogram, numberguess, onitama, pegsolitaire, pig,
+         quoridor, reactionsprint, reversi, setgame, simon, snake, sokoban,
+         spellingbee, wordsearch.
+         No common_* keys here (chrome batch owns those); per-game keys below
+         are dedupe candidates if chrome lands identical strings.
+         Result-line Record(...) keys were already provided by loc-prep in
+         strings.xml (result_*); the screens below reuse those where the
+         status line is identical, plus generic mode_solo / difficulty_* /
+         cell_description / cell_empty / status_* / restart / menu_new_setup
+         and common_* keys. -->
+
+    <!-- Nonogram -->
+    <string name="nonogram_status_solved_filled">हल हुआ · %1$d भरे गए</string>
+    <string name="nonogram_status_filled_lines">%1$d भरे गए · %3$d में से %2$d पंक्तियाँ पूर्ण</string>
+    <string name="nonogram_caption_size">%1$d×%2$d</string>
+    <string name="nonogram_tool_fill">भरें</string>
+    <string name="nonogram_tool_cross">X</string>
+    <string name="nonogram_a11y_column_clues">स्तंभ %1$d संकेत %2$s</string>
+    <string name="nonogram_a11y_row_clues">पंक्ति %1$d संकेत %2$s</string>
+    <string name="nonogram_a11y_done">पूर्ण</string>
+    <string name="nonogram_a11y_in_progress">प्रगति में</string>
+    <string name="nonogram_a11y_filled">भरा हुआ</string>
+    <string name="nonogram_a11y_cross">क्रॉस</string>
+
+    <!-- Number Guess -->
+    <string name="numberguess_chip_low">कम</string>
+    <string name="numberguess_chip_high">ज़्यादा</string>
+    <string name="numberguess_chip_correct">सही</string>
+    <string name="numberguess_feedback_too_low">बहुत कम</string>
+    <string name="numberguess_feedback_too_high">बहुत ज़्यादा</string>
+    <string name="numberguess_feedback_correct">सही</string>
+    <string name="numberguess_display_too_low">बहुत कम ↑</string>
+    <string name="numberguess_display_too_high">बहुत ज़्यादा ↓</string>
+    <string name="numberguess_display_correct">सही!</string>
+    <string name="numberguess_warmth_warmer">और गर्म</string>
+    <string name="numberguess_warmth_colder">और ठंडा</string>
+    <string name="numberguess_warmth_same">बराबर दूरी</string>
+    <string name="numberguess_warmth_a11y_warmer">और गर्म</string>
+    <string name="numberguess_warmth_a11y_colder">और ठंडा</string>
+    <string name="numberguess_warmth_a11y_same">बराबर दूरी</string>
+    <string name="numberguess_proximity_hot">तेज़ गर्म</string>
+    <string name="numberguess_proximity_warm">गर्म</string>
+    <string name="numberguess_proximity_cold">ठंडा</string>
+    <string name="numberguess_proximity_a11y_hot">तेज़ गर्म</string>
+    <string name="numberguess_proximity_a11y_warm">गर्म</string>
+    <string name="numberguess_proximity_a11y_cold">ठंडा</string>
+    <string name="numberguess_status_it_was_out_of_guesses">यह %1$d था · अनुमान समाप्त</string>
+    <string name="numberguess_status_out_of_guesses">अनुमानों से बाहर</string>
+    <plurals name="numberguess_status_too_low_guesses_left">
+        <item quantity="one">बहुत कम ↑ · %1$d अनुमान बचा है</item>
+        <item quantity="few">बहुत कम ↑ · %1$d अनुमान बचे हैं</item>
+        <item quantity="other">बहुत कम ↑ · %1$d अनुमान बचे हैं</item>
+    </plurals>
+    <plurals name="numberguess_status_too_high_guesses_left">
+        <item quantity="one">बहुत ज़्यादा ↓ · %1$d अनुमान बचा है</item>
+        <item quantity="few">बहुत ज़्यादा ↓ · %1$d अनुमान बचे हैं</item>
+        <item quantity="other">बहुत ज़्यादा ↓ · %1$d अनुमान बचे हैं</item>
+    </plurals>
+    <string name="numberguess_status_usage">%2$d में से %1$d अनुमान उपयोग हुए · %3$d बचे</string>
+    <plurals name="numberguess_caption_range_guesses_left">
+        <item quantity="one">%1$d–%2$d · %3$d अनुमान बचा है</item>
+        <item quantity="few">%1$d–%2$d · %3$d अनुमान बचे हैं</item>
+        <item quantity="other">%1$d–%2$d · %3$d अनुमान बचे हैं</item>
+    </plurals>
+    <plurals name="numberguess_guesses_left">
+        <item quantity="one">%1$d अनुमान बचा है</item>
+        <item quantity="few">%1$d अनुमान बचे हैं</item>
+        <item quantity="other">%1$d अनुमान बचे हैं</item>
+    </plurals>
+    <string name="numberguess_range">%1$d–%2$d</string>
+    <string name="numberguess_a11y_draft_guess">मसौदा अनुमान %1$d</string>
+    <string name="numberguess_a11y_one_less">एक कम</string>
+    <string name="numberguess_a11y_one_more">एक ज़्यादा</string>
+    <string name="numberguess_guess_button">अनुमान लगाएँ</string>
+    <string name="numberguess_guesses_heading">अनुमान</string>
+    <string name="numberguess_chip_label">%1$d · %2$s</string>
+    <string name="numberguess_a11y_guess">अनुमान %1$d</string>
+
+    <!-- Onitama -->
+    <string name="onitama_card_boar">सूअर</string>
+    <string name="onitama_card_cobra">कोबरा</string>
+    <string name="onitama_card_crab">केकड़ा</string>
+    <string name="onitama_card_crane">सारस</string>
+    <string name="onitama_card_dragon">ड्रैगन</string>
+    <string name="onitama_card_eel">बाम मछली</string>
+    <string name="onitama_card_elephant">हाथी</string>
+    <string name="onitama_card_frog">मेंढक</string>
+    <string name="onitama_card_goose">हंस</string>
+    <string name="onitama_card_horse">घोड़ा</string>
+    <string name="onitama_card_mantis">मांटिस</string>
+    <string name="onitama_card_monkey">बंदर</string>
+    <string name="onitama_card_ox">बैल</string>
+    <string name="onitama_card_rabbit">ख़रगोश</string>
+    <string name="onitama_card_rooster">मुर्ग़ा</string>
+    <string name="onitama_card_tiger">बाघ</string>
+    <string name="onitama_card_fallback">कार्ड %1$d</string>
+    <string name="onitama_player_number">खिलाड़ी %1$d</string>
+    <string name="onitama_a11y_king">बादशाह</string>
+    <string name="onitama_a11y_pawn">प्यादा</string>
+    <string name="onitama_a11y_moved">%1$s चला</string>
+    <string name="onitama_a11y_moved_to">पंक्ति %1$d, स्तंभ %2$d पर</string>
+    <string name="onitama_a11y_moved_with">%1$s के साथ</string>
+    <string name="onitama_a11y_passed_with">%1$s ने %2$s के साथ बारी छोड़ी</string>
+    <string name="onitama_status_to_move_no_move">%1$s की चाल · कोई मोहरा नहीं चल सकता</string>
+    <string name="onitama_status_choose_card">एक कार्ड चुनें</string>
+    <string name="onitama_a11y_spare_card">फ़ालतू कार्ड, %1$s</string>
+    <string name="onitama_a11y_choose_card">चुनें कि कौन सा कार्ड इस्तेमाल करना है</string>
+    <string name="onitama_a11y_card_label">%1$s कार्ड %2$s</string>
+    <string name="onitama_a11y_pass">बारी छोड़ें</string>
+    <string name="onitama_card_pass">%1$s · बारी छोड़ें</string>
+    <string name="onitama_a11y_seat_piece">%1$s %2$s</string>
+    <string name="onitama_a11y_seat_1_shrine">सीट 1 का मंदिर</string>
+    <string name="onitama_a11y_seat_2_shrine">सीट 2 का मंदिर</string>
+    <string name="onitama_a11y_can_move">चल सकते हैं</string>
+    <string name="onitama_a11y_can_move_here">यहाँ चल सकते हैं</string>
+    <string name="onitama_a11y_last_move">अंतिम चाल</string>
+    <string name="onitama_a11y_moved_from_here">यहाँ से चला</string>
+
+    <!-- Peg Solitaire -->
+    <plurals name="pegsolitaire_pegs_left">
+        <item quantity="one">%1$d खूँटा बचा है</item>
+        <item quantity="few">%1$d खूँटे बचे हैं</item>
+        <item quantity="other">%1$d खूँटे बचे हैं</item>
+    </plurals>
+    <plurals name="pegsolitaire_caption_pegs_jumps">
+        <item quantity="one">%1$d खूँटा बचा · %2$d कूद</item>
+        <item quantity="few">%1$d खूँटे बचे · %2$d कूद</item>
+        <item quantity="other">%1$d खूँटे बचे · %2$d कूद</item>
+    </plurals>
+    <string name="pegsolitaire_a11y_peg">खूँटा</string>
+    <string name="pegsolitaire_a11y_can_jump">कूद सकते हैं</string>
+    <string name="pegsolitaire_a11y_can_move_here">यहाँ चल सकते हैं</string>
+    <string name="pegsolitaire_a11y_jump_destination">कूद का गंतव्य</string>
+
+    <!-- Pig -->
+    <string name="pig_status_rolled">%1$s ने %2$d फेंका · जमा के लिए %3$d</string>
+    <string name="pig_status_bust">1 फेंका — बस्ट! %1$s को फेंकना है</string>
+    <string name="pig_status_to_roll">%1$s को फेंकना है</string>
+    <string name="pig_bust">बस्ट! 1 फेंका</string>
+    <string name="pig_turn_total_label">बारी का कुल</string>
+    <string name="pig_roll">फेंकें</string>
+    <string name="pig_hold">रोकें</string>
+    <string name="pig_hold_amount">रोकें (%1$d)</string>
+    <string name="pig_a11y_die_showing">पासा %1$d दिखा रहा है</string>
+    <string name="pig_a11y_die_not_rolled">पासा, अभी फेंका नहीं गया</string>
+    <string name="pig_detail_turn_total">बारी का कुल %1$d</string>
+    <string name="pig_player_number">खिलाड़ी %1$d</string>
+
+    <!-- Quoridor -->
+    <string name="quoridor_a11y_board_game_over">Quoridor बोर्ड, खेल समाप्त</string>
+    <string name="quoridor_a11y_board_anchor">Quoridor बोर्ड, %1$s की चाल, पंक्ति %2$d, स्तंभ %3$d पर दीवार का बिंदु चयनित</string>
+    <string name="quoridor_a11y_board_to_move">Quoridor बोर्ड, %1$s की चाल</string>
+    <plurals name="quoridor_status_walls_left">
+        <item quantity="one">%1$s की चाल · %2$d दीवार बची है</item>
+        <item quantity="few">%1$s की चाल · %2$d दीवारें बची हैं</item>
+        <item quantity="other">%1$s की चाल · %2$d दीवारें बची हैं</item>
+    </plurals>
+    <string name="quoridor_a11y_last_move">अंतिम चाल</string>
+    <string name="quoridor_a11y_pawn">पंक्ति %2$d, स्तंभ %3$d पर %1$s की गोटी</string>
+    <string name="quoridor_a11y_empty_can_move">पंक्ति %1$d, स्तंभ %2$d पर खाली, यहाँ गोटी चला सकते हैं</string>
+    <string name="quoridor_a11y_wall_anchor">दीवार का बिंदु पंक्ति %1$d, स्तंभ %2$d</string>
+    <string name="quoridor_a11y_horizontal_wall_placed">क्षैतिज दीवार रखी गई</string>
+    <string name="quoridor_a11y_vertical_wall_placed">ऊर्ध्व दीवार रखी गई</string>
+    <string name="quoridor_action_place_horizontal">यहाँ क्षैतिज दीवार रखें</string>
+    <string name="quoridor_action_place_vertical">यहाँ ऊर्ध्व दीवार रखें</string>
+
+    <!-- Reaction Sprint -->
+    <string name="reactionsprint_caption_score_round">स्कोर %1$d · दौर %2$d/%3$d</string>
+    <string name="reactionsprint_label_round">दौर</string>
+    <string name="reactionsprint_label_best">बेस्ट</string>
+    <string name="reactionsprint_round_value">%1$d/%2$d</string>
+    <string name="reactionsprint_ms_value">%1$d ms</string>
+    <string name="reactionsprint_round_of">%2$d में से दौर %1$d</string>
+    <string name="reactionsprint_waiting">हरे होने की प्रतीक्षा…</string>
+    <string name="reactionsprint_a11y_waiting">हरे होने की प्रतीक्षा करें</string>
+    <string name="reactionsprint_a11y_tap_now">अभी थपथपाएँ!</string>
+    <string name="reactionsprint_a11y_reaction_ms">%1$d मिलीसेकंड</string>
+    <string name="reactionsprint_too_soon">बहुत जल्दी!</string>
+    <string name="reactionsprint_a11y_done">पूर्ण</string>
+    <string name="reactionsprint_tap_exclaim">थपथपाएँ!</string>
+    <string name="reactionsprint_now">अभी!</string>
+    <string name="reactionsprint_done_exclaim">पूर्ण!</string>
+    <string name="reactionsprint_best_ms">बेस्ट %1$d ms</string>
+    <string name="reactionsprint_done_best_points">बेस्ट %1$d ms · %2$d अंक</string>
+    <string name="reactionsprint_tap">थपथपाएँ</string>
+
+    <!-- Reversi -->
+    <string name="reversi_a11y_can_move">चल सकते हैं</string>
+    <string name="reversi_a11y_last_move">अंतिम चाल</string>
+    <string name="reversi_a11y_flipped_by_last_move">अंतिम चाल से पलटा गया</string>
+
+    <!-- Set -->
+    <string name="setgame_shape_diamond">हीरा</string>
+    <string name="setgame_shape_oval">अंडाकार</string>
+    <string name="setgame_shape_squiggle">लहरदार</string>
+    <string name="setgame_shading_filled">भरा हुआ</string>
+    <string name="setgame_shading_striped">धारीदार</string>
+    <string name="setgame_shading_outline">रूपरेखा</string>
+    <plurals name="setgame_status_sets_deck">
+        <item quantity="one">सेट %1$d · ताश %2$d</item>
+        <item quantity="few">सेट %1$d · ताश %2$d</item>
+        <item quantity="other">सेट %1$d · ताश %2$d</item>
+    </plurals>
+    <plurals name="setgame_mistakes">
+        <item quantity="one">गलती: %1$d।</item>
+        <item quantity="few">गलतियाँ: %1$d।</item>
+        <item quantity="other">गलतियाँ: %1$d।</item>
+    </plurals>
+    <string name="setgame_a11y_empty_slot">खाली कार्ड स्थान</string>
+    <plurals name="setgame_card_description">
+        <item quantity="one">कार्ड, %1$d %2$s %3$s, %4$s</item>
+        <item quantity="few">कार्ड, %1$d %2$s %3$s, %4$s</item>
+        <item quantity="other">कार्ड, %1$d %2$s %3$s, %4$s</item>
+    </plurals>
+
+    <!-- Simon -->
+    <string name="simon_pad_red">लाल</string>
+    <string name="simon_pad_green">हरा</string>
+    <string name="simon_pad_blue">नीला</string>
+    <string name="simon_pad_yellow">पीला</string>
+    <string name="simon_pad_label">%1$s पैड</string>
+    <string name="simon_a11y_active">सक्रिय</string>
+    <string name="simon_a11y_inactive">निष्क्रिय</string>
+    <string name="simon_status_completed_all">आपने सभी %1$d दौर पूरे कर लिए!</string>
+    <string name="simon_status_wrong_pad">गलत पैड · %1$d दौर पूरे</string>
+    <string name="simon_status_watching">देखें…</string>
+    <string name="simon_round">दौर %1$d</string>
+
+    <!-- Snake -->
+    <string name="snake_caption_score_length">स्कोर %1$d · लंबाई %2$d</string>
+    <string name="snake_label_length">लंबाई</string>
+    <string name="snake_a11y_board_description">साँप का स्कोर %1$d, लंबाई %2$d, दिशा %3$s। भोजन %4$s।</string>
+    <string name="snake_a11y_food_right">दाएँ</string>
+    <string name="snake_a11y_food_left">बाएँ</string>
+    <string name="snake_a11y_food_below">नीचे</string>
+    <string name="snake_a11y_food_above">ऊपर</string>
+    <string name="snake_a11y_food_here">यहाँ</string>
+    <string name="snake_dir_up">ऊपर</string>
+    <string name="snake_dir_down">नीचे</string>
+    <string name="snake_dir_left">बाएँ</string>
+    <string name="snake_dir_right">दाएँ</string>
+    <string name="snake_action_move_up">ऊपर चलें</string>
+    <string name="snake_action_move_down">नीचे चलें</string>
+    <string name="snake_action_move_left">बाएँ चलें</string>
+    <string name="snake_action_move_right">दाएँ चलें</string>
+
+    <!-- Sokoban -->
+    <plurals name="sokoban_status_pushes_moves">
+        <item quantity="one">%1$d धक्का · %2$d चालें</item>
+        <item quantity="few">%1$d धक्के · %2$d चालें</item>
+        <item quantity="other">%1$d धक्के · %2$d चालें</item>
+    </plurals>
+    <string name="sokoban_result_title_all_boxes_home">सभी बक्से घर पर!</string>
+    <string name="sokoban_a11y_wall">दीवार</string>
+    <string name="sokoban_a11y_box_on_goal">पंक्ति %1$d, स्तंभ %2$d पर लक्ष्य पर बक्सा</string>
+    <string name="sokoban_a11y_box">पंक्ति %1$d, स्तंभ %2$d पर बक्सा</string>
+    <string name="sokoban_a11y_you_on_goal">पंक्ति %1$d, स्तंभ %2$d पर लक्ष्य पर आप</string>
+    <string name="sokoban_a11y_you">पंक्ति %1$d, स्तंभ %2$d पर आप</string>
+    <string name="sokoban_a11y_goal">पंक्ति %1$d, स्तंभ %2$d पर लक्ष्य</string>
+    <string name="sokoban_a11y_empty">पंक्ति %1$d, स्तंभ %2$d पर खाली सेल</string>
+    <string name="sokoban_a11y_can_move">चल सकते हैं</string>
+
+    <!-- Spelling Bee -->
+    <plurals name="spellingbee_status_score_words">
+        <item quantity="one">स्कोर %1$d · %2$d शब्द</item>
+        <item quantity="few">स्कोर %1$d · %2$d शब्द</item>
+        <item quantity="other">स्कोर %1$d · %2$d शब्द</item>
+    </plurals>
+    <plurals name="spellingbee_status_score_words_pangram">
+        <item quantity="one">स्कोर %1$d · %2$d शब्द · पैनग्राम मिला</item>
+        <item quantity="few">स्कोर %1$d · %2$d शब्द · पैनग्राम मिला</item>
+        <item quantity="other">स्कोर %1$d · %2$d शब्द · पैनग्राम मिला</item>
+    </plurals>
+    <string name="spellingbee_a11y_no_word">अभी कोई शब्द शुरू नहीं हुआ</string>
+    <string name="spellingbee_a11y_current_word">मौजूदा शब्द %1$s</string>
+    <string name="spellingbee_feedback_too_short">बहुत छोटा — शब्दों के लिए कम से कम 4 अक्षर चाहिए</string>
+    <string name="spellingbee_feedback_no_centre">हर शब्द में केंद्र अक्षर होना चाहिए</string>
+    <string name="spellingbee_feedback_outside_letter">केवल छत्ते के अक्षर उपयोग हो सकते हैं</string>
+    <string name="spellingbee_feedback_not_word">छत्ते की सूची में शब्द नहीं है</string>
+    <string name="spellingbee_feedback_already_found">पहले से मिला</string>
+    <string name="spellingbee_hint_still_out_there">संकेत: %1$d अक्षरों का एक शब्द अभी बाकी है</string>
+    <string name="spellingbee_hint_first_letter">संकेत: %1$d अक्षरों का एक शब्द, जो %2$s से शुरू होता है, अभी बाकी है</string>
+    <plurals name="spellingbee_hints_used">
+        <item quantity="one">%1$d संकेत उपयोग हुआ</item>
+        <item quantity="few">%1$d संकेत उपयोग हुए</item>
+        <item quantity="other">%1$d संकेत उपयोग हुए</item>
+    </plurals>
+    <string name="spellingbee_delete">मिटाएँ</string>
+    <string name="spellingbee_submit">जमा करें</string>
+    <string name="spellingbee_finish">समाप्त करें</string>
+    <string name="spellingbee_shuffle">फेंटें</string>
+    <string name="spellingbee_hint_button">संकेत (%1$d)</string>
+    <string name="spellingbee_found_words">मिले शब्द</string>
+    <string name="spellingbee_no_words_found">अभी कोई शब्द नहीं मिला</string>
+    <string name="spellingbee_a11y_centre_letter">केंद्र अक्षर %1$s</string>
+    <string name="spellingbee_a11y_outer_letter">बाहरी अक्षर %1$s, छत्ते की स्थिति %2$d</string>
+    <string name="spellingbee_a11y_not_in_current_word">मौजूदा शब्द में नहीं</string>
+    <string name="spellingbee_a11y_used_once">मौजूदा शब्द में एक बार उपयोग हुआ</string>
+    <string name="spellingbee_a11y_used_times">मौजूदा शब्द में %1$d बार उपयोग हुआ</string>
+    <string name="spellingbee_a11y_found_pangram">मिला पैनग्राम %1$s</string>
+    <string name="spellingbee_a11y_found_word">मिला शब्द %1$s</string>
+
+    <!-- Word Search -->
+    <string name="wordsearch_theme_animals">जानवर</string>
+    <string name="wordsearch_theme_food">भोजन</string>
+    <string name="wordsearch_theme_space">अंतरिक्ष</string>
+    <string name="wordsearch_theme_sports">खेल</string>
+    <string name="wordsearch_theme_nature">प्रकृति</string>
+    <string name="wordsearch_theme_ocean">महासागर</string>
+    <string name="wordsearch_theme_weather">मौसम</string>
+    <string name="wordsearch_theme_music">संगीत</string>
+    <string name="wordsearch_random_theme">यादृच्छिक थीम</string>
+    <string name="wordsearch_level_easy">आसान</string>
+    <string name="wordsearch_level_medium">मध्यम</string>
+    <string name="wordsearch_level_hard">कठिन</string>
+    <string name="wordsearch_preparing">शब्द ग्रिड तैयार कर रहे हैं…</string>
+    <string name="wordsearch_a11y_found">मिला</string>
+    <string name="wordsearch_a11y_not_found">नहीं मिला</string>
+    <string name="wordsearch_a11y_word">%1$s, %2$s</string>
+    <string name="wordsearch_grid_unavailable">Word Search ग्रिड उपलब्ध नहीं है</string>
+    <string name="wordsearch_result_complete">Word search पूर्ण</string>
+    <string name="wordsearch_result_over">Word search समाप्त</string>
+    <plurals name="wordsearch_result_details">
+        <item quantity="one">%1$d चयन · %2$d सेकंड</item>
+        <item quantity="few">%1$d चयन · %2$d सेकंड</item>
+        <item quantity="other">%1$d चयन · %2$d सेकंड</item>
+    </plurals>
+    <string name="wordsearch_result_best_suffix">" · बेस्ट %1$d सेकंड"</string>
+    <string name="wordsearch_seconds">%1$d सेकंड</string>
+    <string name="wordsearch_new_theme">नई थीम</string>
+    <string name="wordsearch_words_found">%2$d में से %1$d मिले</string>
+    <string name="wordsearch_a11y_in_found_word">मिले शब्द में</string>
+    <string name="wordsearch_a11y_selected_as_start">आरंभ के रूप में चयनित</string>
+    <string name="simon_pad_purple">बैंगनी</string>
+    <string name="simon_pad_orange">नारंगी</string>
+    <string name="simon_pad_pink">गुलाबी</string>
+    <string name="simon_pad_teal">फ़िरोज़ी</string>
+</resources>

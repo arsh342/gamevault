@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Shared PuzzleViewModel errors (sudoku, minesweeper, memory, wordsearch,
+         crossword). PuzzleUiError carries one of these ids; the screens resolve
+         it with stringResource at composition. The puzzle_error_* fallback keys
+         preserve the former per-site English literals; the kind keys localize
+         the Rust PuzzleError variants (gv_ffi puzzle.rs #[error] messages),
+         mapped in PuzzleViewModel by PuzzleException type. -->
+
+    <!-- Per-site fallbacks (unknown / non-PuzzleException failures) -->
+    <string name="puzzle_error_action_failed">فشل إجراء اللغز</string>
+    <string name="puzzle_error_restart_failed">تعذّرت إعادة بدء اللغز</string>
+    <string name="puzzle_error_start_failed">تعذّر بدء اللغز</string>
+    <string name="puzzle_error_pause_failed">تعذّر إيقاف اللغز مؤقتًا</string>
+    <string name="puzzle_error_resume_failed">تعذّر استئناف اللغز</string>
+    <string name="puzzle_error_create_failed">تعذّر إنشاء اللغز</string>
+    <string name="puzzle_error_timer_failed">تعذّر تحديث مؤقت اللغز</string>
+    <string name="puzzle_error_mismatch_failed">تعذّر حل عدم تطابق البطاقات</string>
+
+    <!-- Rust PuzzleError kinds -->
+    <string name="puzzle_error_wrong_game">ذلك الإجراء للعبة أخرى</string>
+    <string name="puzzle_error_game_over">انتهى اللغز</string>
+    <string name="puzzle_error_paused">اللغز متوقف مؤقتًا</string>
+    <string name="puzzle_error_out_of_bounds">تلك الخلية خارج اللوحة</string>
+    <string name="puzzle_error_invalid_digit">الأرقام من 1 إلى 9</string>
+    <string name="puzzle_error_given_cell">تلك الخلية معطاة</string>
+    <string name="puzzle_error_cell_solved">تلك الخلية محلولة من قبل</string>
+    <string name="puzzle_error_cell_filled">الملاحظات تُوضع على الخلايا الفارغة فقط</string>
+    <string name="puzzle_error_nothing_to_clear">لا شيء لمسحه</string>
+    <string name="puzzle_error_already_revealed">تلك الخلية مفتوحة من قبل</string>
+    <string name="puzzle_error_flagged">أزل العلم أولًا</string>
+    <string name="puzzle_error_not_hidden">يمكن تعليم الخلايا المخفية فقط</string>
+    <string name="puzzle_error_cannot_chord">لا يمكن الوتر هناك</string>
+    <string name="puzzle_error_not_face_down">تلك البطاقة مكشوفة من قبل</string>
+    <string name="puzzle_error_nothing_to_resolve">لا زوج غير متطابق ظاهر</string>
+    <string name="puzzle_error_not_straight">يجب أن تكون الاختيارات خطوطًا مستقيمة</string>
+
+</resources>

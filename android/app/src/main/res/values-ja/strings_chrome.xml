@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Chrome batch: shared common_* keys are owned here for reuse by other batches. -->
+
+    <!-- Shared common -->
+    <string name="common_offline">オフライン</string>
+    <string name="common_player">プレイヤー</string>
+    <string name="common_difficulty_expert">エキスパート</string>
+    <string name="common_board_unavailable">このゲーム盤は現在利用できません。</string>
+    <string name="common_a11y_to_move">番</string>
+    <string name="common_board_size_suffix">"·%1$d×%2$d"</string>
+
+    <!-- Setup sheet -->
+    <string name="setup_players">プレイヤー数</string>
+    <string name="setup_theme">テーマ</string>
+    <string name="setup_no_guess_boards">推測なし盤面</string>
+    <string name="setup_question_mark_flags">疑問符フラグ</string>
+    <string name="setup_dots_boxes_hint">%1$d×%2$dボックス</string>
+
+    <!-- Stats -->
+    <string name="stats_legend_won">%1$d勝ち</string>
+    <string name="stats_legend_drawn">%1$d引き分け</string>
+    <string name="stats_legend_lost">%1$d負け</string>
+
+    <!-- Dedupe canonical common_* (generic identical values) -->
+    <string name="common_pause">一時停止</string>
+    <string name="common_resume">再開</string>
+    <string name="common_game_over">ゲームオーバー</string>
+    <string name="common_new_best_score">ベストスコア更新！</string>
+    <string name="common_score_value">スコア%1$d</string>
+    <string name="common_score_value_str">スコア%1$s</string>
+    <string name="common_score_label">スコア</string>
+    <string name="common_status_to_move">%1$sの番</string>
+    <string name="pass_to_player">%1$sに渡してください</string>
+    <string name="pass_ready_hint">準備ができたらタップしてください</string>
+    <string name="common_ai_thinking">AIが考え中…</string>
+    <string name="common_your_turn">あなたの番</string>
+    <string name="common_face_down_card">裏向きカード</string>
+    <string name="common_opponent_tile_of">相手のタイル%1$d/%2$d枚目、裏向き</string>
+    <string name="common_opponent_die_of">相手のダイス%1$d/%2$d個目、裏向き</string>
+    <string name="common_selected_suffix">、選択中</string>
+    <string name="common_selected">選択中</string>
+    <string name="common_a11y_selected">選択中</string>
+    <string name="common_not_selected">未選択</string>
+    <string name="common_a11y_not_selected">未選択</string>
+    <string name="common_suit_spades">スペード</string>
+    <string name="common_suit_hearts">ハート</string>
+    <string name="common_suit_diamonds">ダイヤ</string>
+    <string name="common_suit_clubs">クラブ</string>
+    <string name="common_rank_ace">エース</string>
+    <string name="common_rank_jack">ジャック</string>
+    <string name="common_rank_queen">クイーン</string>
+    <string name="common_rank_king">キング</string>
+    <string name="common_rank_a">A</string>
+    <string name="common_rank_j">J</string>
+    <string name="common_rank_q">Q</string>
+    <string name="common_rank_k">K</string>
+    <string name="common_card_of">%2$sの%1$s</string>
+    <string name="common_color_red">赤</string>
+    <string name="common_color_green">緑</string>
+    <string name="common_color_blue">青</string>
+    <string name="common_color_yellow">黄</string>
+    <string name="common_color_black">黒</string>
+    <string name="common_color_white">白</string>
+    <string name="common_color_purple">紫</string>
+    <string name="common_color_orange">オレンジ</string>
+    <string name="common_color_pink">ピンク</string>
+    <string name="common_color_teal">ティール</string>
+    <string name="common_caption_offline_pass_and_play">オフライン·パス＆プレイ</string>
+    <string name="common_caption_online_two_players">オンライン·2人</string>
+    <string name="common_caption_online_solo">オンライン·ソロ</string>
+    <string name="common_seat_number">シート%1$d</string>
+    <string name="common_caption_vs_ai">AI対戦·%1$s</string>
+    <plurals name="common_lives_left">
+        <item quantity="one">残りライフ%1$d</item>
+        <item quantity="other">残りライフ%1$d</item>
+    </plurals>
+</resources>

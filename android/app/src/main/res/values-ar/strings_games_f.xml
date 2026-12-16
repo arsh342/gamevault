@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Games batch F: cardbluff.
+         No common_* keys here (chrome batch owns those, reused where present);
+         per-game keys below are dedupe candidates if an identical string lands
+         in another batch. -->
+
+    <!-- Card Bluff -->
+    <string name="cardbluff_ai_label">AI</string>
+    <string name="cardbluff_rank_aces">الآسات</string>
+    <string name="cardbluff_rank_jacks">الولدان</string>
+    <string name="cardbluff_rank_queens">الملكات</string>
+    <string name="cardbluff_rank_kings">الملوك</string>
+    <string name="cardbluff_rank_s_format">%1$s</string>
+    <string name="cardbluff_bid_format">%1$d %2$s</string>
+    <string name="cardbluff_challenged_lost">%1$s تحدّى %2$s — خسر %3$s بطاقةً</string>
+    <string name="cardbluff_challenged">%1$s تحدّى %2$s</string>
+    <string name="cardbluff_card_count">البطاقات %1$d</string>
+    <string name="cardbluff_current_bid">المزايدة الحالية %1$s</string>
+    <string name="cardbluff_current_bid_by">المزايدة الحالية %1$s من %2$s</string>
+    <string name="cardbluff_no_bid_yet">لا مزايدة بعد</string>
+    <string name="cardbluff_current_bid_label">المزايدة الحالية</string>
+    <string name="cardbluff_by_bidder">من %1$s</string>
+    <string name="cardbluff_no_cards">لا بطاقات</string>
+    <string name="cardbluff_decrease_bid_count">قلّل عدد المزايدة</string>
+    <string name="cardbluff_increase_bid_count">زِد عدد المزايدة</string>
+    <string name="cardbluff_bid_count">عدد المزايدة %1$d</string>
+    <string name="cardbluff_bid_label">المزايدة %1$d %2$s</string>
+    <string name="cardbluff_challenge_action">اكشف الخداع</string>
+    <string name="cardbluff_challenge">تحدَّ</string>
+    <string name="cardbluff_bid_rank">رتبة المزايدة %1$s</string>
+    <string name="cardbluff_opponent_card_of">بطاقة الخصم %1$d من %2$d، مقلوبة</string>
+</resources>
