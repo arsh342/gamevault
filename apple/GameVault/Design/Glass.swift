@@ -27,8 +27,9 @@ struct ChromeIconButtonStyle: ButtonStyle {
             .font(.system(size: 17, weight: .semibold, design: .rounded))
             .foregroundStyle(Tokens.Palette.textPrimary)
             .frame(width: size, height: size)
+            .background(Tokens.Palette.surface, in: Circle())
+            .overlay(Circle().strokeBorder(Tokens.Palette.border, lineWidth: 1))
             .contentShape(Circle())
-            .floatingChrome(in: Circle(), interactive: true)
             .opacity(configuration.isPressed ? 0.7 : 1)
     }
 }
@@ -43,7 +44,8 @@ struct ChromeIcon: View {
             .font(.system(size: 17, weight: .semibold, design: .rounded))
             .foregroundStyle(Tokens.Palette.textPrimary)
             .frame(width: size, height: size)
+            .background(Tokens.Palette.surface, in: Circle())
+            .overlay(Circle().strokeBorder(Tokens.Palette.border, lineWidth: 1))
             .contentShape(Circle())
-            .floatingChrome(in: Circle(), interactive: true)
     }
 }

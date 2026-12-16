@@ -1,0 +1,478 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Rules sheet section labels -->
+    <string name="rules_goal">الهدف</string>
+    <string name="rules_how_to_play">طريقة اللعب</string>
+    <string name="rules_tips">نصائح</string>
+
+    <!-- tictactoe -->
+    <string name="rules_tictactoe_goal">كن أول من يضع ثلاثًا من علاماته في صف واحد.</string>
+    <string name="rules_tictactoe_step_1">تناوب على وضع علامتك (X أو O) في خلية فارغة من شبكة 3x3.</string>
+    <string name="rules_tictactoe_step_2">أكمل صفًا أو عمودًا أو قطرًا من ثلاث من علاماتك لتفوز.</string>
+    <string name="rules_tictactoe_step_3">إذا امتلأت اللوحة دون خط من ثلاث، تنتهي اللعبة بالتعادل.</string>
+    <string name="rules_tictactoe_tip_1">احجب خصمك عندما يكون لديه اثنان في صف واحد.</string>
+
+    <!-- fourinarow -->
+    <string name="rules_fourinarow_goal">كن أول من يصل أربعة من أقراصه في خط واحد.</string>
+    <string name="rules_fourinarow_step_1">انقر عمودًا لإسقاط قرصك.</string>
+    <string name="rules_fourinarow_step_2">يهبط في أدنى خلية فارغة في ذلك العمود، متراكمًا من الأسفل إلى الأعلى.</string>
+    <string name="rules_fourinarow_step_3">صِل أربعة أقراص أفقيًا أو عموديًا أو قطريًا لتفوز.</string>
+    <string name="rules_fourinarow_tip_1">يقع القرص دائمًا في أسفل عموده — خطّط لمكان هبوطه.</string>
+
+    <!-- checkers -->
+    <string name="rules_checkers_goal">أسر كل قطع خصمك أو احجبها.</string>
+    <string name="rules_checkers_step_1">حرّك قطعة مربعًا واحدًا قطريًا إلى الأمام.</string>
+    <string name="rules_checkers_step_2">اقفز فوق قطعة خصم مجاورة لأسرها. الأسر إلزامي، ويجب أن تواصل القفز ما دمت تستطيع.</string>
+    <string name="rules_checkers_step_3">بلّغ الصف البعيد لتتوّج وتكسب التحرك إلى الخلف.</string>
+    <string name="rules_checkers_step_4">افُز بأسر كل قطع الخصم أو تركها بلا حركة مسموحة.</string>
+
+    <!-- dotsboxes -->
+    <string name="rules_dotsboxes_goal">استولِ على مربعات أكثر من خصمك عندما تمتلئ الشبكة.</string>
+    <string name="rules_dotsboxes_step_1">ارسم خطًا واحدًا بين نقطتين متجاورتين في كل دور.</string>
+    <string name="rules_dotsboxes_step_2">أكمل الضلع الرابع لمربع للاستيلاء عليه، وتحرك مجددًا.</string>
+    <string name="rules_dotsboxes_step_3">عند امتلاء الشبكة، يفوز اللاعب ذو المربعات الأكثر.</string>
+    <string name="rules_dotsboxes_tip_1">الاستيلاء على مربع يمنح دورًا إضافيًا — سلّل المربعات معًا لمواصلة التحرك.</string>
+
+    <!-- ludo -->
+    <string name="rules_ludo_goal">سابِق بقطعك الأربع كلها حول اللوحة إلى المنزل أولًا.</string>
+    <string name="rules_ludo_step_1">ارمِ النرد وحرّك القطعة المطابقة حول اللوحة.</string>
+    <string name="rules_ludo_step_2">ارمِ ستة لإخراج قطعة من القاعدة إلى المسار.</string>
+    <string name="rules_ludo_step_3">اهبط على قطعة خصم لإعادتها إلى القاعدة.</string>
+    <string name="rules_ludo_step_4">أوصل القطع الأربع كلها إلى المنزل بأمان لتفوز.</string>
+
+    <!-- chess -->
+    <string name="rules_chess_goal">اكشِش ملك خصمك في كش مات.</string>
+    <string name="rules_chess_step_1">تناوب على تحريك قطعة واحدة على لوحة 8x8، مع أسر قطع الخصم بالهبوط عليها.</string>
+    <string name="rules_chess_step_2">رقِّ بيدقًا عندما يبلّغ الصف البعيد.</string>
+    <string name="rules_chess_step_3">الحركات الخاصة مثل التبييت مسموحة.</string>
+    <string name="rules_chess_step_4">كش مات — اترك الملك مهددًا بلا مهرب — لتفوز.</string>
+
+    <!-- reversi -->
+    <string name="rules_reversi_goal">أنهِ اللعبة بأقراص على اللوحة أكثر من خصمك.</string>
+    <string name="rules_reversi_step_1">ضع قرصًا بحيث يحصر خطًا من أقراص الخصم بين قرصين لك.</string>
+    <string name="rules_reversi_step_2">تنقلب كل الأقراص المحصورة إلى لونك.</string>
+    <string name="rules_reversi_step_3">إذا لم تكن لديك حركة مسموحة، يمر دورك.</string>
+    <string name="rules_reversi_step_4">عندما لا يستطيع أي لاعب التحرك، يفوز اللاعب ذو الأقراص الأكثر.</string>
+
+    <!-- gomoku -->
+    <string name="rules_gomoku_goal">كن أول من يصنع خطًا متصلًا من خمسة أحجار أو أكثر.</string>
+    <string name="rules_gomoku_step_1">تناوب على وضع حجر واحد على أي نقطة فارغة من لوحة 15x15.</string>
+    <string name="rules_gomoku_step_2">تبقى الأحجار حيث وُضعت — كل حجر تلعبه دائم.</string>
+    <string name="rules_gomoku_step_3">اصنع خطًا أفقيًا أو عموديًا أو قطريًا من خمسة من أحجارك أو أكثر لتفوز.</string>
+
+    <!-- mancala -->
+    <string name="rules_mancala_goal">أنهِ اللعبة بأحجار في مخزنك أكثر من خصمك.</string>
+    <string name="rules_mancala_step_1">التقط كل الأحجار من إحدى حفرك وازرعها واحدة تلو الأخرى حول اللوحة.</string>
+    <string name="rules_mancala_step_2">تخطَّ مخزن خصمك أثناء البذر.</string>
+    <string name="rules_mancala_step_3">اهبط بحجرك الأخير في مخزنك لدور إضافي، أو في حفرة فارغة في جانبك لأسر ذلك الحجر والحفرة المقابلة.</string>
+    <string name="rules_mancala_step_4">عندما يفرغ جانب تنتهي اللعبة وتُجمع الأحجار المتبقية في المخازن — المخزن الأكثر امتلاءً يفوز.</string>
+    <string name="rules_mancala_tip_1">عُدّ مسبقًا: مكان هبوط حجرك الأخير يقرر الأسر والأدوار الإضافية.</string>
+
+    <!-- pig -->
+    <string name="rules_pig_goal">كن أول لاعب يحفظ 100 نقطة.</string>
+    <string name="rules_pig_step_1">ارمِ النرد مرارًا، مضيفًا كل رمي إلى مجموع دورك.</string>
+    <string name="rules_pig_step_2">ارمِ واحدًا وتخسر، فيخسر مجموع الدور كله.</string>
+    <string name="rules_pig_step_3">احتفظ لحفظ مجموع دورك بأمان.</string>
+    <string name="rules_pig_step_4">أول لاعب يحفظ 100 نقطة يفوز.</string>
+    <string name="rules_pig_tip_1">الحفظ مبكرًا يحمي مجموعًا صغيرًا؛ والاستمرار يخاطر بفقدانه كله.</string>
+
+    <!-- sudoku -->
+    <string name="rules_sudoku_goal">املأ شبكة 9x9 بحيث يحمل كل صف وعمود ومربع 3x3 الأرقام 1 إلى 9 مرة واحدة.</string>
+    <string name="rules_sudoku_step_1">انقر خلية وأدخل رقمًا من 1 إلى 9.</string>
+    <string name="rules_sudoku_step_2">يجب أن يحتوي كل صف وعمود ومربع 3x3 على كل رقم مرة واحدة بالضبط.</string>
+    <string name="rules_sudoku_step_3">الرقم الخاطئ يُعد خطأ — ثلاثة أخطاء تخسر اللعبة.</string>
+    <string name="rules_sudoku_step_4">أكمل الشبكة كلها لتفوز.</string>
+    <string name="rules_sudoku_tip_1">ابدأ بالأرقام الأكثر ظهورًا في صف أو عمود أو مربع.</string>
+
+    <!-- memory -->
+    <string name="rules_memory_goal">اعثر على كل زوج متطابق من البطاقات. في ألعاب اللاعبين، أنهِ بأزواج أكثر من خصمك.</string>
+    <string name="rules_memory_step_1">اقلب بطاقتين مقلوبتين في كل مرة لكشفهما.</string>
+    <string name="rules_memory_step_2">تبقى الأزواج المتطابقة مكشوفة — في ألعاب اللاعبين، تلعب مجددًا.</string>
+    <string name="rules_memory_step_3">تنقلب الأزواج غير المتطابقة مجددًا.</string>
+    <string name="rules_memory_step_4">طهّر كل الأزواج لإنهاء اللعبة.</string>
+
+    <!-- wordsearch -->
+    <string name="rules_wordsearch_goal">اعثر على كل كلمة مخبأة في شبكة الأحرف.</string>
+    <string name="rules_wordsearch_step_1">اسحب على خط مستقيم فوق الأحرف لاختيار كلمة.</string>
+    <string name="rules_wordsearch_step_2">يمكن أن تمتد الكلمات أفقيًا أو عموديًا أو قطريًا — وفي المستويات الأصعب، أيضًا إلى الخلف.</string>
+    <string name="rules_wordsearch_step_3">اعثر على كل كلمة في القائمة لتفوز.</string>
+
+    <!-- crossword -->
+    <string name="rules_crossword_goal">املأ كل خلية بيضاء بالحرف الصحيح.</string>
+    <string name="rules_crossword_step_1">اختر دليلًا، ثم انقر خلية في خانته.</string>
+    <string name="rules_crossword_step_2">اكتب الإجابة حرفًا بحرف.</string>
+    <string name="rules_crossword_step_3">املأ كل خلية بيضاء صوابًا لإكمال الشبكة.</string>
+    <string name="rules_crossword_tip_1">الإجابات المتقاطعة تثبّت الأحرف — استخدمها للتحقق من تخميناتك.</string>
+
+    <!-- minesweeper -->
+    <string name="rules_minesweeper_goal">اكشف كل خلية آمنة دون فتح لغم.</string>
+    <string name="rules_minesweeper_step_1">انقر خلية لكشفها — الرقم يخبرك بعدد الألغام الملامسة لتلك الخلية.</string>
+    <string name="rules_minesweeper_step_2">علّم الخلايا التي تعتقد أنها تخفي ألغامًا بأعلام.</string>
+    <string name="rules_minesweeper_step_3">فتح لغم يخسر اللعبة.</string>
+    <string name="rules_minesweeper_step_4">اكشف كل خلية آمنة لتفوز.</string>
+    <string name="rules_minesweeper_tip_1">تعدّ الأرقام كل الخلايا الملامسة، بما فيها القطرية — ابدأ من أكبر الأرقام.</string>
+
+    <!-- wordhunch -->
+    <string name="rules_wordhunch_goal">اعثر على الكلمة المخفية من خمسة أحرف في ست تخمينات.</string>
+    <string name="rules_wordhunch_step_1">أدخل كلمة حقيقية من خمسة أحرف كتخمين.</string>
+    <string name="rules_wordhunch_step_2">الأخضر يعني الحرف الصحيح في الموضع الصحيح؛ والأصفر يعني الحرف الصحيح في الموضع الخاطئ؛ والرمادي يعني أنه ليس في الكلمة.</string>
+    <string name="rules_wordhunch_step_3">استخدم الألوان لتضييق الأحرف خلال ست تخمينات.</string>
+    <string name="rules_wordhunch_tip_1">أعِد استخدام الأحرف المؤكدة في مواضع جديدة لاختبارها أسرع.</string>
+
+    <!-- stackfall -->
+    <string name="rules_stackfall_goal">امسح الخطوط لأعلى النقاط قبل بلوغ الركام القمة.</string>
+    <string name="rules_stackfall_step_1">وجّه كل قطعة ساقطة يسارًا ويمينًا، ودوّرها، وأسقطها في البئر.</string>
+    <string name="rules_stackfall_step_2">أكمل صفوفًا كاملة لمسحها وتسجيل النقاط.</string>
+    <string name="rules_stackfall_step_3">تنتهي اللعبة عندما يبلغ الركام القمة، فلاحق أعلى النقاط.</string>
+
+    <!-- hanoi -->
+    <string name="rules_hanoi_goal">انقل ركام الأقراص كله إلى الوتد البعيد، بالترتيب.</string>
+    <string name="rules_hanoi_step_1">حرّك قرصًا واحدًا في كل مرة من وتد إلى آخر.</string>
+    <string name="rules_hanoi_step_2">لا تضع أبدًا قرصًا أكبر فوق قرص أصغر.</string>
+    <string name="rules_hanoi_step_3">أعِد رصّ الركام كاملًا بالترتيب على الوتد الأخير لتفوز.</string>
+    <string name="rules_hanoi_tip_1">استخدم الوتد الأوسط تخزينًا مؤقتًا — خطّط لمقاسات الأقراص مسبقًا.</string>
+
+    <!-- tile2048 -->
+    <string name="rules_tile2048_goal">ابنِ بلاطة قيمتها 2048.</string>
+    <string name="rules_tile2048_step_1">مرّر أو استخدم الأسهم لتحريك كل البلاطات في اتجاه واحد.</string>
+    <string name="rules_tile2048_step_2">تندمج البلاطات المتجاورة المتساوية في مجموعها.</string>
+    <string name="rules_tile2048_step_3">تظهر بلاطة جديدة بعد كل تحريك يحرك شيئًا.</string>
+    <string name="rules_tile2048_step_4">ابنِ بلاطة 2048 لتفوز.</string>
+    <string name="rules_tile2048_tip_1">أبقِ أكبر بلاطة لك في زاوية وابنِ حولها.</string>
+
+    <!-- ninemensmorris -->
+    <string name="rules_ninemensmorris_goal">قلّص خصمك إلى أقل من ثلاثة أحجار، أو احجبه فلا يستطيع التحرك.</string>
+    <string name="rules_ninemensmorris_step_1">ضع أحجارك التسعة كلها، واحدًا في كل دور، على نقاط فارغة.</string>
+    <string name="rules_ninemensmorris_step_2">ثم حرّك الأحجار على الخطوط إلى نقاط فارغة مجاورة.</string>
+    <string name="rules_ninemensmorris_step_3">كوّن طاحونة من ثلاثة في صف لإزالة حجر خصم واحد.</string>
+    <string name="rules_ninemensmorris_step_4">بثلاثة أحجار متبقية فقط، يمكنك الطيران إلى أي نقطة فارغة.</string>
+    <string name="rules_ninemensmorris_step_5">افُز بترك خصمك بأقل من ثلاثة أحجار، أو بلا حركة مسموحة.</string>
+
+    <!-- backgammon -->
+    <string name="rules_backgammon_goal">كن أول من يخرج قطعه الخمس عشرة كلها.</string>
+    <string name="rules_backgammon_step_1">ارمِ نردين وحرّك قطعك حول اللوحة نحو جانبك المنزلي بالمقادير المرميّة.</string>
+    <string name="rules_backgammon_step_2">اهبط على قطعة خصم منفردة لإعادتها إلى الشريط.</string>
+    <string name="rules_backgammon_step_3">أوصل قطعك كلها إلى المنزل وأخرجها.</string>
+    <string name="rules_backgammon_step_4">أخرج قطعك الخمس عشرة كلها لتفوز.</string>
+
+    <!-- ultimatetictactoe -->
+    <string name="rules_ultimatetictactoe_goal">افُز بثلاث لوحات صغيرة متتالية على اللوحة الكبرى.</string>
+    <string name="rules_ultimatetictactoe_step_1">افُز بلوحة صغيرة 3x3 بثلاثة في صف واحد.</string>
+    <string name="rules_ultimatetictactoe_step_2">الخلية الفارغة التي تلعب فيها تقرر اللوحة الصغيرة التي يجب على خصمك اللعب فيها تاليًا.</string>
+    <string name="rules_ultimatetictactoe_step_3">إذا انتهت تلك اللوحة، يمكن لخصمك اختيار أي لوحة غير منتهية.</string>
+    <string name="rules_ultimatetictactoe_step_4">افُز بثلاث لوحات صغيرة متتالية على اللوحة الكبرى للفوز باللعبة.</string>
+
+    <!-- hangman -->
+    <string name="rules_hangman_goal">اكشف الكلمة المخفية قبل ست تخمينات خاطئة.</string>
+    <string name="rules_hangman_step_1">خمّن الكلمة المخفية حرفًا بحرف بنقر الأحرف.</string>
+    <string name="rules_hangman_step_2">التخمين الصحيح يكشف كل موضع يظهر فيه ذلك الحرف.</string>
+    <string name="rules_hangman_step_3">اكشف الكلمة كلها قبل ست تخمينات خاطئة لتفوز.</string>
+
+    <!-- blackjack -->
+    <string name="rules_blackjack_goal">اهزم مجموع الموزّع دون تجاوز 21.</string>
+    <string name="rules_blackjack_step_1">توزّع عليك بطاقتان مقابل بطاقتي الموزّع.</string>
+    <string name="rules_blackjack_step_2">اسحب بطاقات إضافية، أو قف للإبقاء على مجموعك.</string>
+    <string name="rules_blackjack_step_3">تجاوز 21 وستخسر اليد وتفشل.</string>
+    <string name="rules_blackjack_step_4">اهزم مجموع الموزّع دون فشل لتفوز باليد.</string>
+
+    <!-- farkle -->
+    <string name="rules_farkle_goal">كن أول لاعب يحفظ 1000 نقطة.</string>
+    <string name="rules_farkle_step_1">ارمِ خمسة نرد.</string>
+    <string name="rules_farkle_step_2">جانحِ النرد الذي يسجل، ثم ارمِ الباقي مجددًا أو احفظ مجموع دورك.</string>
+    <string name="rules_farkle_step_3">الرمي الذي لا يسجل شيئًا هو فاركل ويخسر مجموع الدور.</string>
+    <string name="rules_farkle_step_4">أول لاعب يحفظ 1000 نقطة يفوز.</string>
+
+    <!-- nonogram -->
+    <string name="rules_nonogram_goal">لوّن الصورة المخفية بملء الخلايا لمطابقة أرقام الصفوف والأعمدة.</string>
+    <string name="rules_nonogram_step_1">الأرقام بجانب كل صف وعمود تخبرك بأطوال السلاسل المملوءة في ذلك الخط، بالترتيب.</string>
+    <string name="rules_nonogram_step_2">لوّن الخلايا مملوءة، أو علّمها بعلامة خطأ عندما تكون متأكدًا أنها تبقى فارغة.</string>
+    <string name="rules_nonogram_step_3">اجعل الخلايا المملوءة مطابقة للصورة تمامًا لتفوز.</string>
+    <string name="rules_nonogram_tip_1">ابدأ من أكبر الأرقام — فهي تترك أقل الاحتمالات.</string>
+
+    <!-- lightsout -->
+    <string name="rules_lightsout_goal">أطفئ كل الأضواء.</string>
+    <string name="rules_lightsout_step_1">انقر ضوءًا لتبديله.</string>
+    <string name="rules_lightsout_step_2">تتبدل جيرانه المتعامدة — أعلى وأسفل ويسار ويمين — معه.</string>
+    <string name="rules_lightsout_step_3">أطفئ كل الأضواء لتفوز.</string>
+    <string name="rules_lightsout_tip_1">نقر ضوء مرتين يلغيه — المهم فقط أي الأضواء تنقر مرة واحدة.</string>
+
+    <!-- pegsolitaire -->
+    <string name="rules_pegsolitaire_goal">اترك وتدًا واحدًا واقفًا على اللوحة.</string>
+    <string name="rules_pegsolitaire_step_1">اقفز بوتد فوق وتد مجاور إلى ثقب فارغ؛ يُزال الوتد المقفوز فوقه.</string>
+    <string name="rules_pegsolitaire_step_2">واصل القفز ما دمت تستطيع.</string>
+    <string name="rules_pegsolitaire_step_3">اترك وتدًا واحدًا واقفًا لتفوز.</string>
+
+    <!-- fifteenpuzzle -->
+    <string name="rules_fifteenpuzzle_goal">رتّب البلاطات بالترتيب، من 1 إلى 15، مع الفراغ في الزاوية السفلية اليمنى.</string>
+    <string name="rules_fifteenpuzzle_step_1">انقر أو مرّر بلاطة بجانب الفراغ لتحريكها إلى الفراغ.</string>
+    <string name="rules_fifteenpuzzle_step_2">رتّب البلاطات بترتيبها المرقم، صفًا بصف.</string>
+    <string name="rules_fifteenpuzzle_step_3">أنهِ مع البلاطات 1 إلى 15 في مكانها والفراغ في الزاوية السفلية اليمنى.</string>
+    <string name="rules_fifteenpuzzle_tip_1">حُلّ الصف العلوي أولًا، ثم اعمل نزولًا — الصفوف الأخيرة هي الأصعب.</string>
+
+    <!-- flow -->
+    <string name="rules_flow_goal">صِل كل زوج من النقاط الملونة المتطابقة.</string>
+    <string name="rules_flow_step_1">انقر نقطة ملونة، ثم انقر الخلايا الفارغة المجاورة لتنمية مسارها.</string>
+    <string name="rules_flow_step_2">وجّه كل مسار إلى نقطته المطابقة دون تقاطع مسار آخر.</string>
+    <string name="rules_flow_step_3">لا تتشارك المسارات الخلايا أبدًا ولا تدخل نقطة نهاية زوج آخر.</string>
+    <string name="rules_flow_step_4">صِل كل الأزواج لتفوز — في هذه النسخة لا يجب ملء كل خلية.</string>
+    <string name="rules_flow_tip_1">انقر الخلية خلف طرف المسار للرجوع خلية واحدة.</string>
+
+    <!-- wordscramble -->
+    <string name="rules_wordscramble_goal">فكّ تشفير الكلمة صوابًا.</string>
+    <string name="rules_wordscramble_step_1">بدّل بلاطات الأحرف لتهجئة الكلمة.</string>
+    <string name="rules_wordscramble_step_2">التبديل وحده لا يفوز — اضغط تحقق عندما تُهجّى الإجابة.</string>
+    <string name="rules_wordscramble_step_3">ثلاثة تحققات خاطئة تخسر.</string>
+
+    <!-- wordladder -->
+    <string name="rules_wordladder_goal">انتقل من كلمة البداية إلى الكلمة الهدف خلال 12 خطوة.</string>
+    <string name="rules_wordladder_step_1">غيّر حرفًا واحدًا بالضبط من الكلمة الحالية في كل خطوة.</string>
+    <string name="rules_wordladder_step_2">يجب أن تكون كل خطوة كلمة حقيقية، ولا يمكن استخدام كلمة مرتين.</string>
+    <string name="rules_wordladder_step_3">بلّغ الكلمة الهدف خلال 12 خطوة لتفوز.</string>
+
+    <!-- gofish -->
+    <string name="rules_gofish_goal">اجمع أكبر عدد من المجموعات — كل البطاقات الأربع من رتبة واحدة.</string>
+    <string name="rules_gofish_step_1">اسأل خصمك عن رتبة تمسكها.</string>
+    <string name="rules_gofish_step_2">إذا كان لديه أي من تلك الرتبة، خُذها كلها واسأل مجددًا.</string>
+    <string name="rules_gofish_step_3">وإلا، اذهب للصيد واسحب من البركة.</string>
+    <string name="rules_gofish_step_4">تُطرح أربعة من نوع واحد كمجموعة؛ واللاعب ذو المجموعات الأكثر يفوز.</string>
+
+    <!-- crazyeights -->
+    <string name="rules_crazyeights_goal">أفرغ يدك أولًا.</string>
+    <string name="rules_crazyeights_step_1">العب بطاقة مطابقة رزمة المهملات بالنوع أو الرتبة — أو العب 8 في أي وقت.</string>
+    <string name="rules_crazyeights_step_2">الثمانيات برية وتتيح لك اختيار النوع للمطابقة.</string>
+    <string name="rules_crazyeights_step_3">لا يمكنك السحب إلا عندما لا تمسك بطاقة قابلة للعب، ولا تُلعب البطاقة المسحوبة في ذلك الدور.</string>
+    <string name="rules_crazyeights_step_4">أفرغ يدك لتفوز.</string>
+    <string name="rules_crazyeights_tip_1">احتفظ بـ 8 إن استطعت — يمكن لعبها على أي شيء وتغيّر النوع.</string>
+
+    <!-- mastermind -->
+    <string name="rules_mastermind_goal">اكسر رمز الأوتاد الأربعة المخفي خلال عشر تخمينات.</string>
+    <string name="rules_mastermind_step_1">خمّن الرمز المخفي من أربعة أوتاد ملونة — يمكن تكرار الألوان.</string>
+    <string name="rules_mastermind_step_2">الأوتاد السوداء تعني اللون الصحيح في الموضع الصحيح؛ والأوتاد البيضاء تعني اللون الصحيح في الموضع الخاطئ.</string>
+    <string name="rules_mastermind_step_3">اكسر الرمز خلال عشر تخمينات لتفوز.</string>
+    <string name="rules_mastermind_tip_1">غيّر وتدًا واحدًا في كل مرة لتخبرك كل جولة بالمزيد.</string>
+
+    <!-- yahtzee -->
+    <string name="rules_yahtzee_goal">سجّل أعلى مجموع على بطاقة النقاط كلها.</string>
+    <string name="rules_yahtzee_step_1">لديك 13 دورًا، واحد لكل فئة تسجيل.</string>
+    <string name="rules_yahtzee_step_2">في كل دور، ارمِ حتى ثلاث مرات، مع الاحتفاظ بالنرد الذي تريده بين الرميات.</string>
+    <string name="rules_yahtzee_step_3">سجّل في فئة مفتوحة، ثم أكمل ملء بطاقة النقاط كلها.</string>
+
+    <!-- liarsdice -->
+    <string name="rules_liarsdice_goal">كن آخر لاعب ممسك بالنرد.</string>
+    <string name="rules_liarsdice_step_1">يخفي كل لاعب خمسة نرد.</string>
+    <string name="rules_liarsdice_step_2">في دورك، إما ارفع المزايدة — مدّعيًا أن المزيد من كل النرد في اللعب يُظهر وجهًا — أو تحدَّ المزايدة القائمة.</string>
+    <string name="rules_liarsdice_step_3">يجب أن تستمر المزايدات في الزيادة. خاسر التحدي يخسر نردًا.</string>
+    <string name="rules_liarsdice_step_4">آخر لاعب لديه نرد متبقٍ يفوز.</string>
+
+    <!-- setgame -->
+    <string name="rules_setgame_goal">اعثر على أكبر عدد ممكن من مجموعات ثلاث بطاقات.</string>
+    <string name="rules_setgame_step_1">انقر أي ثلاث بطاقات للاستيلاء عليها.</string>
+    <string name="rules_setgame_step_2">تكوّن ثلاث بطاقات مجموعة عندما تكون كل صفة — مثل اللون والشكل والتظليل والعدد — متماثلة على الثلاث كلها أو مختلفة على الثلاث كلها.</string>
+    <string name="rules_setgame_step_3">اعثر على أكبر عدد ممكن من المجموعات؛ والادعاء الخاطئ يُعد خطأ.</string>
+
+    <!-- klondike -->
+    <string name="rules_klondike_goal">انقل كل بطاقة إلى الأساسات الأربع.</string>
+    <string name="rules_klondike_step_1">ابنِ أكوام الأساس الأربعة من الآس إلى الملك في كل نوع.</string>
+    <string name="rules_klondike_step_2">تُبنى أكوام الطاولة تنازلًا بألوان متناوبة، ولا يدخل عمودًا فارغًا إلا ملك.</string>
+    <string name="rules_klondike_step_3">اسحب بطاقة واحدة في كل مرة من الرزمة.</string>
+    <string name="rules_klondike_step_4">انقل كل بطاقة إلى الأساسات لتفوز.</string>
+
+    <!-- freecell -->
+    <string name="rules_freecell_goal">انقل كل البطاقات الـ 52 إلى الأساسات الأربع.</string>
+    <string name="rules_freecell_step_1">تبدأ كل البطاقات مكشوفة في ثمانية أعمدة طاولة.</string>
+    <string name="rules_freecell_step_2">أوقف البطاقات المنفردة في الخلايا الحرة الأربع.</string>
+    <string name="rules_freecell_step_3">ابنِ الأساسات من الآس إلى الملك في كل نوع؛ وتُبنى الأعمدة تنازلًا بألوان متناوبة.</string>
+    <string name="rules_freecell_step_4">انقل كل البطاقات الـ 52 إلى الأساسات لتفوز.</string>
+
+    <!-- simon -->
+    <string name="rules_simon_goal">أكمل كل الجولات الـ 20 بتكرار كل تسلسل ألوان.</string>
+    <string name="rules_simon_step_1">راقب وميض تسلسل الألوان.</string>
+    <string name="rules_simon_step_2">كرّره بالترتيب نفسه.</string>
+    <string name="rules_simon_step_3">كل جولة تُكملها تضيف لونًا آخر إلى التسلسل.</string>
+    <string name="rules_simon_step_4">اضغط لونًا خاطئًا وتنتهي اللعبة؛ وأكمل كل الجولات الـ 20 لتفوز.</string>
+
+    <!-- reactionsprint -->
+    <string name="rules_reactionsprint_goal">أكمل الجولات الخمس كلها دون بدء خاطئ.</string>
+    <string name="rules_reactionsprint_step_1">انتظر تحول الإشارة إلى الأخضر.</string>
+    <string name="rules_reactionsprint_step_2">ثم انقر بأسرع ما تستطيع.</string>
+    <string name="rules_reactionsprint_step_3">النقر مبكرًا جدًا بدء خاطئ، فلا تستعجل.</string>
+    <string name="rules_reactionsprint_step_4">أنهِ الجولات الخمس كلها لإكمال السباق.</string>
+
+    <!-- whackamole -->
+    <string name="rules_whackamole_goal">بلّغ عدد الإصابات الهدف قبل نفاد الوقت.</string>
+    <string name="rules_whackamole_step_1">انقر الخلد قبل أن يعود للأسفل.</string>
+    <string name="rules_whackamole_step_2">الخلد الذهبي يساوي أكثر، ونقر ثقب فارغ يكلف نقاطًا.</string>
+    <string name="rules_whackamole_step_3">بلّغ عدد الإصابات الهدف قبل نفاد الوقت لتفوز.</string>
+
+    <!-- snake -->
+    <string name="rules_snake_goal">كُل ما استطعت دون الاصطدام، لأعلى النقاط.</string>
+    <string name="rules_snake_step_1">وجّه الثعبان بالتمرير أو عناصر التحكم على الشاشة لأكل الطعام والطول أكثر.</string>
+    <string name="rules_snake_step_2">لا يمكنك التوقف أو الرجوع على نفسك أو الاصطدام بجدار.</string>
+    <string name="rules_snake_step_3">كُل ما استطعت دون اصطدام لملاحقة نقاط عالية.</string>
+
+    <!-- stacker -->
+    <string name="rules_stacker_goal">رصّ الكتل إلى الطبقة العليا دون سقوط البرج.</string>
+    <string name="rules_stacker_step_1">تنزلق كتلة ذهابًا وإيابًا على كل طبقة — اضغط لإسقاطها.</string>
+    <string name="rules_stacker_step_2">يبقى الجزء المتداخل مع الطبقة السفلية فقط؛ ويُقصّ الجزء البارز.</string>
+    <string name="rules_stacker_step_3">الهبوط المتقن يمكنه الالتقاط مثاليًا وإعادة نمو الكتلة.</string>
+    <string name="rules_stacker_step_4">أخطئ تمامًا فيسقط البرج؛ ورصّ إلى الطبقة العليا لتفوز.</string>
+
+    <!-- flappy -->
+    <string name="rules_flappy_goal">مرّر الطائر عبر فجوات الأنابيب لأعلى النقاط.</string>
+    <string name="rules_flappy_step_1">انقر للرفرفة والصعود، وتوقف عن النقر للهبوط.</string>
+    <string name="rules_flappy_step_2">مرّر الطائر عبر فجوات الأنابيب دون ضرب أنبوب أو الأرض.</string>
+    <string name="rules_flappy_step_3">كل فجوة تُجتاز تسجل نقطة، فلاحق أعلى النقاط.</string>
+
+    <!-- breakout -->
+    <string name="rules_breakout_goal">طهّر الطوب دون ترك الكرة تفلت من مضربك.</string>
+    <string name="rules_breakout_step_1">حرّك المضرب يسارًا ويمينًا لارتداد الكرة إلى جدار الطوب أعلاه.</string>
+    <string name="rules_breakout_step_2">انقر الإطلاق للإرسال عندما تستريح الكرة على المضرب.</string>
+    <string name="rules_breakout_step_3">طهّر الطوب للتقدم مستوى.</string>
+    <string name="rules_breakout_step_4">لا تترك الكرة تفلت من مضربك وإلا خسرت روحًا.</string>
+
+    <!-- numberguess -->
+    <string name="rules_numberguess_goal">اعثر على الرقم السري ضمن حد التخمين لمستوى صعوبتك.</string>
+    <string name="rules_numberguess_step_1">أدخل التخمينات للعثور على الرقم السري.</string>
+    <string name="rules_numberguess_step_2">تُخبر ما إذا كان كل تخمين مرتفعًا جدًا أو منخفضًا جدًا، وما إذا كنت تقترب أو تبتعد.</string>
+    <string name="rules_numberguess_step_3">اعثر عليه ضمن حد التخمين لمستوى صعوبتك لتفوز.</string>
+
+    <!-- higherorlower -->
+    <string name="rules_higherorlower_goal">اصنع سلسلة من عشرة توقعات صحيحة.</string>
+    <string name="rules_higherorlower_step_1">انظر إلى البطاقة الحالية، التي تُعد من الآس المنخفض إلى الملك المرتفع.</string>
+    <string name="rules_higherorlower_step_2">توقّع ما إذا كانت البطاقة التالية أعلى أو أدنى.</string>
+    <string name="rules_higherorlower_step_3">التعادل يعيد ضبط سلسلتك دون كلفة روح؛ والتوقع الخاطئ يكلفك واحدة من أرواحك الثلاث.</string>
+    <string name="rules_higherorlower_step_4">سلسلة عشرة توقعات صحيحة تفوز.</string>
+
+    <!-- sokoban -->
+    <string name="rules_sokoban_goal">ادفع كل صندوق إلى مربع هدف.</string>
+    <string name="rules_sokoban_step_1">تحرك بالتمرير أو النقر على مربع مجاور أو الأسهم.</string>
+    <string name="rules_sokoban_step_2">امشِ نحو صندوق لدفعه مربعًا واحدًا — لكن لا يمكنك سحب صندوق أبدًا.</string>
+    <string name="rules_sokoban_step_3">ادفع كل صندوق إلى مربع هدف لإنهاء المستوى.</string>
+    <string name="rules_sokoban_tip_1">استخدم التراجع للهروب من صندوق عالق في زاوية — لا يمكن سحب الصناديق للخلف أبدًا.</string>
+
+    <!-- tripeaks -->
+    <string name="rules_tripeaks_goal">طهّر القمم الثلاث كلها.</string>
+    <string name="rules_tripeaks_step_1">انقر بطاقة مكشوفة أعلى أو أدنى من بطاقة المهملات برتبة واحدة لإزالتها وكشف البطاقات أسفلها.</string>
+    <string name="rules_tripeaks_step_2">انقر الرزمة لسحب بطاقة مهملات جديدة عندما تعلق — في هذه النسخة لا تُعاد تدوير الرزمة أبدًا.</string>
+    <string name="rules_tripeaks_step_3">طهّر القمم الثلاث كلها لتفوز.</string>
+    <string name="rules_tripeaks_tip_1">تلتف الرتب: الملك يُلعب على الآس، والآس على الملك.</string>
+
+    <!-- dominoes -->
+    <string name="rules_dominoes_goal">أفرغ يدك أولًا.</string>
+    <string name="rules_dominoes_step_1">العب قطعة من يدك على أي طرف مفتوح من السلسلة، مطابقة العدد هناك.</string>
+    <string name="rules_dominoes_step_2">إذا لم تكن لديك قطعة تناسب، اسحب قطعة من المقبرة ويمر دورك.</string>
+    <string name="rules_dominoes_step_3">أفرغ يدك لتفوز.</string>
+
+    <!-- dicepoker -->
+    <string name="rules_dicepoker_goal">كن أول لاعب يفوز بـ 10 جولات.</string>
+    <string name="rules_dicepoker_step_1">في كل جولة، يرمي اللاعبان خمسة نرد.</string>
+    <string name="rules_dicepoker_step_2">أعِد رمي أي نرد حتى مرتين إضافيتين — ثلاث رميات إجمالًا — ثم قف لمواجهة حاسمة.</string>
+    <string name="rules_dicepoker_step_3">يد البوكر الأفضل تفوز بالجولة؛ وأول لاعب يفوز بـ 10 جولات يفوز باللعبة.</string>
+
+    <!-- tangram -->
+    <string name="rules_tangram_goal">طابِق القطع السبع كلها تمامًا داخل الظل.</string>
+    <string name="rules_tangram_step_1">اختر واحدة من القطع السبع، ثم حرّكها ودوّرها واقلبها بالتحكمات.</string>
+    <string name="rules_tangram_step_2">يجب أن تقع كل قطعة داخل المخطط دون تداخلات ودون فجوات.</string>
+    <string name="rules_tangram_step_3">طابِق القطع السبع كلها في الشكل تمامًا لتفوز.</string>
+
+    <!-- anagramrush -->
+    <string name="rules_anagramrush_goal">حُلّ أكبر عدد ممكن من الكلمات قبل أن ينهي العد التنازلي الجولة.</string>
+    <string name="rules_anagramrush_step_1">فكّ تشفير كل كلمة بأسرع ما تستطيع.</string>
+    <string name="rules_anagramrush_step_2">كل كلمة تحلّها تضيف إلى نقاطك.</string>
+    <string name="rules_anagramrush_step_3">حُلّ أكبر عدد ممكن قبل نفاد الوقت.</string>
+
+    <!-- blockblast -->
+    <string name="rules_blockblast_goal">ضع القطع لمسح الخطوط وواصِل ما دمت تستطيع.</string>
+    <string name="rules_blockblast_step_1">انقر قطعة من درج الثلاث، ثم انقر مكان وضعها على لوحة 8x8.</string>
+    <string name="rules_blockblast_step_2">الصفوف والأعمدة الكاملة تُمسح وتسجّل.</string>
+    <string name="rules_blockblast_step_3">لا يُعاد ملء الدرج إلا بعد استخدام القطع الثلاث كلها.</string>
+    <string name="rules_blockblast_step_4">تنتهي اللعبة عندما لا تناسب أي قطعة متبقية في أي مكان.</string>
+
+    <!-- connections -->
+    <string name="rules_connections_goal">فُرِز الكلمات الـ 16 في مجموعاتها المخفية الأربع من أربعة.</string>
+    <string name="rules_connections_step_1">انقر أربع كلمات وأرسلها كمجموعة.</string>
+    <string name="rules_connections_step_2">المجموعة الصحيحة تُحلّ؛ والإرسال الخاطئ يكلف واحدًا من أربعة أخطاء، ونفادها خسارة.</string>
+    <string name="rules_connections_step_3">حُلّ المجموعات الأربع كلها لتفوز.</string>
+
+    <!-- watersort -->
+    <string name="rules_watersort_goal">فُرِز الألوان بحيث يحمل كل أنبوب لونًا واحدًا.</string>
+    <string name="rules_watersort_step_1">انقر أنبوبًا لتحديده، ثم انقر أنبوبًا آخر للصبّ.</string>
+    <string name="rules_watersort_step_2">يمكنك صبّ اللون العلوي فقط على اللون نفسه أو في أنبوب فارغ.</string>
+    <string name="rules_watersort_step_3">فُرِز الألوان بحيث يحمل كل أنبوب لونًا واحدًا.</string>
+
+    <!-- battleship -->
+    <string name="rules_battleship_goal">أغرق سفن العدو الخمس كلها.</string>
+    <string name="rules_battleship_step_1">أخفِ سفنك الخمس، بأطوال خمسة إلى اثنين، في خطوط مستقيمة أفقية أو عمودية لا تتداخل.</string>
+    <string name="rules_battleship_step_2">تناوب على إطلاق النار على شبكة الخصم؛ كل طلقة تمرر الدور، أصابت أم أخطأت.</string>
+    <string name="rules_battleship_step_3">أغرق سفن العدو الخمس كلها لتفوز.</string>
+
+    <!-- match3swap -->
+    <string name="rules_match3swap_goal">بلّغ النقاط الهدف قبل نفاد حركاتك.</string>
+    <string name="rules_match3swap_step_1">بدّل جوهرتين متجاورتين لصنع خط من ثلاث جواهر متطابقة أو أكثر أفقيًا أو عموديًا.</string>
+    <string name="rules_match3swap_step_2">تُمسح التطابقات، وتقع الجواهر أعلاها، وتمتلئ جواهر جديدة من الأعلى، مما قد يتتابع.</string>
+    <string name="rules_match3swap_step_3">بلّغ النقاط الهدف قبل نفاد حركاتك لتفوز.</string>
+
+    <!-- ginrummy -->
+    <string name="rules_ginrummy_goal">كن أول لاعب يبلغ 100 نقطة.</string>
+    <string name="rules_ginrummy_step_1">اسحب من الرزمة أو رزمة المهملات، ثم تخلّص من بطاقة واحدة.</string>
+    <string name="rules_ginrummy_step_2">ابنِ مجموعات من ثلاثة أو أربعة من نوع واحد، أو سلاسل من ثلاثة أو أكثر في نوع واحد.</string>
+    <string name="rules_ginrummy_step_3">اطرق عندما يكون مجموع بطاقاتك غير المطابقة المتبقية عشرة أو أقل، أو اسعَ للصفر للفوز بالجين.</string>
+    <string name="rules_ginrummy_step_4">أول لاعب يبلغ 100 نقطة يفوز.</string>
+
+    <!-- quoridor -->
+    <string name="rules_quoridor_goal">سابِق بقطعتك إلى الجانب البعيد من لوحة 9x9.</string>
+    <string name="rules_quoridor_step_1">تحرك مربعًا واحدًا عموديًا في كل دور نحو الجانب البعيد.</string>
+    <string name="rules_quoridor_step_2">وجهًا لوجه مع خصمك، اقفز فوقه مباشرة، أو تدخّل قطريًا بجانبه إذا حُجب القفز.</string>
+    <string name="rules_quoridor_step_3">لديك عشرة جدران تحجب المسارات، لكن الجدار لا يجوز أن يترك أي قطعة بلا طريق إلى هدفها أبدًا.</string>
+
+    <!-- spellingbee -->
+    <string name="rules_spellingbee_goal">ابنِ أكبر عدد ممكن من الكلمات من أحرف الخلية السبعة.</string>
+    <string name="rules_spellingbee_step_1">انقر أحرف الخلية بالترتيب لبناء كلمات من أربعة أحرف على الأقل.</string>
+    <string name="rules_spellingbee_step_2">يجب أن تستخدم كل كلمة الحرف الأوسط، وتكون كلمة حقيقية، ولا تكرر كلمة وجدتها من قبل.</string>
+    <string name="rules_spellingbee_step_3">الكلمات من أربعة أحرف تسجل نقطة واحدة والكلمات الأطول تسجل لكل حرف، مع مكافأة للبانغرام المستخدم كل الأحرف السبعة.</string>
+    <string name="rules_spellingbee_step_4">اضغط إنهاء متى انتهيت.</string>
+
+    <!-- emojiguess -->
+    <string name="rules_emojiguess_goal">اقرأ الإيموجي وسمِّ الفيلم أو المكان أو الشخص أو الشيء الذي تلمح إليه.</string>
+    <string name="rules_emojiguess_step_1">انظر إلى الإيموجي وتلميح الفئة.</string>
+    <string name="rules_emojiguess_step_2">اختر الاسم المكتوب الذي تعتقد أن الإيموجي تشير إليه.</string>
+    <string name="rules_emojiguess_step_3">الاختيار الصحيح يسجل نقاطًا وينمّي سلسلتك؛ والاختيار الخاطئ يكلفك واحدة من أرواحك الثلاث.</string>
+    <string name="rules_emojiguess_step_4">واصل حتى تنفد أرواحك، ولاحق أفضل نتيجة جديدة.</string>
+    <string name="rules_emojiguess_tip_1">اقرأ الإيموجي من اليسار إلى اليمين — الألوان والأفعال والأشياء بالترتيب عادة تهجئ الاسم.</string>
+    <string name="rules_emojiguess_tip_2">استخدم الفئة: المكان ليس فيلمًا.</string>
+
+    <!-- videopoker -->
+    <string name="rules_videopoker_goal">حوّل أرصدتك الابتدائية إلى عوائد بأيدٍ من ولدان أو أفضل.</string>
+    <string name="rules_videopoker_step_1">ضع رهانًا — تبدأ بـ 100 رصيد.</string>
+    <string name="rules_videopoker_step_2">توزّع عليك خمس بطاقات؛ انقر البطاقات التي تريد الاحتفاظ بها.</string>
+    <string name="rules_videopoker_step_3">اسحب بدائل للباقي.</string>
+    <string name="rules_videopoker_step_4">عوائد أيدي الولدان أو أفضل تضيف أرصدة إلى رصيدك. تنتهي الجولة عندما تنفد أرصدتك.</string>
+
+    <!-- onitama -->
+    <string name="rules_onitama_goal">أسر ملك العدو، أو حرّك ملكك إلى مذبح العدو.</string>
+    <string name="rules_onitama_step_1">اختر واحدة من بطاقتي حركتك وحرّك قطعة من قطعك إلى أحد مربعاتها المعلّمة، من وجهة نظرك. أسر قطعة عدو مسموح.</string>
+    <string name="rules_onitama_step_2">تُستبدل البطاقة التي استخدمتها بالبطاقة المحايدة.</string>
+    <string name="rules_onitama_step_3">افُز بأسر ملك العدو أو تحريك ملكك إلى مذبح العدو.</string>
+
+    <!-- mahjongsolitaire -->
+    <string name="rules_mahjongsolitaire_goal">طهّر التخطيط كله.</string>
+    <string name="rules_mahjongsolitaire_step_1">انقر بلاطة حرة لتحديدها، ثم انقر بلاطتها الحرة المطابقة لإزالة الزوج.</string>
+    <string name="rules_mahjongsolitaire_step_2">البلاطة حرة فقط عندما لا يغطيها شيء ويكون جانبها الأيسر أو الأيمن مفتوحًا على الأقل.</string>
+    <string name="rules_mahjongsolitaire_step_3">طهّر التخطيط كله لتفوز.</string>
+
+    <!-- doodlejump -->
+    <string name="rules_doodlejump_goal">تسلّق بأعلى ما تستطيع دون سقوط.</string>
+    <string name="rules_doodlejump_step_1">يرتد القافز من تلقاء نفسه، فوّجه يسارًا ويمينًا للهبوط على كل منصة أعلاه.</string>
+    <string name="rules_doodlejump_step_2">واصل الارتداد لأعلى ولا تسقط أسفل الشاشة.</string>
+    <string name="rules_doodlejump_step_3">تسلّق بأعلى ما تستطيع لملاحقة نقاط كبيرة.</string>
+
+    <!-- cardbluff -->
+    <string name="rules_cardbluff_goal">كن آخر لاعب ممسك بالبطاقات.</string>
+    <string name="rules_cardbluff_step_1">يُسلَّم كل لاعب خمس بطاقات مخفية من مجموعة أوراق مخلوطة.</string>
+    <string name="rules_cardbluff_step_2">في دورك، إما ارفع المزايدة — مدّعيًا أن ما لا يقل عن ذلك العدد من كل البطاقات في اللعب من رتبة واحدة — أو تحدَّ المزايدة القائمة.</string>
+    <string name="rules_cardbluff_step_3">يجب أن تستمر المزايدات في الزيادة. عند تحدي مزايدة، تُكشف اليدان: إذا صحّت المزايدة، خسر المتحدي بطاقة؛ وإلا خسر المزايد بطاقة.</string>
+    <string name="rules_cardbluff_step_4">خاسر التحدي يخسر بطاقة ويفتتح الجولة التالية. آخر لاعب لديه بطاقات متبقية يفوز.</string>
+    <string name="rules_cardbluff_tip_1">عُدّ بطاقاتك الخاصة من رتبة واحدة أولاً — فأنت تعرفها يقينًا.</string>
+    <string name="rules_cardbluff_tip_2">الزيادات الصغيرة تُبقي الضغط دون كشف لعبك.</string>
+    <string name="rules_cardbluff_tip_3">لا توجد سوى أربع بطاقات من كل رتبة في المجموعة.</string>
+</resources>

@@ -191,14 +191,40 @@ private func entry(_ bucket: String, won: UInt32 = 0, lost: UInt32 = 0, drawn: U
     }
 }
 
+@Suite struct WordHunchMoveTests {
+    @Test func encodesFiveLetterWordsWithoutOverflow() throws {
+        // The core contract is five letters (variable lengths are descoped: the
+        // shared u32 packing cannot hold seven letters — see word_hunch.rs).
+        for word in ["APPLE", "BRAVE", "ZZZZZ"] {
+            let code = try #require(WordHunchMove.code(for: word))
+            #expect(WordHunchMove.word(for: code) == word)
+        }
+        #expect(WordHunchMove.code(for: "TREE") == nil)
+        #expect(WordHunchMove.code(for: "PUZZLE") == nil)
+        #expect(WordHunchMove.code(for: "ANOTHER") == nil)
+    }
+
+    @Test func rejectsInvalidWordsAndMalformedCodes() {
+        #expect(WordHunchMove.code(for: "CAT") == nil)
+        #expect(WordHunchMove.code(for: "NOT VALID") == nil)
+        #expect(WordHunchMove.word(for: UInt32.max) == nil)
+    }
+
+    @Test func rejectsMoveCodesOutsideTheCoreDictionary() throws {
+        let code = try #require(WordHunchMove.code(for: "ZZZZZ"))
+        #expect(!WordHunchMove.isValid(code, length: 5, words: ["APPLE", "BRAVE"]))
+    }
+}
+
 @Suite struct ShelfTests {
     @Test func listsAllTwelveGamesAndOnlyImplementedOnesArePlayable() {
         let entries = ShelfEntry.entries(catalog: gameCatalog())
         #expect(entries.count == 12)
         #expect(Set(entries.map(\.id)).count == 12)
         let playable = Set(entries.filter(\.isPlayable).map(\.id))
-        #expect(playable.isSuperset(of: ["tictactoe", "fourinarow", "checkers", "dotsboxes"]))
-        #expect(!playable.contains("chess"))
+        #expect(playable.isSuperset(of: ["tictactoe", "fourinarow", "checkers", "dotsboxes", "chess", "ludo", "sudoku", "minesweeper", "memory", "wordsearch"]))
+        #expect(playable.contains("wordhunch"))
+        #expect(playable.contains("stackfall"))
         // Every game has a cover colour.
         #expect(entries.allSatisfy { Tokens.gameAccent[$0.id] != nil && Tokens.gameOnAccent[$0.id] != nil })
         // Shelves follow the design: 6 board games, 3 puzzles, 2 word games, 1 arcade.
@@ -223,6 +249,24 @@ private func entry(_ bucket: String, won: UInt32 = 0, lost: UInt32 = 0, drawn: U
 }
 
 @Suite struct LastPlayedTests {
+    @Test func roundTripsPuzzleSetupAndDefaultsOlderData() throws {
+        let defaults = try #require(UserDefaults(suiteName: "gv-tests-\(UUID().uuidString)"))
+        var setup = GameSetup(info: gameCatalog().first { $0.id == "memory" }!, playerName: "Ana")
+        setup.puzzleDifficulty = .hard
+        setup.puzzleMode = .twoPlayer
+        LastPlayed(setup: setup).save(to: defaults)
+        let rebuilt = try #require(LastPlayed.load(from: defaults)).setup(info: setup.info, playerName: "Ana")
+        #expect(rebuilt.puzzleDifficulty == .hard)
+        #expect(rebuilt.puzzleMode == .twoPlayer)
+
+        let oldJSON = Data(#"{"gameId":"tictactoe","mode":"local","humanSeat":0,"difficulty":"medium","localNames":["Ana","Player 2"],"boardSize":null}"#.utf8)
+        let old = try JSONDecoder().decode(LastPlayed.self, from: oldJSON)
+        let oldSetup = old.setup(info: ticTacToe, playerName: "Ana")
+        #expect(oldSetup.puzzleDifficulty == .medium)
+        #expect(oldSetup.puzzleMode == .solo)
+        #expect(oldSetup.wordSearchTheme == nil)
+    }
+
     @Test func roundTripsThroughDefaults() throws {
         let defaults = try #require(UserDefaults(suiteName: "gv-tests-\(UUID().uuidString)"))
         var setup = GameSetup(info: ticTacToe, playerName: "Ana")

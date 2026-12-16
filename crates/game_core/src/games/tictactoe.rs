@@ -30,7 +30,9 @@ const LINE_MASKS: [u16; 8] = {
 
 const FULL: u16 = 0x1FF;
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[derive(
+    Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize,
+)]
 pub struct TicTacToe {
     x: u16,
     o: u16,
@@ -49,7 +51,12 @@ impl TicTacToe {
     }
 
     pub fn cell(&self, index: u8) -> Mark {
-        let bit = 1 << index;
+        if index >= 9 {
+            return Mark::Empty;
+        }
+        let Some(bit) = 1u16.checked_shl(u32::from(index)) else {
+            return Mark::Empty;
+        };
         if self.x & bit != 0 {
             Mark::X
         } else if self.o & bit != 0 {
@@ -93,6 +100,9 @@ impl Rules for TicTacToe {
     }
 
     fn apply(&mut self, mv: u8) {
+        if mv >= 9 {
+            return;
+        }
         let bit = 1 << mv;
         debug_assert!(self.occupied() & bit == 0, "cell {mv} is taken");
         if self.to_move() == 0 {
@@ -116,6 +126,10 @@ impl Rules for TicTacToe {
 
     fn is_legal(&self, mv: u8) -> bool {
         mv < 9 && self.occupied() & (1 << mv) == 0 && !self.outcome().is_over()
+    }
+
+    fn move_squares(&self, mv: u8) -> Vec<u8> {
+        vec![mv]
     }
 
     fn encode_move(&self, mv: u8) -> u32 {
@@ -156,6 +170,9 @@ impl AiPlayer for TicTacToe {
     fn choose_move(&self, difficulty: Difficulty, rng: &mut GameRng) -> u8 {
         let mut legal = Vec::new();
         self.legal_moves(&mut legal);
+        if legal.is_empty() {
+            return 0; // finished game: harmless dummy, see checkers
+        }
         let random = |rng: &mut GameRng, from: &[u8]| from[rng.random_range(0..from.len())];
         match difficulty {
             // Random, but still takes an immediate win so it isn't comically bad.
@@ -227,6 +244,7 @@ mod tests {
         fn explore(g: TicTacToe, ai_seat: Seat, rng: &mut GameRng) {
             match g.outcome() {
                 Outcome::Won(s) => assert_eq!(s, ai_seat, "AI lost: {g:?}"),
+                Outcome::Lost(_) => unreachable!("Tic-Tac-Toe has no solo loss outcome"),
                 Outcome::Draw => {}
                 Outcome::Ongoing if g.to_move() == ai_seat => {
                     let mut next = g;
@@ -321,6 +339,14 @@ mod tests {
         s.undo().unwrap();
         assert_eq!(s.history(), &[0]);
         assert_eq!(s.to_move(), 1);
+    }
+
+    #[test]
+    fn cell_out_of_range_is_empty_not_a_panic() {
+        let g = TicTacToe::new();
+        assert_eq!(g.cell(9), Mark::Empty);
+        assert_eq!(g.cell(16), Mark::Empty);
+        assert_eq!(g.cell(u8::MAX), Mark::Empty);
     }
 
     #[test]

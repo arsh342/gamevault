@@ -94,6 +94,7 @@ struct ResultCard: View {
     let summary: ResultSummary?
     let onPlayAgain: () -> Void
     let onChangeSetup: () -> Void
+    let onBack: () -> Void
 
     @ScaledMetric(relativeTo: .largeTitle) private var thumb: CGFloat = 64
 
@@ -129,6 +130,12 @@ struct ResultCard: View {
                 HStack(spacing: Tokens.Space.m) { buttons }
                 VStack(spacing: Tokens.Space.m) { buttons }
             }
+
+            Button(action: onBack) {
+                Label("Back to games", systemImage: "arrow.left")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(SlabButtonStyle.secondary)
         }
         .padding(Tokens.Space.xl)
         .paperCard(radius: Tokens.Radius.xl, fill: Tokens.Palette.surface, elevation: .raised)

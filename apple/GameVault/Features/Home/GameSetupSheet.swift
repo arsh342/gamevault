@@ -40,6 +40,17 @@ struct GameSetupSheet: View {
                         }
                     }
 
+                    if info.id != "memory" && (info.category == .puzzle || info.id == "wordsearch") {
+                        group("Difficulty") {
+                            let levels = puzzleLevels(kind: info.kind)
+                            SlabPicker(title: "Difficulty",
+                                       selection: Binding(
+                                           get: { levels.contains(setup.puzzleDifficulty) ? setup.puzzleDifficulty : (levels.first ?? .easy) },
+                                           set: { setup.puzzleDifficulty = $0 }),
+                                       options: levels, label: { $0.title })
+                        }
+                    }
+
                     if setup.mode == .vsAi {
                         group("You play") { sidePicker }
                         if !info.difficulties.isEmpty {
@@ -64,9 +75,40 @@ struct GameSetupSheet: View {
                                        options: GameSetup.boardSizes, label: { "\($0)×\($0)" })
                         }
                     }
+
+
+                    if info.id == "minesweeper" {
+                        group("Board options") {
+                            Toggle("No-guess board", isOn: $setup.noGuessMinesweeper)
+                                .tint(Tokens.Palette.brand)
+                            Toggle("Question-mark notes", isOn: $setup.minesweeperQuestionMarks)
+                                .tint(Tokens.Palette.brand)
+                        }
+                    }
+
+                    if info.id == "memory" {
+                        group("Mode") {
+                            SlabPicker(title: "Mode", selection: $setup.puzzleMode,
+                                       options: [.solo, .twoPlayer], label: { $0.title },
+                                       systemImage: { $0 == .solo ? "person.fill" : "person.2.fill" })
+                        }
+                    }
+
+                    if info.id == "wordsearch" {
+                        group("Theme") {
+                            Picker("Theme", selection: $setup.wordSearchTheme) {
+                                Text("Random").tag(String?.none)
+                                ForEach(["animals", "food", "space", "sports", "nature", "ocean", "weather", "music"], id: \.self) { theme in
+                                    Text(theme.capitalized).tag(Optional(theme))
+                                }
+                            }
+                            .pickerStyle(.menu)
+                        }
+                    }
                 }
                 .padding(Tokens.Space.xl)
                 .animation(.gvStandard, value: setup.mode)
+                .animation(.gvStandard, value: setup.puzzleMode)
             }
         }
         .scrollBounceBehavior(.basedOnSize)
@@ -169,8 +211,8 @@ struct GameSetupSheet: View {
     }
 }
 
-/// One side in the picker: the real piece in a socket. The chosen one sits
-/// raised on a slab with a marigold ring.
+/// One side in the picker: the real piece in a socket. Selection is shown with
+/// a flat surface and a marigold outline.
 private struct SideOption: View {
     let seat: Int
     let label: String
@@ -198,23 +240,18 @@ private struct SideOption: View {
 
 private struct SocketStyle: ViewModifier {
     let selected: Bool
-    private let depth = Tokens.Tactile.lipDepth
 
     func body(content: Content) -> some View {
-        if selected {
-            content
-                .slab(.secondary, shape: .rounded(Tokens.Radius.l), depth: depth)
-                .overlay {
-                    RoundedRectangle(cornerRadius: Tokens.Radius.l, style: .continuous)
-                        .strokeBorder(Tokens.Palette.brand, lineWidth: 2.5)
-                        .padding(.bottom, depth)
-                }
-        } else {
-            content
-                .background(WellBackground(radius: Tokens.Radius.l))
-                .opacity(0.85)
-                .offset(y: depth / 2)
-                .padding(.bottom, depth)
-        }
+        content
+            .background {
+                RoundedRectangle(cornerRadius: Tokens.Radius.l, style: .continuous)
+                    .fill(selected ? Tokens.Palette.surfaceRaised : Tokens.Palette.surface)
+            }
+            .overlay {
+                RoundedRectangle(cornerRadius: Tokens.Radius.l, style: .continuous)
+                    .strokeBorder(selected ? Tokens.Palette.brand : Tokens.Palette.border,
+                                  lineWidth: selected ? 2 : 1)
+            }
+            .opacity(selected ? 1 : 0.85)
     }
 }

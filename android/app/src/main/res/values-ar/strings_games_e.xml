@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Games batch E: stacker, stackfall, sudoku, tangram, tictactoe, tile2048,
+         tripeaks, ultimatetictactoe, videopoker, watersort, whackamole, wordhunch,
+         wordladder, wordscramble, yahtzee.
+         No common_* keys here (chrome batch owns those, reused where present);
+         per-game keys below are dedupe candidates if an identical string lands
+         under another game prefix. Existing generic strings in strings.xml
+         (back, restart, menu_new_setup, mode_solo, difficulty_*, cell_*) and
+         result_* Record lines are reused instead of duplicating them. -->
+
+    <!-- Stacker -->
+    <string name="stacker_caption_score_layer">النقاط %1$d · الطبقة %2$d/%3$d</string>
+    <string name="stacker_layer_value">%1$d/%2$d</string>
+    <string name="stacker_layer_label">الطبقة</string>
+    <string name="stacker_perfect_streak_label">سلسلة مثالية</string>
+    <string name="stacker_a11y_topbar">%1$s. %2$s</string>
+    <string name="stacker_a11y_dir_left">يسار</string>
+    <string name="stacker_a11y_dir_right">يمين</string>
+    <string name="stacker_a11y_game_over">انتهت اللعبة. النقاط %1$d. %2$s</string>
+    <plurals name="stacker_layers_stacked">
+        <item quantity="zero">لم تُرصّ أي طبقة.</item>
+        <item quantity="one">رُصّت طبقة واحدة.</item>
+        <item quantity="two">رُصّت طبقتان.</item>
+        <item quantity="few">رُصّت %1$d طبقات.</item>
+        <item quantity="many">رُصّت %1$d طبقة.</item>
+        <item quantity="other">رُصّت %1$d طبقة.</item>
+    </plurals>
+    <string name="stacker_a11y_layer_sliding">الطبقة %1$d من %2$d. الكتلة تنزلق %3$s، العرض %4$d.</string>
+    <string name="stacker_perfect">مثالي!</string>
+    <string name="stacker_place_layer">ضع · الطبقة %1$d</string>
+
+    <!-- Stackfall (pause/resume/next/move/soft-drop already in strings.xml) -->
+    <string name="stackfall_caption_score_level">النقاط %1$d · المستوى %2$d</string>
+    <plurals name="stackfall_lines">
+        <item quantity="zero">لا خطوط</item>
+        <item quantity="one">خط واحد</item>
+        <item quantity="two">خطان</item>
+        <item quantity="few">%1$d خطوط</item>
+        <item quantity="many">%1$d خط</item>
+        <item quantity="other">%1$d خط</item>
+    </plurals>
+    <string name="stackfall_lines_label">الخطوط</string>
+    <string name="stackfall_level_label">المستوى</string>
+    <string name="stackfall_drop">أسقط</string>
+
+    <!-- Sudoku -->
+    <string name="sudoku_caption_level">%1$s · Sudoku</string>
+    <string name="sudoku_preparing">جارٍ تجهيز اللغز…</string>
+    <string name="sudoku_paused_title">اللغز متوقف مؤقتًا</string>
+    <string name="sudoku_notes_on">الملاحظات مفعلة</string>
+    <string name="sudoku_notes_off">الملاحظات معطلة</string>
+    <string name="sudoku_clear">امسح</string>
+    <string name="sudoku_hint">تلميح</string>
+    <string name="sudoku_result_complete">اكتمل اللغز</string>
+    <string name="sudoku_result_over">انتهى اللغز</string>
+    <string name="sudoku_result_details">%1$d إدخالات · %2$d تلميحات · %3$d ث</string>
+    <string name="sudoku_result_best_seconds">" · الأفضل %1$d ث"</string>
+    <string name="sudoku_mistakes">الأخطاء %1$d/%2$d</string>
+    <string name="sudoku_hints_count">التلميحات %1$d</string>
+    <string name="sudoku_elapsed_seconds">%1$d ث</string>
+    <string name="sudoku_compact_stats">الأخطاء %1$d/%2$d · التلميحات %3$d · %4$d ث</string>
+    <string name="sudoku_remaining_value">%1$d:%2$d</string>
+    <string name="sudoku_digit_remaining">%1$d، تبقّى %2$d</string>
+    <string name="sudoku_cell_digit_given">الصف %1$d، العمود %2$d، %3$d، معطى</string>
+    <string name="sudoku_cell_digit_incorrect">الصف %1$d، العمود %2$d، %3$d، غير صحيح</string>
+    <string name="sudoku_cell_digit_given_incorrect">الصف %1$d، العمود %2$d، %3$d، معطى، غير صحيح</string>
+    <string name="sudoku_cell_empty">الصف %1$d، العمود %2$d، فارغ</string>
+    <string name="sudoku_cell_notes">الصف %1$d، العمود %2$d، ملاحظات %3$s</string>
+    <string name="sudoku_digit_button">الرقم %1$d</string>
+    <string name="sudoku_digit_button_notes">الرقم %1$d، بدّل الملاحظة</string>
+
+    <!-- Tangram -->
+    <string name="tangram_piece_large_triangle_a">مثلث كبير A</string>
+    <string name="tangram_piece_large_triangle_b">مثلث كبير B</string>
+    <string name="tangram_piece_medium_triangle">مثلث متوسط</string>
+    <string name="tangram_piece_small_triangle_a">مثلث صغير A</string>
+    <string name="tangram_piece_small_triangle_b">مثلث صغير B</string>
+    <string name="tangram_piece_square">مربع</string>
+    <string name="tangram_piece_parallelogram">متوازي أضلاع</string>
+    <string name="tangram_status_covered">غُطّيت %1$d من %2$d خلايا مخططة</string>
+    <string name="tangram_status_no_fit">هذا الموضع لا يناسب</string>
+    <string name="tangram_caption_solo">فردي · %1$s</string>
+    <plurals name="tangram_moves">
+        <item quantity="zero">لا حركات</item>
+        <item quantity="one">حركة واحدة</item>
+        <item quantity="two">حركتان</item>
+        <item quantity="few">%1$d حركات</item>
+        <item quantity="many">%1$d حركة</item>
+        <item quantity="other">%1$d حركة</item>
+    </plurals>
+    <string name="tangram_rotate">دوّر</string>
+    <string name="tangram_flip">اقلب</string>
+    <string name="tangram_nudge_up">ادفع أعلى</string>
+    <string name="tangram_nudge_left">ادفع يسارًا</string>
+    <string name="tangram_nudge_right">ادفع يمينًا</string>
+    <string name="tangram_nudge_down">ادفع أسفل</string>
+    <string name="tangram_a11y_cell_position">الصف %1$d، العمود %2$d</string>
+    <string name="tangram_a11y_cell_outline_suffix">، مخططة</string>
+    <string name="tangram_a11y_cell_empty_suffix">، فارغ</string>
+    <string name="tangram_a11y_cell_piece_suffix">، %1$s %2$s</string>
+    <string name="tangram_a11y_cell_overlapping_suffix">، متداخلة</string>
+    <string name="tangram_a11y_selected_piece">القطعة المحددة</string>
+    <string name="tangram_a11y_in_tray">في الدرج</string>
+    <string name="tangram_a11y_on_board">على اللوحة</string>
+    <string name="tangram_a11y_tray_state">%1$s، %2$s</string>
+
+    <!-- TicTacToe (already heavily resource-based; gaps only) -->
+    <string name="tictactoe_mode_vs_ai">%1$s · %2$s</string>
+
+    <!-- Tile2048 -->
+    <string name="tile2048_best_label">الأفضل</string>
+    <string name="tile2048_a11y_board">لوحة 2048. مرّر على اللوحة لتحريك البلاطات، أو استخدم إجراءات التحريك.</string>
+    <string name="tile2048_a11y_cell_empty">خلية فارغة عند الصف %1$d، العمود %2$d</string>
+    <string name="tile2048_a11y_cell_tile">البلاطة %1$d عند الصف %2$d، العمود %3$d</string>
+    <string name="tile2048_move_up">تحرك أعلى</string>
+    <string name="tile2048_move_left">تحرك يسارًا</string>
+    <string name="tile2048_move_down">تحرك أسفل</string>
+    <string name="tile2048_move_right">تحرك يمينًا</string>
+
+    <!-- TriPeaks -->
+    <string name="tripeaks_offset_top_card">البطاقة العلوية</string>
+    <string name="tripeaks_offset_middle_left">وسط يسار</string>
+    <string name="tripeaks_offset_middle_right">وسط يمين</string>
+    <string name="tripeaks_offset_base_left">قاعدة يسار</string>
+    <string name="tripeaks_offset_base_middle">قاعدة وسط</string>
+    <string name="tripeaks_offset_base_right">قاعدة يمين</string>
+    <string name="tripeaks_status_won">طُهّرت القمم كلها! النقاط %1$d</string>
+    <string name="tripeaks_status_no_moves">لا حركات متبقة — طُهّرت %1$d من 18، النتيجة %2$d</string>
+    <string name="tripeaks_status_game_over">انتهت اللعبة — طُهّرت %1$d من 18، النتيجة %2$d</string>
+    <string name="tripeaks_status_play_card">العب بطاقة مكشوفة أعلى أو أدنى المهملات برتبة واحدة</string>
+    <string name="tripeaks_status_draw_stock">لا بطاقة قابلة للعب — انقر الرزمة للسحب</string>
+    <string name="tripeaks_stock_empty">الرزمة فارغة</string>
+    <plurals name="tripeaks_stock_cards">
+        <item quantity="zero">لم تتبقَّ أي بطاقة</item>
+        <item quantity="one">تبقّت بطاقة واحدة</item>
+        <item quantity="two">تبقّت بطاقتان</item>
+        <item quantity="few">تبقّت %1$d بطاقات</item>
+        <item quantity="many">تبقّت %1$d بطاقة</item>
+        <item quantity="other">تبقّت %1$d بطاقة</item>
+    </plurals>
+    <string name="tripeaks_a11y_stock">الرزمة، %1$s، انقر للسحب</string>
+    <string name="tripeaks_a11y_waste_top">المهملات %1$s، البطاقة العلوية</string>
+    <string name="tripeaks_a11y_waste_empty">المهملات، فارغة</string>
+    <string name="tripeaks_stock_label">الرزمة</string>
+    <string name="tripeaks_waste_label">المهملات</string>
+    <string name="tripeaks_cleared_value">طُهّرت %1$d/18</string>
+    <string name="tripeaks_a11y_peak">القمة %1$d</string>
+    <string name="tripeaks_a11y_slot">القمة %1$d %2$s</string>
+    <string name="tripeaks_a11y_slot_removed">%1$s، أُزيلت</string>
+    <string name="tripeaks_a11y_slot_face_down">%1$s، مقلوبة</string>
+    <string name="tripeaks_a11y_card_can_play_on">%1$s، %2$s، يمكن لعبه على %3$s</string>
+    <string name="tripeaks_a11y_card_can_play">%1$s، %2$s، يمكن لعبه</string>
+    <string name="tripeaks_a11y_card_face_up">%1$s، %2$s، مكشوفة</string>
+    <string name="tripeaks_caption_solo">فردي · طهّر القمم</string>
+
+    <!-- Ultimate Tic Tac Toe -->
+    <string name="ultimatetictactoe_board_label">اللوحة %1$d</string>
+    <string name="ultimatetictactoe_any_board">أي لوحة</string>
+    <string name="ultimatetictactoe_status_to_move">دور %1$s · %2$s</string>
+    <string name="ultimatetictactoe_a11y_cell">اللوحة %1$d، الخلية %2$d، %3$s</string>
+    <string name="ultimatetictactoe_a11y_can_move_suffix">، يمكن التحرك</string>
+    <string name="ultimatetictactoe_a11y_winning_suffix">، اللوحة في خط الفوز</string>
+    <string name="ultimatetictactoe_a11y_won_by_x_suffix">، فاز باللوحة X</string>
+    <string name="ultimatetictactoe_a11y_won_by_o_suffix">، فاز باللوحة O</string>
+    <string name="ultimatetictactoe_a11y_drawn_suffix">، اللوحة متعادلة</string>
+
+    <!-- Video Poker -->
+    <string name="videopoker_cat_no_win">لا فوز</string>
+    <string name="videopoker_cat_jacks_or_better">ولدان أو أفضل</string>
+    <string name="videopoker_cat_two_pair">زوجان</string>
+    <string name="videopoker_cat_three_of_a_kind">ثلاثة من نوع واحد</string>
+    <string name="videopoker_cat_straight">تسلسل مستقيم</string>
+    <string name="videopoker_cat_flush">تدفق</string>
+    <string name="videopoker_cat_full_house">بيت كامل</string>
+    <string name="videopoker_cat_four_of_a_kind">أربعة من نوع واحد</string>
+    <string name="videopoker_cat_straight_flush">تدفق مستقيم</string>
+    <string name="videopoker_cat_royal_flush">تدفق ملكي</string>
+    <string name="videopoker_pay_royal">تدفق ملكي · 250</string>
+    <string name="videopoker_pay_royal_max">ملكي عند رهان 5 · 4000</string>
+    <string name="videopoker_pay_straight_flush">تدفق مستقيم · 50</string>
+    <string name="videopoker_pay_four_of_a_kind">أربعة من نوع واحد · 25</string>
+    <string name="videopoker_pay_full_house">بيت كامل · 9</string>
+    <string name="videopoker_pay_flush">تدفق · 6</string>
+    <string name="videopoker_pay_straight">تسلسل مستقيم · 4</string>
+    <string name="videopoker_pay_three_of_a_kind">ثلاثة من نوع واحد · 3</string>
+    <string name="videopoker_pay_two_pair">زوجان · 2</string>
+    <string name="videopoker_pay_jacks_or_better">ولدان أو أفضل · 1</string>
+    <string name="videopoker_status_held">احتُفظ بـ %1$d</string>
+    <string name="videopoker_status_payout">%1$s · +%2$d أرصدة</string>
+    <string name="videopoker_status_bet_credits">الرهان %1$d · %2$d أرصدة</string>
+    <string name="videopoker_caption_solo">فردي · Jacks or Better</string>
+    <plurals name="videopoker_credits">
+        <item quantity="zero">لا أرصدة</item>
+        <item quantity="one">رصيد واحد</item>
+        <item quantity="two">رصيدان</item>
+        <item quantity="few">%1$d أرصدة</item>
+        <item quantity="many">%1$d رصيد</item>
+        <item quantity="other">%1$d رصيد</item>
+    </plurals>
+    <string name="videopoker_bet_value">الرهان %1$d</string>
+    <string name="videopoker_draw_keep_all">اسحب · احتفظ بالكل</string>
+    <string name="videopoker_draw_replace">اسحب · استبدل %1$d</string>
+    <string name="videopoker_a11y_bet_selected">الرهان %1$d أرصدة، محدد</string>
+    <string name="videopoker_a11y_bet">الرهان %1$d أرصدة</string>
+    <string name="videopoker_deal_bet">وزّع · %1$d</string>
+    <string name="videopoker_held_label">محتفظ به</string>
+    <string name="videopoker_hold_label">احتفظ</string>
+    <string name="videopoker_a11y_card_held">%1$s من %2$s، محتفظ به</string>
+    <string name="videopoker_a11y_card_not_held">%1$s من %2$s، غير محتفظ به</string>
+    <string name="videopoker_a11y_held">محتفظ به</string>
+    <string name="videopoker_a11y_not_held">غير محتفظ به</string>
+
+    <!-- Water Sort -->
+    <string name="watersort_status_solved">حُلّت في %1$d صبّات</string>
+    <string name="watersort_status_no_pours">لا صبّات متبقة · %1$d صبة</string>
+    <string name="watersort_status_tube_selected">اُختير الأنبوب %1$d · اكتمل %2$d/%3$d · %4$d صبة</string>
+    <string name="watersort_status_progress">اكتمل %1$d/%2$d · %3$d صبة</string>
+    <string name="watersort_result_title_sorted">فُرِزت!</string>
+    <string name="watersort_a11y_tube_legal_suffix">، هدف مسموح</string>
+    <string name="watersort_tube_label">الأنبوب %1$d</string>
+    <string name="watersort_a11y_tube_empty">الأنبوب %1$d، فارغ</string>
+    <string name="watersort_a11y_tube_completed">الأنبوب %1$d، اكتمل: %2$s</string>
+    <string name="watersort_a11y_tube_contents">الأنبوب %1$d، من الأسفل إلى الأعلى %2$s، القمة %3$s</string>
+
+    <!-- Whack-a-Mole -->
+    <string name="whackamole_caption_score_time">النقاط %1$d · تبقّى %2$s</string>
+    <string name="whackamole_hits_value">%1$d/%2$d</string>
+    <string name="whackamole_hits_label">الإصابات</string>
+    <string name="whackamole_time_label">الوقت</string>
+    <string name="whackamole_streak_label">السلسلة</string>
+    <string name="whackamole_move_selection_left">حرّك التحديد يسارًا</string>
+    <string name="whackamole_move_selection_up">حرّك التحديد أعلى</string>
+    <string name="whackamole_move_selection_down">حرّك التحديد أسفل</string>
+    <string name="whackamole_move_selection_right">حرّك التحديد يمينًا</string>
+    <string name="whackamole_a11y_press_hole">اضغط الثقب المحدد</string>
+    <string name="whackamole_press_selected">اضغط المحدد</string>
+    <string name="whackamole_pos_centre">الوسط</string>
+    <string name="whackamole_pos_top">الأعلى</string>
+    <string name="whackamole_pos_middle">الوسط</string>
+    <string name="whackamole_pos_bottom">الأسفل</string>
+    <string name="whackamole_pos_left">يسار</string>
+    <string name="whackamole_pos_right">يمين</string>
+    <string name="whackamole_pos_combined">%1$s-%2$s</string>
+    <plurals name="whackamole_seconds_left">
+        <item quantity="zero">أُصيب %1$d من %2$d، ولم تتبقَّ أي ثانية.</item>
+        <item quantity="one">أُصيب %1$d من %2$d، وتبقّت ثانية واحدة.</item>
+        <item quantity="two">أُصيب %1$d من %2$d، وتبقّت ثانيتان.</item>
+        <item quantity="few">أُصيب %1$d من %2$d، وتبقّت %3$d ثوانٍ.</item>
+        <item quantity="many">أُصيب %1$d من %2$d، وتبقّت %3$d ثانية.</item>
+        <item quantity="other">أُصيب %1$d من %2$d، وتبقّت %3$d ثانية.</item>
+    </plurals>
+    <string name="whackamole_a11y_mole">الخلد %1$s</string>
+    <string name="whackamole_a11y_golden_mole">الخلد الذهبي %1$s</string>
+    <string name="whackamole_a11y_selected">اُختير %1$s.</string>
+    <string name="whackamole_a11y_no_moles">9 ثقوب. لا خلد ظاهر. %1$s %2$s</string>
+    <string name="whackamole_a11y_moles">9 ثقوب: %1$s. %2$s %3$s</string>
+
+    <!-- WordHunch -->
+    <string name="wordhunch_msg_enter_all">أدخل كل الأحرف %1$d</string>
+    <string name="wordhunch_msg_couldnt_submit">تعذّر إرسال هذا التخمين</string>
+    <string name="wordhunch_caption">%1$d أحرف · 6 تخمينات</string>
+    <string name="wordhunch_complete">اكتملت الكلمة</string>
+    <string name="wordhunch_a11y_place">الصف %1$d، الموضع %2$d</string>
+    <string name="wordhunch_a11y_tile_letter">%1$s، %2$s%3$s</string>
+    <string name="wordhunch_a11y_empty_suffix">، فارغ</string>
+    <string name="wordhunch_a11y_not_submitted_suffix">، لم يُرسل بعد</string>
+    <string name="wordhunch_a11y_correct_suffix">، موضع صحيح</string>
+    <string name="wordhunch_a11y_present_suffix">، في الكلمة بموضع مختلف</string>
+    <string name="wordhunch_a11y_absent_suffix">، ليس في الكلمة</string>
+    <string name="wordhunch_enter_key">إدخال</string>
+    <string name="wordhunch_give_up">استسلم</string>
+    <string name="wordhunch_gave_up_word">كانت الكلمة %1$s</string>
+
+    <!-- Word Ladder -->
+    <string name="wordladder_msg_change_one">غيّر حرفًا واحدًا من %1$s</string>
+    <string name="wordladder_msg_already_used">%1$s اُستخدمت من قبل</string>
+    <string name="wordladder_msg_not_a_word">%1$s ليست كلمة حقيقية</string>
+    <string name="wordladder_msg_change_only_one">غيّر حرفًا واحدًا فقط من %1$s</string>
+    <string name="wordladder_status_step">الخطوة %1$d من %2$d · الحد %3$d</string>
+    <string name="wordladder_submit">أرسل</string>
+    <string name="wordladder_caption">%1$s → %2$s · الحد %3$d</string>
+    <string name="wordladder_a11y_start_target">البداية %1$s، الهدف %2$s، الحد %3$d</string>
+    <string name="wordladder_start_label">البداية</string>
+    <string name="wordladder_target_label">الهدف</string>
+    <string name="wordladder_par_label">الحد</string>
+    <string name="wordladder_a11y_current_word">الكلمة الحالية: %1$s</string>
+    <string name="wordladder_a11y_slot">الموضع %1$d، الحرف %2$s</string>
+    <string name="wordladder_a11y_step">الخطوة %1$d: %2$s</string>
+    <string name="wordladder_step_label">الخطوة %1$d</string>
+    <string name="wordladder_a11y_letter_key">الحرف %1$s</string>
+
+    <!-- Word Scramble -->
+    <string name="wordscramble_status_unscrambled">فُكّ التشفير!</string>
+    <string name="wordscramble_status_word_was">كانت الكلمة %1$s</string>
+    <string name="wordscramble_status_out_of_checks">نفدت محاولات التحقق</string>
+    <string name="wordscramble_status_wrong_checks">%1$d من %2$d تحققات خاطئة</string>
+    <string name="wordscramble_caption">%1$d أحرف · تبقّى %2$d تحققات</string>
+    <string name="wordscramble_check">تحقق</string>
+    <string name="wordscramble_a11y_tile">الموضع %1$d، الحرف %2$s</string>
+
+    <!-- Yahtzee -->
+    <string name="yahtzee_cat_ones">الواحدات</string>
+    <string name="yahtzee_cat_twos">الاثنان</string>
+    <string name="yahtzee_cat_threes">الثلاثات</string>
+    <string name="yahtzee_cat_fours">الأربعات</string>
+    <string name="yahtzee_cat_fives">الخمسات</string>
+    <string name="yahtzee_cat_sixes">الستات</string>
+    <string name="yahtzee_cat_three_of_a_kind">ثلاثة من نوع واحد</string>
+    <string name="yahtzee_cat_four_of_a_kind">أربعة من نوع واحد</string>
+    <string name="yahtzee_cat_full_house">بيت كامل</string>
+    <string name="yahtzee_cat_small_straight">تسلسل صغير</string>
+    <string name="yahtzee_cat_large_straight">تسلسل كبير</string>
+    <string name="yahtzee_cat_yahtzee">Yahtzee</string>
+    <string name="yahtzee_cat_chance">فرصة</string>
+    <string name="yahtzee_status_complete">اكتملت بطاقة النقاط · النقاط %1$d</string>
+    <string name="yahtzee_status_all_kept">احتُفظ بكل النرد</string>
+    <string name="yahtzee_status_no_rolls">لا رميات متبقية</string>
+    <plurals name="yahtzee_rolls_left">
+        <item quantity="zero">لم تتبقَّ أي رمية</item>
+        <item quantity="one">تبقّت رمية واحدة</item>
+        <item quantity="two">تبقّت رميتان</item>
+        <item quantity="few">تبقّت %1$d رميات</item>
+        <item quantity="many">تبقّت %1$d رمية</item>
+        <item quantity="other">تبقّت %1$d رمية</item>
+    </plurals>
+    <string name="yahtzee_roll_button">ارمِ · %1$s</string>
+    <string name="yahtzee_caption_solo">فردي · 13 فئة</string>
+    <string name="yahtzee_a11y_die_showing_kept">النرد يظهر %1$d، احتُفظ به</string>
+    <string name="yahtzee_a11y_die_showing_not_kept">النرد يظهر %1$d، لم يُحتفظ به</string>
+    <string name="yahtzee_a11y_die_not_rolled">النرد، لم يُرمَ بعد</string>
+    <string name="yahtzee_a11y_kept">احتُفظ به</string>
+    <string name="yahtzee_a11y_not_kept">لم يُحتفظ به</string>
+    <string name="yahtzee_a11y_not_rolled_yet">لم يُرمَ بعد</string>
+    <string name="yahtzee_upper_section">القسم العلوي</string>
+    <string name="yahtzee_lower_section">القسم السفلي</string>
+    <plurals name="yahtzee_total_points">
+        <item quantity="zero">المجموع، لا نقاط</item>
+        <item quantity="one">المجموع، نقطة واحدة</item>
+        <item quantity="two">المجموع، نقطتان</item>
+        <item quantity="few">المجموع، %1$d نقاط</item>
+        <item quantity="many">المجموع، %1$d نقطة</item>
+        <item quantity="other">المجموع، %1$d نقطة</item>
+    </plurals>
+    <string name="yahtzee_total_label">المجموع</string>
+    <string name="yahtzee_a11y_cat_open_score">%1$s، مفتوح، انقر للتسجيل</string>
+    <string name="yahtzee_a11y_cat_open">%1$s، مفتوح</string>
+    <plurals name="yahtzee_cat_points">
+        <item quantity="zero">%1$s، لا نقاط</item>
+        <item quantity="one">%1$s، نقطة واحدة</item>
+        <item quantity="two">%1$s، نقطتان</item>
+        <item quantity="few">%1$s، %2$d نقاط</item>
+        <item quantity="many">%1$s، %2$d نقطة</item>
+        <item quantity="other">%1$s، %2$d نقطة</item>
+    </plurals>
+    <string name="yahtzee_a11y_open">مفتوح</string>
+    <string name="yahtzee_a11y_scored">سُجّلت %1$d نقاط</string>
+
+</resources>

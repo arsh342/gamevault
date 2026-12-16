@@ -6,10 +6,22 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class StatLabelsTotalsTest {
-    private fun entry(bucket: String, won: Int, lost: Int, drawn: Int) = StatEntry(
-        bucket = bucket, played = (won + lost + drawn).toUInt(), won = won.toUInt(), lost = lost.toUInt(),
-        drawn = drawn.toUInt(), currentStreak = 0u, bestStreak = 0u,
-        bestTimeMs = null, bestScore = null, fewestMoves = null,
+    private fun entry(
+        bucket: String,
+        won: Int,
+        lost: Int,
+        drawn: Int,
+    ) = StatEntry(
+        bucket = bucket,
+        played = (won + lost + drawn).toUInt(),
+        won = won.toUInt(),
+        lost = lost.toUInt(),
+        drawn = drawn.toUInt(),
+        currentStreak = 0u,
+        bestStreak = 0u,
+        bestTimeMs = null,
+        bestScore = null,
+        fewestMoves = null,
     )
 
     @Test

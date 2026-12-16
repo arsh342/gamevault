@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared PuzzleViewModel errors (sudoku, minesweeper, memory, wordsearch,
+         crossword). PuzzleUiError carries one of these ids; the screens resolve
+         it with stringResource at composition. The puzzle_error_* fallback keys
+         preserve the former per-site English literals; the kind keys localize
+         the Rust PuzzleError variants (gv_ffi puzzle.rs #[error] messages),
+         mapped in PuzzleViewModel by PuzzleException type. -->
+    <!-- Per-site fallbacks (unknown / non-PuzzleException failures) -->
+    <string name="puzzle_error_action_failed">Действие с головоломкой не удалось</string>
+    <string name="puzzle_error_restart_failed">Не удалось перезапустить головоломку</string>
+    <string name="puzzle_error_start_failed">Не удалось запустить головоломку</string>
+    <string name="puzzle_error_pause_failed">Не удалось поставить головоломку на паузу</string>
+    <string name="puzzle_error_resume_failed">Не удалось продолжить головоломку</string>
+    <string name="puzzle_error_create_failed">Не удалось создать головоломку</string>
+    <string name="puzzle_error_timer_failed">Не удалось обновить таймер головоломки</string>
+    <string name="puzzle_error_mismatch_failed">Не удалось обработать несовпавшие карты</string>
+    <!-- Rust PuzzleError kinds -->
+    <string name="puzzle_error_wrong_game">Это действие предназначено для другой игры</string>
+    <string name="puzzle_error_game_over">Головоломка окончена</string>
+    <string name="puzzle_error_paused">Головоломка на паузе</string>
+    <string name="puzzle_error_out_of_bounds">Эта клетка за пределами доски</string>
+    <string name="puzzle_error_invalid_digit">Цифры от 1 до 9</string>
+    <string name="puzzle_error_given_cell">Эта клетка — заданная</string>
+    <string name="puzzle_error_cell_solved">Эта клетка уже решена</string>
+    <string name="puzzle_error_cell_filled">Заметки можно делать только в пустых клетках</string>
+    <string name="puzzle_error_nothing_to_clear">Нечего очищать</string>
+    <string name="puzzle_error_already_revealed">Эта клетка уже открыта</string>
+    <string name="puzzle_error_flagged">Сначала снимите флаг</string>
+    <string name="puzzle_error_not_hidden">Отмечать можно только скрытые клетки</string>
+    <string name="puzzle_error_cannot_chord">Здесь нельзя выполнить аккорд</string>
+    <string name="puzzle_error_not_face_down">Эта карта уже лицом вверх</string>
+    <string name="puzzle_error_nothing_to_resolve">Несовпавшая пара не показана</string>
+    <string name="puzzle_error_not_straight">Выделения должны быть прямыми линиями</string>
+</resources>

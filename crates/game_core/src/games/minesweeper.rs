@@ -208,6 +208,11 @@ pub struct Minesweeper {
 }
 
 impl Minesweeper {
+    /// Number of cells revealed so far.
+    pub fn revealed_count(&self) -> u32 {
+        self.revealed_count as u32
+    }
+
     /// A new board. Mines are placed on the first reveal, from `seed` and the
     /// first cell, so a daily seed gives everyone the same board for the same
     /// first tap.
@@ -271,9 +276,21 @@ impl Minesweeper {
         self.result
     }
 
-    /// What to draw at `(row, col)`. Panics if out of bounds.
+    /// What to draw at `(row, col)`. Out-of-range coordinates read as hidden.
     pub fn cell(&self, row: u8, col: u8) -> MineCell {
-        let i = self.size().index(row, col);
+        let size = self.size();
+        if !size.contains(row, col) {
+            return MineCell::Hidden;
+        }
+        let Some(i) = usize::from(row)
+            .checked_mul(usize::from(size.cols))
+            .and_then(|r| r.checked_add(usize::from(col)))
+        else {
+            return MineCell::Hidden;
+        };
+        if i >= self.revealed.len() {
+            return MineCell::Hidden;
+        }
         let lost = self.status == PuzzleStatus::Lost;
         if self.revealed[i] {
             return MineCell::Revealed(self.adjacent[i]);
@@ -923,6 +940,21 @@ mod tests {
         assert_eq!(g.toggle_mark(7, 7), Err(MinesweeperError::Paused));
         g.resume(10_000);
         assert_eq!(g.elapsed_ms(11_000), 3_000);
+    }
+
+    #[test]
+    fn cell_out_of_range_is_hidden_not_a_panic() {
+        let g = Minesweeper::new(MinesweeperConfig::easy(), 5);
+        assert_eq!(g.cell(0, 8), MineCell::Hidden);
+        assert_eq!(g.cell(8, 0), MineCell::Hidden);
+        assert_eq!(g.cell(8, 8), MineCell::Hidden);
+        assert_eq!(g.cell(u8::MAX, 0), MineCell::Hidden);
+        assert_eq!(g.cell(0, u8::MAX), MineCell::Hidden);
+        assert_eq!(g.cell(u8::MAX, u8::MAX), MineCell::Hidden);
+        // In-range cells still report their real state.
+        let mut opened = fixed(&["*..", "...", "..."]);
+        opened.reveal(1, 1, 0).unwrap();
+        assert!(matches!(opened.cell(1, 1), MineCell::Revealed(_)));
     }
 
     fn layout(size: GridSize, mines_at: &[(u8, u8)]) -> Vec<bool> {

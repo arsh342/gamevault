@@ -1,49 +1,88 @@
 package app.gamevault.ui.theme
 
-import android.os.Build
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
-import app.gamevault.R
+import androidx.compose.ui.unit.sp
+
+private fun TextStyle.weighted(weight: FontWeight) = copy(fontWeight = weight)
 
 /**
- * Nunito (SIL OFL, res/font/nunito.ttf) is a variable font whose default
- * instance is ExtraLight. Each weight we use is registered with its own `wght`
- * axis value so it renders as a real weight. Font variations need API 26;
- * older devices use the system font.
+ * Type scale (DESIGN_LANGUAGE.md §9, One UI direction): the system font in
+ * every role (no bundled brand font), with One UI sizes and tracking
+ * (titleLarge 22sp, bodyLarge 17/23).
  */
-private val NunitoWeights = listOf(400, 500, 600, 700, 800)
-
-val NunitoFamily: FontFamily = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-    FontFamily(
-        NunitoWeights.map { w ->
-            Font(R.font.nunito, weight = FontWeight(w), variationSettings = FontVariation.Settings(FontVariation.weight(w)))
-        },
-    )
-} else {
-    FontFamily.Default
-}
-
-private fun TextStyle.brand(weight: FontWeight) = copy(fontFamily = NunitoFamily, fontWeight = weight)
-
-/**
- * The M3 type scale (DESIGN_LANGUAGE.md §9): Nunito is the brand face for the
- * display, headline and title roles; body and label stay Roboto, as Material
- * intends. Sizes and line heights are Material's own.
- */
-val AppTypography: Typography = Typography().let { m ->
-    m.copy(
-        displayLarge = m.displayLarge.brand(FontWeight.SemiBold),
-        displayMedium = m.displayMedium.brand(FontWeight.SemiBold),
-        displaySmall = m.displaySmall.brand(FontWeight.SemiBold),
-        headlineLarge = m.headlineLarge.brand(FontWeight.SemiBold),
-        headlineMedium = m.headlineMedium.brand(FontWeight.SemiBold),
-        headlineSmall = m.headlineSmall.brand(FontWeight.SemiBold),
-        titleLarge = m.titleLarge.brand(FontWeight.Bold),
-        titleMedium = m.titleMedium.brand(FontWeight.Bold),
-        titleSmall = m.titleSmall.brand(FontWeight.Bold),
-    )
-}
+val AppTypography: Typography =
+    Typography().let { m ->
+        m.copy(
+            displayLarge =
+            m.displayLarge
+                .copy(
+                    fontSize = 57.sp,
+                    lineHeight = 64.sp,
+                    letterSpacing = (-0.5).sp,
+                ).weighted(FontWeight.SemiBold),
+            displayMedium =
+            m.displayMedium
+                .copy(
+                    fontSize = 45.sp,
+                    lineHeight = 52.sp,
+                    letterSpacing = (-0.25).sp,
+                ).weighted(FontWeight.SemiBold),
+            displaySmall = m.displaySmall.copy(fontSize = 36.sp, lineHeight = 44.sp).weighted(FontWeight.SemiBold),
+            headlineLarge = m.headlineLarge.copy(fontSize = 32.sp, lineHeight = 40.sp).weighted(FontWeight.SemiBold),
+            headlineMedium = m.headlineMedium.copy(fontSize = 28.sp, lineHeight = 36.sp).weighted(FontWeight.SemiBold),
+            headlineSmall = m.headlineSmall.copy(fontSize = 24.sp, lineHeight = 32.sp).weighted(FontWeight.SemiBold),
+            displayLargeEmphasized =
+            m.displayLargeEmphasized
+                .copy(
+                    fontSize = 57.sp,
+                    lineHeight = 64.sp,
+                    letterSpacing = (-0.5).sp,
+                ).weighted(FontWeight.Bold),
+            displayMediumEmphasized =
+            m.displayMediumEmphasized
+                .copy(
+                    fontSize = 45.sp,
+                    lineHeight = 52.sp,
+                    letterSpacing = (-0.25).sp,
+                ).weighted(FontWeight.Bold),
+            displaySmallEmphasized = m.displaySmallEmphasized.copy(fontSize = 36.sp, lineHeight = 44.sp).weighted(FontWeight.Bold),
+            headlineLargeEmphasized = m.headlineLargeEmphasized.copy(fontSize = 32.sp, lineHeight = 40.sp).weighted(FontWeight.Bold),
+            headlineMediumEmphasized = m.headlineMediumEmphasized.copy(fontSize = 28.sp, lineHeight = 36.sp).weighted(FontWeight.Bold),
+            headlineSmallEmphasized = m.headlineSmallEmphasized.copy(fontSize = 24.sp, lineHeight = 32.sp).weighted(FontWeight.Bold),
+            titleLarge = m.titleLarge.copy(fontSize = 22.sp, lineHeight = 28.sp).weighted(FontWeight.SemiBold),
+            titleMedium =
+            m.titleMedium
+                .copy(
+                    fontSize = 16.sp,
+                    lineHeight = 24.sp,
+                    letterSpacing = 0.15.sp,
+                ).weighted(FontWeight.SemiBold),
+            titleSmall = m.titleSmall.copy(fontSize = 13.sp, lineHeight = 18.sp).weighted(FontWeight.Medium),
+            bodyLarge = m.bodyLarge.copy(fontSize = 17.sp, lineHeight = 23.sp),
+            bodyMedium = m.bodyMedium.copy(fontSize = 13.sp, lineHeight = 18.sp),
+            bodySmall = m.bodySmall.copy(fontSize = 12.sp, lineHeight = 16.sp),
+            labelLarge =
+            m.labelLarge.copy(
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
+                letterSpacing = 0.1.sp,
+                fontWeight = FontWeight.SemiBold,
+            ),
+            labelMedium =
+            m.labelMedium.copy(
+                fontSize = 12.sp,
+                lineHeight = 16.sp,
+                letterSpacing = 0.5.sp,
+                fontWeight = FontWeight.Medium,
+            ),
+            labelSmall =
+            m.labelSmall.copy(
+                fontSize = 11.sp,
+                lineHeight = 13.sp,
+                letterSpacing = 0.5.sp,
+                fontWeight = FontWeight.Medium,
+            ),
+        )
+    }

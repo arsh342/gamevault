@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Games batch A. Shared identical literals reuse existing keys in
+         strings.xml / strings_chrome.xml where present (common_your_turn,
+         status_ai_thinking, difficulty_*, mode_*, cancel, default_player_name,
+         ai_name, default_local_name, cell_empty, result_you_won,
+         result_blackjack_dealer_wins, common_player, common_offline,
+         common_difficulty_expert, chess_in_check). -->
+
+    <!-- Anagram Rush -->
+    <string name="anagramrush_caption_score_time">النقاط %1$s · تبقّى %2$s</string>
+    <string name="anagramrush_caption_solved_label">حُلّت</string>
+    <string name="anagramrush_caption_time_label">الوقت</string>
+    <string name="anagramrush_caption_streak_label">السلسلة</string>
+    <string name="anagramrush_a11y_letter_used">الحرف %1$s، الموضع %2$d، اُستخدم</string>
+    <string name="anagramrush_a11y_letter_unused">الحرف %1$s، الموضع %2$d، لم يُستخدم</string>
+    <string name="anagramrush_a11y_clear_entry">امسح الإدخال</string>
+    <string name="anagramrush_action_clear">امسح</string>
+    <string name="anagramrush_a11y_submit_entry">أرسل الإدخال</string>
+    <string name="anagramrush_action_submit">أرسل</string>
+    <string name="anagramrush_action_skip_word">تخطَّ</string>
+    <string name="anagramrush_a11y_entry_empty">الإدخال فارغ.</string>
+    <string name="anagramrush_a11y_entry">الإدخال: %1$s.</string>
+    <string name="anagramrush_a11y_board_description">كلمة من %1$d أحرف. حُلّت %2$d من %3$d. تبقّت %4$d ثوانٍ. %5$s</string>
+
+    <!-- Backgammon -->
+    <string name="backgammon_status_bar_selected">اُختير الشريط</string>
+    <string name="backgammon_status_point_selected">اُختيرت النقطة %1$d</string>
+    <string name="backgammon_status_dice_left">%1$s · النرد المتبقي: %2$s</string>
+    <string name="backgammon_a11y_dice_and">" و "</string>
+    <string name="backgammon_a11y_roll_dice">ارمِ النرد</string>
+    <string name="backgammon_a11y_dice_showing_moves">النرد يظهر %1$s · تبقّت %2$d حركة</string>
+    <string name="backgammon_a11y_dice_showing_status">النرد يظهر %1$s · %2$s</string>
+    <string name="backgammon_a11y_point_empty">النقطة %1$d، فارغة</string>
+    <string name="backgammon_a11y_point_occupied">النقطة %1$d، %2$s من %3$s</string>
+    <plurals name="backgammon_checker">
+        <item quantity="zero">لا قطع</item>
+        <item quantity="one">قطعة واحدة</item>
+        <item quantity="two">قطعتان</item>
+        <item quantity="few">%1$d قطع</item>
+        <item quantity="many">%1$d قطعة</item>
+        <item quantity="other">%1$d قطعة</item>
+    </plurals>
+    <string name="backgammon_a11y_suffix_can_move_here">، يمكن التحرك إلى هنا</string>
+    <string name="backgammon_a11y_suffix_can_move">، يمكن التحرك</string>
+    <string name="backgammon_a11y_suffix_last_move">، الحركة الأخيرة</string>
+    <string name="backgammon_a11y_bar_empty">الشريط، لا قطع لـ %1$s</string>
+    <string name="backgammon_a11y_bar_count">الشريط، %1$s من %2$s</string>
+    <string name="backgammon_a11y_off_tray">أُخرجت من اللوح، %1$d من %2$s</string>
+    <string name="backgammon_a11y_suffix_bear_off">، انقر للإخراج</string>
+    <string name="backgammon_caption_bar">الشريط</string>
+    <string name="backgammon_caption_off">خارج</string>
+    <string name="backgammon_result_gammon">Gammon</string>
+    <string name="backgammon_result_backgammon">Backgammon</string>
+    <string name="backgammon_result_with_type">%1$s · %2$s</string>
+
+    <!-- Battleship -->
+    <string name="battleship_ship_carrier">حاملة الطائرات</string>
+    <string name="battleship_ship_battleship">سفينة حربية</string>
+    <string name="battleship_ship_cruiser">طراد</string>
+    <string name="battleship_ship_submarine">غواصة</string>
+    <string name="battleship_ship_destroyer">مدمّرة</string>
+    <string name="battleship_status_missed">%1$s أخطأ عند %2$s</string>
+    <string name="battleship_status_hit">%1$s أصاب سفينة عند %2$s</string>
+    <string name="battleship_status_sank">%1$s أغرق %2$s عند %3$s</string>
+    <string name="battleship_status_placing">%1$s يضع أسطوله…</string>
+    <string name="battleship_status_place_fleet">ضع أسطولك</string>
+    <string name="battleship_status_ship_preview">معاينة %1$s</string>
+    <string name="battleship_status_no_fit">ذلك الموضع لا يناسب</string>
+    <string name="battleship_status_to_fire">دور %1$s في الإطلاق</string>
+    <string name="battleship_a11y_ship_preview">%1$s، معاينة %2$s</string>
+    <string name="battleship_a11y_preview_no_fit">%1$s، المعاينة لا تناسب</string>
+    <string name="battleship_a11y_own_hit">%1$s، سفينتك %2$s، أصابها العدو</string>
+    <string name="battleship_a11y_own_ship">%1$s، سفينتك %2$s</string>
+    <string name="battleship_a11y_open_water_missed">%1$s، مياه مفتوحة، أخطأ العدو هنا</string>
+    <string name="battleship_a11y_open_water">%1$s، مياه مفتوحة</string>
+    <string name="battleship_a11y_enemy_hit">%1$s، %2$s العدو، أُصيبت</string>
+    <string name="battleship_a11y_enemy_ship">%1$s، %2$s العدو</string>
+    <string name="battleship_a11y_hit">%1$s، إصابة</string>
+    <string name="battleship_a11y_miss">%1$s، خطأ</string>
+    <string name="battleship_a11y_unexplored">%1$s، لم تُستكشف</string>
+    <string name="battleship_caption_pass_device">مرّر الجهاز</string>
+    <string name="battleship_action_show_board">أظهر لوحتي</string>
+    <string name="battleship_caption_your_fleet">أسطولك</string>
+    <string name="battleship_caption_enemy_waters">مياه العدو</string>
+    <string name="battleship_caption_seat_waters">مياه %1$s</string>
+    <string name="battleship_caption_seat_fleet">أسطول %1$s</string>
+    <string name="battleship_caption_sunk_by_you">أغرقته: %1$s</string>
+    <string name="battleship_caption_sunk_by_seat">أغرقه %1$s: %2$s</string>
+    <string name="battleship_caption_lost">فُقدت: %1$s</string>
+    <string name="battleship_hint_pass_play">اللعب بالتمرير — تُخفى اللوحة بين الأدوار</string>
+    <string name="battleship_a11y_ship_placed">%1$s، الطول %2$d، وُضعت</string>
+    <string name="battleship_a11y_ship_select_selected">اختر %1$s، الطول %2$d، محدد</string>
+    <string name="battleship_a11y_ship_select">اختر %1$s، الطول %2$d</string>
+    <string name="battleship_caption_ship_placed">%1$s ✓</string>
+    <string name="battleship_caption_ship_length">%1$s · %2$d</string>
+    <string name="battleship_action_vertical">عمودي</string>
+    <string name="battleship_action_horizontal">أفقي</string>
+    <string name="battleship_action_place">ضع</string>
+    <string name="battleship_action_place_ship">ضع %1$s</string>
+    <string name="battleship_action_random">عشوائي</string>
+
+    <!-- Blackjack -->
+    <string name="blackjack_status_blackjack_win">Blackjack — لقد فزت!</string>
+    <string name="blackjack_status_bust_dealer_wins">تجاوزت — الموزّع يفوز</string>
+    <string name="blackjack_status_push">تعادل — إنه تعادل</string>
+    <string name="blackjack_status_hand_over">انتهت اليد</string>
+    <string name="blackjack_status_dealer_plays">21 — دور الموزّع</string>
+    <string name="blackjack_caption_dealer_total">الموزّع %1$d</string>
+    <string name="blackjack_caption_dealer_hidden">الموزّع %1$d + ؟</string>
+    <string name="blackjack_caption_player_blackjack">اللاعب %1$d · Blackjack</string>
+    <string name="blackjack_caption_player_bust">اللاعب %1$d · تجاوز</string>
+    <string name="blackjack_caption_player_total">اللاعب %1$d</string>
+    <string name="blackjack_action_hit">اسحب بطاقة</string>
+    <string name="blackjack_action_stand">قف</string>
+    <string name="blackjack_caption_online">عبر الإنترنت · ضد الموزّع</string>
+    <string name="blackjack_caption_solo">فردي · ضد الموزّع</string>
+    <string name="blackjack_caption_offline">غير متصل · ضد الموزّع</string>
+
+    <!-- Block Blast -->
+    <string name="blockblast_caption_lines">الخطوط</string>
+    <string name="blockblast_caption_best">الأفضل</string>
+    <string name="blockblast_a11y_cell_fits">الصف %1$d، العمود %2$d، القطعة تناسب هنا</string>
+    <string name="blockblast_a11y_cell_no_fit">الصف %1$d، العمود %2$d، القطعة لا تناسب هنا</string>
+    <string name="blockblast_a11y_cell_empty">خلية فارغة عند الصف %1$d، العمود %2$d</string>
+    <string name="blockblast_a11y_cell_filled">خلية ممتلئة عند الصف %1$d، العمود %2$d</string>
+    <string name="blockblast_a11y_place_suffix">، انقر لوضع القطعة المحددة</string>
+    <string name="blockblast_a11y_place_action">ضع القطعة عند الصف %1$d، العمود %2$d</string>
+    <string name="blockblast_a11y_piece_used">القطعة %1$d، اُستخدمت</string>
+    <string name="blockblast_a11y_piece_selected">القطعة %1$d، %2$d كتل، محددة</string>
+    <string name="blockblast_a11y_piece">القطعة %1$d، %2$d كتل</string>
+
+    <!-- Breakout -->
+    <string name="breakout_caption_score_level_lives">النقاط %1$s · المستوى %2$d/%3$d · %4$d أرواح</string>
+    <string name="breakout_caption_lives">الأرواح</string>
+    <string name="breakout_caption_level">المستوى</string>
+    <string name="breakout_a11y_ball_on_paddle">الكرة على المضرب.</string>
+    <string name="breakout_a11y_ball_direction">الكرة %1$s.</string>
+    <string name="breakout_a11y_board_description">المستوى %1$d من %2$d. تبقّى %3$d طوبة، و%4$d أرواح. %5$s</string>
+    <string name="breakout_a11y_moving_up_right">تتحرك أعلى يمينًا</string>
+    <string name="breakout_a11y_moving_up_left">تتحرك أعلى يسارًا</string>
+    <string name="breakout_a11y_moving_down_right">تتحرك أسفل يمينًا</string>
+    <string name="breakout_a11y_moving_down_left">تتحرك أسفل يسارًا</string>
+    <string name="breakout_a11y_moving_up">تتحرك أعلى</string>
+    <string name="breakout_a11y_moving_down">تتحرك أسفل</string>
+    <string name="breakout_a11y_moving_right">تتحرك يمينًا</string>
+    <string name="breakout_a11y_moving_left">تتحرك يسارًا</string>
+    <string name="breakout_a11y_in_play">في اللعب</string>
+
+    <!-- Checkers -->
+    <string name="checkers_status_capture_required">الأسر إلزامي</string>
+    <string name="checkers_a11y_row_col">الصف %1$d، العمود %2$d، %3$s</string>
+    <string name="checkers_a11y_red">أحمر</string>
+    <string name="checkers_a11y_black">أسود</string>
+    <string name="checkers_a11y_piece_king">%1$s ملك</string>
+    <string name="checkers_a11y_piece_man">%1$s قطعة عادية</string>
+    <string name="checkers_a11y_suffix_can_move_here">، يمكن التحرك إلى هنا</string>
+
+    <!-- Chess -->
+    <string name="chess_status_your_turn_seat">دورك · %1$s</string>
+    <string name="chess_caption_promote_pawn">رقِّ البيدق</string>
+    <string name="chess_caption_white">أبيض</string>
+    <string name="chess_caption_black">أسود</string>
+    <string name="chess_a11y_captured">ما أسره %1$s:</string>
+    <string name="chess_a11y_none_suffix">" لا شيء"</string>
+    <string name="chess_a11y_captured_piece_white">أبيض %1$s</string>
+    <string name="chess_a11y_captured_piece_black">أسود %1$s</string>
+    <string name="chess_a11y_square_empty_on">فارغ على %1$s</string>
+    <string name="chess_a11y_square_piece_on">%1$s %2$s على %3$s</string>
+    <string name="chess_a11y_suffix_can_move_here">، يمكن التحرك إلى هنا</string>
+    <string name="chess_a11y_suffix_last_move">، الحركة الأخيرة</string>
+    <string name="chess_a11y_suffix_in_check">، في تهديد الملك</string>
+    <string name="chess_piece_pawn">بيدق</string>
+    <string name="chess_piece_knight">حصان</string>
+    <string name="chess_piece_bishop">أسقف</string>
+    <string name="chess_piece_rook">قلعة</string>
+    <string name="chess_piece_queen">ملكة</string>
+    <string name="chess_piece_king">ملك</string>
+    <string name="chess_piece_piece">قطعة</string>
+    <string name="chess_promotion_rook">قلعة</string>
+    <string name="chess_promotion_bishop">أسقف</string>
+    <string name="chess_promotion_knight">حصان</string>
+    <string name="chess_promotion_fallback">ترقية</string>
+
+    <!-- Connections -->
+    <string name="connections_status_all_sorted">فُرِزت المجموعات الأربع كلها!</string>
+    <string name="connections_status_out_of_mistakes">نفدت الأخطاء</string>
+    <plurals name="connections_mistakes">
+        <item quantity="zero">لم يتبقَّ أي خطأ</item>
+        <item quantity="one">تبقّى خطأ واحد</item>
+        <item quantity="two">تبقّى خطآن</item>
+        <item quantity="few">تبقّى %1$d أخطاء</item>
+        <item quantity="many">تبقّى %1$d خطأ</item>
+        <item quantity="other">تبقّى %1$d خطأ</item>
+    </plurals>
+    <string name="connections_caption_groups_mistakes">4 مجموعات من 4 · تبقّى %1$d أخطاء</string>
+    <string name="connections_caption_group">المجموعة %1$d</string>
+    <string name="connections_action_shuffle">اخلط</string>
+    <string name="connections_action_deselect_all">ألغِ تحديد الكل</string>
+    <string name="connections_action_submit">أرسل</string>
+    <string name="connections_a11y_word">الكلمة %1$s</string>
+    <string name="connections_a11y_solved_group">المجموعة المحلولة %1$s: %2$s</string>
+
+    <!-- Crazy Eights -->
+    <string name="crazyeights_hint_cant_play">تلك البطاقة لا يمكن لعبها</string>
+    <string name="crazyeights_status_eight_selected">اُختيرت 8</string>
+    <string name="crazyeights_status_no_match_no_draw">لا تطابق ولا شيء للسحب</string>
+    <string name="crazyeights_status_no_matching_card">لا بطاقة مطابقة</string>
+    <string name="crazyeights_caption_hand_size">%1$s · %2$d بطاقات</string>
+    <string name="crazyeights_a11y_draw_card">اسحب بطاقة، %1$d في الرزمة</string>
+    <string name="crazyeights_a11y_draw_pile">رزمة السحب، %1$d بطاقات</string>
+    <string name="crazyeights_caption_pile_count">%1$d في الرزمة</string>
+    <string name="crazyeights_caption_match_suit">طابِق %1$s %2$s</string>
+    <string name="crazyeights_caption_last_played">آخر ما لُعب %1$s</string>
+    <string name="crazyeights_action_draw">اسحب بطاقة</string>
+    <string name="crazyeights_action_pass">مرّر الدور</string>
+    <string name="crazyeights_caption_choose_suit">اختر النوع الجديد</string>
+    <string name="crazyeights_a11y_choose_suit">اختر %1$s نوعًا جديدًا</string>
+    <string name="crazyeights_caption_no_cards">لا بطاقات</string>
+    <string name="crazyeights_a11y_opponent_card">بطاقة الخصم %1$d من %2$d، مقلوبة</string>
+    <string name="crazyeights_a11y_playable">قابل للعب</string>
+    <string name="crazyeights_a11y_not_playable">غير قابل للعب</string>
+    <string name="crazyeights_caption_solo_play">لعب فردي</string>
+
+    <!-- Crossword -->
+    <string name="crossword_caption_level">%1$s · Crossword</string>
+    <string name="crossword_status_preparing">جارٍ تجهيز الكلمات المتقاطعة…</string>
+    <string name="crossword_action_hint">تلميح</string>
+    <string name="crossword_action_check">تحقق</string>
+    <string name="crossword_action_reveal">اكشف</string>
+    <string name="crossword_caption_moves">%1$d حركة</string>
+    <string name="crossword_caption_elapsed_seconds">%1$d ث</string>
+    <string name="crossword_caption_current_clue_across">%1$dA. %2$s</string>
+    <string name="crossword_caption_current_clue_down">%1$dD. %2$s</string>
+    <string name="crossword_status_unavailable">الكلمات المتقاطعة غير متاحة</string>
+    <string name="crossword_caption_reveal_title">كشف الإجابة؟</string>
+    <string name="crossword_hint_reveal_body">هذا يملأ الشبكة كلها وينهي اللعبة.</string>
+    <string name="crossword_result_complete_title">اكتملت الكلمات المتقاطعة</string>
+    <string name="crossword_result_revealed_title">كُشفت الإجابة</string>
+    <string name="crossword_result_details_moves_time">%1$d حركة · %2$d ث</string>
+    <plurals name="crossword_hint">
+        <item quantity="zero">" · لا تلميحات"</item>
+        <item quantity="one">" · تلميح واحد"</item>
+        <item quantity="two">" · تلميحان"</item>
+        <item quantity="few">" · %1$d تلميحات"</item>
+        <item quantity="many">" · %1$d تلميح"</item>
+        <item quantity="other">" · %1$d تلميح"</item>
+    </plurals>
+    <string name="crossword_result_details_best">" · الأفضل %1$d ث"</string>
+    <string name="crossword_a11y_cell_position">الصف %1$d، العمود %2$d</string>
+    <string name="crossword_a11y_cell_clue_suffix">، الدليل %1$d</string>
+    <string name="crossword_a11y_incorrect">غير صحيحة</string>
+    <string name="crossword_a11y_in_current_clue">في الدليل الحالي</string>
+    <string name="crossword_caption_across">أفقي</string>
+    <string name="crossword_caption_down">عمودي</string>
+    <string name="crossword_caption_clue_entry">%1$d. %2$s</string>
+    <string name="crossword_a11y_clue">%1$s %2$d: %3$s</string>
+
+    <!-- Dice Poker -->
+    <string name="dicepoker_category_high_card">بطاقة عالية</string>
+    <string name="dicepoker_category_pair">زوج</string>
+    <string name="dicepoker_category_two_pair">زوجان</string>
+    <string name="dicepoker_category_three_of_a_kind">ثلاثة من نوع واحد</string>
+    <string name="dicepoker_category_straight">تسلسل مستقيم</string>
+    <string name="dicepoker_category_full_house">بيت كامل</string>
+    <string name="dicepoker_category_four_of_a_kind">أربعة من نوع واحد</string>
+    <string name="dicepoker_category_five_of_a_kind">خمسة من نوع واحد</string>
+    <string name="dicepoker_status_round_drawn">تعادلت الجولة · %1$s ضد %2$s</string>
+    <string name="dicepoker_status_you_win_round">فزت بالجولة بـ %1$s</string>
+    <string name="dicepoker_status_seat_wins_round">%1$s يفوز بالجولة بـ %2$s</string>
+    <string name="dicepoker_status_your_turn_roll">الرمي %1$d من 3</string>
+    <string name="dicepoker_status_seat_to_roll">دور %1$s في الرمي · رمي %2$d من 3</string>
+    <string name="dicepoker_status_your_turn_last_roll">اُستخدمت الرمية الأخيرة</string>
+    <string name="dicepoker_status_seat_to_stand">دور %1$s في الوقوف · اُستخدم الرمي الأخير</string>
+    <string name="dicepoker_status_round">الجولة %1$d</string>
+    <string name="dicepoker_caption_hidden_hand">%1$s · يد مخفية</string>
+    <string name="dicepoker_caption_seat_category">%1$s · %2$s</string>
+    <string name="dicepoker_a11y_round_roll">الجولة %1$d، رمي %2$d من 3</string>
+    <string name="dicepoker_caption_round_first_to">الجولة %1$d · أول من يبلغ 10</string>
+    <string name="dicepoker_action_next_round">الجولة التالية</string>
+    <string name="dicepoker_caption_roll_of">رمي %1$d من 3</string>
+    <string name="dicepoker_a11y_roll_again">ارمِ مجددًا مع الاحتفاظ بـ %1$d نرد</string>
+    <string name="dicepoker_action_roll">ارمِ النرد</string>
+    <string name="dicepoker_a11y_stand_hand">قِف بهذه اليد</string>
+    <string name="dicepoker_action_stand">قف</string>
+    <string name="dicepoker_caption_no_dice">لا نرد</string>
+    <string name="dicepoker_a11y_opponent_die">نرد الخصم يظهر %1$d</string>
+    <string name="dicepoker_a11y_die_kept">النرد %1$d يظهر %2$d، احتُفظ به</string>
+    <string name="dicepoker_a11y_die_not_kept">النرد %1$d يظهر %2$d، لم يُحتفظ به</string>
+    <string name="dicepoker_a11y_kept">احتُفظ به</string>
+    <string name="dicepoker_a11y_not_kept">لم يُحتفظ به</string>
+    <string name="dicepoker_a11y_opponent_die_hidden">نرد الخصم، مخفي</string>
+    <string name="dicepoker_hint_pass_device">مرّر الجهاز — كلا اليدين مكشوفة الوجه</string>
+
+    <!-- Dominoes -->
+    <string name="dominoes_status_played_start">%1$s لعب %2$s لبدء السلسلة</string>
+    <string name="dominoes_status_played_left">%1$s لعب %2$s على اليسار</string>
+    <string name="dominoes_status_played_right">%1$s لعب %2$s على اليمين</string>
+    <string name="dominoes_status_played_plain">%1$s لعب %2$s</string>
+    <string name="dominoes_status_drew">%1$s سحب قطعة</string>
+    <string name="dominoes_status_passed">%1$s مرّر الدور</string>
+    <string name="dominoes_status_domino_selected">اُختير الدومينو %1$s</string>
+    <string name="dominoes_status_no_matching_tile">لا قطعة مطابقة</string>
+    <string name="dominoes_status_to_start">دور %1$s في البدء</string>
+    <string name="dominoes_status_to_play">دور %1$s في اللعب</string>
+    <string name="dominoes_hint_pass_device">مرّر الجهاز — كلا اليدين مكشوفة الوجه</string>
+    <string name="dominoes_caption_tiles_count">القطع %1$d</string>
+    <string name="dominoes_caption_no_tiles_played">لا قطع لُعبت بعد</string>
+    <string name="dominoes_caption_left_end">الطرف الأيسر %1$d</string>
+    <string name="dominoes_caption_right_end">الطرف الأيمن %1$d</string>
+    <string name="dominoes_a11y_boneyard">المقبرة، %1$d قطعة</string>
+    <string name="dominoes_caption_boneyard">المقبرة</string>
+    <string name="dominoes_action_pass">مرّر الدور</string>
+    <string name="dominoes_action_play_left">العب يسارًا (%1$d)</string>
+    <string name="dominoes_action_play_right">العب يمينًا (%1$d)</string>
+    <string name="dominoes_caption_no_tiles">لا قطع</string>
+    <string name="dominoes_a11y_tile_plain">دومينو %1$d في %2$d</string>
+    <string name="dominoes_a11y_tile_double">دومينو %1$d في %2$d، مزدوج</string>
+    <string name="dominoes_a11y_tile_can_play">دومينو %1$d في %2$d، يمكن لعبه</string>
+    <string name="dominoes_a11y_tile_double_can_play">دومينو %1$d في %2$d، مزدوج، يمكن لعبه</string>
+    <string name="dominoes_a11y_face_down">قطعة دومينو مقلوبة</string>
+</resources>

@@ -1,5 +1,4 @@
 package app.gamevault.ui.components
-
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -13,8 +12,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -58,23 +59,30 @@ fun Plaque(
     val content = if (active) scheme.onSecondaryContainer else scheme.onSurface
     Card(
         modifier = modifier.semantics(mergeDescendants = true) { if (stateLabel != null) stateDescription = stateLabel },
-        shape = MaterialTheme.shapes.large,
+        shape = CircleShape,
         colors = CardDefaults.cardColors(containerColor = container, contentColor = content),
     ) {
         Row(
-            Modifier.fillMaxSize().padding(horizontal = Tokens.Space.m, vertical = Tokens.Space.m),
+            Modifier.fillMaxWidth().padding(horizontal = Tokens.Space.m, vertical = Tokens.Space.m),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Tokens.Space.m),
         ) {
             Box(Modifier.size(28.dp), contentAlignment = Alignment.Center) { token() }
             Column(Modifier.weight(1f)) {
-                Text(name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    name,
+                    style = MaterialTheme.typography.titleMedium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    softWrap = false,
+                )
                 Text(
                     detail,
                     style = MaterialTheme.typography.bodySmall,
                     color = if (active) content else scheme.onSurfaceVariant,
-                    maxLines = 2,
+                    maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                    softWrap = false,
                 )
             }
             if (thinking) LoadingIndicator(Modifier.size(32.dp), color = scheme.primary)

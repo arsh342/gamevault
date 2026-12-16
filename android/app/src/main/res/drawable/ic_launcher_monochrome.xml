@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Themed (monochrome) launcher icon: the four game tiles of the app icon. -->
+<!-- Themed (monochrome) launcher icon: controller mark silhouette
+     (blue circle + coral rounded square, d-pad and buttons knocked out). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FF000000"
-        android:pathData="M34,31h14a3,3 0,0 1,3 3v14a3,3 0,0 1,-3 3h-14a3,3 0,0 1,-3 -3v-14a3,3 0,0 1,3 -3z M60,31h14a3,3 0,0 1,3 3v14a3,3 0,0 1,-3 3h-14a3,3 0,0 1,-3 -3v-14a3,3 0,0 1,3 -3z M34,57h14a3,3 0,0 1,3 3v14a3,3 0,0 1,-3 3h-14a3,3 0,0 1,-3 -3v-14a3,3 0,0 1,3 -3z M60,57h14a3,3 0,0 1,3 3v14a3,3 0,0 1,-3 3h-14a3,3 0,0 1,-3 -3v-14a3,3 0,0 1,3 -3z" />
+    <path android:fillColor="#FF000000" android:pathData="M21.0,55.0 A20.6,20.6 0 1,0 62.2,55.0 A20.6,20.6 0 1,0 21.0,55.0" />
+    <path android:fillColor="#FF000000" android:fillType="evenOdd"
+        android:pathData="M61.2,36.5 H75.7 A11.3,11.3 0 0 1 87.0,47.8 V62.2 A11.3,11.3 0 0 1 75.7,73.6 H61.2 A11.3,11.3 0 0 1 49.9,62.2 V47.8 A11.3,11.3 0 0 1 61.2,36.5 Z M69.2,60.2 A3.4,3.4 0 1,0 75.9,60.2 A3.4,3.4 0 1,0 69.2,60.2 M76.4,53.0 A3.4,3.4 0 1,0 83.1,53.0 A3.4,3.4 0 1,0 76.4,53.0" />
+    <path android:fillColor="#FF000000" android:pathData="M34.1,52.7 H40.9 A2.3,2.3 0 0 1 43.2,55.0 V55.0 A2.3,2.3 0 0 1 40.9,57.4 H34.1 A2.3,2.3 0 0 1 31.8,55.0 V55.0 A2.3,2.3 0 0 1 34.1,52.7 Z" />
+    <path android:fillColor="#FF000000" android:pathData="M37.5,49.4 H37.5 A2.3,2.3 0 0 1 39.8,51.7 V58.4 A2.3,2.3 0 0 1 37.5,60.7 H37.5 A2.3,2.3 0 0 1 35.2,58.4 V51.7 A2.3,2.3 0 0 1 37.5,49.4 Z" />
 </vector>

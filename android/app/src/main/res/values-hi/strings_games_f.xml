@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Games batch F: cardbluff.
+         No common_* keys here (chrome batch owns those, reused where present);
+         per-game keys below are dedupe candidates if an identical string lands
+         in another batch. -->
+
+    <!-- Card Bluff -->
+    <string name="cardbluff_ai_label">AI</string>
+    <string name="cardbluff_rank_aces">इक्के</string>
+    <string name="cardbluff_rank_jacks">गुलाम</string>
+    <string name="cardbluff_rank_queens">बेगम</string>
+    <string name="cardbluff_rank_kings">बादशाह</string>
+    <string name="cardbluff_rank_s_format">%1$s के कार्ड</string>
+    <string name="cardbluff_bid_format">%1$d %2$s</string>
+    <string name="cardbluff_challenged_lost">%1$s ने %2$s को चुनौती दी — %3$s का एक कार्ड गया</string>
+    <string name="cardbluff_challenged">%1$s ने %2$s को चुनौती दी</string>
+    <string name="cardbluff_card_count">कार्ड %1$d</string>
+    <string name="cardbluff_current_bid">मौजूदा बोली %1$s</string>
+    <string name="cardbluff_current_bid_by">मौजूदा बोली %1$s, %2$s द्वारा</string>
+    <string name="cardbluff_no_bid_yet">अभी कोई बोली नहीं</string>
+    <string name="cardbluff_current_bid_label">मौजूदा बोली</string>
+    <string name="cardbluff_by_bidder">%1$s द्वारा</string>
+    <string name="cardbluff_no_cards">कोई कार्ड नहीं</string>
+    <string name="cardbluff_decrease_bid_count">बोली संख्या घटाएँ</string>
+    <string name="cardbluff_increase_bid_count">बोली संख्या बढ़ाएँ</string>
+    <string name="cardbluff_bid_count">बोली संख्या %1$d</string>
+    <string name="cardbluff_bid_label">बोली %1$d %2$s</string>
+    <string name="cardbluff_challenge_action">झूठ पकड़ें</string>
+    <string name="cardbluff_challenge">चुनौती दें</string>
+    <string name="cardbluff_bid_rank">बोली का रैंक %1$s</string>
+    <string name="cardbluff_opponent_card_of">प्रतिद्वंद्वी कार्ड %1$d / %2$d, उल्टा</string>
+</resources>

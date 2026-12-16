@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Games batch A. Shared identical literals reuse existing keys in
+         strings.xml / strings_chrome.xml where present (common_your_turn,
+         status_ai_thinking, difficulty_*, mode_*, cancel, default_player_name,
+         ai_name, default_local_name, cell_empty, result_you_won,
+         result_blackjack_dealer_wins, common_player, common_offline,
+         common_difficulty_expert, chess_in_check). -->
+
+    <!-- Anagram Rush -->
+    <string name="anagramrush_caption_score_time">स्कोर %1$s · %2$s बचे</string>
+    <string name="anagramrush_caption_solved_label">हल किए</string>
+    <string name="anagramrush_caption_time_label">समय</string>
+    <string name="anagramrush_caption_streak_label">स्ट्रीक</string>
+    <string name="anagramrush_a11y_letter_used">अक्षर %1$s, स्थिति %2$d, उपयोग किया गया</string>
+    <string name="anagramrush_a11y_letter_unused">अक्षर %1$s, स्थिति %2$d, उपयोग नहीं हुआ</string>
+    <string name="anagramrush_a11y_clear_entry">प्रविष्टि साफ़ करें</string>
+    <string name="anagramrush_action_clear">साफ़ करें</string>
+    <string name="anagramrush_a11y_submit_entry">प्रविष्टि जमा करें</string>
+    <string name="anagramrush_action_submit">जमा करें</string>
+    <string name="anagramrush_action_skip_word">छोड़ें</string>
+    <string name="anagramrush_a11y_entry_empty">प्रविष्टि खाली है।</string>
+    <string name="anagramrush_a11y_entry">प्रविष्टि: %1$s।</string>
+    <string name="anagramrush_a11y_board_description">%1$d अक्षरों का शब्द। %3$d में से %2$d हल हुए। %4$d सेकंड बचे। %5$s</string>
+
+    <!-- Backgammon -->
+    <string name="backgammon_status_bar_selected">बार चयनित</string>
+    <string name="backgammon_status_point_selected">बिंदु %1$d चयनित</string>
+    <string name="backgammon_status_dice_left">%1$s · बचे पासे: %2$s</string>
+    <string name="backgammon_a11y_dice_and"> और </string>
+    <string name="backgammon_a11y_roll_dice">पासे फेंकें</string>
+    <string name="backgammon_a11y_dice_showing_moves">पासे %1$s दिखा रहे हैं · %2$d चालें बचीं</string>
+    <string name="backgammon_a11y_dice_showing_status">पासे %1$s दिखा रहे हैं · %2$s</string>
+    <string name="backgammon_a11y_point_empty">बिंदु %1$d, खाली</string>
+    <string name="backgammon_a11y_point_occupied">बिंदु %1$d, %3$s के %2$s</string>
+    <plurals name="backgammon_checker">
+        <item quantity="one">%1$d गोटी</item>
+        <item quantity="few">%1$d गोटियाँ</item>
+        <item quantity="other">%1$d गोटियाँ</item>
+    </plurals>
+    <string name="backgammon_a11y_suffix_can_move_here">, यहाँ चल सकते हैं</string>
+    <string name="backgammon_a11y_suffix_can_move">, चल सकते हैं</string>
+    <string name="backgammon_a11y_suffix_last_move">, अंतिम चाल</string>
+    <string name="backgammon_a11y_bar_empty">बार, %1$s की कोई गोटी नहीं</string>
+    <string name="backgammon_a11y_bar_count">बार, %2$s के %1$s</string>
+    <string name="backgammon_a11y_off_tray">बाहर निकली गोटियाँ, %2$s की %1$d</string>
+    <string name="backgammon_a11y_suffix_bear_off">, बाहर निकालने के लिए थपथपाएँ</string>
+    <string name="backgammon_caption_bar">बार</string>
+    <string name="backgammon_caption_off">बाहर</string>
+    <string name="backgammon_result_gammon">Gammon</string>
+    <string name="backgammon_result_backgammon">Backgammon</string>
+    <string name="backgammon_result_with_type">%1$s · %2$s</string>
+
+    <!-- Battleship -->
+    <string name="battleship_ship_carrier">वाहक</string>
+    <string name="battleship_ship_battleship">युद्धपोत</string>
+    <string name="battleship_ship_cruiser">क्रूज़र</string>
+    <string name="battleship_ship_submarine">पनडुब्बी</string>
+    <string name="battleship_ship_destroyer">विध्वंसक</string>
+    <string name="battleship_status_missed">%1$s ने %2$s पर निशाना चूका</string>
+    <string name="battleship_status_hit">%1$s ने %2$s पर जहाज़ मारा</string>
+    <string name="battleship_status_sank">%1$s ने %3$s पर %2$s डुबो दिया</string>
+    <string name="battleship_status_placing">%1$s अपना बेड़ा लगा रहा है…</string>
+    <string name="battleship_status_place_fleet">अपना बेड़ा लगाएँ</string>
+    <string name="battleship_status_ship_preview">%1$s पूर्वावलोकन</string>
+    <string name="battleship_status_no_fit">वह जगह फिट नहीं बैठती</string>
+    <string name="battleship_status_to_fire">%1$s की गोलीबारी की बारी</string>
+    <string name="battleship_a11y_ship_preview">%1$s, %2$s पूर्वावलोकन</string>
+    <string name="battleship_a11y_preview_no_fit">%1$s, पूर्वावलोकन फिट नहीं बैठता</string>
+    <string name="battleship_a11y_own_hit">%1$s, आपका %2$s, शत्रु ने मारा</string>
+    <string name="battleship_a11y_own_ship">%1$s, आपका %2$s</string>
+    <string name="battleship_a11y_open_water_missed">%1$s, खुला पानी, शत्रु ने यहाँ निशाना चूका</string>
+    <string name="battleship_a11y_open_water">%1$s, खुला पानी</string>
+    <string name="battleship_a11y_enemy_hit">%1$s, शत्रु %2$s, मारा गया</string>
+    <string name="battleship_a11y_enemy_ship">%1$s, शत्रु %2$s</string>
+    <string name="battleship_a11y_hit">%1$s, वार</string>
+    <string name="battleship_a11y_miss">%1$s, चूक</string>
+    <string name="battleship_a11y_unexplored">%1$s, अनदेखा</string>
+    <string name="battleship_caption_pass_device">डिवाइस आगे बढ़ाएँ</string>
+    <string name="battleship_action_show_board">मेरा बोर्ड दिखाएँ</string>
+    <string name="battleship_caption_your_fleet">आपका बेड़ा</string>
+    <string name="battleship_caption_enemy_waters">शत्रु जल क्षेत्र</string>
+    <string name="battleship_caption_seat_waters">%1$s का जल क्षेत्र</string>
+    <string name="battleship_caption_seat_fleet">%1$s का बेड़ा</string>
+    <string name="battleship_caption_sunk_by_you">आपने डुबोया: %1$s</string>
+    <string name="battleship_caption_sunk_by_seat">%1$s ने डुबोया: %2$s</string>
+    <string name="battleship_caption_lost">हारा: %1$s</string>
+    <string name="battleship_hint_pass_play">बारी-बारी खेलें — बोर्ड हर बारी छिप जाता है</string>
+    <string name="battleship_a11y_ship_placed">%1$s, लंबाई %2$d, लगाया गया</string>
+    <string name="battleship_a11y_ship_select_selected">%1$s चुनें, लंबाई %2$d, चयनित</string>
+    <string name="battleship_a11y_ship_select">%1$s चुनें, लंबाई %2$d</string>
+    <string name="battleship_caption_ship_placed">%1$s ✓</string>
+    <string name="battleship_caption_ship_length">%1$s · %2$d</string>
+    <string name="battleship_action_vertical">ऊर्ध्व</string>
+    <string name="battleship_action_horizontal">क्षैतिज</string>
+    <string name="battleship_action_place">रखें</string>
+    <string name="battleship_action_place_ship">%1$s रखें</string>
+    <string name="battleship_action_random">यादृच्छिक</string>
+
+    <!-- Blackjack -->
+    <string name="blackjack_status_blackjack_win">Blackjack — आप जीत गए!</string>
+    <string name="blackjack_status_bust_dealer_wins">बस्ट — डीलर जीत गया</string>
+    <string name="blackjack_status_push">पुश — यह ड्रॉ है</string>
+    <string name="blackjack_status_hand_over">हाथ समाप्त</string>
+    <string name="blackjack_status_dealer_plays">21 — डीलर खेलता है</string>
+    <string name="blackjack_caption_dealer_total">डीलर %1$d</string>
+    <string name="blackjack_caption_dealer_hidden">डीलर %1$d + ?</string>
+    <string name="blackjack_caption_player_blackjack">खिलाड़ी %1$d · Blackjack</string>
+    <string name="blackjack_caption_player_bust">खिलाड़ी %1$d · बस्ट</string>
+    <string name="blackjack_caption_player_total">खिलाड़ी %1$d</string>
+    <string name="blackjack_action_hit">कार्ड लें</string>
+    <string name="blackjack_action_stand">रुकें</string>
+    <string name="blackjack_caption_online">ऑनलाइन · डीलर के विरुद्ध</string>
+    <string name="blackjack_caption_solo">अकेले · डीलर के विरुद्ध</string>
+    <string name="blackjack_caption_offline">ऑफ़लाइन · डीलर के विरुद्ध</string>
+
+    <!-- Block Blast -->
+    <string name="blockblast_caption_lines">पंक्तियाँ</string>
+    <string name="blockblast_caption_best">बेस्ट</string>
+    <string name="blockblast_a11y_cell_fits">पंक्ति %1$d, स्तंभ %2$d, खंड यहाँ फिट बैठता है</string>
+    <string name="blockblast_a11y_cell_no_fit">पंक्ति %1$d, स्तंभ %2$d, खंड यहाँ फिट नहीं बैठता</string>
+    <string name="blockblast_a11y_cell_empty">पंक्ति %1$d, स्तंभ %2$d पर खाली सेल</string>
+    <string name="blockblast_a11y_cell_filled">पंक्ति %1$d, स्तंभ %2$d पर भरा सेल</string>
+    <string name="blockblast_a11y_place_suffix">, चयनित खंड रखने के लिए थपथपाएँ</string>
+    <string name="blockblast_a11y_place_action">पंक्ति %1$d, स्तंभ %2$d पर खंड रखें</string>
+    <string name="blockblast_a11y_piece_used">खंड %1$d, उपयोग किया गया</string>
+    <string name="blockblast_a11y_piece_selected">खंड %1$d, %2$d ब्लॉक, चयनित</string>
+    <string name="blockblast_a11y_piece">खंड %1$d, %2$d ब्लॉक</string>
+
+    <!-- Breakout -->
+    <string name="breakout_caption_score_level_lives">स्कोर %1$s · स्तर %2$d/%3$d · %4$d जीवन</string>
+    <string name="breakout_caption_lives">जीवन</string>
+    <string name="breakout_caption_level">स्तर</string>
+    <string name="breakout_a11y_ball_on_paddle">गेंद पैडल पर है।</string>
+    <string name="breakout_a11y_ball_direction">गेंद %1$s।</string>
+    <string name="breakout_a11y_board_description">%2$d में से स्तर %1$d। %3$d ईंटें बचीं, %4$d जीवन। %5$s</string>
+    <string name="breakout_a11y_moving_up_right">ऊपर-दाएँ जा रही है</string>
+    <string name="breakout_a11y_moving_up_left">ऊपर-बाएँ जा रही है</string>
+    <string name="breakout_a11y_moving_down_right">नीचे-दाएँ जा रही है</string>
+    <string name="breakout_a11y_moving_down_left">नीचे-बाएँ जा रही है</string>
+    <string name="breakout_a11y_moving_up">ऊपर जा रही है</string>
+    <string name="breakout_a11y_moving_down">नीचे जा रही है</string>
+    <string name="breakout_a11y_moving_right">दाएँ जा रही है</string>
+    <string name="breakout_a11y_moving_left">बाएँ जा रही है</string>
+    <string name="breakout_a11y_in_play">खेल में</string>
+
+    <!-- Checkers -->
+    <string name="checkers_status_capture_required">पकड़ना ज़रूरी है</string>
+    <string name="checkers_a11y_row_col">पंक्ति %1$d, स्तंभ %2$d, %3$s</string>
+    <string name="checkers_a11y_red">लाल</string>
+    <string name="checkers_a11y_black">काला</string>
+    <string name="checkers_a11y_piece_king">%1$s बादशाह</string>
+    <string name="checkers_a11y_piece_man">%1$s गोटी</string>
+    <string name="checkers_a11y_suffix_can_move_here">, यहाँ चल सकते हैं</string>
+
+    <!-- Chess -->
+    <string name="chess_status_your_turn_seat">आपकी बारी · %1$s</string>
+    <string name="chess_caption_promote_pawn">प्यादा बढ़ाएँ</string>
+    <string name="chess_caption_white">सफ़ेद</string>
+    <string name="chess_caption_black">काला</string>
+    <string name="chess_a11y_captured">%1$s ने पकड़े:</string>
+    <string name="chess_a11y_none_suffix">" कोई नहीं"</string>
+    <string name="chess_a11y_captured_piece_white">सफ़ेद %1$s</string>
+    <string name="chess_a11y_captured_piece_black">काला %1$s</string>
+    <string name="chess_a11y_square_empty_on">%1$s पर खाली</string>
+    <string name="chess_a11y_square_piece_on">%3$s पर %1$s %2$s</string>
+    <string name="chess_a11y_suffix_can_move_here">, यहाँ चल सकते हैं</string>
+    <string name="chess_a11y_suffix_last_move">, अंतिम चाल</string>
+    <string name="chess_a11y_suffix_in_check">, शह में</string>
+    <string name="chess_piece_pawn">प्यादा</string>
+    <string name="chess_piece_knight">घोड़ा</string>
+    <string name="chess_piece_bishop">ऊँट</string>
+    <string name="chess_piece_rook">हाथी</string>
+    <string name="chess_piece_queen">वज़ीर</string>
+    <string name="chess_piece_king">बादशाह</string>
+    <string name="chess_piece_piece">मोहरा</string>
+    <string name="chess_promotion_rook">हाथी</string>
+    <string name="chess_promotion_bishop">ऊँट</string>
+    <string name="chess_promotion_knight">घोड़ा</string>
+    <string name="chess_promotion_fallback">पदोन्नति</string>
+
+    <!-- Connections -->
+    <string name="connections_status_all_sorted">चारों समूह क्रमबद्ध हो गए!</string>
+    <string name="connections_status_out_of_mistakes">गलतियों से बाहर</string>
+    <plurals name="connections_mistakes">
+        <item quantity="one">%1$d गलती बची है</item>
+        <item quantity="few">%1$d गलतियाँ बची हैं</item>
+        <item quantity="other">%1$d गलतियाँ बची हैं</item>
+    </plurals>
+    <string name="connections_caption_groups_mistakes">4 के 4 समूह · %1$d गलतियाँ बचीं</string>
+    <string name="connections_caption_group">समूह %1$d</string>
+    <string name="connections_action_shuffle">फेंटें</string>
+    <string name="connections_action_deselect_all">सभी अचयनित करें</string>
+    <string name="connections_action_submit">जमा करें</string>
+    <string name="connections_a11y_word">शब्द %1$s</string>
+    <string name="connections_a11y_solved_group">हल किया समूह %1$s: %2$s</string>
+
+    <!-- Crazy Eights -->
+    <string name="crazyeights_hint_cant_play">यह कार्ड नहीं खेला जा सकता</string>
+    <string name="crazyeights_status_eight_selected">8 चयनित</string>
+    <string name="crazyeights_status_no_match_no_draw">कोई मेल नहीं और खींचने के लिए कुछ नहीं</string>
+    <string name="crazyeights_status_no_matching_card">कोई मेल खाता कार्ड नहीं</string>
+    <string name="crazyeights_caption_hand_size">%1$s · %2$d कार्ड</string>
+    <string name="crazyeights_a11y_draw_card">कार्ड खींचें, ढेर में %1$d</string>
+    <string name="crazyeights_a11y_draw_pile">खींचने का ढेर, %1$d कार्ड</string>
+    <string name="crazyeights_caption_pile_count">ढेर में %1$d</string>
+    <string name="crazyeights_caption_match_suit">%1$s %2$s मिलाएँ</string>
+    <string name="crazyeights_a11y_choose_suit">नए सूट के रूप में %1$s चुनें</string>
+    <string name="crazyeights_caption_last_played">अंतिम खेला %1$s</string>
+    <string name="crazyeights_action_draw">खींचें</string>
+    <string name="crazyeights_action_pass">बारी छोड़ें</string>
+    <string name="crazyeights_caption_choose_suit">नया सूट चुनें</string>
+    <string name="crazyeights_caption_no_cards">कोई कार्ड नहीं</string>
+    <string name="crazyeights_a11y_opponent_card">प्रतिद्वंद्वी का कार्ड %2$d में से %1$d, उल्टा</string>
+    <string name="crazyeights_a11y_playable">खेलने योग्य</string>
+    <string name="crazyeights_a11y_not_playable">खेलने योग्य नहीं</string>
+    <string name="crazyeights_caption_solo_play">अकेले खेल</string>
+
+    <!-- Crossword -->
+    <string name="crossword_caption_level">%1$s · Crossword</string>
+    <string name="crossword_status_preparing">Crossword तैयार कर रहे हैं…</string>
+    <string name="crossword_action_hint">संकेत</string>
+    <string name="crossword_action_check">जाँचें</string>
+    <string name="crossword_action_reveal">प्रकट करें</string>
+    <string name="crossword_caption_moves">%1$d चालें</string>
+    <string name="crossword_caption_elapsed_seconds">%1$d सेकंड</string>
+    <string name="crossword_caption_current_clue_across">%1$d क्षैतिज। %2$s</string>
+    <string name="crossword_caption_current_clue_down">%1$d ऊर्ध्व। %2$s</string>
+    <string name="crossword_status_unavailable">Crossword उपलब्ध नहीं है</string>
+    <string name="crossword_caption_reveal_title">उत्तर प्रकट करें?</string>
+    <string name="crossword_hint_reveal_body">यह पूरा ग्रिड भर देगा और खेल समाप्त कर देगा।</string>
+    <string name="crossword_result_complete_title">Crossword पूर्ण</string>
+    <string name="crossword_result_revealed_title">उत्तर प्रकट हुआ</string>
+    <string name="crossword_result_details_moves_time">%1$d चालें · %2$d सेकंड</string>
+    <plurals name="crossword_hint">
+        <item quantity="one"> · %1$d संकेत</item>
+        <item quantity="few"> · %1$d संकेत</item>
+        <item quantity="other"> · %1$d संकेत</item>
+    </plurals>
+    <string name="crossword_result_details_best"> · बेस्ट %1$d सेकंड</string>
+    <string name="crossword_a11y_cell_position">पंक्ति %1$d, स्तंभ %2$d</string>
+    <string name="crossword_a11y_cell_clue_suffix">, संकेत %1$d</string>
+    <string name="crossword_a11y_incorrect">गलत</string>
+    <string name="crossword_a11y_in_current_clue">मौजूदा संकेत में</string>
+    <string name="crossword_caption_across">क्षैतिज</string>
+    <string name="crossword_caption_down">ऊर्ध्व</string>
+    <string name="crossword_caption_clue_entry">%1$d. %2$s</string>
+    <string name="crossword_a11y_clue">%1$s %2$d: %3$s</string>
+
+    <!-- Dice Poker -->
+    <string name="dicepoker_category_high_card">उच्च कार्ड</string>
+    <string name="dicepoker_category_pair">जोड़ी</string>
+    <string name="dicepoker_category_two_pair">दो जोड़ियाँ</string>
+    <string name="dicepoker_category_three_of_a_kind">तीन एक जैसे</string>
+    <string name="dicepoker_category_straight">सीध</string>
+    <string name="dicepoker_category_full_house">फ़ुल हाउस</string>
+    <string name="dicepoker_category_four_of_a_kind">चार एक जैसे</string>
+    <string name="dicepoker_category_five_of_a_kind">पाँच एक जैसे</string>
+    <string name="dicepoker_status_round_drawn">दौर ड्रॉ · %1$s बनाम %2$s</string>
+    <string name="dicepoker_status_you_win_round">आपने %1$s के साथ दौर जीता</string>
+    <string name="dicepoker_status_seat_wins_round">%1$s ने %2$s के साथ दौर जीता</string>
+    <string name="dicepoker_status_your_turn_roll">3 में से फेंक %1$d</string>
+    <string name="dicepoker_status_seat_to_roll">%1$s की बारी फेंकने की · 3 में से फेंक %2$d</string>
+    <string name="dicepoker_status_your_turn_last_roll">अंतिम फेंक उपयोग हो चुका</string>
+    <string name="dicepoker_status_seat_to_stand">%1$s को रुकना है · अंतिम फेंक खर्च हो गया</string>
+    <string name="dicepoker_status_round">दौर %1$d</string>
+    <string name="dicepoker_caption_hidden_hand">%1$s · छिपा हाथ</string>
+    <string name="dicepoker_caption_seat_category">%1$s · %2$s</string>
+    <string name="dicepoker_a11y_round_roll">दौर %1$d, 3 में से फेंक %2$d</string>
+    <string name="dicepoker_caption_round_first_to">दौर %1$d · पहले 10 तक</string>
+    <string name="dicepoker_action_next_round">अगला दौर</string>
+    <string name="dicepoker_caption_roll_of">3 में से %1$d फेंक</string>
+    <string name="dicepoker_a11y_roll_again">फिर फेंकें, %1$d पासे रखते हुए</string>
+    <string name="dicepoker_action_roll">फेंकें</string>
+    <string name="dicepoker_a11y_stand_hand">इस हाथ पर रुकें</string>
+    <string name="dicepoker_action_stand">रुकें</string>
+    <string name="dicepoker_caption_no_dice">कोई पासा नहीं</string>
+    <string name="dicepoker_a11y_opponent_die">प्रतिद्वंद्वी का पासा %1$d दिखा रहा है</string>
+    <string name="dicepoker_a11y_die_kept">पासा %1$d, %2$d दिखा रहा है, रखा गया</string>
+    <string name="dicepoker_a11y_die_not_kept">पासा %1$d, %2$d दिखा रहा है, नहीं रखा गया</string>
+    <string name="dicepoker_a11y_kept">रखा गया</string>
+    <string name="dicepoker_a11y_not_kept">नहीं रखा गया</string>
+    <string name="dicepoker_a11y_opponent_die_hidden">प्रतिद्वंद्वी का पासा, छिपा हुआ</string>
+    <string name="dicepoker_hint_pass_device">डिवाइस आगे बढ़ाएँ — दोनों हाथ सीधे हैं</string>
+
+    <!-- Dominoes -->
+    <string name="dominoes_status_played_start">%1$s ने शृंखला शुरू करने के लिए %2$s खेला</string>
+    <string name="dominoes_status_played_left">%1$s ने %2$s बाएँ रखा</string>
+    <string name="dominoes_status_played_right">%1$s ने %2$s दाएँ रखा</string>
+    <string name="dominoes_status_played_plain">%1$s ने %2$s खेला</string>
+    <string name="dominoes_status_drew">%1$s ने एक टाइल खींची</string>
+    <string name="dominoes_status_passed">%1$s ने बारी छोड़ दी</string>
+    <string name="dominoes_status_domino_selected">डोमिनो %1$s चयनित</string>
+    <string name="dominoes_status_no_matching_tile">कोई मेल खाती टाइल नहीं</string>
+    <string name="dominoes_status_to_start">%1$s को शुरू करना है</string>
+    <string name="dominoes_status_to_play">%1$s की खेलने की बारी</string>
+    <string name="dominoes_hint_pass_device">डिवाइस आगे बढ़ाएँ — दोनों हाथ सीधे हैं</string>
+    <string name="dominoes_caption_tiles_count">टाइलें %1$d</string>
+    <string name="dominoes_caption_no_tiles_played">अभी कोई टाइल नहीं खेली गई</string>
+    <string name="dominoes_caption_left_end">बायाँ सिरा %1$d</string>
+    <string name="dominoes_caption_right_end">दायाँ सिरा %1$d</string>
+    <string name="dominoes_a11y_boneyard">बोनीआर्ड, %1$d टाइलें</string>
+    <string name="dominoes_caption_boneyard">बोनीआर्ड</string>
+    <string name="dominoes_action_pass">बारी छोड़ें</string>
+    <string name="dominoes_action_play_left">बाएँ खेलें (%1$d)</string>
+    <string name="dominoes_action_play_right">दाएँ खेलें (%1$d)</string>
+    <string name="dominoes_caption_no_tiles">कोई टाइल नहीं</string>
+    <string name="dominoes_a11y_tile_plain">%1$d बाई %2$d डोमिनो</string>
+    <string name="dominoes_a11y_tile_double">%1$d बाई %2$d डोमिनो, दोगुना</string>
+    <string name="dominoes_a11y_tile_can_play">%1$d बाई %2$d डोमिनो, खेला जा सकता है</string>
+    <string name="dominoes_a11y_tile_double_can_play">%1$d बाई %2$d डोमिनो, दोगुना, खेला जा सकता है</string>
+    <string name="dominoes_a11y_face_down">उल्टा डोमिनो</string>
+</resources>

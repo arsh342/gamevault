@@ -34,22 +34,44 @@ pub(crate) fn record(
     time_ms: Option<u64>,
     moves: Option<u32>,
 ) -> Option<RecordUpdate> {
-    store
-        .inner
-        .update_stat(game.id(), bucket, |line| {
-            let streak_before = line.current_streak;
-            line.record(result);
-            let new_best_time = time_ms.is_some_and(|t| line.offer_time(t));
-            let new_fewest_moves = moves.is_some_and(|m| line.offer_moves(m));
-            RecordUpdate {
-                bucket: bucket.to_owned(),
-                streak_before,
-                streak_after: line.current_streak,
-                new_best_time,
-                new_fewest_moves,
-                best_time_ms: line.best_time_ms,
-                fewest_moves: line.fewest_moves,
-            }
-        })
-        .ok()
+    record_with_score(store, game, bucket, result, time_ms, moves, None)
+}
+
+/// Like [`record`], additionally offering `score` as the bucket's new best
+/// score when given. The score is not surfaced in [`RecordUpdate`]: the
+/// score games' clients read `best_score` from the store directly, so this
+/// keeps the FFI record shape unchanged.
+pub(crate) fn record_with_score(
+    store: &VaultStore,
+    game: GameKind,
+    bucket: &str,
+    result: GameResult,
+    time_ms: Option<u64>,
+    moves: Option<u32>,
+    score: Option<i64>,
+) -> Option<RecordUpdate> {
+    match store.inner.update_stat(game.id(), bucket, |line| {
+        let streak_before = line.current_streak;
+        line.record(result);
+        let new_best_time = time_ms.is_some_and(|t| line.offer_time(t));
+        let new_fewest_moves = moves.is_some_and(|m| line.offer_moves(m));
+        if let Some(score) = score {
+            line.offer_score(score);
+        }
+        RecordUpdate {
+            bucket: bucket.to_owned(),
+            streak_before,
+            streak_after: line.current_streak,
+            new_best_time,
+            new_fewest_moves,
+            best_time_ms: line.best_time_ms,
+            fewest_moves: line.fewest_moves,
+        }
+    }) {
+        Ok(update) => Some(update),
+        Err(e) => {
+            eprintln!("gamevault: could not save result to stats: {e}");
+            None
+        }
+    }
 }

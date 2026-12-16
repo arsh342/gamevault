@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Games batch B: doodlejump, dotsboxes, emojiguess, farkle, fifteenpuzzle,
+         flappy, flow, fourinarow, freecell, ginrummy, gofish, gomoku, hangman.
+         No common_* keys here (chrome batch owns those); per-game keys below are
+         dedupe candidates if chrome lands identical strings. -->
+
+    <!-- Doodle Jump -->
+    <string name="doodlejump_caption_score_height">النقاط %1$d · الارتفاع %2$d</string>
+    <string name="doodlejump_height_label">الارتفاع</string>
+    <string name="doodlejump_platforms_label">المنصات</string>
+    <string name="doodlejump_a11y_steer_left">وجّه يسارًا</string>
+    <string name="doodlejump_a11y_steer_right">وجّه يمينًا</string>
+    <string name="doodlejump_a11y_pos_top">الأعلى</string>
+    <string name="doodlejump_a11y_pos_upper_middle">الأعلى وسطًا</string>
+    <string name="doodlejump_a11y_pos_middle">الوسط</string>
+    <string name="doodlejump_a11y_pos_lower_middle">الأسفل وسطًا</string>
+    <string name="doodlejump_a11y_pos_bottom">الأسفل</string>
+    <string name="doodlejump_a11y_motion_rising">يرتفع</string>
+    <string name="doodlejump_a11y_motion_falling">يسقط</string>
+    <string name="doodlejump_a11y_motion_hovering">يحوّم</string>
+    <string name="doodlejump_a11y_no_platform_below">لا منصة أسفل.</string>
+    <string name="doodlejump_a11y_platform_side">المنصة %1$s.</string>
+    <string name="doodlejump_a11y_side_left">إلى اليسار</string>
+    <string name="doodlejump_a11y_side_right">إلى اليمين</string>
+    <string name="doodlejump_a11y_side_below_you">أسفل منك</string>
+    <string name="doodlejump_a11y_summary">الارتفاع %1$d. القافز %2$s، %3$s. %4$s</string>
+
+    <!-- Dots &amp; Boxes -->
+    <string name="dotsboxes_a11y_drawn_by">رسمها %1$s</string>
+    <string name="dotsboxes_a11y_empty">فارغ</string>
+    <string name="dotsboxes_a11y_horizontal_line">خط أفقي، الحافة %1$d من %2$d، عمود المربع %3$d، %4$s</string>
+    <string name="dotsboxes_a11y_vertical_line">خط عمودي، الحافة %1$d من %2$d، صف المربع %3$d، %4$s</string>
+    <string name="dotsboxes_a11y_can_draw_suffix">، يمكن رسمه</string>
+
+    <!-- Emoji Guess (options/answers/category values are core data, not translated here) -->
+    <string name="emojiguess_feedback_correct">صحيح!</string>
+    <string name="emojiguess_feedback_wrong">خطأ</string>
+    <string name="emojiguess_feedback_it_was">كان %1$s</string>
+    <string name="emojiguess_pill_round">الجولة %1$d</string>
+    <string name="emojiguess_pill_streak">السلسلة %1$d</string>
+    <string name="emojiguess_a11y_correct_answer">الإجابة الصحيحة</string>
+    <string name="emojiguess_a11y_your_pick">اختيارك</string>
+    <string name="emojiguess_a11y_not_picked">لم يُختر</string>
+
+    <!-- Farkle -->
+    <string name="farkle_notice_loses_turn">فاركل! %1$s يخسر الدور</string>
+    <string name="farkle_status_notice_to_roll">%1$s — دور %2$s في الرمي</string>
+    <string name="farkle_status_doesnt_score">ذلك الاختيار لا يحقق نقاطًا</string>
+    <string name="farkle_status_to_keep">دور %1$s في الاحتفاظ</string>
+    <string name="farkle_status_kept">%1$s احتفظ بـ %2$d</string>
+    <string name="farkle_status_to_roll">دور %1$s في الرمي</string>
+    <string name="farkle_turn_total_label">مجموع الدور</string>
+    <string name="farkle_keep_selected_count">احتفظ بالمحدد (%1$d)</string>
+    <string name="farkle_keep_selected">احتفظ بالمحدد</string>
+    <string name="farkle_roll">ارمِ النرد</string>
+    <string name="farkle_bank_count">احفظ (%1$d)</string>
+    <string name="farkle_bank">احفظ</string>
+    <string name="farkle_a11y_die_kept">النرد يظهر %1$d، احتُفظ به</string>
+    <string name="farkle_a11y_die_selected">النرد يظهر %1$d، محدد</string>
+    <string name="farkle_a11y_die_showing">النرد يظهر %1$d</string>
+    <string name="farkle_a11y_die_set_aside">وُضع النرد جانبًا</string>
+    <string name="farkle_a11y_die_not_rolled">النرد، لم يُرمَ بعد</string>
+    <string name="farkle_a11y_kept">احتُفظ به</string>
+    <string name="farkle_plaque_turn_total">مجموع الدور %1$d</string>
+    <string name="farkle_caption_vs_ai">ضد الذكاء الاصطناعي · %1$s · أول من يبلغ 1000</string>
+    <string name="farkle_caption_online">عبر الإنترنت · أول من يبلغ 1000</string>
+    <string name="farkle_caption_offline">غير متصل · أول من يبلغ 1000</string>
+
+    <!-- 15 Puzzle -->
+    <string name="fifteenpuzzle_moves_label">الحركات</string>
+    <string name="fifteenpuzzle_a11y_blank">فراغ عند الصف %1$d، العمود %2$d</string>
+    <string name="fifteenpuzzle_a11y_tile">البلاطة %1$d عند الصف %2$d، العمود %3$d</string>
+    <string name="fifteenpuzzle_a11y_can_slide">%1$s، يمكن تحريكها</string>
+
+    <!-- Flappy -->
+    <string name="flappy_caption_score_speed">النقاط %1$d · السرعة %2$d</string>
+    <string name="flappy_speed_label">السرعة</string>
+    <string name="flappy_a11y_pos_top">الأعلى</string>
+    <string name="flappy_a11y_pos_upper_middle">الأعلى وسطًا</string>
+    <string name="flappy_a11y_pos_middle">الوسط</string>
+    <string name="flappy_a11y_pos_lower_middle">الأسفل وسطًا</string>
+    <string name="flappy_a11y_pos_bottom">الأسفل</string>
+    <string name="flappy_a11y_motion_rising">يرتفع</string>
+    <string name="flappy_a11y_motion_falling">يسقط</string>
+    <string name="flappy_a11y_motion_hovering">يحوّم</string>
+    <string name="flappy_a11y_no_pipe_ahead">لا أنبوب أمامك.</string>
+    <string name="flappy_a11y_pipe_close_ahead">أنبوب قريب أمامك.</string>
+    <string name="flappy_a11y_pipe_ahead">أنبوب أمامك.</string>
+    <string name="flappy_a11y_pipe_far_ahead">أنبوب بعيد أمامك.</string>
+    <string name="flappy_a11y_summary">النقاط %1$d. الطائر %2$s، %3$s. %4$s</string>
+
+    <!-- Flow -->
+    <string name="flow_status_connected">وُصلت %1$d من %2$d ألوان</string>
+    <string name="flow_clear_path">امسح المسار</string>
+    <string name="flow_caption">فردي · %1$d×%2$d · اسحب من نقطة لرسم مسارها</string>
+    <string name="flow_a11y_cell_endpoint">الصف %1$d، العمود %2$d، نقطة نهاية %3$s</string>
+    <string name="flow_a11y_cell_path">الصف %1$d، العمود %2$d، مسار %3$s</string>
+    <string name="flow_a11y_cell_empty">الصف %1$d، العمود %2$d، فارغ</string>
+    <string name="flow_a11y_completed">مكتمل</string>
+    <string name="flow_a11y_tap_to_select_colour">انقر لتحديد اللون</string>
+    <string name="flow_a11y_tap_to_extend_path">انقر لتمديد المسار</string>
+
+    <!-- Four in a Row -->
+    <string name="fourinarow_a11y_cell_empty">العمود %1$d، الصف %2$d، فارغ</string>
+    <string name="fourinarow_a11y_cell_winning">العمود %1$d، الصف %2$d، قرص الفوز للمقعد %3$d</string>
+    <string name="fourinarow_a11y_cell_disc">العمود %1$d، الصف %2$d، قرص المقعد %3$d</string>
+    <string name="fourinarow_a11y_will_land_suffix">، سيهبط القرص هنا</string>
+    <string name="fourinarow_a11y_drop_disc">أسقط قرصًا في العمود %1$d</string>
+
+    <!-- FreeCell -->
+    <string name="freecell_card_unknown">بطاقة مجهولة</string>
+    <string name="freecell_a11y_card_fallback">بطاقة</string>
+    <string name="freecell_a11y_sequence_headed">تسلسل من %1$d بطاقة يتصدّره %2$s</string>
+    <string name="freecell_hint_column_empty">العمود %1$d فارغ</string>
+    <string name="freecell_hint_not_descending">ذلك الركام لا يتنازل بألوان متناوبة</string>
+    <string name="freecell_hint_sequence_too_long">تسلسل %1$d بطاقة طويل جدًا للنقل (السعة %2$d)</string>
+    <string name="freecell_hint_cant_go_column">ذلك لا يمكن وضعه على العمود %1$d</string>
+    <string name="freecell_hint_single_top_card">وحدها البطاقة العلوية المنفردة يمكن إيقافها في خلية حرة</string>
+    <string name="freecell_hint_free_cell_occupied">الخلية الحرة %1$d مشغولة</string>
+    <string name="freecell_hint_free_cell_empty">الخلية الحرة %1$d فارغة</string>
+    <string name="freecell_hint_cant_go_foundation">ذلك لا يمكن وضعه على أساس %1$s</string>
+    <string name="freecell_hint_foundation_empty">أساس %1$s فارغ</string>
+    <string name="freecell_status_solved">حُلّت! كل البطاقات في مكانها.</string>
+    <string name="freecell_status_selected">اُختير %1$s</string>
+    <string name="freecell_caption_solo_home">فردي · %1$d من 52 في مكانها</string>
+    <string name="freecell_a11y_column_empty">العمود %1$d، فارغ</string>
+    <string name="freecell_a11y_column_top_card">العمود %1$d، البطاقة العلوية %2$s</string>
+    <string name="freecell_a11y_column_card">العمود %1$d، %2$s</string>
+    <string name="freecell_a11y_free_cell_empty">الخلية الحرة %1$d، فارغة</string>
+    <string name="freecell_a11y_free_cell_card">الخلية الحرة %1$d، %2$s</string>
+    <string name="freecell_a11y_move_to_foundation">انقل إلى الأساس</string>
+    <string name="freecell_a11y_foundation_empty">الأساس، %1$s، فارغ</string>
+    <string name="freecell_a11y_foundation_top_card">الأساس، %1$s، البطاقة العلوية %2$s، %3$s</string>
+    <plurals name="freecell_cards">
+        <item quantity="zero">لا بطاقات</item>
+        <item quantity="one">بطاقة واحدة</item>
+        <item quantity="two">بطاقتان</item>
+        <item quantity="few">%1$d بطاقات</item>
+        <item quantity="many">%1$d بطاقة</item>
+        <item quantity="other">%1$d بطاقة</item>
+    </plurals>
+
+    <!-- Gin Rummy -->
+    <string name="ginrummy_status_deals_next">%1$s يوزّع اليد التالية…</string>
+    <string name="ginrummy_status_walled_hand">يد مسدودة — لا نقاط. %1$s يوزّع اليد التالية</string>
+    <string name="ginrummy_status_hand_over">انتهت اليد</string>
+    <string name="ginrummy_status_hand_over_deals">انتهت اليد — %1$s يوزّع اليد التالية</string>
+    <string name="ginrummy_status_to_draw">دور %1$s في السحب</string>
+    <string name="ginrummy_status_card_selected">اُختير %1$s</string>
+    <string name="ginrummy_pass_device_note">مرّر الجهاز — كلا اليدين مكشوفة الوجه</string>
+    <string name="ginrummy_label_deadwood">%1$s · خشب ميت %2$d</string>
+    <string name="ginrummy_label_deadwood_points">%1$s · خشب ميت %2$d · +%3$d في هذه اليد</string>
+    <string name="ginrummy_a11y_draw_from_stock">اسحب من الرزمة، %1$d بطاقة</string>
+    <string name="ginrummy_a11y_stock">الرزمة، %1$d بطاقة</string>
+    <string name="ginrummy_badge_in_stock">%1$d في الرزمة</string>
+    <string name="ginrummy_no_discard_yet">لا مهملات بعد</string>
+    <string name="ginrummy_draw_from_stock">اسحب من الرزمة</string>
+    <string name="ginrummy_take_discard">خُذ المهملات</string>
+    <string name="ginrummy_discard_card">تخلّص من %1$s</string>
+    <string name="ginrummy_discard">مهملات</string>
+    <string name="ginrummy_knock">اطرق</string>
+    <string name="ginrummy_next_hand">اليد التالية</string>
+    <string name="ginrummy_no_cards">لا بطاقات</string>
+    <string name="ginrummy_a11y_opponent_card">بطاقة الخصم %1$d من %2$d، مقلوبة</string>
+    <string name="ginrummy_a11y_selected_for_discard">محدد للتخلص</string>
+
+    <!-- Go Fish -->
+    <string name="gofish_rank_aces">الآسات</string>
+    <string name="gofish_rank_jacks">الولدان</string>
+    <string name="gofish_rank_queens">الملكات</string>
+    <string name="gofish_rank_kings">الملوك</string>
+    <string name="gofish_rank_plural_num">%1$d</string>
+    <string name="gofish_status_caught">طلب %1$s %2$s — التقط %3$d</string>
+    <string name="gofish_status_go_fish_drew">اذهب للصيد! سحب %1$s %2$s</string>
+    <string name="gofish_status_go_fish_nothing">اذهب للصيد! طلب %1$s %2$s — لم يلتقط شيئًا</string>
+    <string name="gofish_status_drew">سحب %1$s %2$s</string>
+    <string name="gofish_no_cards">لا بطاقات</string>
+    <string name="gofish_pass_device_note">مرّر الجهاز بعد دورك — تبقى الأيدي مخفية</string>
+    <string name="gofish_badge_books">المجموعات %1$d</string>
+    <string name="gofish_a11y_pond">البركة، %1$d بطاقة</string>
+    <string name="gofish_pond_label">البركة</string>
+    <string name="gofish_a11y_ask_for">اسأل عن %1$s، لديك %2$d</string>
+    <string name="gofish_chip_label">%1$s ×%2$d</string>
+    <string name="gofish_a11y_opponent_card">بطاقة الخصم %1$d من %2$d، مقلوبة</string>
+    <string name="gofish_drawn_a">%1$s</string>
+    <string name="gofish_drawn_an">%1$s</string>
+
+    <!-- Gomoku -->
+    <string name="gomoku_a11y_board_game_over">لوحة Gomoku، انتهت اللعبة</string>
+    <string name="gomoku_a11y_board_status">لوحة Gomoku، دور %1$s، الحجارة من %2$d إلى %3$d</string>
+    <string name="gomoku_status_played">%1$s لعب في الصف %2$d، العمود %3$d</string>
+    <string name="gomoku_status_event_suffix">" · %1$s"</string>
+    <string name="gomoku_a11y_winning_stone_suffix">، حجر الفوز</string>
+    <string name="gomoku_a11y_last_move_suffix">، الحركة الأخيرة</string>
+    <string name="gomoku_a11y_stone">حجر %1$s عند الصف %2$d، العمود %3$d%4$s</string>
+    <string name="gomoku_a11y_empty_can_move">فارغ عند الصف %1$d، العمود %2$d، يمكن التحرك</string>
+
+    <!-- Hangman (word/letter values are game data, not translated here) -->
+    <string name="hangman_status_won">الأخطاء المتبقية: %1$d · خمّنتها!</string>
+    <string name="hangman_status_lost">الأخطاء المتبقية: %1$d · نفدت الأخطاء</string>
+    <string name="hangman_status_misses_left">الأخطاء المتبقية: %1$d</string>
+    <string name="hangman_caption">%1$d أحرف · تبقّى %2$d أخطاء</string>
+    <string name="hangman_a11y_gallows">المشنقة، %1$d من %2$d أخطاء</string>
+    <string name="hangman_a11y_word">الكلمة: %1$s</string>
+    <string name="hangman_a11y_blank">فراغ</string>
+    <string name="hangman_a11y_letter_correct">الحرف %1$s، خُمّن صوابًا</string>
+    <string name="hangman_a11y_letter_incorrect">الحرف %1$s، خُمّن خطأً</string>
+    <string name="hangman_a11y_letter">الحرف %1$s</string>
+
+    <string name="blockblast_rotate">تدوير القطعة</string>
+    <string name="blockblast_flip">قلب القطعة</string>
+</resources>

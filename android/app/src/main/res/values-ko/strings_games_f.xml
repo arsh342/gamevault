@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Games batch F: cardbluff.
+         No common_* keys here (chrome batch owns those, reused where present);
+         per-game keys below are dedupe candidates if an identical string lands
+         in another batch. -->
+
+    <!-- Card Bluff -->
+    <string name="cardbluff_ai_label">AI</string>
+    <string name="cardbluff_rank_aces">에이스들</string>
+    <string name="cardbluff_rank_jacks">잭들</string>
+    <string name="cardbluff_rank_queens">퀸들</string>
+    <string name="cardbluff_rank_kings">킹들</string>
+    <string name="cardbluff_rank_s_format">%1$s</string>
+    <string name="cardbluff_bid_format">%2$s %1$d개</string>
+    <string name="cardbluff_challenged_lost">%1$s이(가) %2$s에게 도전했어요 — %3$s이(가) 카드 하나를 잃었어요</string>
+    <string name="cardbluff_challenged">%1$s이(가) %2$s에게 도전했어요</string>
+    <string name="cardbluff_card_count">카드 %1$d개</string>
+    <string name="cardbluff_current_bid">현재 베팅 %1$s</string>
+    <string name="cardbluff_current_bid_by">현재 베팅 %1$s · 베팅한 사람 %2$s</string>
+    <string name="cardbluff_no_bid_yet">아직 베팅이 없어요</string>
+    <string name="cardbluff_current_bid_label">현재 베팅</string>
+    <string name="cardbluff_by_bidder">%1$s이(가) 베팅했어요</string>
+    <string name="cardbluff_no_cards">카드 없음</string>
+    <string name="cardbluff_decrease_bid_count">베팅 개수 줄이기</string>
+    <string name="cardbluff_increase_bid_count">베팅 개수 늘리기</string>
+    <string name="cardbluff_bid_count">베팅 개수 %1$d</string>
+    <string name="cardbluff_bid_label">베팅 %2$s %1$d개</string>
+    <string name="cardbluff_challenge_action">블러프를 간파해요</string>
+    <string name="cardbluff_challenge">도전</string>
+    <string name="cardbluff_bid_rank">베팅 랭크 %1$s</string>
+    <string name="cardbluff_opponent_card_of">상대 카드 %1$d/%2$d, 뒤집혀 있어요</string>
+</resources>

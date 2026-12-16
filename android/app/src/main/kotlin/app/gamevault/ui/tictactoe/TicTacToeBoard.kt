@@ -5,6 +5,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -37,6 +38,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import app.gamevault.R
 import app.gamevault.core.Mark
 import app.gamevault.ui.components.LocalReduceMotion
@@ -107,13 +109,16 @@ fun TicTacToeBoard(
                             if (!reduceMotion) {
                                 scope.launch {
                                     val px = 6f
-                                    shakes[i].animateTo(0f, keyframes {
-                                        durationMillis = Tokens.Motion.standardMs
-                                        -px at 40
-                                        px at 100
-                                        -px * 0.5f at 160
-                                        0f at Tokens.Motion.standardMs
-                                    })
+                                    shakes[i].animateTo(
+                                        0f,
+                                        keyframes {
+                                            durationMillis = Tokens.Motion.standardMs
+                                            -px at 40
+                                            px at 100
+                                            -px * 0.5f at 160
+                                            0f at Tokens.Motion.standardMs
+                                        },
+                                    )
                                 }
                             }
                         }
@@ -171,13 +176,16 @@ private fun BoardCell(
                         role = Role.Button,
                         onClick = onClick,
                     )
+
                     onIllegal != null -> Modifier.pointerInput(mark) { detectTapGestures { onIllegal() } }
+
                     else -> Modifier
                 },
             )
             .semantics { contentDescription = description },
         shape = shape,
         color = container,
+        border = if (winning) null else BorderStroke(1.dp, scheme.outlineVariant),
     ) {
         Box(contentAlignment = Alignment.Center) {
             Box(Modifier.fillMaxSize(0.6f)) { PlacedMark(mark, color, winOrder) }
@@ -247,7 +255,9 @@ private fun WinLine(line: List<Int>, cell: Dp, gap: Dp, reduceMotion: Boolean) {
         val sorted = line.sorted()
         val a = center(sorted.first())
         val b = center(sorted.last())
-        val dir = (b - a) / (b - a).getDistance()
+        val distance = (b - a).getDistance()
+        if (distance <= 0f) return@Canvas
+        val dir = (b - a) / distance
         val start = a - dir * (c * 0.3f)
         val end = b + dir * (c * 0.3f)
         if (progress.value <= 0f) return@Canvas

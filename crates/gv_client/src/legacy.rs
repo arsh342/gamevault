@@ -3,6 +3,46 @@
 //!
 //! The raw pairs are kept in the save file. Each converter runs once per key,
 //! so converters for games ported in later milestones still find the old data.
+//!
+//! ## Legacy import (Android only)
+//!
+//! The old Android app is `com.boltexpo.tictactoe`, versionCode 22, live on
+//! Play. The rewrite ships as an update with the same package name and signing
+//! key, versionCode 23+, and imports old data once via `import_legacy()`. The
+//! iOS app was never published, so there is no iOS import.
+//!
+//! The Android side reads the old `RKStorage` SQLite database and hands raw
+//! key/value pairs to `Store::import_legacy()`. Rust converts every known key
+//! below, exactly once. Unconverted keys are kept for when their game is
+//! ported.
+//!
+//! ## Converter completeness (PARITY.md)
+//!
+//! The 14 converters below cover every legacy score key, plus the two
+//! settings keys:
+//!
+//! | Legacy key | Converter | New game id | Bucket(s) |
+//! |------------|-----------|-------------|-----------|
+//! | `@theme_mode` | `theme_mode` | (settings) | `settings.theme` |
+//! | `tic_tac_toe_sound` | `sound` | (settings) | `settings.sound` |
+//! | `tic_tac_toe_scores` | `tic_tac_toe_scores` | `tictactoe` | `ai:hard`, `local` |
+//! | `connect4_scores` | `connect4_scores` | `fourinarow` | `ai:medium`, `local` |
+//! | `checkers_scores` | `checkers_scores` | `checkers` | `local` |
+//! | `dotsboxes_scores` | `dots_boxes_scores` | `dotsboxes` | `ai:medium` |
+//! | `memory_best_scores` | `memory_best_scores` | `memory` | `easy`, `medium`, `hard` |
+//! | `sudoku_scores_v1` | `sudoku_scores` | `sudoku` | `easy`, `medium`, `hard`, `expert` |
+//! | `minesweeper_stats_v1` | `minesweeper_stats` | `minesweeper` | `easy`, `medium`, `hard` |
+//! | `word-search-stats` | `word_search_stats` | `wordsearch` | `easy` |
+//! | `chess_scores` | `chess_scores` | `chess` | `local` |
+//! | `ludo_scores_v3` | `ludo_scores` | `ludo` | `local` |
+//! | `wordle_stats_v1` | `wordle_stats` | `wordhunch` | `local` |
+//! | `tetris_highscore_v1` | `tetris_highscore` | `stackfall` | `local` (best score) |
+//!
+//! Keys intentionally *not* converted: per-game player-name keys
+//! (`tic_tac_toe_names`, `connect4_names`, `ludo_names_v3`, `dotsboxes_names`),
+//! match-history keys, and the color keys `@primary_color` /
+//! `@secondary_color` / `@accent_color` — the new save format has no home for
+//! them. Their raw pairs are preserved in `SaveData.legacy`.
 
 use crate::stats::StatLine;
 use crate::store::{Settings, ThemeMode};
@@ -26,16 +66,20 @@ pub(crate) fn convert_pending(
             continue;
         }
         if let Some(raw) = pairs.get(*key) {
-            // A value we can't parse is skipped but still marked, so it isn't retried forever.
-            convert(raw, settings, stats);
-            converted.insert((*key).to_owned());
-            count += 1;
+            // Only mark converted when the payload actually parsed. A failed
+            // parse is retried on the next launch (the raw pair is retained
+            // either way), so a later app fix can still recover the data
+            // instead of the loss being permanent.
+            if convert(raw, settings, stats) {
+                converted.insert((*key).to_owned());
+                count += 1;
+            }
         }
     }
     count
 }
 
-type Converter = fn(&str, &mut Settings, &mut Stats);
+type Converter = fn(&str, &mut Settings, &mut Stats) -> bool;
 
 const CONVERTERS: &[(&str, Converter)] = &[
     ("@theme_mode", theme_mode),
@@ -48,22 +92,32 @@ const CONVERTERS: &[(&str, Converter)] = &[
     ("sudoku_scores_v1", sudoku_scores),
     ("minesweeper_stats_v1", minesweeper_stats),
     ("word-search-stats", word_search_stats),
+    ("chess_scores", chess_scores),
+    ("ludo_scores_v3", ludo_scores),
+    ("wordle_stats_v1", wordle_stats),
+    ("tetris_highscore_v1", tetris_highscore),
 ];
 
-fn theme_mode(raw: &str, settings: &mut Settings, _: &mut Stats) {
+fn theme_mode(raw: &str, settings: &mut Settings, _: &mut Stats) -> bool {
     settings.theme = match raw.trim_matches('"') {
         "light" => ThemeMode::Light,
         "dark" => ThemeMode::Dark,
         _ => ThemeMode::System,
     };
+    true
 }
 
-fn sound(raw: &str, settings: &mut Settings, _: &mut Stats) {
-    if let Ok(on) = serde_json::from_str::<bool>(raw) {
-        settings.sound = on;
+fn sound(raw: &str, settings: &mut Settings, _: &mut Stats) -> bool {
+    match serde_json::from_str::<bool>(raw) {
+        Ok(on) => {
+            settings.sound = on;
+            true
+        }
+        Err(_) => false,
     }
 }
 
+/// Looks up or creates the `StatLine` for a game/bucket.
 fn line<'a>(stats: &'a mut Stats, game: &str, bucket: &str) -> &'a mut StatLine {
     stats.entry(game.into()).or_default().entry(bucket.into()).or_default()
 }
@@ -73,28 +127,35 @@ fn line<'a>(stats: &'a mut Stats, game: &str, bucket: &str) -> &'a mut StatLine 
 /// The old app didn't save which symbol the player used or the difficulty.
 /// X and Hard were the defaults, so single-player X wins count as the
 /// player's wins against Hard. Draws were never counted.
-fn tic_tac_toe_scores(raw: &str, _: &mut Settings, stats: &mut Stats) {
-    #[derive(Deserialize)]
+fn tic_tac_toe_scores(raw: &str, _: &mut Settings, stats: &mut Stats) -> bool {
+    // Counts go through count() like every other converter: JS may save
+    // floats (5.0), which a u32 parse would reject wholesale.
+    #[derive(Deserialize, Default)]
+    #[serde(default)]
     struct Pair {
         #[serde(rename = "X", default)]
-        x: u32,
+        x: f64,
         #[serde(rename = "O", default)]
-        o: u32,
+        o: f64,
     }
-    #[derive(Deserialize)]
+    #[derive(Deserialize, Default)]
+    #[serde(default)]
     struct Scores {
         single: Pair,
         multi: Pair,
     }
-    let Ok(s) = serde_json::from_str::<Scores>(raw) else { return };
+    let Ok(s) = serde_json::from_str::<Scores>(raw) else { return false };
+    let (sx, so) = (count(s.single.x), count(s.single.o));
     let ai = line(stats, "tictactoe", "ai:hard");
-    ai.won += s.single.x;
-    ai.lost += s.single.o;
-    ai.played += s.single.x + s.single.o;
+    ai.won = ai.won.saturating_add(sx);
+    ai.lost = ai.lost.saturating_add(so);
+    ai.played = ai.played.saturating_add(sx).saturating_add(so);
+    let (mx, mo) = (count(s.multi.x), count(s.multi.o));
     let local = line(stats, "tictactoe", "local");
-    local.won += s.multi.x;
-    local.lost += s.multi.o;
-    local.played += s.multi.x + s.multi.o;
+    local.won = local.won.saturating_add(mx);
+    local.lost = local.lost.saturating_add(mo);
+    local.played = local.played.saturating_add(mx).saturating_add(mo);
+    true
 }
 
 // Numbers saved by JavaScript may come back as floats, so counts are read as
@@ -113,13 +174,14 @@ fn seconds_to_ms(secs: Option<f64>) -> Option<u64> {
 /// were never counted.
 fn add_wins(stats: &mut Stats, game: &str, bucket: &str, won: f64, lost: f64) {
     let (won, lost) = (count(won), count(lost));
-    if won + lost == 0 {
+    let total = won.saturating_add(lost);
+    if total == 0 {
         return;
     }
     let l = line(stats, game, bucket);
-    l.won += won;
-    l.lost += lost;
-    l.played += won + lost;
+    l.won = l.won.saturating_add(won);
+    l.lost = l.lost.saturating_add(lost);
+    l.played = l.played.saturating_add(total);
 }
 
 /// Adds a puzzle level's played and won counts and its best time.
@@ -138,9 +200,9 @@ fn add_puzzle(
         return;
     }
     let l = line(stats, game, bucket);
-    l.played += played;
-    l.won += won;
-    l.lost += played - won;
+    l.played = l.played.saturating_add(played);
+    l.won = l.won.saturating_add(won);
+    l.lost = l.lost.saturating_add(played - won);
     if let Some(ms) = best {
         l.offer_time(ms);
     }
@@ -160,7 +222,10 @@ struct Colors {
 /// The old app didn't save the player's colour or the difficulty per game.
 /// Red and Medium were the defaults, so vs-AI Red wins count as the player's
 /// wins against Medium. In two-player games Red is seat 0.
-fn connect4_scores(raw: &str, _: &mut Settings, stats: &mut Stats) {
+///
+/// Data is written to game id `"fourinarow"` — the stable id for Four in a Row.
+/// This fixes the old bug where Connect 4's saved data was never loaded.
+fn connect4_scores(raw: &str, _: &mut Settings, stats: &mut Stats) -> bool {
     #[derive(Deserialize)]
     struct Scores {
         #[serde(default)]
@@ -168,15 +233,16 @@ fn connect4_scores(raw: &str, _: &mut Settings, stats: &mut Stats) {
         #[serde(default)]
         multiplayer: Colors,
     }
-    let Ok(s) = serde_json::from_str::<Scores>(raw) else { return };
+    let Ok(s) = serde_json::from_str::<Scores>(raw) else { return false };
     add_wins(stats, "fourinarow", "ai:medium", s.ai.red, s.ai.yellow);
     add_wins(stats, "fourinarow", "local", s.multiplayer.red, s.multiplayer.yellow);
+    true
 }
 
 /// Checkers: `{red, black}` win counts, vs-AI and two-player games together.
 /// Two-player was the default mode and the player was always Red, so the
 /// counts go to `local` with Red (seat 0) as "won".
-fn checkers_scores(raw: &str, _: &mut Settings, stats: &mut Stats) {
+fn checkers_scores(raw: &str, _: &mut Settings, stats: &mut Stats) -> bool {
     #[derive(Deserialize)]
     struct Scores {
         #[serde(default)]
@@ -184,14 +250,15 @@ fn checkers_scores(raw: &str, _: &mut Settings, stats: &mut Stats) {
         #[serde(default)]
         black: f64,
     }
-    let Ok(s) = serde_json::from_str::<Scores>(raw) else { return };
+    let Ok(s) = serde_json::from_str::<Scores>(raw) else { return false };
     add_wins(stats, "checkers", "local", s.red, s.black);
+    true
 }
 
 /// Dots & Boxes: `{blue, red}` win counts, vs-AI and two-player together.
 /// Vs AI on Medium was the default and the player was always Blue (seat 0),
 /// so Blue wins count as the player's wins against Medium.
-fn dots_boxes_scores(raw: &str, _: &mut Settings, stats: &mut Stats) {
+fn dots_boxes_scores(raw: &str, _: &mut Settings, stats: &mut Stats) -> bool {
     #[derive(Deserialize)]
     struct Scores {
         #[serde(default)]
@@ -199,25 +266,27 @@ fn dots_boxes_scores(raw: &str, _: &mut Settings, stats: &mut Stats) {
         #[serde(default)]
         red: f64,
     }
-    let Ok(s) = serde_json::from_str::<Scores>(raw) else { return };
+    let Ok(s) = serde_json::from_str::<Scores>(raw) else { return false };
     add_wins(stats, "dotsboxes", "ai:medium", s.blue, s.red);
+    true
 }
 
 /// Memory Match: `{easy, medium, hard}`, the fewest moves of a solo game
 /// (0 = not set). Games played weren't saved.
-fn memory_best_scores(raw: &str, _: &mut Settings, stats: &mut Stats) {
-    let Ok(s) = serde_json::from_str::<BTreeMap<String, f64>>(raw) else { return };
+fn memory_best_scores(raw: &str, _: &mut Settings, stats: &mut Stats) -> bool {
+    let Ok(s) = serde_json::from_str::<BTreeMap<String, f64>>(raw) else { return false };
     for level in ["easy", "medium", "hard"] {
         let moves = s.get(level).copied().map(count).unwrap_or(0);
         if moves > 0 {
             line(stats, "memory", level).offer_moves(moves);
         }
     }
+    true
 }
 
 /// Sudoku: `{easy|medium|hard|expert: {best, games, wins}}`; `best` in
 /// seconds (0 = not set). The old app only counted won games.
-fn sudoku_scores(raw: &str, _: &mut Settings, stats: &mut Stats) {
+fn sudoku_scores(raw: &str, _: &mut Settings, stats: &mut Stats) -> bool {
     #[derive(Deserialize, Default)]
     #[serde(default)]
     struct Level {
@@ -225,17 +294,18 @@ fn sudoku_scores(raw: &str, _: &mut Settings, stats: &mut Stats) {
         games: f64,
         wins: f64,
     }
-    let Ok(s) = serde_json::from_str::<BTreeMap<String, Level>>(raw) else { return };
+    let Ok(s) = serde_json::from_str::<BTreeMap<String, Level>>(raw) else { return false };
     for level in ["easy", "medium", "hard", "expert"] {
         if let Some(l) = s.get(level) {
             add_puzzle(stats, "sudoku", level, l.games, l.wins, l.best);
         }
     }
+    true
 }
 
 /// Minesweeper: `{easy|medium|hard: {played, won, bestTime}}`; `bestTime` in
 /// seconds or null.
-fn minesweeper_stats(raw: &str, _: &mut Settings, stats: &mut Stats) {
+fn minesweeper_stats(raw: &str, _: &mut Settings, stats: &mut Stats) -> bool {
     #[derive(Deserialize, Default)]
     #[serde(default)]
     struct Level {
@@ -244,18 +314,19 @@ fn minesweeper_stats(raw: &str, _: &mut Settings, stats: &mut Stats) {
         #[serde(rename = "bestTime")]
         best_time: Option<f64>,
     }
-    let Ok(s) = serde_json::from_str::<BTreeMap<String, Level>>(raw) else { return };
+    let Ok(s) = serde_json::from_str::<BTreeMap<String, Level>>(raw) else { return false };
     for level in ["easy", "medium", "hard"] {
         if let Some(l) = s.get(level) {
             add_puzzle(stats, "minesweeper", level, l.played, l.won, l.best_time);
         }
     }
+    true
 }
 
 /// Word Search: `{gamesPlayed, gamesWon, bestTime}`, one set for every
 /// difficulty; `bestTime` in seconds or null. Easy was the default, so it all
 /// goes to `easy`. (The old app only counted won games.)
-fn word_search_stats(raw: &str, _: &mut Settings, stats: &mut Stats) {
+fn word_search_stats(raw: &str, _: &mut Settings, stats: &mut Stats) -> bool {
     #[derive(Deserialize, Default)]
     #[serde(default)]
     struct All {
@@ -266,8 +337,78 @@ fn word_search_stats(raw: &str, _: &mut Settings, stats: &mut Stats) {
         #[serde(rename = "bestTime")]
         best_time: Option<f64>,
     }
-    let Ok(s) = serde_json::from_str::<All>(raw) else { return };
+    let Ok(s) = serde_json::from_str::<All>(raw) else { return false };
     add_puzzle(stats, "wordsearch", "easy", s.played, s.won, s.best_time);
+    true
+}
+
+/// Chess: `{white, black}` win counts, vs-AI and local together (the old app
+/// saved no mode split). White is seat 0, so counts go to `local` like
+/// checkers; the default mode was vs AI, so this merges both — documented loss.
+fn chess_scores(raw: &str, _: &mut Settings, stats: &mut Stats) -> bool {
+    #[derive(Deserialize, Default)]
+    #[serde(default)]
+    struct Scores {
+        white: f64,
+        black: f64,
+    }
+    let Ok(s) = serde_json::from_str::<Scores>(raw) else { return false };
+    add_wins(stats, "chess", "local", s.white, s.black);
+    true
+}
+
+/// Ludo: `{red, green, yellow, blue}` win counts. Red is seat 0; every other
+/// colour's wins count as its losses in the seat-0-centric `local` bucket.
+fn ludo_scores(raw: &str, _: &mut Settings, stats: &mut Stats) -> bool {
+    #[derive(Deserialize, Default)]
+    #[serde(default)]
+    struct Scores {
+        red: f64,
+        green: f64,
+        yellow: f64,
+        blue: f64,
+    }
+    let Ok(s) = serde_json::from_str::<Scores>(raw) else { return false };
+    add_wins(stats, "ludo", "local", s.red, s.green + s.yellow + s.blue);
+    true
+}
+
+/// WordHunch (old Wordle): `{played, won, currentStreak, maxStreak,
+/// guessDistribution}`. The guess distribution has no field in StatLine yet
+/// and is dropped (raw value retained in `SaveData.legacy`).
+fn wordle_stats(raw: &str, _: &mut Settings, stats: &mut Stats) -> bool {
+    #[derive(Deserialize, Default)]
+    #[serde(default)]
+    struct Stats {
+        played: f64,
+        won: f64,
+        #[serde(rename = "currentStreak")]
+        current_streak: f64,
+        #[serde(rename = "maxStreak")]
+        max_streak: f64,
+    }
+    let Ok(s) = serde_json::from_str::<Stats>(raw) else { return false };
+    let (played, won) = (count(s.played), count(s.won).min(count(s.played)));
+    if played == 0 && won == 0 {
+        return true;
+    }
+    let l = line(stats, "wordhunch", "local");
+    l.played = l.played.saturating_add(played);
+    l.won = l.won.saturating_add(won);
+    l.lost = l.lost.saturating_add(played - won);
+    l.current_streak = count(s.current_streak);
+    l.best_streak = count(s.max_streak).max(l.current_streak);
+    true
+}
+
+/// Stackfall (old Tetris): the high score saved as a raw decimal string
+/// (not JSON), only written at game over. Merges into the best score.
+fn tetris_highscore(raw: &str, _: &mut Settings, stats: &mut Stats) -> bool {
+    let Ok(score) = raw.trim().parse::<i64>() else { return false };
+    if score > 0 {
+        line(stats, "stackfall", "local").offer_score(score);
+    }
+    true
 }
 
 #[cfg(test)]
@@ -289,7 +430,7 @@ mod tests {
             ("@theme_mode", "dark"),
             ("chess_scores", r#"{"white":1,"black":0}"#),
         ]);
-        assert_eq!(store.import_legacy(old.clone()).unwrap(), 3);
+        assert_eq!(store.import_legacy(old.clone()).unwrap(), 4);
         let ai = store.stat("tictactoe", "ai:hard");
         assert_eq!((ai.played, ai.won, ai.lost), (7, 5, 2));
         assert_eq!(store.stat("tictactoe", "local").lost, 3);
@@ -300,12 +441,55 @@ mod tests {
         assert_eq!(store.import_legacy(old).unwrap(), 0);
         assert_eq!(store.stat("tictactoe", "ai:hard").won, 5);
 
-        // The unconverted chess key is kept for when chess is ported, and
+        // The chess key converts too (white = seat 0 wins in `local`), and
         // reopening doesn't convert anything twice.
+        assert_eq!(store.stat("chess", "local").won, 1);
         drop(store);
         let store = Store::open(dir.path()).unwrap();
         assert_eq!(store.stat("tictactoe", "ai:hard").won, 5);
+        assert_eq!(store.stat("chess", "local").won, 1);
         assert!(store.legacy_imported());
+    }
+
+    #[test]
+    fn imports_chess_ludo_wordle_and_tetris() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = Store::open(dir.path()).unwrap();
+        store
+            .import_legacy(pairs(&[
+                ("chess_scores", r#"{"white":4,"black":2}"#),
+                ("ludo_scores_v3", r#"{"red":3,"green":1,"yellow":2,"blue":0}"#),
+                (
+                    "wordle_stats_v1",
+                    r#"{"played":10,"won":7,"currentStreak":2,"maxStreak":5,"guessDistribution":[1,2,3,1,0,0]}"#,
+                ),
+                ("tetris_highscore_v1", "12500"),
+            ]))
+            .unwrap();
+
+        let chess = store.stat("chess", "local");
+        assert_eq!((chess.played, chess.won, chess.lost), (6, 4, 2));
+
+        let ludo = store.stat("ludo", "local");
+        assert_eq!((ludo.played, ludo.won, ludo.lost), (6, 3, 3));
+
+        let wordle = store.stat("wordhunch", "local");
+        assert_eq!((wordle.played, wordle.won, wordle.lost), (10, 7, 3));
+        assert_eq!((wordle.current_streak, wordle.best_streak), (2, 5));
+
+        let tetris = store.stat("stackfall", "local");
+        assert_eq!(tetris.best_score, Some(12500));
+    }
+
+    #[test]
+    fn tetris_highscore_garbage_is_skipped() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = Store::open(dir.path()).unwrap();
+        store
+            .import_legacy(pairs(&[("tetris_highscore_v1", "abc"), ("wordle_stats_v1", "null")]))
+            .unwrap();
+        assert!(store.stats_for("stackfall").is_empty());
+        assert!(store.stats_for("wordhunch").is_empty());
     }
 
     /// Values shaped as the old stores saved them (PARITY.md).

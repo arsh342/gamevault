@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Rules sheet section labels -->
+    <string name="rules_goal">Цель</string>
+    <string name="rules_how_to_play">Как играть</string>
+    <string name="rules_tips">Советы</string>
+    <!-- tictactoe -->
+    <string name="rules_tictactoe_goal">Первым соберите три свои фигуры в ряд.</string>
+    <string name="rules_tictactoe_step_1">Ходите по очереди, ставя свою фигуру (X или O) в пустую клетку сетки 3x3.</string>
+    <string name="rules_tictactoe_step_2">Соберите ряд, столбец или диагональ из трёх своих фигур, чтобы выиграть.</string>
+    <string name="rules_tictactoe_step_3">Если доска заполнится без линии из трёх, игра закончится вничью.</string>
+    <string name="rules_tictactoe_tip_1">Блокируйте соперника, когда у него две фигуры в ряд.</string>
+    <!-- fourinarow -->
+    <string name="rules_fourinarow_goal">Первым соедините четыре свои фишки в линию.</string>
+    <string name="rules_fourinarow_step_1">Нажмите на столбец, чтобы сбросить туда свою фишку.</string>
+    <string name="rules_fourinarow_step_2">Она упадёт в самую нижнюю пустую клетку этого столбца, складываясь снизу вверх.</string>
+    <string name="rules_fourinarow_step_3">Соедините четыре фишки по горизонтали, вертикали или диагонали, чтобы выиграть.</string>
+    <string name="rules_fourinarow_tip_1">Фишка всегда падает на дно своего столбца — планируйте, куда она ляжет.</string>
+    <!-- checkers -->
+    <string name="rules_checkers_goal">Захватите или заблокируйте все фигуры соперника.</string>
+    <string name="rules_checkers_step_1">Двигайте фигуру на одну клетку по диагонали вперёд.</string>
+    <string name="rules_checkers_step_2">Прыгайте через соседнюю фигуру соперника, чтобы захватить её. Захват обязателен, и прыжки нужно продолжать, пока это возможно.</string>
+    <string name="rules_checkers_step_3">Дойдите до дальнего ряда, чтобы стать дамкой и получить ходы назад.</string>
+    <string name="rules_checkers_step_4">Побеждайте, захватив все фигуры соперника или оставив его без разрешённых ходов.</string>
+    <!-- dotsboxes -->
+    <string name="rules_dotsboxes_goal">Захватите больше квадратов, чем соперник, к моменту заполнения сетки.</string>
+    <string name="rules_dotsboxes_step_1">Каждый ход проводите одну линию между двумя соседними точками.</string>
+    <string name="rules_dotsboxes_step_2">Замкните четвёртую сторону квадрата, чтобы захватить его, и ходите снова.</string>
+    <string name="rules_dotsboxes_step_3">Когда сетка заполнится, побеждает игрок с большим числом квадратов.</string>
+    <string name="rules_dotsboxes_tip_1">Захват квадрата даёт дополнительный ход — соединяйте квадраты цепочкой, чтобы ходить снова.</string>
+    <!-- ludo -->
+    <string name="rules_ludo_goal">Первым доведите все четыре свои пешки вокруг доски до дома.</string>
+    <string name="rules_ludo_step_1">Бросайте кость и двигайте соответствующую пешку по доске.</string>
+    <string name="rules_ludo_step_2">Выбросите шесть, чтобы вывести пешку с базы на трассу.</string>
+    <string name="rules_ludo_step_3">Встаньте на пешку соперника, чтобы отправить её обратно на базу.</string>
+    <string name="rules_ludo_step_4">Доведите все четыре пешки благополучно до дома, чтобы выиграть.</string>
+    <!-- chess -->
+    <string name="rules_chess_goal">Поставьте мат королю соперника.</string>
+    <string name="rules_chess_step_1">Ходите по очереди одной фигурой по доске 8x8, захватывая фигуры соперника, вставая на них.</string>
+    <string name="rules_chess_step_2">Превращайте пешку, когда она достигнет дальнего ряда.</string>
+    <string name="rules_chess_step_3">Разрешены особые ходы, например рокировка.</string>
+    <string name="rules_chess_step_4">Поставьте мат — оставьте короля под шахом без пути к спасению — чтобы выиграть.</string>
+    <!-- reversi -->
+    <string name="rules_reversi_goal">Закончите игру с большим числом своих фишек на доске, чем у соперника.</string>
+    <string name="rules_reversi_step_1">Поставьте фишку так, чтобы она замкнула линию фишек соперника между двумя своими.</string>
+    <string name="rules_reversi_step_2">Все замкнутые фишки перевернутся в ваш цвет.</string>
+    <string name="rules_reversi_step_3">Если разрешённого хода нет, ваш ход пропускается.</string>
+    <string name="rules_reversi_step_4">Когда ни один из игроков не может ходить, побеждает тот, у кого больше фишек.</string>
+    <!-- gomoku -->
+    <string name="rules_gomoku_goal">Первым соберите непрерывную линию из пяти или больше камней.</string>
+    <string name="rules_gomoku_step_1">Ходите по очереди, ставя один камень в любую пустую точку доски 15x15.</string>
+    <string name="rules_gomoku_step_2">Камни остаются на месте — каждый поставленный камень неподвижен.</string>
+    <string name="rules_gomoku_step_3">Соберите горизонтальную, вертикальную или диагональную линию из пяти или больше своих камней, чтобы выиграть.</string>
+    <!-- mancala -->
+    <string name="rules_mancala_goal">Закончите игру с большим числом камней в своём складе, чем у соперника.</string>
+    <string name="rules_mancala_step_1">Возьмите все камни из одной своей лунки и разложите их по одному вокруг доски.</string>
+    <string name="rules_mancala_step_2">Пропускайте склад соперника во время посева.</string>
+    <string name="rules_mancala_step_3">Положите последний камень в свой склад для дополнительного хода или в пустую лунку на своей стороне, чтобы захватить этот камень и противоположную лунку.</string>
+    <string name="rules_mancala_step_4">Когда одна сторона опустеет, игра заканчивается, а оставшиеся камни сметаются в склады — побеждает более полный склад.</string>
+    <string name="rules_mancala_tip_1">Считайте наперёд: место последнего камня решает, будут ли захваты и дополнительные ходы.</string>
+    <!-- pig -->
+    <string name="rules_pig_goal">Первым наберите 100 очков в банке.</string>
+    <string name="rules_pig_step_1">Бросайте кость многократно, добавляя каждый результат к итогу своего хода.</string>
+    <string name="rules_pig_step_2">Выбросите единицу — перебор, и вы потеряете весь итог хода.</string>
+    <string name="rules_pig_step_3">Остановитесь, чтобы безопасно отправить итог хода в банк.</string>
+    <string name="rules_pig_step_4">Первый игрок, набравший 100 очков в банке, выигрывает.</string>
+    <string name="rules_pig_tip_1">Ранняя остановка сохраняет небольшой итог; продолжение рискует потерять всё.</string>
+    <!-- sudoku -->
+    <string name="rules_sudoku_goal">Заполните сетку 9x9 так, чтобы каждая строка, столбец и квадрат 3x3 содержали цифры от 1 до 9 по одному разу.</string>
+    <string name="rules_sudoku_step_1">Нажмите на клетку и введите цифру от 1 до 9.</string>
+    <string name="rules_sudoku_step_2">Каждая строка, столбец и квадрат 3x3 должны содержать каждую цифру ровно один раз.</string>
+    <string name="rules_sudoku_step_3">Неверная цифра считается ошибкой — три ошибки означают поражение.</string>
+    <string name="rules_sudoku_step_4">Заполните всю сетку, чтобы выиграть.</string>
+    <string name="rules_sudoku_tip_1">Начинайте с цифр, которые чаще всего встречаются в строке, столбце или квадрате.</string>
+    <!-- memory -->
+    <string name="rules_memory_goal">Найдите каждую совпадающую пару карт. В игре на двоих закончите с большим числом пар, чем соперник.</string>
+    <string name="rules_memory_step_1">Переворачивайте по две карты рубашкой вниз за раз, чтобы открыть их.</string>
+    <string name="rules_memory_step_2">Совпадающие пары остаются открытыми — в игре на двоих вы ходите снова.</string>
+    <string name="rules_memory_step_3">Несовпадающие пары переворачиваются обратно.</string>
+    <string name="rules_memory_step_4">Уберите все пары, чтобы завершить игру.</string>
+    <!-- wordsearch -->
+    <string name="rules_wordsearch_goal">Найдите каждое слово, спрятанное в сетке букв.</string>
+    <string name="rules_wordsearch_step_1">Проведите по прямой линии по буквам, чтобы выбрать слово.</string>
+    <string name="rules_wordsearch_step_2">Слова могут идти по горизонтали, вертикали или диагонали — а на сложных уровнях также назад.</string>
+    <string name="rules_wordsearch_step_3">Найдите все слова из списка, чтобы выиграть.</string>
+    <!-- crossword -->
+    <string name="rules_crossword_goal">Заполните каждую белую клетку правильной буквой.</string>
+    <string name="rules_crossword_step_1">Выберите подсказку, затем нажмите на клетку в её строке.</string>
+    <string name="rules_crossword_step_2">Вводите ответ по буквам.</string>
+    <string name="rules_crossword_step_3">Правильно заполните каждую белую клетку, чтобы завершить сетку.</string>
+    <string name="rules_crossword_tip_1">Пересекающиеся ответы закрепляют буквы — используйте их, чтобы проверять догадки.</string>
+    <!-- minesweeper -->
+    <string name="rules_minesweeper_goal">Откройте каждую безопасную клетку, не открыв мину.</string>
+    <string name="rules_minesweeper_step_1">Нажмите на клетку, чтобы открыть её: число подскажет, сколько мин касается этой клетки.</string>
+    <string name="rules_minesweeper_step_2">Ставьте флаги на клетки, которые, по вашему мнению, скрывают мины.</string>
+    <string name="rules_minesweeper_step_3">Открытие мины означает поражение.</string>
+    <string name="rules_minesweeper_step_4">Откройте каждую безопасную клетку, чтобы выиграть.</string>
+    <string name="rules_minesweeper_tip_1">Числа считают все соседние клетки, включая диагонали, — начинайте с самых больших чисел.</string>
+    <!-- wordhunch -->
+    <string name="rules_wordhunch_goal">Найдите скрытое слово из пяти букв за шесть попыток.</string>
+    <string name="rules_wordhunch_step_1">Введите настоящее слово из пяти букв в качестве попытки.</string>
+    <string name="rules_wordhunch_step_2">Зелёный означает правильную букву на правильном месте; жёлтый — правильную букву на неверном месте; серый — что её нет в слове.</string>
+    <string name="rules_wordhunch_step_3">Используйте цвета, чтобы сузить круг букв в пределах шести попыток.</string>
+    <string name="rules_wordhunch_tip_1">Используйте подтверждённые буквы на новых позициях, чтобы проверять их быстрее.</string>
+    <!-- stackfall -->
+    <string name="rules_stackfall_goal">Убирайте линии ради наибольшего счёта, пока стопка не достигнет верха.</string>
+    <string name="rules_stackfall_step_1">Ведите каждую падающую фигуру влево и вправо, вращайте её и опускайте в колодец.</string>
+    <string name="rules_stackfall_step_2">Заполняйте полные ряды, чтобы убирать их и набирать очки.</string>
+    <string name="rules_stackfall_step_3">Игра заканчивается, когда стопка достигнет верха, поэтому стремитесь к наибольшему счёту.</string>
+    <!-- hanoi -->
+    <string name="rules_hanoi_goal">Переместите всю стопку дисков на дальний штырёк по порядку.</string>
+    <string name="rules_hanoi_step_1">Перемещайте по одному диску со штырька на штырёк.</string>
+    <string name="rules_hanoi_step_2">Никогда не кладите больший диск поверх меньшего.</string>
+    <string name="rules_hanoi_step_3">Переложите всю стопку по порядку на последний штырёк, чтобы выиграть.</string>
+    <string name="rules_hanoi_tip_1">Используйте средний штырёк как временное хранилище — заранее планируйте размеры дисков.</string>
+    <!-- tile2048 -->
+    <string name="rules_tile2048_goal">Создайте плитку достоинством 2048.</string>
+    <string name="rules_tile2048_step_1">Проведите или используйте стрелки, чтобы сдвинуть все плитки в одном направлении.</string>
+    <string name="rules_tile2048_step_2">Одинаковые соседние плитки объединяются в их сумму.</string>
+    <string name="rules_tile2048_step_3">После каждого сдвига, в котором что-то двинулось, появляется новая плитка.</string>
+    <string name="rules_tile2048_step_4">Создайте плитку 2048, чтобы выиграть.</string>
+    <string name="rules_tile2048_tip_1">Держите самую большую плитку в углу и стройте вокруг неё.</string>
+    <!-- ninemensmorris -->
+    <string name="rules_ninemensmorris_goal">Оставьте сопернику меньше трёх камней или заблокируйте его так, чтобы он не мог ходить.</string>
+    <string name="rules_ninemensmorris_step_1">Расставьте все девять своих камней — по одному за ход — в пустые точки.</string>
+    <string name="rules_ninemensmorris_step_2">Затем сдвигайте камни по линиям в соседние пустые точки.</string>
+    <string name="rules_ninemensmorris_step_3">Соберите мельницу из трёх в ряд, чтобы убрать один камень соперника.</string>
+    <string name="rules_ninemensmorris_step_4">Оставшись с тремя камнями, вы можете перелетать в любую пустую точку.</string>
+    <string name="rules_ninemensmorris_step_5">Побеждайте, оставив сопернику меньше трёх камней или без разрешённого хода.</string>
+    <!-- backgammon -->
+    <string name="rules_backgammon_goal">Первым выведите все пятнадцать своих шашек.</string>
+    <string name="rules_backgammon_step_1">Бросайте две кости и двигайте свои шашки по доске к домашней стороне на выпавшие значения.</string>
+    <string name="rules_backgammon_step_2">Встаньте на одинокую шашку соперника, чтобы отправить её на бар.</string>
+    <string name="rules_backgammon_step_3">Доведите все свои шашки домой и выведите их с доски.</string>
+    <string name="rules_backgammon_step_4">Выведите все пятнадцать своих шашек, чтобы выиграть.</string>
+    <!-- ultimatetictactoe -->
+    <string name="rules_ultimatetictactoe_goal">Выиграйте три малые доски подряд на большой доске.</string>
+    <string name="rules_ultimatetictactoe_step_1">Выиграйте малую доску 3x3 тремя в ряд.</string>
+    <string name="rules_ultimatetictactoe_step_2">Пустая клетка, в которую вы сыграете, определяет, на какой малой доске соперник должен играть следующим.</string>
+    <string name="rules_ultimatetictactoe_step_3">Если та доска завершена, соперник может выбрать любую незавершённую доску.</string>
+    <string name="rules_ultimatetictactoe_step_4">Выиграйте три малые доски подряд на большой доске, чтобы взять игру.</string>
+    <!-- hangman -->
+    <string name="rules_hangman_goal">Откройте скрытое слово до шести неверных попыток.</string>
+    <string name="rules_hangman_step_1">Нажимайте буквы, чтобы угадывать скрытое слово по одной букве за раз.</string>
+    <string name="rules_hangman_step_2">Правильная попытка открывает каждое место, где встречается эта буква.</string>
+    <string name="rules_hangman_step_3">Откройте всё слово до шести неверных попыток, чтобы выиграть.</string>
+    <!-- blackjack -->
+    <string name="rules_blackjack_goal">Обыграйте итог дилера, не превысив 21.</string>
+    <string name="rules_blackjack_step_1">Вам раздают две карты против двух карт дилера.</string>
+    <string name="rules_blackjack_step_2">Берите ещё карты или оставайтесь с текущим итогом.</string>
+    <string name="rules_blackjack_step_3">Превысите 21 — перебор, и вы проиграете раздачу.</string>
+    <string name="rules_blackjack_step_4">Обыграйте итог дилера без перебора, чтобы выиграть раздачу.</string>
+    <!-- farkle -->
+    <string name="rules_farkle_goal">Первым наберите 1000 очков в банке.</string>
+    <string name="rules_farkle_step_1">Бросайте пять костей.</string>
+    <string name="rules_farkle_step_2">Откладывайте кости, которые дают очки, затем бросайте остальные снова или отправляйте итог хода в банк.</string>
+    <string name="rules_farkle_step_3">Бросок без очков — это фаркл, и вы теряете итог хода.</string>
+    <string name="rules_farkle_step_4">Первый игрок, набравший 1000 очков в банке, выигрывает.</string>
+    <!-- nonogram -->
+    <string name="rules_nonogram_goal">Нарисуйте скрытую картинку, заполняя клетки в соответствии с числами строк и столбцов.</string>
+    <string name="rules_nonogram_step_1">Числа рядом с каждой строкой и столбцом указывают длины заполненных отрезков в этой линии по порядку.</string>
+    <string name="rules_nonogram_step_2">Заполняйте клетки или отмечайте их крестом, если уверены, что они останутся пустыми.</string>
+    <string name="rules_nonogram_step_3">Совпадите заполненными клетками с картинкой в точности, чтобы выиграть.</string>
+    <string name="rules_nonogram_tip_1">Начинайте с самых длинных чисел — у них меньше всего возможностей.</string>
+    <!-- lightsout -->
+    <string name="rules_lightsout_goal">Погасите каждый огонёк.</string>
+    <string name="rules_lightsout_step_1">Нажмите на огонёк, чтобы переключить его.</string>
+    <string name="rules_lightsout_step_2">Его ортогональные соседи — сверху, снизу, слева и справа — переключатся вместе с ним.</string>
+    <string name="rules_lightsout_step_3">Погасите каждый огонёк, чтобы выиграть.</string>
+    <string name="rules_lightsout_tip_1">Двойное нажатие на огонёк отменяет эффект — важны только те, на которые вы нажали один раз.</string>
+    <!-- pegsolitaire -->
+    <string name="rules_pegsolitaire_goal">Оставьте на доске одну-единственную фишку.</string>
+    <string name="rules_pegsolitaire_step_1">Прыгайте фишкой через соседнюю фишку в пустую лунку; перепрыгнутая фишка убирается.</string>
+    <string name="rules_pegsolitaire_step_2">Продолжайте прыгать, пока можете.</string>
+    <string name="rules_pegsolitaire_step_3">Оставьте ровно одну фишку, чтобы выиграть.</string>
+    <!-- fifteenpuzzle -->
+    <string name="rules_fifteenpuzzle_goal">Расставьте плитки по порядку от 1 до 15, с пустой клеткой в правом нижнем углу.</string>
+    <string name="rules_fifteenpuzzle_step_1">Нажмите на плитку рядом с пустым местом или проведите по ней, чтобы сдвинуть её в пустое место.</string>
+    <string name="rules_fifteenpuzzle_step_2">Ведите плитки к их числовому порядку строка за строкой.</string>
+    <string name="rules_fifteenpuzzle_step_3">Закончите с плитками от 1 до 15 на местах и пустой клеткой в правом нижнем углу.</string>
+    <string name="rules_fifteenpuzzle_tip_1">Сначала решите верхний ряд, затем спускайтесь вниз — последние ряды самые хитрые.</string>
+    <!-- flow -->
+    <string name="rules_flow_goal">Соедините каждую пару точек совпадающих цветов.</string>
+    <string name="rules_flow_step_1">Нажмите на цветную точку, затем нажимайте соседние пустые клетки, чтобы наращивать её путь.</string>
+    <string name="rules_flow_step_2">Ведите каждый путь к его совпадающей точке, не пересекая другой путь.</string>
+    <string name="rules_flow_step_3">Пути никогда не делят клетки и не заходят в конечную точку другой пары.</string>
+    <string name="rules_flow_step_4">Соедините все пары, чтобы выиграть, — в этой версии не обязательно заполнять каждую клетку.</string>
+    <string name="rules_flow_tip_1">Нажмите на клетку позади кончика пути, чтобы отступить на одну клетку.</string>
+    <!-- wordscramble -->
+    <string name="rules_wordscramble_goal">Правильно расставьте буквы слова.</string>
+    <string name="rules_wordscramble_step_1">Меняйте местами плитки с буквами, чтобы сложить слово.</string>
+    <string name="rules_wordscramble_step_2">Одних перестановок недостаточно — нажмите «Проверить», когда ответ будет сложен.</string>
+    <string name="rules_wordscramble_step_3">Три неверные проверки означают поражение.</string>
+    <!-- wordladder -->
+    <string name="rules_wordladder_goal">Дойдите от стартового слова до целевого за 12 шагов.</string>
+    <string name="rules_wordladder_step_1">На каждом шаге меняйте ровно одну букву текущего слова.</string>
+    <string name="rules_wordladder_step_2">Каждый шаг должен быть настоящим словом, и ни одно слово нельзя использовать дважды.</string>
+    <string name="rules_wordladder_step_3">Дойдите до целевого слова за 12 шагов, чтобы выиграть.</string>
+    <!-- gofish -->
+    <string name="rules_gofish_goal">Соберите больше всех книг — все четыре карты одного достоинства.</string>
+    <string name="rules_gofish_step_1">Спросите соперника о достоинстве, которое у вас есть.</string>
+    <string name="rules_gofish_step_2">Если такое достоинство у него есть, заберите все его карты и спросите снова.</string>
+    <string name="rules_gofish_step_3">Иначе идите на рыбалку и тяните карту из водоёма.</string>
+    <string name="rules_gofish_step_4">Четыре карты одного достоинства откладываются как книга; побеждает игрок с наибольшим числом книг.</string>
+    <!-- crazyeights -->
+    <string name="rules_crazyeights_goal">Первым опустошите свою руку.</string>
+    <string name="rules_crazyeights_step_1">Сыграйте карту, совпадающую со сбросом по масти или достоинству, — или сыграйте восьмёрку в любое время.</string>
+    <string name="rules_crazyeights_step_2">Восьмёрки универсальны и позволяют вам выбрать масть, которой нужно совпасть.</string>
+    <string name="rules_crazyeights_step_3">Тянуть можно только тогда, когда у вас нет карты, которую можно сыграть, и вытянутая карта не играется в этот ход.</string>
+    <string name="rules_crazyeights_step_4">Опустошите руку, чтобы выиграть.</string>
+    <string name="rules_crazyeights_tip_1">Держите восьмёрку, если можно, — она играется на всё и меняет масть.</string>
+    <!-- mastermind -->
+    <string name="rules_mastermind_goal">Взломайте скрытый код из четырёх колышков за десять попыток.</string>
+    <string name="rules_mastermind_step_1">Угадайте скрытый код из четырёх цветных колышков — цвета могут повторяться.</string>
+    <string name="rules_mastermind_step_2">Чёрные колышки означают правильный цвет на правильном месте; белые — правильный цвет на неверном месте.</string>
+    <string name="rules_mastermind_step_3">Взломайте код за десять попыток, чтобы выиграть.</string>
+    <string name="rules_mastermind_tip_1">Меняйте по одному колышку за раз, чтобы каждый раунд давал больше сведений.</string>
+    <!-- yahtzee -->
+    <string name="rules_yahtzee_goal">Наберите наибольший итог по всему бланку.</string>
+    <string name="rules_yahtzee_step_1">У вас 13 ходов, по одному на каждую категорию подсчёта очков.</string>
+    <string name="rules_yahtzee_step_2">В каждый ход бросайте до трёх раз, оставляя между бросками кости, которые хотите.</string>
+    <string name="rules_yahtzee_step_3">Записывайте очки в открытую категорию, затем заполняйте весь бланк до конца.</string>
+    <!-- liarsdice -->
+    <string name="rules_liarsdice_goal">Оставайтесь последним игроком с костями.</string>
+    <string name="rules_liarsdice_step_1">Каждый игрок прячет пять костей.</string>
+    <string name="rules_liarsdice_step_2">В свой ход либо повышайте ставку — заявляя, что больше всех костей в игре показывают грань, — либо оспаривайте текущую ставку.</string>
+    <string name="rules_liarsdice_step_3">Ставки должны только расти. Проигравший в споре теряет кость.</string>
+    <string name="rules_liarsdice_step_4">Побеждает последний игрок, у которого остались кости.</string>
+    <!-- setgame -->
+    <string name="rules_setgame_goal">Найдите как можно больше наборов из трёх карт.</string>
+    <string name="rules_setgame_step_1">Нажмите на любые три карты, чтобы заявить их.</string>
+    <string name="rules_setgame_step_2">Три карты образуют набор, когда каждый признак — например цвет, форма, закраска и число — одинаков на всех трёх или различен на всех трёх.</string>
+    <string name="rules_setgame_step_3">Находите как можно больше наборов; неверная заявка считается ошибкой.</string>
+    <!-- klondike -->
+    <string name="rules_klondike_goal">Переместите каждую карту на четыре базы.</string>
+    <string name="rules_klondike_step_1">Стройте четыре стопки баз от туза до короля в каждой масти.</string>
+    <string name="rules_klondike_step_2">Игровые стопки строятся вниз по чередующимся цветам, и только король может встать в пустой столбец.</string>
+    <string name="rules_klondike_step_3">Берите по одной карте из колоды.</string>
+    <string name="rules_klondike_step_4">Переместите каждую карту на базы, чтобы выиграть.</string>
+    <!-- freecell -->
+    <string name="rules_freecell_goal">Переместите все 52 карты на четыре базы.</string>
+    <string name="rules_freecell_step_1">Все карты начинают лицом вверх в восьми игровых столбцах.</string>
+    <string name="rules_freecell_step_2">Откладывайте отдельные карты в четыре свободные ячейки.</string>
+    <string name="rules_freecell_step_3">Стройте базы от туза до короля в каждой масти; столбцы строятся вниз по чередующимся цветам.</string>
+    <string name="rules_freecell_step_4">Переместите все 52 карты на базы, чтобы выиграть.</string>
+    <!-- simon -->
+    <string name="rules_simon_goal">Пройдите все 20 раундов, повторяя каждую последовательность цветов.</string>
+    <string name="rules_simon_step_1">Смотрите, как вспыхивает последовательность цветов.</string>
+    <string name="rules_simon_step_2">Повторяйте её в том же порядке.</string>
+    <string name="rules_simon_step_3">Каждый пройденный раунд добавляет ещё один цвет в последовательность.</string>
+    <string name="rules_simon_step_4">Нажмите неверный цвет — игра закончится; пройдите все 20 раундов, чтобы выиграть.</string>
+    <!-- reactionsprint -->
+    <string name="rules_reactionsprint_goal">Пройдите все пять раундов без фальстарта.</string>
+    <string name="rules_reactionsprint_step_1">Ждите, пока сигнал не станет зелёным.</string>
+    <string name="rules_reactionsprint_step_2">Затем нажимайте как можно быстрее.</string>
+    <string name="rules_reactionsprint_step_3">Слишком раннее нажатие — фальстарт, не опережайте события.</string>
+    <string name="rules_reactionsprint_step_4">Завершите все пять раундов, чтобы пройти спринт.</string>
+    <!-- whackamole -->
+    <string name="rules_whackamole_goal">Достигните целевого числа попаданий до истечения времени.</string>
+    <string name="rules_whackamole_step_1">Нажимайте на кротов, прежде чем они спрячутся обратно.</string>
+    <string name="rules_whackamole_step_2">Золотые кроты стоят дороже, а нажатие на пустую нору отнимает очки.</string>
+    <string name="rules_whackamole_step_3">Достигните целевого числа попаданий до истечения времени, чтобы выиграть.</string>
+    <!-- snake -->
+    <string name="rules_snake_goal">Съедайте как можно больше без столкновений ради наибольшего счёта.</string>
+    <string name="rules_snake_step_1">Ведите змею свайпами или экранными кнопками к еде, чтобы есть и расти длиннее.</string>
+    <string name="rules_snake_step_2">Вы не можете останавливаться, разворачиваться на себя или врезаться в стену.</string>
+    <string name="rules_snake_step_3">Ешьте как можно больше без столкновений, стремясь к большому счёту.</string>
+    <!-- stacker -->
+    <string name="rules_stacker_goal">Ставьте блоки до самого верхнего слоя, чтобы башня не упала.</string>
+    <string name="rules_stacker_step_1">Блок скользит туда-сюда на каждом слое — нажмите, чтобы сбросить его.</string>
+    <string name="rules_stacker_step_2">Остаётся только часть, перекрывающая слой ниже; выступающая часть срезается.</string>
+    <string name="rules_stacker_step_3">Аккуратное приземление может идеально совпасть и отрастить блок обратно.</string>
+    <string name="rules_stacker_step_4">Полностью промахнитесь — башня упадёт; поднимитесь к верхнему слою, чтобы выиграть.</string>
+    <!-- flappy -->
+    <string name="rules_flappy_goal">Проводите птицу сквозь щели в трубах ради наибольшего счёта.</string>
+    <string name="rules_flappy_step_1">Нажимайте, чтобы взмахивать и набирать высоту, и перестаньте нажимать, чтобы падать.</string>
+    <string name="rules_flappy_step_2">Проводите птицу сквозь щели в трубах, не ударяясь о трубу или землю.</string>
+    <string name="rules_flappy_step_3">Каждая пройденная щель даёт очко, поэтому стремитесь к наибольшему счёту.</string>
+    <!-- breakout -->
+    <string name="rules_breakout_goal">Расчистите кирпичи, не дав мячу проскочить мимо вашей платформы.</string>
+    <string name="rules_breakout_step_1">Двигайте платформу влево и вправо, отбивая мяч в стену кирпичей сверху.</string>
+    <string name="rules_breakout_step_2">Нажмите «Запуск», чтобы подать, когда мяч лежит на платформе.</string>
+    <string name="rules_breakout_step_3">Расчистите кирпичи, чтобы перейти на следующий уровень.</string>
+    <string name="rules_breakout_step_4">Не давайте мячу проскочить мимо платформы, иначе потеряете жизнь.</string>
+    <!-- numberguess -->
+    <string name="rules_numberguess_goal">Найдите секретное число в пределах лимита попыток для вашей сложности.</string>
+    <string name="rules_numberguess_step_1">Вводите попытки, чтобы найти секретное число.</string>
+    <string name="rules_numberguess_step_2">Вам подскажут, была ли каждая попытка слишком большой или малой, и становитесь ли вы теплее или холоднее.</string>
+    <string name="rules_numberguess_step_3">Найдите его в пределах лимита попыток для вашей сложности, чтобы выиграть.</string>
+    <!-- higherorlower -->
+    <string name="rules_higherorlower_goal">Соберите серию из десяти верных предсказаний.</string>
+    <string name="rules_higherorlower_step_1">Посмотрите на текущую карту — туз считается младшей, король старшей.</string>
+    <string name="rules_higherorlower_step_2">Предскажите, будет ли следующая карта выше или ниже.</string>
+    <string name="rules_higherorlower_step_3">Ничья сбрасывает серию, но не отнимает жизнь; неверное предсказание отнимает одну из трёх ваших жизней.</string>
+    <string name="rules_higherorlower_step_4">Серия из десяти верных предсказаний выигрывает.</string>
+    <!-- sokoban -->
+    <string name="rules_sokoban_goal">Толкните каждый ящик на целевую клетку.</string>
+    <string name="rules_sokoban_step_1">Двигайтесь свайпами, нажатиями на соседнюю клетку или стрелками.</string>
+    <string name="rules_sokoban_step_2">Идите в ящик, чтобы толкнуть его на одну клетку, — но тянуть ящик нельзя.</string>
+    <string name="rules_sokoban_step_3">Толкните каждый ящик на целевую клетку, чтобы завершить уровень.</string>
+    <string name="rules_sokoban_tip_1">Используйте «Отменить», чтобы выбраться из ящика, застрявшего в углу, — ящики нельзя тянуть обратно.</string>
+    <!-- tripeaks -->
+    <string name="rules_tripeaks_goal">Расчистите все три вершины.</string>
+    <string name="rules_tripeaks_step_1">Нажмите на открытую карту на единицу выше или ниже сбросной карты, чтобы убрать её и открыть карты под ней.</string>
+    <string name="rules_tripeaks_step_2">Нажмите на колоду, чтобы взять новую сбросную карту, если застряли, — в этой версии колода никогда не возвращается.</string>
+    <string name="rules_tripeaks_step_3">Расчистите все три вершины, чтобы выиграть.</string>
+    <string name="rules_tripeaks_tip_1">Достоинства идут по кругу: король ложится на туза, а туз на короля.</string>
+    <!-- dominoes -->
+    <string name="rules_dominoes_goal">Первым опустошите свою руку.</string>
+    <string name="rules_dominoes_step_1">Выложите плитку из руки на любой открытый конец цепочки, совпав с числом там.</string>
+    <string name="rules_dominoes_step_2">Если подходящей плитки нет, возьмите одну плитку с базара, и ваш ход пропустится.</string>
+    <string name="rules_dominoes_step_3">Опустошите руку, чтобы выиграть.</string>
+    <!-- dicepoker -->
+    <string name="rules_dicepoker_goal">Первым выиграйте 10 раундов.</string>
+    <string name="rules_dicepoker_step_1">В каждом раунде оба игрока бросают пять костей.</string>
+    <string name="rules_dicepoker_step_2">Перебрасывайте любые кости ещё до двух раз — всего три броска, — затем оставайтесь для вскрытия.</string>
+    <string name="rules_dicepoker_step_3">Лучшая покерная комбинация выигрывает раунд; первый игрок, выигравший 10 раундов, выигрывает игру.</string>
+    <!-- tangram -->
+    <string name="rules_tangram_goal">Впишите все семь фигур точно внутрь силуэта.</string>
+    <string name="rules_tangram_step_1">Выберите одну из семи фигур, затем двигайте её, вращайте и отражайте кнопками.</string>
+    <string name="rules_tangram_step_2">Каждая фигура должна лежать внутри контура без перекрытий и пробелов.</string>
+    <string name="rules_tangram_step_3">Впишите все семь фигур точно в форму, чтобы выиграть.</string>
+    <!-- anagramrush -->
+    <string name="rules_anagramrush_goal">Решайте как можно больше слов до окончания обратного отсчёта.</string>
+    <string name="rules_anagramrush_step_1">Расставляйте каждое слово как можно быстрее.</string>
+    <string name="rules_anagramrush_step_2">Каждое решённое слово добавляет очки к вашему счёту.</string>
+    <string name="rules_anagramrush_step_3">Решайте как можно больше слов до истечения времени.</string>
+    <!-- blockblast -->
+    <string name="rules_blockblast_goal">Ставьте фигуры, чтобы убирать линии, и продолжайте как можно дольше.</string>
+    <string name="rules_blockblast_step_1">Нажмите на фигуру из лотка из трёх, затем нажмите, куда поставить её на доске 8x8.</string>
+    <string name="rules_blockblast_step_2">Полные ряды и столбцы убираются и дают очки.</string>
+    <string name="rules_blockblast_step_3">Лоток пополняется только после использования всех трёх фигур.</string>
+    <string name="rules_blockblast_step_4">Игра заканчивается, когда ни одна оставшаяся фигура никуда не помещается.</string>
+    <!-- connections -->
+    <string name="rules_connections_goal">Разберите 16 слов на их четыре скрытые группы по четыре.</string>
+    <string name="rules_connections_step_1">Выберите четыре слова и отправьте их как группу.</string>
+    <string name="rules_connections_step_2">Верная группа разгадана; неверная отправка стоит одну из четырёх ошибок, а их исчерпание — поражение.</string>
+    <string name="rules_connections_step_3">Разгадайте все четыре группы, чтобы выиграть.</string>
+    <!-- watersort -->
+    <string name="rules_watersort_goal">Отсортируйте цвета так, чтобы каждая колба содержала один цвет.</string>
+    <string name="rules_watersort_step_1">Нажмите на колбу, чтобы выбрать её, затем нажмите на другую колбу, чтобы перелить.</string>
+    <string name="rules_watersort_step_2">Верхний цвет можно перелить только на тот же цвет или в пустую колбу.</string>
+    <string name="rules_watersort_step_3">Отсортируйте цвета так, чтобы каждая колба содержала один цвет.</string>
+    <!-- battleship -->
+    <string name="rules_battleship_goal">Потопите все пять кораблей врага.</string>
+    <string name="rules_battleship_step_1">Спрячьте свои пять кораблей длиной от пяти до двух прямыми горизонтальными или вертикальными линиями без перекрытий.</string>
+    <string name="rules_battleship_step_2">Ходите по очереди, стреляя по сетке соперника; каждый выстрел передаёт ход, попадание это или промах.</string>
+    <string name="rules_battleship_step_3">Потопите все пять кораблей врага, чтобы выиграть.</string>
+    <!-- match3swap -->
+    <string name="rules_match3swap_goal">Достигните целевого счёта до исчерпания ходов.</string>
+    <string name="rules_match3swap_step_1">Меняйте местами два соседних самоцвета, чтобы собрать горизонтальную или вертикальную линию из трёх или больше совпадающих самоцветов.</string>
+    <string name="rules_match3swap_step_2">Совпадения убираются, самоцветы сверху падают, а новые заполняют верх, что может вызвать каскад.</string>
+    <string name="rules_match3swap_step_3">Достигните целевого счёта до исчерпания ходов, чтобы выиграть.</string>
+    <!-- ginrummy -->
+    <string name="rules_ginrummy_goal">Первым достигните 100 очков.</string>
+    <string name="rules_ginrummy_step_1">Возьмите карту из колоды или из сброса, затем сбросьте одну карту.</string>
+    <string name="rules_ginrummy_step_2">Собирайте комбинации из трёх или четырёх одинаковых карт либо последовательности из трёх или больше одной масти.</string>
+    <string name="rules_ginrummy_step_3">Стучите, когда ваши оставшиеся неразобранные карты суммарно дают десять или меньше, или стремитесь к нулю для джина.</string>
+    <string name="rules_ginrummy_step_4">Первый игрок, достигший 100 очков, выигрывает.</string>
+    <!-- quoridor -->
+    <string name="rules_quoridor_goal">Доведите свою пешку до дальней стороны доски 9x9.</string>
+    <string name="rules_quoridor_step_1">Каждый ход двигайтесь на одну клетку по ортогонали к дальней стороне.</string>
+    <string name="rules_quoridor_step_2">Лицом к лицу с соперником прыгайте прямо через него или шагните по диагонали рядом, если прыжок заблокирован.</string>
+    <string name="rules_quoridor_step_3">У вас десять стен, блокирующих пути, но стена никогда не должна лишать ни одну пешку пути к её цели.</string>
+    <!-- spellingbee -->
+    <string name="rules_spellingbee_goal">Составляйте как можно больше слов из семи букв улья.</string>
+    <string name="rules_spellingbee_step_1">Нажимайте буквы улья по порядку, чтобы составлять слова не короче четырёх букв.</string>
+    <string name="rules_spellingbee_step_2">Каждое слово должно использовать центральную букву, быть настоящим словом и не повторять уже найденное слово.</string>
+    <string name="rules_spellingbee_step_3">Слова из четырёх букв дают одно очко, а более длинные — по очку за букву, плюс бонус за панграмму, использующую все семь букв.</string>
+    <string name="rules_spellingbee_step_4">Нажмите «Завершить», когда будете готовы.</string>
+    <!-- emojiguess -->
+    <string name="rules_emojiguess_goal">Читайте эмодзи и называйте фильм, место, человека или предмет, на который они намекают.</string>
+    <string name="rules_emojiguess_step_1">Посмотрите на эмодзи и подсказку категории.</string>
+    <string name="rules_emojiguess_step_2">Выберите название, которое, как вы думаете, указывают эмодзи.</string>
+    <string name="rules_emojiguess_step_3">Верный выбор даёт очки и растит серию; неверный выбор стоит одну из ваших трёх жизней.</string>
+    <string name="rules_emojiguess_step_4">Продолжайте, пока жизни не закончатся, и стремитесь к новому рекорду.</string>
+    <string name="rules_emojiguess_tip_1">Читайте эмодзи слева направо — цвета, действия и предметы по порядку обычно складываются в название.</string>
+    <string name="rules_emojiguess_tip_2">Используйте категорию: место — не фильм.</string>
+    <!-- videopoker -->
+    <string name="rules_videopoker_goal">Превращайте стартовые кредиты в выплаты комбинациями не ниже валетов.</string>
+    <string name="rules_videopoker_step_1">Сделайте ставку — у вас на старте 100 кредитов.</string>
+    <string name="rules_videopoker_step_2">Вам раздают пять карт; нажимайте на карты, которые хотите удержать.</string>
+    <string name="rules_videopoker_step_3">Добирайте замену для остальных.</string>
+    <string name="rules_videopoker_step_4">Выплаты за комбинации не ниже валетов добавляют кредиты на баланс. Забег заканчивается, когда кредиты исчерпаны.</string>
+    <!-- onitama -->
+    <string name="rules_onitama_goal">Захватите вражеского короля или доведите своего короля до вражеского святилища.</string>
+    <string name="rules_onitama_step_1">Выберите одну из двух своих карт движения и двигайте одну свою фигуру на отмеченную её клетку — со своей точки зрения. Захватывать фигуры врага разрешено.</string>
+    <string name="rules_onitama_step_2">Использованная карта меняется местами с нейтральной картой.</string>
+    <string name="rules_onitama_step_3">Побеждайте, захватив вражеского короля или доведя своего короля до вражеского святилища.</string>
+    <!-- mahjongsolitaire -->
+    <string name="rules_mahjongsolitaire_goal">Расчистите всю раскладку.</string>
+    <string name="rules_mahjongsolitaire_step_1">Нажмите на свободную плитку, чтобы выбрать её, затем нажмите на её совпадающую свободную плитку, чтобы убрать пару.</string>
+    <string name="rules_mahjongsolitaire_step_2">Плитка свободна только тогда, когда ничто её не накрывает и хотя бы одна из её левой или правой сторон открыта.</string>
+    <string name="rules_mahjongsolitaire_step_3">Расчистите всю раскладку, чтобы выиграть.</string>
+    <!-- doodlejump -->
+    <string name="rules_doodlejump_goal">Забирайтесь как можно выше, не упав.</string>
+    <string name="rules_doodlejump_step_1">Прыгун прыгает сам, поэтому рулите влево и вправо, чтобы приземляться на каждую платформу сверху.</string>
+    <string name="rules_doodlejump_step_2">Продолжайте прыгать вверх и не падайте ниже нижнего края экрана.</string>
+    <string name="rules_doodlejump_step_3">Забирайтесь как можно выше ради большого счёта.</string>
+
+    <!-- cardbluff -->
+    <string name="rules_cardbluff_goal">Оставайтесь последним игроком с картами.</string>
+    <string name="rules_cardbluff_step_1">Каждый игрок получает пять скрытых карт из перетасованной колоды.</string>
+    <string name="rules_cardbluff_step_2">В свой ход либо повышайте ставку — заявляя, что не менее указанного количества всех карт в игре относятся к одному рангу, — либо оспаривайте текущую ставку.</string>
+    <string name="rules_cardbluff_step_3">Ставки должны только расти. Когда ставку оспаривают, обе руки раскрываются: если ставка верна, оспаривающий теряет карту; если нет — теряет её сделавший ставку.</string>
+    <string name="rules_cardbluff_step_4">Проигравший в споре теряет карту и открывает следующий раунд. Побеждает последний игрок, у которого остались карты.</string>
+    <string name="rules_cardbluff_tip_1">Сначала подсчитайте свои собственные карты одного ранга — их вы знаете наверняка.</string>
+    <string name="rules_cardbluff_tip_2">Небольшие повышения сохраняют давление, не выдавая вашу игру.</string>
+    <string name="rules_cardbluff_tip_3">В колоде только четыре карты каждого ранга.</string>
+</resources>

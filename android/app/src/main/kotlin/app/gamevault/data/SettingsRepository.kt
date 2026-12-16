@@ -13,7 +13,10 @@ import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
 
 /** App settings as a flow. Changes show at once and are saved in the background, in order. */
-class SettingsRepository(private val store: VaultStore, private val scope: CoroutineScope) {
+class SettingsRepository(
+    private val store: VaultStore,
+    private val scope: CoroutineScope,
+) {
     private val _settings = MutableStateFlow(store.settings())
     val settings: StateFlow<AppSettings> = _settings.asStateFlow()
 
@@ -33,8 +36,15 @@ class SettingsRepository(private val store: VaultStore, private val scope: Corou
         }
     }
 
-    /** Re-reads settings from the store (after the old-data import). */
+    /** Re-reads settings from the store (after the old-data import). Runs on
+     * the writer dispatcher so it cannot overtake a just-queued update. */
     fun reload() {
-        _settings.value = store.settings()
+        scope.launch(writer) {
+            try {
+                _settings.value = store.settings()
+            } catch (e: Exception) {
+                Log.w("SettingsRepository", "Could not reload settings", e)
+            }
+        }
     }
 }

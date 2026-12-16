@@ -5,6 +5,29 @@ import SwiftUI
 
 // MARK: - Display text for core enums (presentation only; no rules here)
 
+extension PuzzleLevel {
+    static let allCases: [PuzzleLevel] = [.easy, .medium, .hard, .expert]
+
+
+    var title: String {
+        switch self {
+        case .easy: String(localized: "Easy")
+        case .medium: String(localized: "Medium")
+        case .hard: String(localized: "Hard")
+        case .expert: String(localized: "Expert")
+        }
+    }
+}
+
+extension PuzzleMode {
+    var title: String {
+        switch self {
+        case .solo: String(localized: "Solo")
+        case .twoPlayer: String(localized: "Two players")
+        }
+    }
+}
+
 extension Difficulty {
     var title: String {
         switch self {

@@ -187,9 +187,10 @@ impl CheckersMove {
         self.path[0]
     }
 
-    /// Final square.
+    /// Final square. A len-0 dummy (see the AI on a finished game) reports
+    /// square 0 instead of underflowing.
     pub fn to(&self) -> u8 {
-        self.path[self.len as usize - 1]
+        self.path[self.len.saturating_sub(1) as usize]
     }
 
     /// Start square, then every square the piece lands on (one per jump).
@@ -224,7 +225,7 @@ impl CheckersMove {
 }
 
 /// Piece placement, as bitmasks over the 32 dark squares.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
 struct Board {
     men: [u32; 2],
     kings: [u32; 2],
@@ -355,7 +356,7 @@ impl Board {
 }
 
 /// A Checkers game: the position plus what the draw rules need.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Checkers {
     board: Board,
     to_move: Seat,
@@ -408,8 +409,11 @@ impl Checkers {
         g
     }
 
-    /// The piece on dark square `sq` (0–31).
+    /// The piece on dark square `sq` (0–31), or `None` out of range.
     pub fn piece(&self, sq: u8) -> Option<Piece> {
+        if sq >= 32 {
+            return None;
+        }
         let b = bit(sq);
         (0..2u8).find_map(|s| {
             if self.board.men[s as usize] & b != 0 {
@@ -525,6 +529,18 @@ impl Rules for Checkers {
     }
 
     /// Index of `mv` in the sorted legal-move list, or `u32::MAX` if it isn't legal.
+    fn legal_move_codes(&self, out: &mut Vec<u32>) {
+        // Codes are indices into the sorted legal-move list (see encode_move),
+        // so enumeration is the encoding: no per-move regeneration.
+        let mut moves = Vec::new();
+        self.legal_moves(&mut moves);
+        out.extend(0..moves.len() as u32);
+    }
+
+    fn move_squares(&self, mv: CheckersMove) -> Vec<u8> {
+        mv.path[..mv.len as usize].to_vec()
+    }
+
     fn encode_move(&self, mv: CheckersMove) -> u32 {
         let mut moves = Vec::new();
         self.legal_moves(&mut moves);
@@ -855,9 +871,23 @@ impl Checkers {
     }
 
     fn choose_medium(&self, legal: &[CheckersMove], rng: &mut GameRng) -> CheckersMove {
-        let mut s = Searcher::new(2_000_000, 14, self.earlier_positions());
+        self.choose_medium_with_budget(legal, 2_000_000, rng)
+    }
+
+    /// Medium's choice with an explicit node budget (tests use smaller ones).
+    /// Falls back to a random legal move if the budget dies before any root
+    /// move scores, instead of panicking.
+    pub fn choose_medium_with_budget(
+        &self,
+        legal: &[CheckersMove],
+        budget: u64,
+        rng: &mut GameRng,
+    ) -> CheckersMove {
+        let mut s = Searcher::new(budget, 14, self.earlier_positions());
         let scored = s.root(&self.search_pos(), legal, MEDIUM_DEPTH, true);
-        let best = scored.iter().map(|&(_, s)| s).max().expect("at least one move");
+        let Some(best) = scored.iter().map(|&(_, s)| s).max() else {
+            return pick(rng, legal);
+        };
         let margin = if is_decisive(best) { 0 } else { 25 };
         let good: Vec<_> =
             scored.iter().filter(|&&(_, s)| s >= best - margin).map(|&(m, _)| m).collect();
@@ -897,7 +927,11 @@ impl AiPlayer for Checkers {
     fn choose_move(&self, difficulty: Difficulty, rng: &mut GameRng) -> CheckersMove {
         let mut legal = Vec::new();
         self.legal_moves(&mut legal);
-        assert!(!legal.is_empty(), "choose_move called on a finished game");
+        if legal.is_empty() {
+            // Finished game: no move exists; return a harmless dummy instead
+            // of panicking (Session never asks on a finished game).
+            return CheckersMove { path: [0; MAX_PATH], len: 0, captured: 0 };
+        }
         if legal.len() == 1 {
             return legal[0];
         }
@@ -975,6 +1009,18 @@ mod tests {
         }
         assert!(g.quiet_plies < QUIET_PLY_LIMIT || g.outcome().is_over());
         assert_eq!(*g.history.last().unwrap(), b.hash(g.to_move));
+    }
+
+    #[test]
+    fn out_of_range_piece_queries_do_not_panic() {
+        let g = Checkers::new();
+        assert_eq!(g.piece(32), None);
+        assert_eq!(g.piece(u8::MAX), None);
+        // The len-0 dummy an AI returns on a finished game must be safe
+        // to inspect (its `to()` used to underflow).
+        let dummy = CheckersMove { path: [0; MAX_PATH], len: 0, captured: 0 };
+        assert!(dummy.path().is_empty());
+        assert_eq!(dummy.to(), 0);
     }
 
     #[test]
@@ -1251,6 +1297,18 @@ mod tests {
         }
         assert_eq!(g.decode_move(moves.len() as u32), None);
         assert_eq!(g.encode_move(CheckersMove::simple(0, 4)), u32::MAX);
+    }
+
+    #[test]
+    fn medium_falls_back_when_budget_exhausted() {
+        // With a zero/tiny budget the first root move may never score; Medium must
+        // fall back to a legal move instead of panicking on an empty scored list.
+        let g = Checkers::new();
+        let mut legal = Vec::new();
+        g.legal_moves(&mut legal);
+        assert!(legal.len() > 1);
+        let m = g.choose_medium_with_budget(&legal, 0, &mut seeded(3));
+        assert!(legal.contains(&m), "fallback move must be legal");
     }
 
     #[test]

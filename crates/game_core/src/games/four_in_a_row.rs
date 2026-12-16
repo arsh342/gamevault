@@ -115,7 +115,9 @@ fn column_of(move_bit: u64) -> u8 {
 }
 
 /// A Four in a Row position.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[derive(
+    Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize,
+)]
 pub struct FourInARow {
     /// Pieces of seat 0 (Red) and seat 1 (Yellow).
     pieces: [u64; 2],
@@ -163,8 +165,11 @@ impl FourInARow {
         std::array::from_fn(|i| self.cell(i as u8 % COLS, i as u8 / COLS))
     }
 
-    /// Number of pieces in a column.
+    /// Number of pieces in a column (0 for an out-of-range column).
     pub fn height(&self, col: u8) -> u8 {
+        if col >= COLS {
+            return 0;
+        }
         (self.mask() & column_mask(col)).count_ones() as u8
     }
 
@@ -229,6 +234,9 @@ impl Rules for FourInARow {
     }
 
     fn apply(&mut self, col: u8) {
+        if col >= COLS {
+            return;
+        }
         let mask = self.mask();
         debug_assert!(col < COLS && mask & top_bit(col) == 0, "column {col} is full");
         let b = (mask + bit(col, 0)) & column_mask(col);
@@ -250,6 +258,10 @@ impl Rules for FourInARow {
 
     fn is_legal(&self, col: u8) -> bool {
         col < COLS && self.mask() & top_bit(col) == 0 && !self.outcome().is_over()
+    }
+
+    fn move_squares(&self, mv: Self::Move) -> Vec<u8> {
+        vec![mv]
     }
 
     fn encode_move(&self, col: u8) -> u32 {
@@ -625,7 +637,9 @@ impl AiPlayer for FourInARow {
     fn choose_move(&self, difficulty: Difficulty, rng: &mut GameRng) -> u8 {
         let mut legal = Vec::new();
         self.legal_moves(&mut legal);
-        assert!(!legal.is_empty(), "choose_move called on a finished game");
+        if legal.is_empty() {
+            return 0; // finished game: harmless dummy, see checkers
+        }
         match difficulty {
             Difficulty::Easy => self.choose_easy(&legal, rng),
             Difficulty::Medium => self.choose_medium(&legal, rng),
@@ -670,6 +684,25 @@ mod tests {
             for row in 0..ROWS {
                 assert_eq!(g.cell(c, row).is_some(), row < h, "floating piece in column {c}");
             }
+        }
+    }
+
+    #[test]
+    fn height_out_of_range_is_zero_not_a_panic() {
+        let g = FourInARow::new();
+        assert_eq!(g.height(7), 0);
+        assert_eq!(g.height(10), 0);
+        assert_eq!(g.height(u8::MAX), 0);
+        assert_eq!(g.landing_row(u8::MAX), None);
+    }
+
+    #[test]
+    fn apply_with_out_of_range_column_is_noop_not_panic() {
+        let mut g = FourInARow::new();
+        for col in [COLS, 9, u8::MAX] {
+            g.apply(col);
+            assert_eq!(g, FourInARow::new(), "column {col}");
+            assert_eq!(g.move_count(), 0);
         }
     }
 

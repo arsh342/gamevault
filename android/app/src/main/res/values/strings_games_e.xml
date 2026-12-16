@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Games batch E: stacker, stackfall, sudoku, tangram, tictactoe, tile2048,
+         tripeaks, ultimatetictactoe, videopoker, watersort, whackamole, wordhunch,
+         wordladder, wordscramble, yahtzee.
+         No common_* keys here (chrome batch owns those, reused where present);
+         per-game keys below are dedupe candidates if an identical string lands
+         under another game prefix. Existing generic strings in strings.xml
+         (back, restart, menu_new_setup, mode_solo, difficulty_*, cell_*) and
+         result_* Record lines are reused instead of duplicating them. -->
+
+    <!-- Stacker -->
+    <string name="stacker_caption_score_layer">Score %1$d · Layer %2$d/%3$d</string>
+    <string name="stacker_layer_value">%1$d/%2$d</string>
+    <string name="stacker_layer_label">Layer</string>
+    <string name="stacker_perfect_streak_label">Perfect streak</string>
+    <string name="stacker_a11y_topbar">%1$s. %2$s</string>
+    <string name="stacker_a11y_dir_left">left</string>
+    <string name="stacker_a11y_dir_right">right</string>
+    <string name="stacker_a11y_game_over">Game over. Score %1$d. %2$s</string>
+    <plurals name="stacker_layers_stacked">
+        <item quantity="one">%1$d layer stacked.</item>
+        <item quantity="other">%1$d layers stacked.</item>
+    </plurals>
+    <string name="stacker_a11y_layer_sliding">Layer %1$d of %2$d. Block sliding %3$s, width %4$d.</string>
+    <string name="stacker_perfect">Perfect!</string>
+    <string name="stacker_place_layer">Place · layer %1$d</string>
+
+    <!-- Stackfall (pause/resume/next/move/soft-drop already in strings.xml) -->
+    <string name="stackfall_caption_score_level">Score %1$d · Level %2$d</string>
+    <plurals name="stackfall_lines">
+        <item quantity="one">%1$d line</item>
+        <item quantity="other">%1$d lines</item>
+    </plurals>
+    <string name="stackfall_lines_label">Lines</string>
+    <string name="stackfall_level_label">Level</string>
+    <string name="stackfall_drop">Drop</string>
+
+    <!-- Sudoku -->
+    <string name="sudoku_caption_level">%1$s · Sudoku</string>
+    <string name="sudoku_preparing">Preparing puzzle…</string>
+    <string name="sudoku_paused_title">Puzzle paused</string>
+    <string name="sudoku_notes_on">Notes on</string>
+    <string name="sudoku_notes_off">Notes off</string>
+    <string name="sudoku_clear">Clear</string>
+    <string name="sudoku_hint">Hint</string>
+    <string name="sudoku_result_complete">Puzzle complete</string>
+    <string name="sudoku_result_over">Puzzle over</string>
+    <string name="sudoku_result_details">%1$d entries · %2$d hints · %3$d s</string>
+    <string name="sudoku_result_best_seconds"> · Best %1$d s</string>
+    <string name="sudoku_mistakes">Mistakes %1$d/%2$d</string>
+    <string name="sudoku_hints_count">Hints %1$d</string>
+    <string name="sudoku_elapsed_seconds">%1$d s</string>
+    <string name="sudoku_compact_stats">Mistakes %1$d/%2$d · Hints %3$d · %4$d s</string>
+    <string name="sudoku_remaining_value">%1$d:%2$d</string>
+    <string name="sudoku_digit_remaining">%1$d, %2$d remaining</string>
+    <string name="sudoku_cell_digit_given">Row %1$d, column %2$d, %3$d, given</string>
+    <string name="sudoku_cell_digit_incorrect">Row %1$d, column %2$d, %3$d, incorrect</string>
+    <string name="sudoku_cell_digit_given_incorrect">Row %1$d, column %2$d, %3$d, given, incorrect</string>
+    <string name="sudoku_cell_empty">Row %1$d, column %2$d, empty</string>
+    <string name="sudoku_cell_notes">Row %1$d, column %2$d, notes %3$s</string>
+    <string name="sudoku_digit_button">Digit %1$d</string>
+    <string name="sudoku_digit_button_notes">Digit %1$d, toggle note</string>
+
+    <!-- Tangram -->
+    <string name="tangram_piece_large_triangle_a">Large triangle A</string>
+    <string name="tangram_piece_large_triangle_b">Large triangle B</string>
+    <string name="tangram_piece_medium_triangle">Medium triangle</string>
+    <string name="tangram_piece_small_triangle_a">Small triangle A</string>
+    <string name="tangram_piece_small_triangle_b">Small triangle B</string>
+    <string name="tangram_piece_square">Square</string>
+    <string name="tangram_piece_parallelogram">Parallelogram</string>
+    <string name="tangram_status_covered">%1$d of %2$d outline cells covered</string>
+    <string name="tangram_status_no_fit">That spot doesn\'t fit</string>
+    <string name="tangram_caption_solo">Solo · %1$s</string>
+    <plurals name="tangram_moves">
+        <item quantity="one">%1$d move</item>
+        <item quantity="other">%1$d moves</item>
+    </plurals>
+    <string name="tangram_rotate">Rotate</string>
+    <string name="tangram_flip">Flip</string>
+    <string name="tangram_nudge_up">Nudge up</string>
+    <string name="tangram_nudge_left">Nudge left</string>
+    <string name="tangram_nudge_right">Nudge right</string>
+    <string name="tangram_nudge_down">Nudge down</string>
+    <string name="tangram_a11y_cell_position">Row %1$d, column %2$d</string>
+    <string name="tangram_a11y_cell_outline_suffix">, outline</string>
+    <string name="tangram_a11y_cell_empty_suffix">, empty</string>
+    <string name="tangram_a11y_cell_piece_suffix">, %1$s %2$s</string>
+    <string name="tangram_a11y_cell_overlapping_suffix">, overlapping</string>
+    <string name="tangram_a11y_selected_piece">selected piece</string>
+    <string name="tangram_a11y_in_tray">in tray</string>
+    <string name="tangram_a11y_on_board">on the board</string>
+    <string name="tangram_a11y_tray_state">%1$s, %2$s</string>
+
+    <!-- TicTacToe (already heavily resource-based; gaps only) -->
+    <string name="tictactoe_mode_vs_ai">%1$s · %2$s</string>
+
+    <!-- Tile2048 -->
+    <string name="tile2048_best_label">Best</string>
+    <string name="tile2048_a11y_board">2048 board. Swipe to slide tiles, or use the Move actions.</string>
+    <string name="tile2048_a11y_cell_empty">Empty cell at row %1$d, column %2$d</string>
+    <string name="tile2048_a11y_cell_tile">Tile %1$d at row %2$d, column %3$d</string>
+    <string name="tile2048_move_up">Move up</string>
+    <string name="tile2048_move_left">Move left</string>
+    <string name="tile2048_move_down">Move down</string>
+    <string name="tile2048_move_right">Move right</string>
+
+    <!-- TriPeaks -->
+    <string name="tripeaks_offset_top_card">top card</string>
+    <string name="tripeaks_offset_middle_left">middle left</string>
+    <string name="tripeaks_offset_middle_right">middle right</string>
+    <string name="tripeaks_offset_base_left">base left</string>
+    <string name="tripeaks_offset_base_middle">base middle</string>
+    <string name="tripeaks_offset_base_right">base right</string>
+    <string name="tripeaks_status_won">All peaks cleared! Score %1$d</string>
+    <string name="tripeaks_status_no_moves">No moves left — cleared %1$d of 18, score %2$d</string>
+    <string name="tripeaks_status_game_over">Game over — cleared %1$d of 18, score %2$d</string>
+    <string name="tripeaks_status_play_card">Play a face-up card one rank above or below the waste</string>
+    <string name="tripeaks_status_draw_stock">No playable card — tap the stock to draw</string>
+    <string name="tripeaks_stock_empty">Stock empty</string>
+    <plurals name="tripeaks_stock_cards">
+        <item quantity="one">%1$d card left</item>
+        <item quantity="other">%1$d cards left</item>
+    </plurals>
+    <string name="tripeaks_a11y_stock">Stock, %1$s, tap to draw</string>
+    <string name="tripeaks_a11y_waste_top">Waste %1$s, top card</string>
+    <string name="tripeaks_a11y_waste_empty">Waste, empty</string>
+    <string name="tripeaks_stock_label">Stock</string>
+    <string name="tripeaks_waste_label">Waste</string>
+    <string name="tripeaks_cleared_value">Cleared %1$d/18</string>
+    <string name="tripeaks_a11y_peak">Peak %1$d</string>
+    <string name="tripeaks_a11y_slot">Peak %1$d %2$s</string>
+    <string name="tripeaks_a11y_slot_removed">%1$s, removed</string>
+    <string name="tripeaks_a11y_slot_face_down">%1$s, face down</string>
+    <string name="tripeaks_a11y_card_can_play_on">%1$s, %2$s, can play on the %3$s</string>
+    <string name="tripeaks_a11y_card_can_play">%1$s, %2$s, can play</string>
+    <string name="tripeaks_a11y_card_face_up">%1$s, %2$s, face up</string>
+    <string name="tripeaks_caption_solo">Solo · clear the peaks</string>
+
+    <!-- Ultimate Tic Tac Toe -->
+    <string name="ultimatetictactoe_board_label">Board %1$d</string>
+    <string name="ultimatetictactoe_any_board">Any board</string>
+    <string name="ultimatetictactoe_status_to_move">%1$s to move · %2$s</string>
+    <string name="ultimatetictactoe_a11y_cell">Board %1$d, cell %2$d, %3$s</string>
+    <string name="ultimatetictactoe_a11y_can_move_suffix">, can move</string>
+    <string name="ultimatetictactoe_a11y_winning_suffix">, board in winning line</string>
+    <string name="ultimatetictactoe_a11y_won_by_x_suffix">, board won by X</string>
+    <string name="ultimatetictactoe_a11y_won_by_o_suffix">, board won by O</string>
+    <string name="ultimatetictactoe_a11y_drawn_suffix">, board drawn</string>
+
+    <!-- Video Poker -->
+    <string name="videopoker_cat_no_win">No win</string>
+    <string name="videopoker_cat_jacks_or_better">Jacks or better</string>
+    <string name="videopoker_cat_two_pair">Two pair</string>
+    <string name="videopoker_cat_three_of_a_kind">Three of a kind</string>
+    <string name="videopoker_cat_straight">Straight</string>
+    <string name="videopoker_cat_flush">Flush</string>
+    <string name="videopoker_cat_full_house">Full house</string>
+    <string name="videopoker_cat_four_of_a_kind">Four of a kind</string>
+    <string name="videopoker_cat_straight_flush">Straight flush</string>
+    <string name="videopoker_cat_royal_flush">Royal flush</string>
+    <string name="videopoker_pay_royal">Royal flush · 250</string>
+    <string name="videopoker_pay_royal_max">Royal at bet 5 · 4000</string>
+    <string name="videopoker_pay_straight_flush">Straight flush · 50</string>
+    <string name="videopoker_pay_four_of_a_kind">Four of a kind · 25</string>
+    <string name="videopoker_pay_full_house">Full house · 9</string>
+    <string name="videopoker_pay_flush">Flush · 6</string>
+    <string name="videopoker_pay_straight">Straight · 4</string>
+    <string name="videopoker_pay_three_of_a_kind">Three of a kind · 3</string>
+    <string name="videopoker_pay_two_pair">Two pair · 2</string>
+    <string name="videopoker_pay_jacks_or_better">Jacks or better · 1</string>
+    <string name="videopoker_status_held">%1$d held</string>
+    <string name="videopoker_status_payout">%1$s · +%2$d credits</string>
+    <string name="videopoker_status_bet_credits">Bet %1$d · %2$d credits</string>
+    <string name="videopoker_caption_solo">Solo · Jacks or Better</string>
+    <plurals name="videopoker_credits">
+        <item quantity="one">%1$d credit</item>
+        <item quantity="other">%1$d credits</item>
+    </plurals>
+    <string name="videopoker_bet_value">Bet %1$d</string>
+    <string name="videopoker_draw_keep_all">Draw · keep all</string>
+    <string name="videopoker_draw_replace">Draw · replace %1$d</string>
+    <string name="videopoker_a11y_bet_selected">Bet %1$d credits, selected</string>
+    <string name="videopoker_a11y_bet">Bet %1$d credits</string>
+    <string name="videopoker_deal_bet">Deal · %1$d</string>
+    <string name="videopoker_held_label">HELD</string>
+    <string name="videopoker_hold_label">HOLD</string>
+    <string name="videopoker_a11y_card_held">%1$s of %2$s, held</string>
+    <string name="videopoker_a11y_card_not_held">%1$s of %2$s, not held</string>
+    <string name="videopoker_a11y_held">Held</string>
+    <string name="videopoker_a11y_not_held">Not held</string>
+
+    <!-- Water Sort -->
+    <string name="watersort_status_solved">Solved in %1$d pours</string>
+    <string name="watersort_status_no_pours">No pours left · %1$d pours</string>
+    <string name="watersort_status_tube_selected">Tube %1$d selected · %2$d/%3$d complete · %4$d pours</string>
+    <string name="watersort_status_progress">%1$d/%2$d complete · %3$d pours</string>
+    <string name="watersort_result_title_sorted">Sorted!</string>
+    <string name="watersort_a11y_tube_legal_suffix">, legal target</string>
+    <string name="watersort_tube_label">Tube %1$d</string>
+    <string name="watersort_a11y_tube_empty">Tube %1$d, empty</string>
+    <string name="watersort_a11y_tube_completed">Tube %1$d, completed: %2$s</string>
+    <string name="watersort_a11y_tube_contents">Tube %1$d, bottom to top %2$s, top is %3$s</string>
+
+    <!-- Whack-a-Mole -->
+    <string name="whackamole_caption_score_time">Score %1$d · %2$s left</string>
+    <string name="whackamole_hits_value">%1$d/%2$d</string>
+    <string name="whackamole_hits_label">Hits</string>
+    <string name="whackamole_time_label">Time</string>
+    <string name="whackamole_streak_label">Streak</string>
+    <string name="whackamole_move_selection_left">Move selection left</string>
+    <string name="whackamole_move_selection_up">Move selection up</string>
+    <string name="whackamole_move_selection_down">Move selection down</string>
+    <string name="whackamole_move_selection_right">Move selection right</string>
+    <string name="whackamole_a11y_press_hole">Press selected hole</string>
+    <string name="whackamole_press_selected">Press selected</string>
+    <string name="whackamole_pos_centre">centre</string>
+    <string name="whackamole_pos_top">top</string>
+    <string name="whackamole_pos_middle">middle</string>
+    <string name="whackamole_pos_bottom">bottom</string>
+    <string name="whackamole_pos_left">left</string>
+    <string name="whackamole_pos_right">right</string>
+    <string name="whackamole_pos_combined">%1$s-%2$s</string>
+    <plurals name="whackamole_seconds_left">
+        <item quantity="one">%1$d of %2$d hit, %3$d second left.</item>
+        <item quantity="other">%1$d of %2$d hit, %3$d seconds left.</item>
+    </plurals>
+    <string name="whackamole_a11y_mole">mole %1$s</string>
+    <string name="whackamole_a11y_golden_mole">golden mole %1$s</string>
+    <string name="whackamole_a11y_selected">Selected %1$s.</string>
+    <string name="whackamole_a11y_no_moles">9 holes. No moles up. %1$s %2$s</string>
+    <string name="whackamole_a11y_moles">9 holes: %1$s. %2$s %3$s</string>
+
+    <!-- WordHunch -->
+    <string name="wordhunch_msg_enter_all">Enter all %1$d letters</string>
+    <string name="wordhunch_msg_couldnt_submit">Couldn’t submit this guess</string>
+    <string name="wordhunch_caption">%1$d letters · 6 guesses</string>
+    <string name="wordhunch_complete">Word complete</string>
+    <string name="wordhunch_a11y_place">Row %1$d, position %2$d</string>
+    <string name="wordhunch_a11y_tile_letter">%1$s, %2$s%3$s</string>
+    <string name="wordhunch_a11y_empty_suffix">, empty</string>
+    <string name="wordhunch_a11y_not_submitted_suffix">, not submitted yet</string>
+    <string name="wordhunch_a11y_correct_suffix">, correct position</string>
+    <string name="wordhunch_a11y_present_suffix">, in the word in a different position</string>
+    <string name="wordhunch_a11y_absent_suffix">, not in the word</string>
+    <string name="wordhunch_enter_key">Enter</string>
+    <string name="wordhunch_give_up">Give up</string>
+    <string name="wordhunch_gave_up_word">The word was %1$s</string>
+
+    <!-- Word Ladder -->
+    <string name="wordladder_msg_change_one">Change one letter from %1$s</string>
+    <string name="wordladder_msg_already_used">%1$s already used</string>
+    <string name="wordladder_msg_not_a_word">%1$s is not a real word</string>
+    <string name="wordladder_msg_change_only_one">Change only one letter from %1$s</string>
+    <string name="wordladder_status_step">Step %1$d of %2$d · par %3$d</string>
+    <string name="wordladder_submit">Submit</string>
+    <string name="wordladder_caption">%1$s → %2$s · par %3$d</string>
+    <string name="wordladder_a11y_start_target">Start %1$s, target %2$s, par %3$d</string>
+    <string name="wordladder_start_label">Start</string>
+    <string name="wordladder_target_label">Target</string>
+    <string name="wordladder_par_label">Par</string>
+    <string name="wordladder_a11y_current_word">Current word: %1$s</string>
+    <string name="wordladder_a11y_slot">Position %1$d, letter %2$s</string>
+    <string name="wordladder_a11y_step">Step %1$d: %2$s</string>
+    <string name="wordladder_step_label">Step %1$d</string>
+    <string name="wordladder_a11y_letter_key">Letter %1$s</string>
+
+    <!-- Word Scramble -->
+    <string name="wordscramble_status_unscrambled">Unscrambled!</string>
+    <string name="wordscramble_status_word_was">The word was %1$s</string>
+    <string name="wordscramble_status_out_of_checks">Out of checks</string>
+    <string name="wordscramble_status_wrong_checks">%1$d of %2$d wrong checks</string>
+    <string name="wordscramble_caption">%1$d letters · %2$d checks left</string>
+    <string name="wordscramble_check">Check</string>
+    <string name="wordscramble_a11y_tile">Position %1$d, letter %2$s</string>
+
+    <!-- Yahtzee -->
+    <string name="yahtzee_cat_ones">Ones</string>
+    <string name="yahtzee_cat_twos">Twos</string>
+    <string name="yahtzee_cat_threes">Threes</string>
+    <string name="yahtzee_cat_fours">Fours</string>
+    <string name="yahtzee_cat_fives">Fives</string>
+    <string name="yahtzee_cat_sixes">Sixes</string>
+    <string name="yahtzee_cat_three_of_a_kind">Three of a kind</string>
+    <string name="yahtzee_cat_four_of_a_kind">Four of a kind</string>
+    <string name="yahtzee_cat_full_house">Full house</string>
+    <string name="yahtzee_cat_small_straight">Small straight</string>
+    <string name="yahtzee_cat_large_straight">Large straight</string>
+    <string name="yahtzee_cat_yahtzee">Yahtzee</string>
+    <string name="yahtzee_cat_chance">Chance</string>
+    <string name="yahtzee_status_complete">Scorecard complete · Score %1$d</string>
+    <string name="yahtzee_status_all_kept">All dice kept</string>
+    <string name="yahtzee_status_no_rolls">No rolls left</string>
+    <plurals name="yahtzee_rolls_left">
+        <item quantity="one">1 roll left</item>
+        <item quantity="other">%1$d rolls left</item>
+    </plurals>
+    <string name="yahtzee_roll_button">Roll · %1$s</string>
+    <string name="yahtzee_caption_solo">Solo · 13 categories</string>
+    <string name="yahtzee_a11y_die_showing_kept">Die showing %1$d, kept</string>
+    <string name="yahtzee_a11y_die_showing_not_kept">Die showing %1$d, not kept</string>
+    <string name="yahtzee_a11y_die_not_rolled">Die, not rolled yet</string>
+    <string name="yahtzee_a11y_kept">Kept</string>
+    <string name="yahtzee_a11y_not_kept">Not kept</string>
+    <string name="yahtzee_a11y_not_rolled_yet">Not rolled yet</string>
+    <string name="yahtzee_upper_section">Upper section</string>
+    <string name="yahtzee_lower_section">Lower section</string>
+    <plurals name="yahtzee_total_points">
+        <item quantity="one">Total, 1 point</item>
+        <item quantity="other">Total, %1$d points</item>
+    </plurals>
+    <string name="yahtzee_total_label">Total</string>
+    <string name="yahtzee_a11y_cat_open_score">%1$s, open, tap to score</string>
+    <string name="yahtzee_a11y_cat_open">%1$s, open</string>
+    <plurals name="yahtzee_cat_points">
+        <item quantity="one">%1$s, 1 point</item>
+        <item quantity="other">%1$s, %2$d points</item>
+    </plurals>
+    <string name="yahtzee_a11y_open">Open</string>
+    <string name="yahtzee_a11y_scored">Scored %1$d points</string>
+
+</resources>

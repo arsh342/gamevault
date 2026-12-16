@@ -27,6 +27,9 @@ pub fn negamax<G: Searchable>(state: &G, depth: u32, ply: u32, mut alpha: i32, b
             // The seat that just moved won, so the seat to move has lost.
             return if seat == state.to_move() { WIN - ply as i32 } else { -(WIN - ply as i32) };
         }
+        Outcome::Lost(seat) => {
+            return if seat == state.to_move() { -(WIN - ply as i32) } else { WIN - ply as i32 };
+        }
         Outcome::Draw => return 0,
         Outcome::Ongoing => {}
     }
@@ -245,6 +248,8 @@ pub(crate) mod testing {
             match play_game(start, players, &mut rng, max_moves) {
                 Outcome::Won(s) if s == strong_seat => w += 1,
                 Outcome::Won(_) => l += 1,
+                Outcome::Lost(s) if s == strong_seat => l += 1,
+                Outcome::Lost(_) => w += 1,
                 _ => d += 1,
             }
         }

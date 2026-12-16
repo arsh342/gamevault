@@ -115,7 +115,7 @@ struct RootView: View {
             }
             .scrollContentBackground(.hidden)
             .background(Tokens.Palette.surface.ignoresSafeArea())
-            .navigationTitle("GameVault")
+            .navigationTitle("Pixels & Pawns")
             .navigationSplitViewColumnWidth(min: 180, ideal: 220, max: 280)
         } detail: {
             switch section {

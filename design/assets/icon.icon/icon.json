@@ -1,0 +1,89 @@
+{
+  "fill" : "automatic",
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "blend-mode" : "normal",
+          "fill" : "none",
+          "image-name" : "Gemini_Generated_Image_ppburuppburuppbu (2) Background Removed.png",
+          "name" : "Gemini_Generated_Image_ppburuppburuppbu (2) Background Removed",
+          "position" : {
+            "scale" : 0.24,
+            "translation-in-points" : [
+              3,
+              0.12000000000000455
+            ]
+          }
+        },
+        {
+          "blend-mode" : "darken",
+          "fill-specializations" : [
+            {
+              "value" : "none"
+            },
+            {
+              "appearance" : "dark",
+              "value" : "none"
+            }
+          ],
+          "image-name" : "Gemini_Generated_Image_ppburuppburuppbu Background Removed.png",
+          "name" : "Gemini_Generated_Image_ppburuppburuppbu Background Removed",
+          "position" : {
+            "scale" : 0.5,
+            "translation-in-points" : [
+              -15,
+              0.0049999999999954525
+            ]
+          }
+        },
+        {
+          "blend-mode-specializations" : [
+            {
+              "appearance" : "dark",
+              "value" : "normal"
+            },
+            {
+              "appearance" : "tinted",
+              "value" : "plus-darker"
+            }
+          ],
+          "fill-specializations" : [
+            {
+              "value" : "automatic"
+            },
+            {
+              "appearance" : "dark",
+              "value" : "none"
+            }
+          ],
+          "glass" : true,
+          "hidden" : false,
+          "image-name" : "Gemini_Generated_Image_ppburuppburuppbu (1) Background Removed.png",
+          "name" : "Gemini_Generated_Image_ppburuppburuppbu (1) Background Removed",
+          "position" : {
+            "scale" : 0.5,
+            "translation-in-points" : [
+              -5,
+              1.2549999999999955
+            ]
+          }
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.3
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
+    "squares" : "shared"
+  }
+}

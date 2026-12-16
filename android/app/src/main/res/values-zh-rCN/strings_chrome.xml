@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Shared common -->
+    <string name="common_offline">离线</string>
+    <string name="common_player">玩家</string>
+    <string name="common_difficulty_expert">专家</string>
+    <string name="common_board_unavailable">此游戏棋盘暂不可用。</string>
+    <string name="common_a11y_to_move">行动</string>
+    <string name="common_board_size_suffix">" · %1$d×%2$d"</string>
+
+    <!-- Setup sheet -->
+    <string name="setup_players">玩家</string>
+    <string name="setup_theme">主题</string>
+    <string name="setup_no_guess_boards">无猜棋盘</string>
+    <string name="setup_question_mark_flags">问号标记</string>
+    <string name="setup_dots_boxes_hint">%1$d×%2$d个方格</string>
+
+    <!-- Stats -->
+    <string name="stats_legend_won">赢%1$d场</string>
+    <string name="stats_legend_drawn">平%1$d场</string>
+    <string name="stats_legend_lost">输%1$d场</string>
+
+    <!-- Dedupe canonical common_* (generic identical values) -->
+    <string name="common_pause">暂停</string>
+    <string name="common_resume">继续</string>
+    <string name="common_game_over">游戏结束</string>
+    <string name="common_new_best_score">新纪录！</string>
+    <string name="common_score_value">得分 %1$d</string>
+    <string name="common_score_value_str">得分 %1$s</string>
+    <string name="common_score_label">得分</string>
+    <string name="common_status_to_move">轮到%1$s</string>
+    <string name="pass_to_player">传递给%1$s</string>
+    <string name="pass_ready_hint">准备好后点按</string>
+    <string name="common_ai_thinking">AI思考中…</string>
+    <string name="common_your_turn">轮到你了</string>
+    <string name="common_face_down_card">背面朝上的牌</string>
+    <string name="common_opponent_tile_of">对手第%1$d/%2$d张骨牌，背面朝上</string>
+    <string name="common_opponent_die_of">对手第%1$d/%2$d颗骰子，背面朝上</string>
+    <string name="common_selected_suffix">，已选中</string>
+    <string name="common_selected">已选中</string>
+    <string name="common_a11y_selected">已选中</string>
+    <string name="common_not_selected">未选中</string>
+    <string name="common_a11y_not_selected">未选中</string>
+    <string name="common_suit_spades">黑桃</string>
+    <string name="common_suit_hearts">红桃</string>
+    <string name="common_suit_diamonds">方块</string>
+    <string name="common_suit_clubs">梅花</string>
+    <string name="common_rank_ace">A</string>
+    <string name="common_rank_jack">J</string>
+    <string name="common_rank_queen">Q</string>
+    <string name="common_rank_king">K</string>
+    <string name="common_rank_a">A</string>
+    <string name="common_rank_j">J</string>
+    <string name="common_rank_q">Q</string>
+    <string name="common_rank_k">K</string>
+    <string name="common_card_of">%2$s%1$s</string>
+    <string name="common_color_red">红色</string>
+    <string name="common_color_green">绿色</string>
+    <string name="common_color_blue">蓝色</string>
+    <string name="common_color_yellow">黄色</string>
+    <string name="common_color_black">黑色</string>
+    <string name="common_color_white">白色</string>
+    <string name="common_color_purple">紫色</string>
+    <string name="common_color_orange">橙色</string>
+    <string name="common_color_pink">粉色</string>
+    <string name="common_color_teal">青色</string>
+    <string name="common_caption_offline_pass_and_play">离线 · 轮流传玩</string>
+    <string name="common_caption_online_two_players">在线 · 双人</string>
+    <string name="common_caption_online_solo">在线 · 单人</string>
+    <string name="common_seat_number">座位%1$d</string>
+    <string name="common_caption_vs_ai">对战AI · %1$s</string>
+    <plurals name="common_lives_left">
+        <item quantity="one">还剩%1$d条命</item>
+        <item quantity="other">还剩%1$d条命</item>
+    </plurals>
+</resources>

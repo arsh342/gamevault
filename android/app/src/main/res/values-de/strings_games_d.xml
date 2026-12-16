@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Games batch D: nonogram, numberguess, onitama, pegsolitaire, pig,
+         quoridor, reactionsprint, reversi, setgame, simon, snake, sokoban,
+         spellingbee, wordsearch.
+         No common_* keys here (chrome batch owns those); per-game keys below
+         are dedupe candidates if chrome lands identical strings.
+         Result-line Record(...) keys were already provided by loc-prep in
+         strings.xml (result_*); the screens below reuse those where the
+         status line is identical, plus generic mode_solo / difficulty_* /
+         cell_description / cell_empty / status_* / restart / menu_new_setup
+         and common_* keys. -->
+
+    <!-- Nonogram -->
+    <string name="nonogram_status_solved_filled">Gelöst · %1$d gefüllt</string>
+    <string name="nonogram_status_filled_lines">%1$d gefüllt · %2$d von %3$d Linien fertig</string>
+    <string name="nonogram_caption_size">%1$d×%2$d</string>
+    <string name="nonogram_tool_fill">Füllen</string>
+    <string name="nonogram_tool_cross">X</string>
+    <string name="nonogram_a11y_column_clues">Spalten-Hinweise %1$d: %2$s</string>
+    <string name="nonogram_a11y_row_clues">Zeilen-Hinweise %1$d: %2$s</string>
+    <string name="nonogram_a11y_done">fertig</string>
+    <string name="nonogram_a11y_in_progress">in Arbeit</string>
+    <string name="nonogram_a11y_filled">gefüllt</string>
+    <string name="nonogram_a11y_cross">Kreuz</string>
+
+    <!-- Number Guess -->
+    <string name="numberguess_chip_low">niedrig</string>
+    <string name="numberguess_chip_high">hoch</string>
+    <string name="numberguess_chip_correct">richtig</string>
+    <string name="numberguess_feedback_too_low">zu niedrig</string>
+    <string name="numberguess_feedback_too_high">zu hoch</string>
+    <string name="numberguess_feedback_correct">richtig</string>
+    <string name="numberguess_display_too_low">Zu niedrig ↑</string>
+    <string name="numberguess_display_too_high">Zu hoch ↓</string>
+    <string name="numberguess_display_correct">Richtig!</string>
+    <string name="numberguess_warmth_warmer">Wärmer</string>
+    <string name="numberguess_warmth_colder">Kälter</string>
+    <string name="numberguess_warmth_same">Gleiche Distanz</string>
+    <string name="numberguess_warmth_a11y_warmer">wärmer</string>
+    <string name="numberguess_warmth_a11y_colder">kälter</string>
+    <string name="numberguess_warmth_a11y_same">gleiche Distanz</string>
+    <string name="numberguess_proximity_hot">Heiß</string>
+    <string name="numberguess_proximity_warm">Warm</string>
+    <string name="numberguess_proximity_cold">Kalt</string>
+    <string name="numberguess_proximity_a11y_hot">heiß</string>
+    <string name="numberguess_proximity_a11y_warm">warm</string>
+    <string name="numberguess_proximity_a11y_cold">kalt</string>
+    <string name="numberguess_status_it_was_out_of_guesses">Es war %1$d · keine Versuche mehr</string>
+    <string name="numberguess_status_out_of_guesses">Keine Versuche mehr</string>
+    <plurals name="numberguess_status_too_low_guesses_left">
+        <item quantity="one">Zu niedrig ↑ · noch %1$d Versuch</item>
+        <item quantity="other">Zu niedrig ↑ · noch %1$d Versuche</item>
+    </plurals>
+    <plurals name="numberguess_status_too_high_guesses_left">
+        <item quantity="one">Zu hoch ↓ · noch %1$d Versuch</item>
+        <item quantity="other">Zu hoch ↓ · noch %1$d Versuche</item>
+    </plurals>
+    <string name="numberguess_status_usage">%1$d von %2$d Versuchen verwendet · %3$d übrig</string>
+    <plurals name="numberguess_caption_range_guesses_left">
+        <item quantity="one">%1$d–%2$d · noch %3$d Versuch</item>
+        <item quantity="other">%1$d–%2$d · noch %3$d Versuche</item>
+    </plurals>
+    <plurals name="numberguess_guesses_left">
+        <item quantity="one">noch %1$d Versuch</item>
+        <item quantity="other">noch %1$d Versuche</item>
+    </plurals>
+    <string name="numberguess_range">%1$d–%2$d</string>
+    <string name="numberguess_a11y_draft_guess">Entwurf %1$d</string>
+    <string name="numberguess_a11y_one_less">Eins weniger</string>
+    <string name="numberguess_a11y_one_more">Eins mehr</string>
+    <string name="numberguess_guess_button">Raten</string>
+    <string name="numberguess_guesses_heading">Versuche</string>
+    <string name="numberguess_chip_label">%1$d · %2$s</string>
+    <string name="numberguess_a11y_guess">Versuch %1$d</string>
+
+    <!-- Onitama -->
+    <string name="onitama_card_boar">Eber</string>
+    <string name="onitama_card_cobra">Kobra</string>
+    <string name="onitama_card_crab">Krebs</string>
+    <string name="onitama_card_crane">Kranich</string>
+    <string name="onitama_card_dragon">Drache</string>
+    <string name="onitama_card_eel">Aal</string>
+    <string name="onitama_card_elephant">Elefant</string>
+    <string name="onitama_card_frog">Frosch</string>
+    <string name="onitama_card_goose">Gans</string>
+    <string name="onitama_card_horse">Pferd</string>
+    <string name="onitama_card_mantis">Gottesanbeterin</string>
+    <string name="onitama_card_monkey">Affe</string>
+    <string name="onitama_card_ox">Ochse</string>
+    <string name="onitama_card_rabbit">Hase</string>
+    <string name="onitama_card_rooster">Hahn</string>
+    <string name="onitama_card_tiger">Tiger</string>
+    <string name="onitama_card_fallback">Karte %1$d</string>
+    <string name="onitama_player_number">Spieler %1$d</string>
+    <string name="onitama_a11y_king">König</string>
+    <string name="onitama_a11y_pawn">Bauer</string>
+    <string name="onitama_a11y_moved">%1$s zog</string>
+    <string name="onitama_a11y_moved_to">nach Zeile %1$d, Spalte %2$d</string>
+    <string name="onitama_a11y_moved_with">mit %1$s</string>
+    <string name="onitama_a11y_passed_with">%1$s passte mit %2$s</string>
+    <string name="onitama_status_to_move_no_move">%1$s ist am Zug · keine Figur kann ziehen</string>
+    <string name="onitama_status_choose_card">Wähle eine Karte</string>
+    <string name="onitama_a11y_spare_card">Ersatzkarte, %1$s</string>
+    <string name="onitama_a11y_choose_card">Wähle, welche Karte du verwenden willst</string>
+    <string name="onitama_a11y_card_label">Karte %1$s: %2$s</string>
+    <string name="onitama_a11y_pass">passen</string>
+    <string name="onitama_card_pass">%1$s · passen</string>
+    <string name="onitama_a11y_seat_piece">%1$s %2$s</string>
+    <string name="onitama_a11y_seat_1_shrine">Schrein von Sitz 1</string>
+    <string name="onitama_a11y_seat_2_shrine">Schrein von Sitz 2</string>
+    <string name="onitama_a11y_can_move">kann ziehen</string>
+    <string name="onitama_a11y_can_move_here">kann hierher ziehen</string>
+    <string name="onitama_a11y_last_move">letzter Zug</string>
+    <string name="onitama_a11y_moved_from_here">von hier gezogen</string>
+
+    <!-- Peg Solitaire -->
+    <plurals name="pegsolitaire_pegs_left">
+        <item quantity="one">noch %1$d Stift</item>
+        <item quantity="other">noch %1$d Stifte</item>
+    </plurals>
+    <plurals name="pegsolitaire_caption_pegs_jumps">
+        <item quantity="one">noch %1$d Stift · %2$d Sprünge</item>
+        <item quantity="other">noch %1$d Stifte · %2$d Sprünge</item>
+    </plurals>
+    <string name="pegsolitaire_a11y_peg">Stift</string>
+    <string name="pegsolitaire_a11y_can_jump">kann springen</string>
+    <string name="pegsolitaire_a11y_can_move_here">kann hierher ziehen</string>
+    <string name="pegsolitaire_a11y_jump_destination">Sprungziel</string>
+
+    <!-- Pig -->
+    <string name="pig_status_rolled">%1$s würfelte %2$d · %3$d zum Sichern</string>
+    <string name="pig_status_bust">Eine 1 gewürfelt — überkauft! %1$s würfelt</string>
+    <string name="pig_status_to_roll">%1$s würfelt</string>
+    <string name="pig_bust">Überkauft! Eine 1 gewürfelt</string>
+    <string name="pig_turn_total_label">ZUGSUMME</string>
+    <string name="pig_roll">Würfeln</string>
+    <string name="pig_hold">Sichern</string>
+    <string name="pig_hold_amount">Sichern (%1$d)</string>
+    <string name="pig_a11y_die_showing">Würfel zeigt %1$d</string>
+    <string name="pig_a11y_die_not_rolled">Würfel, noch nicht gewürfelt</string>
+    <string name="pig_detail_turn_total">Zugsumme %1$d</string>
+    <string name="pig_player_number">Spieler %1$d</string>
+
+    <!-- Quoridor -->
+    <string name="quoridor_a11y_board_game_over">Quoridor-Brett, Spiel vorbei</string>
+    <string name="quoridor_a11y_board_anchor">Quoridor-Brett, %1$s ist am Zug, Wandanker in Zeile %2$d, Spalte %3$d ausgewählt</string>
+    <string name="quoridor_a11y_board_to_move">Quoridor-Brett, %1$s ist am Zug</string>
+    <plurals name="quoridor_status_walls_left">
+        <item quantity="one">%1$s ist am Zug · noch %2$d Wand</item>
+        <item quantity="other">%1$s ist am Zug · noch %2$d Wände</item>
+    </plurals>
+    <string name="quoridor_a11y_last_move">letzter Zug</string>
+    <string name="quoridor_a11y_pawn">Figur von %1$s in Zeile %2$d, Spalte %3$d</string>
+    <string name="quoridor_a11y_empty_can_move">Leer in Zeile %1$d, Spalte %2$d, kann Figur hierher ziehen</string>
+    <string name="quoridor_a11y_wall_anchor">Wandanker Zeile %1$d, Spalte %2$d</string>
+    <string name="quoridor_a11y_horizontal_wall_placed">waagerechte Wand gesetzt</string>
+    <string name="quoridor_a11y_vertical_wall_placed">senkrechte Wand gesetzt</string>
+    <string name="quoridor_action_place_horizontal">Waagerechte Wand hier setzen</string>
+    <string name="quoridor_action_place_vertical">Senkrechte Wand hier setzen</string>
+
+    <!-- Reaction Sprint -->
+    <string name="reactionsprint_caption_score_round">Punkte %1$d · Runde %2$d/%3$d</string>
+    <string name="reactionsprint_label_round">Runde</string>
+    <string name="reactionsprint_label_best">Bestleistung</string>
+    <string name="reactionsprint_round_value">%1$d/%2$d</string>
+    <string name="reactionsprint_ms_value">%1$d ms</string>
+    <string name="reactionsprint_round_of">Runde %1$d von %2$d</string>
+    <string name="reactionsprint_waiting">Warte auf Grün…</string>
+    <string name="reactionsprint_a11y_waiting">Warte auf Grün</string>
+    <string name="reactionsprint_a11y_tap_now">Tippe jetzt!</string>
+    <string name="reactionsprint_a11y_reaction_ms">%1$d Millisekunden</string>
+    <string name="reactionsprint_too_soon">Zu früh!</string>
+    <string name="reactionsprint_a11y_done">Fertig</string>
+    <string name="reactionsprint_tap_exclaim">Tippen!</string>
+    <string name="reactionsprint_now">Jetzt!</string>
+    <string name="reactionsprint_done_exclaim">Fertig!</string>
+    <string name="reactionsprint_best_ms">Bestleistung %1$d ms</string>
+    <string name="reactionsprint_done_best_points">Bestleistung %1$d ms · %2$d Punkte</string>
+    <string name="reactionsprint_tap">Tippen</string>
+
+    <!-- Reversi -->
+    <string name="reversi_a11y_can_move">kann ziehen</string>
+    <string name="reversi_a11y_last_move">letzter Zug</string>
+    <string name="reversi_a11y_flipped_by_last_move">vom letzten Zug gedreht</string>
+
+    <!-- Set -->
+    <string name="setgame_shape_diamond">Raute</string>
+    <string name="setgame_shape_oval">Oval</string>
+    <string name="setgame_shape_squiggle">Welle</string>
+    <string name="setgame_shading_filled">gefüllt</string>
+    <string name="setgame_shading_striped">gestreift</string>
+    <string name="setgame_shading_outline">Umriss</string>
+    <plurals name="setgame_status_sets_deck">
+        <item quantity="one">Set %1$d · Deck %2$d</item>
+        <item quantity="other">Sets %1$d · Deck %2$d</item>
+    </plurals>
+    <plurals name="setgame_mistakes">
+        <item quantity="one">Fehler: %1$d.</item>
+        <item quantity="other">Fehler: %1$d.</item>
+    </plurals>
+    <string name="setgame_a11y_empty_slot">Leerer Kartenplatz</string>
+    <plurals name="setgame_card_description">
+        <item quantity="one">Karte, %1$d %2$s %3$s, %4$s</item>
+        <item quantity="other">Karte, %1$d %2$s %3$s, %4$s</item>
+    </plurals>
+
+    <!-- Simon -->
+    <string name="simon_pad_red">Rot</string>
+    <string name="simon_pad_green">Grün</string>
+    <string name="simon_pad_blue">Blau</string>
+    <string name="simon_pad_yellow">Gelb</string>
+    <string name="simon_pad_label">Feld %1$s</string>
+    <string name="simon_a11y_active">aktiv</string>
+    <string name="simon_a11y_inactive">inaktiv</string>
+    <string name="simon_status_completed_all">Du hast alle %1$d Runden geschafft!</string>
+    <string name="simon_status_wrong_pad">Falsches Feld · %1$d Runden geschafft</string>
+    <string name="simon_status_watching">Zuschauen…</string>
+    <string name="simon_round">Runde %1$d</string>
+
+    <!-- Snake -->
+    <string name="snake_caption_score_length">Punkte %1$d · Länge %2$d</string>
+    <string name="snake_label_length">Länge</string>
+    <string name="snake_a11y_board_description">Snake-Punkte %1$d, Länge %2$d, Richtung %3$s. Futter %4$s.</string>
+    <string name="snake_a11y_food_right">rechts</string>
+    <string name="snake_a11y_food_left">links</string>
+    <string name="snake_a11y_food_below">darunter</string>
+    <string name="snake_a11y_food_above">darüber</string>
+    <string name="snake_a11y_food_here">hier</string>
+    <string name="snake_dir_up">oben</string>
+    <string name="snake_dir_down">unten</string>
+    <string name="snake_dir_left">links</string>
+    <string name="snake_dir_right">rechts</string>
+    <string name="snake_action_move_up">Nach oben</string>
+    <string name="snake_action_move_down">Nach unten</string>
+    <string name="snake_action_move_left">Nach links</string>
+    <string name="snake_action_move_right">Nach rechts</string>
+
+    <!-- Sokoban -->
+    <plurals name="sokoban_status_pushes_moves">
+        <item quantity="one">%1$d Schubser · %2$d Züge</item>
+        <item quantity="other">%1$d Schubser · %2$d Züge</item>
+    </plurals>
+    <string name="sokoban_result_title_all_boxes_home">Alle Kisten zu Hause!</string>
+    <string name="sokoban_a11y_wall">Wand</string>
+    <string name="sokoban_a11y_box_on_goal">Kiste auf Ziel, Zeile %1$d, Spalte %2$d</string>
+    <string name="sokoban_a11y_box">Kiste, Zeile %1$d, Spalte %2$d</string>
+    <string name="sokoban_a11y_you_on_goal">Du auf Ziel, Zeile %1$d, Spalte %2$d</string>
+    <string name="sokoban_a11y_you">Du, Zeile %1$d, Spalte %2$d</string>
+    <string name="sokoban_a11y_goal">Ziel, Zeile %1$d, Spalte %2$d</string>
+    <string name="sokoban_a11y_empty">Leere Zelle, Zeile %1$d, Spalte %2$d</string>
+    <string name="sokoban_a11y_can_move">kann ziehen</string>
+
+    <!-- Spelling Bee -->
+    <plurals name="spellingbee_status_score_words">
+        <item quantity="one">Punkte %1$d · %2$d Wort</item>
+        <item quantity="other">Punkte %1$d · %2$d Wörter</item>
+    </plurals>
+    <plurals name="spellingbee_status_score_words_pangram">
+        <item quantity="one">Punkte %1$d · %2$d Wort · Pangramm gefunden</item>
+        <item quantity="other">Punkte %1$d · %2$d Wörter · Pangramm gefunden</item>
+    </plurals>
+    <string name="spellingbee_a11y_no_word">Noch kein Wort begonnen</string>
+    <string name="spellingbee_a11y_current_word">Aktuelles Wort %1$s</string>
+    <string name="spellingbee_feedback_too_short">Zu kurz — Wörter brauchen mindestens 4 Buchstaben</string>
+    <string name="spellingbee_feedback_no_centre">Jedes Wort muss den Mittelbuchstaben verwenden</string>
+    <string name="spellingbee_feedback_outside_letter">Nur Bienenstock-Buchstaben sind erlaubt</string>
+    <string name="spellingbee_feedback_not_word">Kein Wort in der Bienenstock-Liste</string>
+    <string name="spellingbee_feedback_already_found">Schon gefunden</string>
+    <string name="spellingbee_hint_still_out_there">Hinweis: Ein Wort mit %1$d Buchstaben gibt es noch</string>
+    <string name="spellingbee_hint_first_letter">Hinweis: Ein Wort mit %1$d Buchstaben, das mit %2$s beginnt, gibt es noch</string>
+    <plurals name="spellingbee_hints_used">
+        <item quantity="one">%1$d Hinweis verwendet</item>
+        <item quantity="other">%1$d Hinweise verwendet</item>
+    </plurals>
+    <string name="spellingbee_delete">Löschen</string>
+    <string name="spellingbee_submit">Absenden</string>
+    <string name="spellingbee_finish">Fertig</string>
+    <string name="spellingbee_shuffle">Neu mischen</string>
+    <string name="spellingbee_hint_button">Hinweis (%1$d)</string>
+    <string name="spellingbee_found_words">Gefundene Wörter</string>
+    <string name="spellingbee_no_words_found">Noch keine Wörter gefunden</string>
+    <string name="spellingbee_a11y_centre_letter">Mittelbuchstabe %1$s</string>
+    <string name="spellingbee_a11y_outer_letter">Außenbuchstabe %1$s, Bienenstock-Position %2$d</string>
+    <string name="spellingbee_a11y_not_in_current_word">Nicht im aktuellen Wort</string>
+    <string name="spellingbee_a11y_used_once">Einmal im aktuellen Wort verwendet</string>
+    <string name="spellingbee_a11y_used_times">%1$d-mal im aktuellen Wort verwendet</string>
+    <string name="spellingbee_a11y_found_pangram">Gefundenes Pangramm %1$s</string>
+    <string name="spellingbee_a11y_found_word">Gefundenes Wort %1$s</string>
+
+    <!-- Word Search -->
+    <string name="wordsearch_theme_animals">Tiere</string>
+    <string name="wordsearch_theme_food">Essen</string>
+    <string name="wordsearch_theme_space">Weltraum</string>
+    <string name="wordsearch_theme_sports">Sport</string>
+    <string name="wordsearch_theme_nature">Natur</string>
+    <string name="wordsearch_theme_ocean">Ozean</string>
+    <string name="wordsearch_theme_weather">Wetter</string>
+    <string name="wordsearch_theme_music">Musik</string>
+    <string name="wordsearch_random_theme">Zufalls-Thema</string>
+    <string name="wordsearch_level_easy">Leicht</string>
+    <string name="wordsearch_level_medium">Mittel</string>
+    <string name="wordsearch_level_hard">Schwer</string>
+    <string name="wordsearch_preparing">Wortgitter wird vorbereitet…</string>
+    <string name="wordsearch_a11y_found">gefunden</string>
+    <string name="wordsearch_a11y_not_found">nicht gefunden</string>
+    <string name="wordsearch_a11y_word">%1$s, %2$s</string>
+    <string name="wordsearch_grid_unavailable">Wortsuche-Gitter ist nicht verfügbar</string>
+    <string name="wordsearch_result_complete">Wortsuche fertig</string>
+    <string name="wordsearch_result_over">Wortsuche vorbei</string>
+    <plurals name="wordsearch_result_details">
+        <item quantity="one">%1$d Auswahl · %2$d s</item>
+        <item quantity="other">%1$d Auswahlen · %2$d s</item>
+    </plurals>
+    <string name="wordsearch_result_best_suffix">" · Bestleistung %1$d s"</string>
+    <string name="wordsearch_seconds">%1$d s</string>
+    <string name="wordsearch_new_theme">Neues Thema</string>
+    <string name="wordsearch_words_found">%1$d / %2$d gefunden</string>
+    <string name="wordsearch_a11y_in_found_word">in einem gefundenen Wort</string>
+    <string name="wordsearch_a11y_selected_as_start">als Start ausgewählt</string>
+    <string name="simon_pad_purple">Lila</string>
+    <string name="simon_pad_orange">Orange</string>
+    <string name="simon_pad_pink">Pink</string>
+    <string name="simon_pad_teal">Türkis</string>
+</resources>

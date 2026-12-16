@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Shared PuzzleViewModel errors (sudoku, minesweeper, memory, wordsearch,
+         crossword). PuzzleUiError carries one of these ids; the screens resolve
+         it with stringResource at composition. The puzzle_error_* fallback keys
+         preserve the former per-site English literals; the kind keys localize
+         the Rust PuzzleError variants (gv_ffi puzzle.rs #[error] messages),
+         mapped in PuzzleViewModel by PuzzleException type. -->
+
+    <!-- Per-site fallbacks (unknown / non-PuzzleException failures) -->
+    <string name="puzzle_error_action_failed">Puzzle action failed</string>
+    <string name="puzzle_error_restart_failed">Could not restart puzzle</string>
+    <string name="puzzle_error_start_failed">Could not start puzzle</string>
+    <string name="puzzle_error_pause_failed">Could not pause puzzle</string>
+    <string name="puzzle_error_resume_failed">Could not resume puzzle</string>
+    <string name="puzzle_error_create_failed">Could not create puzzle</string>
+    <string name="puzzle_error_timer_failed">Could not update puzzle timer</string>
+    <string name="puzzle_error_mismatch_failed">Could not resolve card mismatch</string>
+
+    <!-- Rust PuzzleError kinds -->
+    <string name="puzzle_error_wrong_game">That action is for another game</string>
+    <string name="puzzle_error_game_over">The puzzle is over</string>
+    <string name="puzzle_error_paused">The puzzle is paused</string>
+    <string name="puzzle_error_out_of_bounds">That cell is off the board</string>
+    <string name="puzzle_error_invalid_digit">Digits are 1 to 9</string>
+    <string name="puzzle_error_given_cell">That cell is a given</string>
+    <string name="puzzle_error_cell_solved">That cell is already solved</string>
+    <string name="puzzle_error_cell_filled">Notes only go on empty cells</string>
+    <string name="puzzle_error_nothing_to_clear">There is nothing to clear</string>
+    <string name="puzzle_error_already_revealed">That cell is already open</string>
+    <string name="puzzle_error_flagged">Remove the flag first</string>
+    <string name="puzzle_error_not_hidden">Only hidden cells can be marked</string>
+    <string name="puzzle_error_cannot_chord">Cannot chord there</string>
+    <string name="puzzle_error_not_face_down">That card is already face up</string>
+    <string name="puzzle_error_nothing_to_resolve">No mismatched pair is showing</string>
+    <string name="puzzle_error_not_straight">Selections must be straight lines</string>
+
+</resources>

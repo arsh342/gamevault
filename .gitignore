@@ -4,6 +4,8 @@
 # Generated from the Rust core by scripts/build-apple.sh
 apple/Packages/GameVaultCore/GameVaultCoreFFI.xcframework/
 apple/Packages/GameVaultCore/Sources/GameVaultCore/GameVaultCore.swift
+apple/Packages/GameVaultCore/Sources/GameVaultCore/GameVaultCoreFFI.h
+apple/Packages/GameVaultCore/Sources/**/*.modulemap
 
 # Generated from the Rust core by scripts/build-android.sh
 android/core/src/main/jniLibs/
@@ -40,3 +42,21 @@ GoogleService-Info.plist
 
 # Local emulator screenshots
 android/screenshots/
+
+# Agent worktrees and IDE files
+.claude/
+.agents/
+skills-lock.json
+.idea/
+android/.idea/
+.env
+Ludo_King_Clone/
+
+# Local docs — not tracked
+docs/archive/
+docs/design/
+docs/rewrite/
+docs/specs/
+docs/tasks/
+store-assets/
+tasks/

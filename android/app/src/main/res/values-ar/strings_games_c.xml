@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Games batch C: hanoi, higherlower, klondike, liarsdice, lightsout, ludo,
+         mahjongsolitaire, mancala, mastermind, match3swap, memory, minesweeper,
+         ninemensmorris. Identical pre-existing keys are reused instead of duplicated
+         (difficulty_*, status_*, mode_solo/mode_online, default_player_name,
+         default_local_name, undo/restart/menu_new_setup, result_game_complete,
+         cell_empty, planned common_* from strings_chrome.xml). Per-game keys below
+         that duplicate another game's identical text are dedupe candidates. -->
+
+    <!-- Hanoi -->
+    <string name="hanoi_status_solved_moves">حُلّت في %1$d حركة</string>
+    <string name="hanoi_status_disc_selected">اُختير القرص %1$d · %2$d حركة</string>
+    <string name="hanoi_status_peg_selected">اُختير الوتد %1$d · %2$d حركة</string>
+    <string name="hanoi_status_moves_best">%1$d حركة · الأفضل %2$d</string>
+    <string name="hanoi_title_solved">حُلّت!</string>
+    <string name="hanoi_peg_empty">الوتد %1$d، فارغ</string>
+    <string name="hanoi_peg_top">الوتد %1$d، قرص القمة بمقاس %2$d، الأقراص %3$s</string>
+    <string name="hanoi_legal_target_suffix">، هدف مسموح</string>
+    <string name="hanoi_peg_label">الوتد %1$d</string>
+
+    <!-- Higher or Lower -->
+    <string name="higherlower_status_win_streak">السلسلة %1$d — لقد فزت!</string>
+    <string name="higherlower_status_out_of_lives">نفدت الأرواح — انتهت اللعبة</string>
+    <string name="higherlower_status_deck_exhausted">نفدت الرزمة — انتهت اللعبة</string>
+    <string name="higherlower_status_streak_lives">السلسلة %1$d · %2$s</string>
+    <string name="higherlower_banner_correct">صحيح!</string>
+    <string name="higherlower_banner_wrong">خطأ</string>
+    <string name="higherlower_banner_tie">تعادل — أُعيد ضبط السلسلة</string>
+    <string name="higherlower_cards_left">تبقّى %1$d بطاقة</string>
+    <string name="higherlower_previous_card">البطاقة السابقة، %1$s</string>
+    <string name="higherlower_current_card">البطاقة الحالية، %1$s</string>
+    <string name="higherlower_previous_label">السابق</string>
+    <string name="higherlower_higher">أعلى ↑</string>
+    <string name="higherlower_lower">أدنى ↓</string>
+    <string name="higherlower_streak">السلسلة %1$d</string>
+    <string name="higherlower_streak_flames">السلسلة %1$d %2$s</string>
+    <plurals name="higherlower_lives_count">
+        <item quantity="zero">%1$s لا أرواح</item>
+        <item quantity="one">%1$s روح واحدة</item>
+        <item quantity="two">%1$s روحان</item>
+        <item quantity="few">%1$s %2$d أرواح</item>
+        <item quantity="many">%1$s %2$d روح</item>
+        <item quantity="other">%1$s %2$d روح</item>
+    </plurals>
+
+    <!-- Klondike -->
+    <string name="klondike_waste_selected">اُختيرت المهملات %1$s</string>
+    <string name="klondike_tableau_selected">اُختير عمود الطاولة %1$d، %2$s</string>
+    <string name="klondike_foundation_selected">اُختير أساس %1$s</string>
+    <string name="klondike_status_solved">حُلّت!</string>
+    <string name="klondike_status_foundations">الأساسات %1$d/52</string>
+    <string name="klondike_stock_description">الرزمة، %1$d بطاقة، انقر للسحب</string>
+    <string name="klondike_stock_empty_recycle">الرزمة فارغة، %1$d بطاقة في المهملات، انقر لإعادة التدوير</string>
+    <string name="klondike_stock_empty">الرزمة فارغة</string>
+    <string name="klondike_waste_card">المهملات %1$s</string>
+    <string name="klondike_waste_empty">المهملات، فارغة</string>
+    <string name="klondike_foundation_top">الأساس %1$s، %2$s، القمة %3$s</string>
+    <string name="klondike_foundation_empty">الأساس %1$s، فارغ</string>
+    <string name="klondike_tableau_top">عمود الطاولة %1$d، %2$s، القمة %3$s مكشوفة</string>
+    <string name="klondike_tableau_empty">عمود الطاولة %1$d، فارغ</string>
+    <string name="klondike_move_to_foundation">انقل إلى الأساس</string>
+    <string name="klondike_empty_tableau_column">عمود طاولة فارغ</string>
+    <string name="klondike_caption_solo_draw1">فردي · اسحب 1</string>
+    <plurals name="klondike_cards">
+        <item quantity="zero">لا بطاقات</item>
+        <item quantity="one">بطاقة واحدة</item>
+        <item quantity="two">بطاقتان</item>
+        <item quantity="few">%1$d بطاقات</item>
+        <item quantity="many">%1$d بطاقة</item>
+        <item quantity="other">%1$d بطاقة</item>
+    </plurals>
+
+    <!-- Liar\'s Dice -->
+    <string name="liarsdice_number_one">واحد</string>
+    <string name="liarsdice_number_two">اثنان</string>
+    <string name="liarsdice_number_three">ثلاثة</string>
+    <string name="liarsdice_number_four">أربعة</string>
+    <string name="liarsdice_number_five">خمسة</string>
+    <string name="liarsdice_number_six">ستة</string>
+    <string name="liarsdice_number_seven">سبعة</string>
+    <string name="liarsdice_number_eight">ثمانية</string>
+    <string name="liarsdice_number_nine">تسعة</string>
+    <string name="liarsdice_number_ten">عشرة</string>
+    <string name="liarsdice_bid_format">%1$s %2$d</string>
+    <string name="liarsdice_ai_label">AI</string>
+    <string name="liarsdice_challenged_lost">%1$s تحدّى %2$s — خسر %3$s نردًا</string>
+    <string name="liarsdice_challenged">%1$s تحدّى %2$s</string>
+    <string name="liarsdice_dice_count">النرد %1$d</string>
+    <string name="liarsdice_current_bid">المزايدة الحالية %1$s</string>
+    <string name="liarsdice_current_bid_by">المزايدة الحالية %1$s من %2$s</string>
+    <string name="liarsdice_no_bid_yet">لا مزايدة بعد</string>
+    <string name="liarsdice_current_bid_label">المزايدة الحالية</string>
+    <string name="liarsdice_by_bidder">من %1$s</string>
+    <string name="liarsdice_no_dice">لا نرد</string>
+    <string name="liarsdice_decrease_bid_count">قلّل عدد المزايدة</string>
+    <string name="liarsdice_increase_bid_count">زِد عدد المزايدة</string>
+    <string name="liarsdice_bid_count">عدد المزايدة %1$d</string>
+    <string name="liarsdice_bid_label">المزايدة %1$s</string>
+    <string name="liarsdice_challenge_action">تحدَّ المزايدة أيها الكاذب</string>
+    <string name="liarsdice_challenge">تحدَّ</string>
+    <string name="liarsdice_bid_face">وجه المزايدة %1$d</string>
+    <string name="liarsdice_die_showing">النرد يظهر %1$d</string>
+    <string name="liarsdice_face_down_die">نرد مقلوب</string>
+
+    <!-- Lights Out -->
+    <string name="lightsout_status">%1$d أضواء مضيئة · %2$d ضغطات</string>
+    <string name="lightsout_cell_lit">الصف %1$d، العمود %2$d، مضيء</string>
+    <string name="lightsout_cell_unlit">الصف %1$d، العمود %2$d، مطفأ</string>
+
+    <!-- Ludo -->
+    <string name="ludo_status_rolling">%1$s يرمي النرد…</string>
+    <string name="ludo_status_rolled">%1$s رمى %2$d</string>
+    <string name="ludo_status_to_roll">دور %1$s في الرمي</string>
+    <string name="ludo_finished">منتهٍ</string>
+    <string name="ludo_home_count">%1$d/4 في المنزل</string>
+    <string name="ludo_roll_die">ارمِ النرد</string>
+    <string name="ludo_die_rolling_status">النرد يُرمى · %1$s</string>
+    <string name="ludo_die_showing_status">النرد يظهر %1$d · %2$s</string>
+    <string name="ludo_die_status">النرد · %1$s</string>
+    <string name="ludo_pawn_description">قطعة %1$d للمقعد %2$d (%3$s)، %4$s</string>
+    <string name="ludo_can_move_suffix">، يمكن التحرك</string>
+    <string name="ludo_position_yard">الساحة</string>
+    <string name="ludo_position_home">المنزل</string>
+    <string name="ludo_position_home_lane">ممر المنزل %1$d</string>
+    <string name="ludo_position_track">مربع المسار %1$d من 52</string>
+
+    <!-- Mahjong Solitaire -->
+    <string name="mahjongsolitaire_layout_turtle">السلحفاة</string>
+    <string name="mahjongsolitaire_layout_fortress">الحصن</string>
+    <string name="mahjongsolitaire_layout_temple">المعبد</string>
+    <string name="mahjongsolitaire_status_board_cleared">طُهّرت اللوحة!</string>
+    <string name="mahjongsolitaire_status_no_moves">لا حركات متبقة</string>
+    <string name="mahjongsolitaire_tile_selected">اُختير %1$s</string>
+    <string name="mahjongsolitaire_status_hint_match">تلميح: البلاطتان المميزتان متطابقتان</string>
+    <string name="mahjongsolitaire_status_pairs_cleared">طُهّرت الأزواج %1$d/72</string>
+    <string name="mahjongsolitaire_hint_button">تلميح</string>
+    <string name="mahjongsolitaire_caption_layout">فردي · تخطيط %1$s</string>
+    <string name="mahjongsolitaire_face_dot">نقطة %1$d</string>
+    <string name="mahjongsolitaire_face_bamboo">خيزران %1$d</string>
+    <string name="mahjongsolitaire_face_character">حرف %1$d</string>
+    <string name="mahjongsolitaire_face_east_wind">ريح الشرق</string>
+    <string name="mahjongsolitaire_face_south_wind">ريح الجنوب</string>
+    <string name="mahjongsolitaire_face_west_wind">ريح الغرب</string>
+    <string name="mahjongsolitaire_face_north_wind">ريح الشمال</string>
+    <string name="mahjongsolitaire_face_red_dragon">التنين الأحمر</string>
+    <string name="mahjongsolitaire_face_green_dragon">التنين الأخضر</string>
+    <string name="mahjongsolitaire_face_white_dragon">التنين الأبيض</string>
+    <string name="mahjongsolitaire_face_flower">زهرة</string>
+    <string name="mahjongsolitaire_face_season">فصل</string>
+    <string name="mahjongsolitaire_face_unknown">بلاطة مجهولة</string>
+    <string name="mahjongsolitaire_hint_suffix">، تلميح</string>
+    <string name="mahjongsolitaire_free_suffix">، حرة</string>
+    <string name="mahjongsolitaire_blocked_suffix">، محجوبة</string>
+
+    <!-- Mancala -->
+    <string name="mancala_status_to_move_again">دور %1$s في التحرك مجددًا</string>
+    <string name="mancala_pit_description">الحفرة %1$d، المقعد %2$d، %3$s</string>
+    <string name="mancala_pit_can_sow_suffix">، يمكن البذر</string>
+    <string name="mancala_pit_last_move_suffix">، الحركة الأخيرة</string>
+    <string name="mancala_store_description">مخزن المقعد %1$d، %2$s</string>
+    <plurals name="mancala_stones">
+        <item quantity="zero">لا أحجار</item>
+        <item quantity="one">حجر واحد</item>
+        <item quantity="two">حجران</item>
+        <item quantity="few">%1$d أحجار</item>
+        <item quantity="many">%1$d حجر</item>
+        <item quantity="other">%1$d حجر</item>
+    </plurals>
+
+    <!-- Mastermind -->
+    <string name="mastermind_status_guesses_left_won">التخمينات المتبقية: %1$d · كسرت الرمز!</string>
+    <string name="mastermind_status_guesses_left_out">التخمينات المتبقية: %1$d · نفدت التخمينات</string>
+    <string name="mastermind_status_guesses_left">التخمينات المتبقية: %1$d</string>
+    <string name="mastermind_tap_peg_hint">انقر وتدًا لتغيير اللون</string>
+    <string name="mastermind_caption_pegs_guesses">%1$d أوتاد · تبقّى %2$d تخمينات</string>
+    <string name="mastermind_no_guesses_yet">لا تخمينات بعد</string>
+    <string name="mastermind_position_description">الموضع %1$d، %2$s</string>
+    <string name="mastermind_feedback_description">%1$d أسود، %2$d أبيض</string>
+    <string name="mastermind_code_label">الرمز</string>
+    <string name="mastermind_result_code_was_guesses">كان الرمز %1$s، %2$s، %3$s، %4$s · اُستخدمت %5$d تخمينات</string>
+    <string name="mastermind_long_press_change_back">اضغط مطولًا للإعادة</string>
+    <string name="mastermind_colors_in_order">الألوان بالترتيب: %1$s</string>
+    <string name="mastermind_submit_guess">أرسل التخمين</string>
+
+    <!-- Match 3 Swap -->
+    <string name="match3swap_gem_amber">كهرماني</string>
+    <string name="match3swap_gem_fallback">جوهرة</string>
+    <string name="match3swap_target_label">الهدف</string>
+    <string name="match3swap_moves_left_label">الحركات المتبقية</string>
+    <string name="match3swap_gem_description">جوهرة %1$s عند الصف %2$d، العمود %3$d</string>
+
+    <!-- Memory -->
+    <string name="memory_caption_two_players">%1$s · Memory Match · لاعبان</string>
+    <string name="memory_caption_solo">%1$s · Memory Match · فردي</string>
+    <string name="memory_preparing_cards">جارٍ تجهيز البطاقات…</string>
+    <string name="memory_board_unavailable">لوحة Memory غير متاحة</string>
+    <string name="memory_result_title_won">وُجدت كل الأزواج</string>
+    <string name="memory_result_details_flips_time">%1$d قلبة · %2$d ث</string>
+    <string name="memory_result_details_scores_suffix">" · %1$d–%2$d زوج"</string>
+    <string name="memory_result_details_best_suffix">" · الأفضل %1$d ث"</string>
+    <string name="memory_pairs_score">%1$d – %2$d زوج</string>
+    <string name="memory_stats_time_flips">%1$d ث · %2$d قلبة</string>
+    <string name="memory_card_face_down">البطاقة %1$d، مقلوبة</string>
+    <string name="memory_card_revealed_symbol">البطاقة %1$d، كُشفت %2$s</string>
+    <string name="memory_card_revealed">البطاقة %1$d، كُشفت</string>
+    <string name="memory_card_matched_symbol">البطاقة %1$d، %2$s، طوبقت</string>
+    <string name="memory_card_matched">البطاقة %1$d، طُوبقت</string>
+    <string name="memory_card_matched_symbol_by">البطاقة %1$d، %2$s، طوبقت بواسطة %3$s</string>
+    <string name="memory_card_matched_by">البطاقة %1$d، طُوبقت بواسطة %2$s</string>
+    <plurals name="memory_pairs_left">
+        <item quantity="zero">لم يتبقَّ أي زوج</item>
+        <item quantity="one">تبقّى زوج واحد</item>
+        <item quantity="two">تبقّى زوجان</item>
+        <item quantity="few">تبقّى %1$d أزواج</item>
+        <item quantity="many">تبقّى %1$d زوجًا</item>
+        <item quantity="other">تبقّى %1$d زوجًا</item>
+    </plurals>
+
+    <!-- Minesweeper -->
+    <string name="minesweeper_caption">%1$s · Minesweeper</string>
+    <string name="minesweeper_caption_no_guess">%1$s · Minesweeper · بلا تخمين</string>
+    <string name="minesweeper_preparing_board">جارٍ تجهيز اللوحة…</string>
+    <string name="minesweeper_open_neighbors">افتح الجيران</string>
+    <string name="minesweeper_board_unavailable">لوحة Minesweeper غير متاحة</string>
+    <string name="minesweeper_result_title_won">طُهّرت اللوحة</string>
+    <string name="minesweeper_result_title_lost">أُصبت بلغم</string>
+    <string name="minesweeper_result_details_moves_time">%1$d حركة · %2$d ث</string>
+    <string name="minesweeper_result_details_best_suffix">" · الأفضل %1$d ث"</string>
+    <string name="minesweeper_mines_remaining">الألغام %1$d</string>
+    <string name="minesweeper_elapsed_seconds">%1$d ث</string>
+    <string name="minesweeper_no_guess_verified">لا تخمين — موثّق</string>
+    <string name="minesweeper_no_guess_not_verified">لا تخمين — غير موثّق</string>
+    <string name="minesweeper_reveal_action">اكشف</string>
+    <string name="minesweeper_mark_flag_action">علّم بعلم</string>
+    <string name="minesweeper_remove_flag_action">أزل العلم</string>
+    <string name="minesweeper_cell_hidden">الصف %1$d، العمود %2$d، مخفية</string>
+    <string name="minesweeper_cell_flag">الصف %1$d، العمود %2$d، علم</string>
+    <string name="minesweeper_cell_question_mark">الصف %1$d، العمود %2$d، علامة استفهام</string>
+    <string name="minesweeper_cell_clear">الصف %1$d، العمود %2$d، فارغة</string>
+    <string name="minesweeper_cell_adjacent_mines">الصف %1$d، العمود %2$d، %3$d ألغام مجاورة</string>
+    <string name="minesweeper_cell_mine">الصف %1$d، العمود %2$d، لغم</string>
+    <string name="minesweeper_cell_exploded_mine">الصف %1$d، العمود %2$d، لغم منفجر</string>
+    <string name="minesweeper_cell_incorrect_flag">الصف %1$d، العمود %2$d، علم خاطئ</string>
+
+    <!-- Nine Men\'s Morris -->
+    <string name="ninemensmorris_must_capture">على %1$s الأسر</string>
+    <string name="ninemensmorris_to_move_placing">دور %1$s · يضع</string>
+    <string name="ninemensmorris_to_move_flying">دور %1$s · يطير</string>
+    <string name="ninemensmorris_hand_to_place">%1$s: %2$d للوضع · %3$s: %4$d للوضع</string>
+    <string name="ninemensmorris_stones_on_board">%1$s: %2$d حجر · %3$s: %4$d حجر</string>
+    <string name="ninemensmorris_point_empty">النقطة %1$d، فارغة</string>
+    <string name="ninemensmorris_point_stone">النقطة %1$d، حجر %2$s</string>
+    <string name="ninemensmorris_can_capture_suffix">، يمكنه الأسر</string>
+    <string name="ninemensmorris_can_move_suffix">، يمكن التحرك</string>
+    <string name="ninemensmorris_last_move_suffix">، الحركة الأخيرة</string>
+</resources>

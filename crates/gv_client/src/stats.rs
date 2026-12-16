@@ -11,6 +11,11 @@ pub enum GameResult {
 
 /// Stats for one game in one bucket (for example `tictactoe` / `ai:hard`).
 /// Every game uses the same shape and fills in the fields that apply to it.
+///
+/// All mutating methods take `&mut self` because the Store layer owns
+/// immutability: it clones the existing line, mutates the clone, then stores
+/// the clone. This prevents several stores from changing nested score objects
+/// in place (PARITY.md bug).
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct StatLine {
@@ -26,20 +31,23 @@ pub struct StatLine {
 }
 
 impl StatLine {
+    /// Records one finished game. Returns nothing; callers can inspect the
+    /// mutated line afterwards. The Store clones before calling, so the
+    /// stored value is replaced wholesale rather than patched in place.
     pub fn record(&mut self, result: GameResult) {
-        self.played += 1;
+        self.played = self.played.saturating_add(1);
         match result {
             GameResult::Win => {
-                self.won += 1;
-                self.current_streak += 1;
+                self.won = self.won.saturating_add(1);
+                self.current_streak = self.current_streak.saturating_add(1);
                 self.best_streak = self.best_streak.max(self.current_streak);
             }
             GameResult::Loss => {
-                self.lost += 1;
+                self.lost = self.lost.saturating_add(1);
                 self.current_streak = 0;
             }
             GameResult::Draw => {
-                self.drawn += 1;
+                self.drawn = self.drawn.saturating_add(1);
                 self.current_streak = 0;
             }
         }
@@ -71,6 +79,13 @@ impl StatLine {
         }
         better
     }
+
+    /// Returns an independent copy with `result` applied, leaving `self`
+    /// untouched. Used by callers that want a purely functional update.
+    pub fn with_result(mut self, result: GameResult) -> Self {
+        self.record(result);
+        self
+    }
 }
 
 #[cfg(test)]
@@ -90,5 +105,13 @@ mod tests {
         assert!(!s.offer_time(5000), "a tie is not a new record");
         assert!(s.offer_time(4000));
         assert_eq!(s.best_time_ms, Some(4000));
+    }
+
+    #[test]
+    fn with_result_leaves_original_untouched() {
+        let base = StatLine::default();
+        let updated = base.clone().with_result(GameResult::Win);
+        assert_eq!((base.played, base.won), (0, 0), "original is unchanged");
+        assert_eq!((updated.played, updated.won), (1, 1));
     }
 }

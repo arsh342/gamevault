@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Animated controller mark for the Android 12+ splash screen (from
+     design/assets/splashscreen/one_ui_splash_animation_light.svg): a center
+     crop reveal (splash_crop, 450ms) opens first/concurrently, the coral
+     rounded square slides in from the right, the blue circle from the left,
+     their yellow overlap fades in, then the white d-pad and buttons pop.
+     Animators live in res/animator/splash_*.xml. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="160dp"
+            android:height="160dp"
+            android:viewportWidth="160"
+            android:viewportHeight="160">
+            <group android:name="splashCropGroup">
+                <clip-path
+                    android:name="splashCropClip"
+                    android:pathData="M48,48 L112,48 L112,112 L48,112 Z" />
+                <group
+                    android:name="markGroup"
+                    android:pivotX="80"
+                    android:pivotY="80"
+                    android:scaleX="0.64"
+                    android:scaleY="0.64">
+                    <group android:name="squareGroup">
+                        <path
+                            android:fillColor="#FF6B6B"
+                            android:pathData="M94.0,44.0 H122.0 A22.0,22.0 0 0 1 144.0,66.0 V94.0 A22.0,22.0 0 0 1 122.0,116.0 H94.0 A22.0,22.0 0 0 1 72.0,94.0 V66.0 A22.0,22.0 0 0 1 94.0,44.0 Z" />
+                    </group>
+                    <group android:name="circleGroup">
+                        <path
+                            android:fillColor="#3E91FF"
+                            android:pathData="M16.0,80.0 A40.0,40.0 0 1,0 96.0,80.0 A40.0,40.0 0 1,0 16.0,80.0" />
+                    </group>
+                    <group android:name="overlapGroup">
+                        <path
+                            android:fillColor="#FFC43D"
+                            android:pathData="M80.5,48.7 L77.7,51.3 L75.3,54.3 L73.6,57.8 L72.5,61.4 L72.0,65.2 L72.0,66.0 L72.0,94.0 L72.0,94.0 L72.3,97.8 L73.3,101.5 L74.9,105.0 L77.1,108.1 L79.9,110.9 L80.7,111.5 L80.6,111.5 L84.8,107.8 L88.4,103.5 L91.3,98.8 L93.6,93.7 L95.1,88.3 L95.9,82.8 L95.9,77.2 L95.1,71.7 L93.6,66.3 L91.3,61.2 L88.4,56.5 L84.8,52.2 L80.6,48.5 Z" />
+                    </group>
+                    <group android:name="dpadGroup" android:pivotX="48" android:pivotY="80">
+                        <path
+                            android:fillColor="#FFFFFF"
+                            android:pathData="M41.5,75.5 H54.5 A4.5,4.5 0 0 1 59.0,80.0 V80.0 A4.5,4.5 0 0 1 54.5,84.5 H41.5 A4.5,4.5 0 0 1 37.0,80.0 V80.0 A4.5,4.5 0 0 1 41.5,75.5 Z" />
+                        <path
+                            android:fillColor="#FFFFFF"
+                            android:pathData="M48.0,69.0 H48.0 A4.5,4.5 0 0 1 52.5,73.5 V86.5 A4.5,4.5 0 0 1 48.0,91.0 H48.0 A4.5,4.5 0 0 1 43.5,86.5 V73.5 A4.5,4.5 0 0 1 48.0,69.0 Z" />
+                    </group>
+                    <group android:name="buttonsGroup" android:pivotX="123" android:pivotY="83">
+                        <path
+                            android:fillColor="#FFFFFF"
+                            android:pathData="M109.5,90.0 A6.5,6.5 0 1,0 122.5,90.0 A6.5,6.5 0 1,0 109.5,90.0 M123.5,76.0 A6.5,6.5 0 1,0 136.5,76.0 A6.5,6.5 0 1,0 123.5,76.0" />
+                    </group>
+                </group>
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="splashCropClip" android:animation="@animator/splash_crop" />
+    <target android:name="squareGroup" android:animation="@animator/splash_square" />
+    <target android:name="circleGroup" android:animation="@animator/splash_circle" />
+    <target android:name="overlapGroup" android:animation="@animator/splash_overlap" />
+    <target android:name="dpadGroup" android:animation="@animator/splash_dpad" />
+    <target android:name="buttonsGroup" android:animation="@animator/splash_buttons" />
+</animated-vector>

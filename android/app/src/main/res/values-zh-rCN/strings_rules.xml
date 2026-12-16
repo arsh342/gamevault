@@ -1,0 +1,478 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Rules sheet section labels -->
+    <string name="rules_goal">目标</string>
+    <string name="rules_how_to_play">怎么玩</string>
+    <string name="rules_tips">小贴士</string>
+
+    <!-- tictactoe -->
+    <string name="rules_tictactoe_goal">率先连成三个己方标记。</string>
+    <string name="rules_tictactoe_step_1">轮流在3×3网格的空格中落下你的标记（X或O）。</string>
+    <string name="rules_tictactoe_step_2">横、竖或斜连成三个己方标记即可获胜。</string>
+    <string name="rules_tictactoe_step_3">若棋盘填满仍无三连，则为平局。</string>
+    <string name="rules_tictactoe_tip_1">当对手连成两子时，及时阻拦。</string>
+
+    <!-- fourinarow -->
+    <string name="rules_fourinarow_goal">率先连成四个己方棋子。</string>
+    <string name="rules_fourinarow_step_1">点按一列，落下你的棋子。</string>
+    <string name="rules_fourinarow_step_2">棋子会落在该列最低的空格中，自下而上堆叠。</string>
+    <string name="rules_fourinarow_step_3">横、竖或斜连成四子即可获胜。</string>
+    <string name="rules_fourinarow_tip_1">棋子总会落到所在列底部——先规划落点。</string>
+
+    <!-- checkers -->
+    <string name="rules_checkers_goal">吃掉或困住对手的全部棋子。</string>
+    <string name="rules_checkers_step_1">让棋子沿对角线向前移动一格。</string>
+    <string name="rules_checkers_step_2">跳过相邻的对手棋子即可吃掉它。吃子是强制的，且只要还能继续跳，就必须连跳。</string>
+    <string name="rules_checkers_step_3">到达对面的底行即可成王，并获得向后移动的能力。</string>
+    <string name="rules_checkers_step_4">吃掉对手全部棋子，或令对手无合法步数，即可获胜。</string>
+
+    <!-- dotsboxes -->
+    <string name="rules_dotsboxes_goal">在网格填满时，夺得比对手更多的方格。</string>
+    <string name="rules_dotsboxes_step_1">每回合在相邻的两个点之间画一条边。</string>
+    <string name="rules_dotsboxes_step_2">补齐方格的第四条边即可夺得该方格，并再走一步。</string>
+    <string name="rules_dotsboxes_step_3">网格填满时，方格较多者获胜。</string>
+    <string name="rules_dotsboxes_tip_1">夺得方格可获得额外回合——连锁夺格以持续行动。</string>
+
+    <!-- ludo -->
+    <string name="rules_ludo_goal">让四颗棋子绕棋盘一周，率先全部到家。</string>
+    <string name="rules_ludo_step_1">掷骰子，并让对应棋子沿棋盘移动。</string>
+    <string name="rules_ludo_step_2">掷出6即可让一颗棋子离开基地进入赛道。</string>
+    <string name="rules_ludo_step_3">落在对手棋子上可将其送回基地。</string>
+    <string name="rules_ludo_step_4">让四颗棋子全部安全到家即可获胜。</string>
+
+    <!-- chess -->
+    <string name="rules_chess_goal">将对手的王将死。</string>
+    <string name="rules_chess_step_1">轮流在8×8棋盘上移动一枚棋子，落到对手棋子上即可吃子。</string>
+    <string name="rules_chess_step_2">兵到达对面底行即可升变。</string>
+    <string name="rules_chess_step_3">允许王车易位等特殊走法。</string>
+    <string name="rules_chess_step_4">将王将军且对方无路可逃（将死）即可获胜。</string>
+
+    <!-- reversi -->
+    <string name="rules_reversi_goal">终局时棋盘上的棋子比对手多。</string>
+    <string name="rules_reversi_step_1">落子时用己方棋子夹住一排对手棋子。</string>
+    <string name="rules_reversi_step_2">被夹住的棋子全部翻为己方颜色。</string>
+    <string name="rules_reversi_step_3">若无合法落子点，本回合跳过。</string>
+    <string name="rules_reversi_step_4">双方都无子可下时，棋子较多者获胜。</string>
+
+    <!-- gomoku -->
+    <string name="rules_gomoku_goal">率先连成五颗或更多棋子的不间断直线。</string>
+    <string name="rules_gomoku_step_1">轮流在15×15棋盘的任意空格落下一子。</string>
+    <string name="rules_gomoku_step_2">棋子落下后不再移动——每颗棋子都永久留存。</string>
+    <string name="rules_gomoku_step_3">横、竖或斜连成五颗或更多己方棋子即可获胜。</string>
+
+    <!-- mancala -->
+    <string name="rules_mancala_goal">终局时仓库中的石子比对手多。</string>
+    <string name="rules_mancala_step_1">拿起自己一方一坑中的全部石子，沿棋盘逐颗播下。</string>
+    <string name="rules_mancala_step_2">播种时跳过对手的仓库。</string>
+    <string name="rules_mancala_step_3">最后一颗落在己方仓库可再走一步；落在己方空坑可吃掉该石子和对面的坑。</string>
+    <string name="rules_mancala_step_4">一方挖空时游戏结束，剩余石子扫入各自仓库——仓库石子多者胜。</string>
+    <string name="rules_mancala_tip_1">提前数清落点：最后一颗的位置决定吃子和额外回合。</string>
+
+    <!-- pig -->
+    <string name="rules_pig_goal">率先存满100分。</string>
+    <string name="rules_pig_step_1">反复掷骰，每次结果累加到本回合总分。</string>
+    <string name="rules_pig_step_2">掷出1即爆牌，失去本回合全部得分。</string>
+    <string name="rules_pig_step_3">选择存分以保住本回合总分。</string>
+    <string name="rules_pig_step_4">率先存满100分者获胜。</string>
+    <string name="rules_pig_tip_1">早早存分可保住小额总分；继续冒险可能全盘皆输。</string>
+
+    <!-- sudoku -->
+    <string name="rules_sudoku_goal">填满9×9网格，使每行、每列和每个3×3宫都恰好包含数字1到9一次。</string>
+    <string name="rules_sudoku_step_1">点按格子并填入1到9的数字。</string>
+    <string name="rules_sudoku_step_2">每行、每列和每个3×3宫都必须恰好包含每个数字一次。</string>
+    <string name="rules_sudoku_step_3">填错算一次错误——三错则游戏失败。</string>
+    <string name="rules_sudoku_step_4">完成整个网格即可获胜。</string>
+    <string name="rules_sudoku_tip_1">先从在行、列或宫中出现次数最多的数字入手。</string>
+
+    <!-- memory -->
+    <string name="rules_memory_goal">找出每组配对的牌。双人局中，以配对数多者胜。</string>
+    <string name="rules_memory_step_1">一次翻开两张背面朝上的牌查看。</string>
+    <string name="rules_memory_step_2">配对的牌保持面朝上——双人局中可再走一次。</string>
+    <string name="rules_memory_step_3">不配对的牌会翻回背面。</string>
+    <string name="rules_memory_step_4">清除全部牌对以结束游戏。</string>
+
+    <!-- wordsearch -->
+    <string name="rules_wordsearch_goal">找出字母网格中隐藏的每个单词。</string>
+    <string name="rules_wordsearch_step_1">沿直线拖过字母以选中单词。</string>
+    <string name="rules_wordsearch_step_2">单词可横向、纵向或斜向排列——高难度时也可逆向。</string>
+    <string name="rules_wordsearch_step_3">找齐列表中的每个单词即可获胜。</string>
+
+    <!-- crossword -->
+    <string name="rules_crossword_goal">用正确的字母填满每个白色格。</string>
+    <string name="rules_crossword_step_1">选择一条线索，再点按该词槽中的格子。</string>
+    <string name="rules_crossword_step_2">逐字母输入答案。</string>
+    <string name="rules_crossword_step_3">正确填满每个白色格即可完成网格。</string>
+    <string name="rules_crossword_tip_1">交叉的答案能锁定字母——利用它们核对猜测。</string>
+
+    <!-- minesweeper -->
+    <string name="rules_minesweeper_goal">在不踩中地雷的情况下翻开每个安全格。</string>
+    <string name="rules_minesweeper_step_1">点按格子翻开——数字表示周围相触的地雷数。</string>
+    <string name="rules_minesweeper_step_2">为你认为藏有地雷的格子插旗标记。</string>
+    <string name="rules_minesweeper_step_3">踩中地雷即失败。</string>
+    <string name="rules_minesweeper_step_4">翻开每个安全格即可获胜。</string>
+    <string name="rules_minesweeper_tip_1">数字包括斜角邻格——从最大的数字入手。</string>
+
+    <!-- wordhunch -->
+    <string name="rules_wordhunch_goal">在六次猜测内找出隐藏的五字母单词。</string>
+    <string name="rules_wordhunch_step_1">输入一个真实的五字母单词作为猜测。</string>
+    <string name="rules_wordhunch_step_2">绿色表示字母和位置都对；黄色表示字母对但位置错；灰色表示单词中没有此字母。</string>
+    <string name="rules_wordhunch_step_3">利用颜色在六次猜测内缩小范围。</string>
+    <string name="rules_wordhunch_tip_1">将已确认的字母换到新位置复用，能更快验证。</string>
+
+    <!-- stackfall -->
+    <string name="rules_stackfall_goal">在堆叠触顶前消除整行以获得最高分。</string>
+    <string name="rules_stackfall_step_1">左右移动每个下落方块，旋转它，再让它落入井中。</string>
+    <string name="rules_stackfall_step_2">补满整行即可消除得分。</string>
+    <string name="rules_stackfall_step_3">堆叠触顶时游戏结束——去追逐最高分吧。</string>
+
+    <!-- hanoi -->
+    <string name="rules_hanoi_goal">把整摞圆盘有序地移到最远的柱上。</string>
+    <string name="rules_hanoi_step_1">一次只能在柱之间移动一个圆盘。</string>
+    <string name="rules_hanoi_step_2">绝不能把大圆盘压在小圆盘上面。</string>
+    <string name="rules_hanoi_step_3">在最后一根柱上按序堆满整摞即可获胜。</string>
+    <string name="rules_hanoi_tip_1">把中间柱当临时中转——提前规划圆盘大小。</string>
+
+    <!-- tile2048 -->
+    <string name="rules_tile2048_goal">合成一个价值2048的方块。</string>
+    <string name="rules_tile2048_step_1">滑动或使用方向键，让全部方块向一个方向移动。</string>
+    <string name="rules_tile2048_step_2">相邻的相同数字方块合并为其总和。</string>
+    <string name="rules_tile2048_step_3">每次移动后都会出现一个新方块。</string>
+    <string name="rules_tile2048_step_4">合成2048方块即可获胜。</string>
+    <string name="rules_tile2048_tip_1">把最大方块留在一角，围绕它搭建。</string>
+
+    <!-- ninemensmorris -->
+    <string name="rules_ninemensmorris_goal">把对手减少到不足三颗棋子，或困住对方使之无路可走。</string>
+    <string name="rules_ninemensmorris_step_1">轮流将九颗棋子逐颗放到空格点上。</string>
+    <string name="rules_ninemensmorris_step_2">然后沿线将棋子移到相邻的空格。</string>
+    <string name="rules_ninemensmorris_step_3">连成三子一线（磨坊）即可移走对手一颗棋子。</string>
+    <string name="rules_ninemensmorris_step_4">只剩三颗棋子时，可以飞到任意空格。</string>
+    <string name="rules_ninemensmorris_step_5">对手不足三颗子或无合法步数时获胜。</string>
+
+    <!-- backgammon -->
+    <string name="rules_backgammon_goal">率先收齐全部十五颗棋子。</string>
+    <string name="rules_backgammon_step_1">掷两颗骰子，按点数向己方主场方向绕盘移动棋子。</string>
+    <string name="rules_backgammon_step_2">落在孤立的对手棋子上可将其送回栏位。</string>
+    <string name="rules_backgammon_step_3">把全部棋子带回家并收起。</string>
+    <string name="rules_backgammon_step_4">收齐全部十五颗棋子即可获胜。</string>
+
+    <!-- ultimatetictactoe -->
+    <string name="rules_ultimatetictactoe_goal">在大棋盘上连赢三块小棋盘。</string>
+    <string name="rules_ultimatetictactoe_step_1">在小3×3棋盘上连成三子即可赢下一块小盘。</string>
+    <string name="rules_ultimatetictactoe_step_2">你所在的空格决定对手下一回合必须下哪块小盘。</string>
+    <string name="rules_ultimatetictactoe_step_3">若该小盘已结束，对手可任选一块未结束的小盘。</string>
+    <string name="rules_ultimatetictactoe_step_4">在大棋盘上连赢三块小盘即赢得整局。</string>
+
+    <!-- hangman -->
+    <string name="rules_hangman_goal">在错误猜测达到六次前揭示隐藏单词。</string>
+    <string name="rules_hangman_step_1">逐个点按字母来猜隐藏单词。</string>
+    <string name="rules_hangman_step_2">猜对会揭示该字母出现的全部位置。</string>
+    <string name="rules_hangman_step_3">在六次错误内揭示整个单词即可获胜。</string>
+
+    <!-- blackjack -->
+    <string name="rules_blackjack_goal">点数不超过21并胜过庄家。</string>
+    <string name="rules_blackjack_step_1">你与庄家各发两张牌。</string>
+    <string name="rules_blackjack_step_2">要牌增加点数，或停牌保留当前点数。</string>
+    <string name="rules_blackjack_step_3">超过21点即爆牌并输掉本局。</string>
+    <string name="rules_blackjack_step_4">不爆牌并胜过庄家即赢得本局。</string>
+
+    <!-- farkle -->
+    <string name="rules_farkle_goal">率先存满1000分。</string>
+    <string name="rules_farkle_step_1">掷五颗骰子。</string>
+    <string name="rules_farkle_step_2">放好得分的骰子，再掷其余骰子，或将本回合总分存入。</string>
+    <string name="rules_farkle_step_3">掷骰不得分即为Farkle，失去本回合总分。</string>
+    <string name="rules_farkle_step_4">率先存满1000分者获胜。</string>
+
+    <!-- nonogram -->
+    <string name="rules_nonogram_goal">按行列数字填充格子，画出隐藏图片。</string>
+    <string name="rules_nonogram_step_1">每行、每列旁的数字按顺序告诉该线中已填充段的长度。</string>
+    <string name="rules_nonogram_step_2">将格子涂满，或在确定留空时打叉标记。</string>
+    <string name="rules_nonogram_step_3">让填充格与图片完全一致即可获胜。</string>
+    <string name="rules_nonogram_tip_1">从最长的数字入手——可能性最少。</string>
+
+    <!-- lightsout -->
+    <string name="rules_lightsout_goal">熄灭所有灯。</string>
+    <string name="rules_lightsout_step_1">点按一灯即可切换其亮灭。</string>
+    <string name="rules_lightsout_step_2">它的上下左右邻灯会随之一起切换。</string>
+    <string name="rules_lightsout_step_3">熄灭所有灯即可获胜。</string>
+    <string name="rules_lightsout_tip_1">点同一灯两次等于取消——只有点一次的灯才重要。</string>
+
+    <!-- pegsolitaire -->
+    <string name="rules_pegsolitaire_goal">让棋盘上只剩一颗棋钉。</string>
+    <string name="rules_pegsolitaire_step_1">让一颗棋钉跳过相邻棋钉落入空格；被跳过的棋钉会被移除。</string>
+    <string name="rules_pegsolitaire_step_2">能跳就继续跳。</string>
+    <string name="rules_pegsolitaire_step_3">只剩一颗棋钉即可获胜。</string>
+
+    <!-- fifteenpuzzle -->
+    <string name="rules_fifteenpuzzle_goal">将方块按1到15排列，空格在右下角。</string>
+    <string name="rules_fifteenpuzzle_step_1">点按或滑动空格旁的方块，使其滑入空格。</string>
+    <string name="rules_fifteenpuzzle_step_2">逐行将方块排入数字顺序。</string>
+    <string name="rules_fifteenpuzzle_step_3">最终1到15各归其位，空格在右下角。</string>
+    <string name="rules_fifteenpuzzle_tip_1">先解最上面一行，再向下处理——最后几行最棘手。</string>
+
+    <!-- flow -->
+    <string name="rules_flow_goal">连接每对同色圆点。</string>
+    <string name="rules_flow_step_1">点按一个彩色圆点，再点按相邻空格延长其路径。</string>
+    <string name="rules_flow_step_2">引导每条路径到达同色圆点，且不得交叉其他路径。</string>
+    <string name="rules_flow_step_3">路径不能共用格子，也不能进入另一对的端点。</string>
+    <string name="rules_flow_step_4">连接所有配对即可获胜——本版本不要求填满每格。</string>
+    <string name="rules_flow_tip_1">点按路径尖端后的格子可回退一格。</string>
+
+    <!-- wordscramble -->
+    <string name="rules_wordscramble_goal">正确拼出单词。</string>
+    <string name="rules_wordscramble_step_1">调换字母方块，拼出目标单词。</string>
+    <string name="rules_wordscramble_step_2">仅调换字母不能获胜——必须在拼对时按“检查”。</string>
+    <string name="rules_wordscramble_step_3">三次检查错误即失败。</string>
+
+    <!-- wordladder -->
+    <string name="rules_wordladder_goal">在12步内从起始词到达目标词。</string>
+    <string name="rules_wordladder_step_1">每一步只改变当前单词的一个字母。</string>
+    <string name="rules_wordladder_step_2">每一步都必须是真实单词，且每个词不能重复使用。</string>
+    <string name="rules_wordladder_step_3">在12步内到达目标词即可获胜。</string>
+
+    <!-- gofish -->
+    <string name="rules_gofish_goal">收集最多的成套牌——同一面值的全部四张牌。</string>
+    <string name="rules_gofish_step_1">向对手要你手持面值的牌。</string>
+    <string name="rules_gofish_step_2">若对方有该面值的牌，全部拿走再继续要。</string>
+    <string name="rules_gofish_step_3">否则去“钓鱼”，从鱼塘抽牌。</string>
+    <string name="rules_gofish_step_4">四张同面值牌凑成一套放下；套数最多者获胜。</string>
+
+    <!-- crazyeights -->
+    <string name="rules_crazyeights_goal">率先清空手牌。</string>
+    <string name="rules_crazyeights_step_1">打出与弃牌堆花色或点数相同的牌——或随时打出8。</string>
+    <string name="rules_crazyeights_step_2">8是万能牌，可以指定要匹配的花色。</string>
+    <string name="rules_crazyeights_step_3">只有无牌可打时才能抽牌，且抽到的牌当回合不打出。</string>
+    <string name="rules_crazyeights_step_4">清空手牌即可获胜。</string>
+    <string name="rules_crazyeights_tip_1">尽量留住8——它什么都能打，还能更改花色。</string>
+
+    <!-- mastermind -->
+    <string name="rules_mastermind_goal">在十次猜测内破解隐藏的四钉密码。</string>
+    <string name="rules_mastermind_step_1">猜测由四颗彩色棋钉组成的隐藏密码——颜色可以重复。</string>
+    <string name="rules_mastermind_step_2">黑钉表示颜色和位置都对；白钉表示颜色对但位置错。</string>
+    <string name="rules_mastermind_step_3">在十次猜测内破解密码即可获胜。</string>
+    <string name="rules_mastermind_tip_1">一次只改一钉，让每轮提供更多信息。</string>
+
+    <!-- yahtzee -->
+    <string name="rules_yahtzee_goal">在整张计分表上取得最高总分。</string>
+    <string name="rules_yahtzee_step_1">你有13个回合，每个计分类别一回合。</string>
+    <string name="rules_yahtzee_step_2">每回合最多掷三次，掷之间保留想要的骰子。</string>
+    <string name="rules_yahtzee_step_3">在开放类别中计分，然后填满整张计分表。</string>
+
+    <!-- liarsdice -->
+    <string name="rules_liarsdice_goal">成为最后仍握有骰子的玩家。</string>
+    <string name="rules_liarsdice_step_1">每位玩家藏五颗骰子。</string>
+    <string name="rules_liarsdice_step_2">你的回合可加码叫牌——声称场上所有骰子中某面值数量更多——或质疑现有叫牌。</string>
+    <string name="rules_liarsdice_step_3">叫牌必须不断增加。质疑失败者失去一颗骰子。</string>
+    <string name="rules_liarsdice_step_4">最后仍有骰子者获胜。</string>
+
+    <!-- setgame -->
+    <string name="rules_setgame_goal">尽可能多地找出三张牌的组合。</string>
+    <string name="rules_setgame_step_1">点选任意三张牌即可认领。</string>
+    <string name="rules_setgame_step_2">三张牌成组需满足每个属性——如颜色、形状、填充和数量——要么三张全同，要么三张全异。</string>
+    <string name="rules_setgame_step_3">尽可能多找组合；误认一次算一次错误。</string>
+
+    <!-- klondike -->
+    <string name="rules_klondike_goal">把全部牌移到四个回收堆。</string>
+    <string name="rules_klondike_step_1">回收堆按每种花色从A到K向上叠牌。</string>
+    <string name="rules_klondike_step_2">桌面牌列按红黑交替递减叠放，空列只能放K。</string>
+    <string name="rules_klondike_step_3">每次从牌堆抽一张牌。</string>
+    <string name="rules_klondike_step_4">把全部牌移到回收堆即可获胜。</string>
+
+    <!-- freecell -->
+    <string name="rules_freecell_goal">把全部52张牌移到四个回收堆。</string>
+    <string name="rules_freecell_step_1">全部牌面朝上分布在八列桌面牌中。</string>
+    <string name="rules_freecell_step_2">将单张牌停入四个空闲格。</string>
+    <string name="rules_freecell_step_3">回收堆按每种花色从A到K向上叠排；各列按红黑交替递减叠放。</string>
+    <string name="rules_freecell_step_4">把全部52张牌移到回收堆即可获胜。</string>
+
+    <!-- simon -->
+    <string name="rules_simon_goal">通过重复每组颜色序列完成全部20个回合。</string>
+    <string name="rules_simon_step_1">观看颜色序列闪亮。</string>
+    <string name="rules_simon_step_2">以相同顺序重复它。</string>
+    <string name="rules_simon_step_3">每完成一个回合，序列就多增加一种颜色。</string>
+    <string name="rules_simon_step_4">按错颜色则游戏结束；完成全部20个回合即可获胜。</string>
+
+    <!-- reactionsprint -->
+    <string name="rules_reactionsprint_goal">无抢跑地完成全部五个回合。</string>
+    <string name="rules_reactionsprint_step_1">等待信号变绿。</string>
+    <string name="rules_reactionsprint_step_2">变绿后尽快点按。</string>
+    <string name="rules_reactionsprint_step_3">提早点按算抢跑，不要抢跑。</string>
+    <string name="rules_reactionsprint_step_4">完成全部五回合即完成冲刺。</string>
+
+    <!-- whackamole -->
+    <string name="rules_whackamole_goal">在计时结束前达到目标击中数。</string>
+    <string name="rules_whackamole_step_1">在地鼠缩回去之前点按它。</string>
+    <string name="rules_whackamole_step_2">金地鼠分值更高，点空格则扣分。</string>
+    <string name="rules_whackamole_step_3">在计时结束前达到目标击中数即可获胜。</string>
+
+    <!-- snake -->
+    <string name="rules_snake_goal">不撞毁地尽可能多吃，冲高分。</string>
+    <string name="rules_snake_step_1">滑动或使用屏幕控件操控贪吃蛇吃食变长。</string>
+    <string name="rules_snake_step_2">不能停下、不能掉头咬到自己，也不能撞墙。</string>
+    <string name="rules_snake_step_3">不撞毁地尽可能多吃以追逐高分。</string>
+
+    <!-- stacker -->
+    <string name="rules_stacker_goal">在塔不倒的情况下将方块叠到顶层。</string>
+    <string name="rules_stacker_step_1">每层方块左右滑动——按压即落块。</string>
+    <string name="rules_stacker_step_2">只有与下层重叠的部分保留，悬出部分被切掉。</string>
+    <string name="rules_stacker_step_3">完美落点可吸附复位并使方块变宽。</string>
+    <string name="rules_stacker_step_4">完全落空则塔塌；叠到顶层即获胜。</string>
+
+    <!-- flappy -->
+    <string name="rules_flappy_goal">穿过管道缝隙飞行以获得最高分。</string>
+    <string name="rules_flappy_step_1">点按振翅上升，停止点按则下落。</string>
+    <string name="rules_flappy_step_2">穿过管道缝隙，不要撞管道或地面。</string>
+    <string name="rules_flappy_step_3">穿过每个缝隙记一分，去追逐最高分。</string>
+
+    <!-- breakout -->
+    <string name="rules_breakout_goal">清除砖块，不要让球滑过挡板。</string>
+    <string name="rules_breakout_step_1">左右移动挡板，将球弹向高墙的砖墙。</string>
+    <string name="rules_breakout_step_2">球停在挡板上时，点按“开始”发球。</string>
+    <string name="rules_breakout_step_3">清除砖块即可进入下一关。</string>
+    <string name="rules_breakout_step_4">不要让球滑过挡板，否则损失一条命。</string>
+
+    <!-- numberguess -->
+    <string name="rules_numberguess_goal">在你难度的猜测上限内找出秘密数字。</string>
+    <string name="rules_numberguess_step_1">输入猜测以找出秘密数字。</string>
+    <string name="rules_numberguess_step_2">系统会告诉你每次猜测偏高或偏低，以及更接近还是更远。</string>
+    <string name="rules_numberguess_step_3">在你难度的猜测上限内找到即获胜。</string>
+
+    <!-- higherorlower -->
+    <string name="rules_higherorlower_goal">连续正确判断十次。</string>
+    <string name="rules_higherorlower_step_1">看当前牌，其大小从A最小到K最大。</string>
+    <string name="rules_higherorlower_step_2">判断下一张牌更大还是更小。</string>
+    <string name="rules_higherorlower_step_3">平局使连续重置但不扣命；判断错误扣三条命中的一条。</string>
+    <string name="rules_higherorlower_step_4">连续正确十次即获胜。</string>
+
+    <!-- sokoban -->
+    <string name="rules_sokoban_goal">把每个箱子推到目标格上。</string>
+    <string name="rules_sokoban_step_1">用滑动、点按相邻格，或方向键移动。</string>
+    <string name="rules_sokoban_step_2">走进箱子可将其推一格——但永远不能拉箱子。</string>
+    <string name="rules_sokoban_step_3">把每个箱子都推到目标格上即可完成本关。</string>
+    <string name="rules_sokoban_tip_1">用撤销脱困角落里的箱子——箱子无法拉出。</string>
+
+    <!-- tripeaks -->
+    <string name="rules_tripeaks_goal">清除三座山峰。</string>
+    <string name="rules_tripeaks_step_1">点按一张比弃牌大一级或小一级的明牌将其移除，露出下方牌。</string>
+    <string name="rules_tripeaks_step_2">卡住时点按牌堆抽新弃牌——本版本牌堆不会回收。</string>
+    <string name="rules_tripeaks_step_3">清除三座山峰即可获胜。</string>
+    <string name="rules_tripeaks_tip_1">点数循环：K可以打在A上，A也可以打在K上。</string>
+
+    <!-- dominoes -->
+    <string name="rules_dominoes_goal">率先清空手牌。</string>
+    <string name="rules_dominoes_step_1">将手牌打到牌链的任一开放端，数字必须匹配该端。</string>
+    <string name="rules_dominoes_step_2">若无合适的牌，从骨牌堆抽一张，本回合结束。</string>
+    <string name="rules_dominoes_step_3">清空手牌即可获胜。</string>
+
+    <!-- dicepoker -->
+    <string name="rules_dicepoker_goal">率先赢得10轮。</string>
+    <string name="rules_dicepoker_step_1">每轮双方各掷五颗骰子。</string>
+    <string name="rules_dicepoker_step_2">最多再重掷两次——总共三次——然后停手摊牌。</string>
+    <string name="rules_dicepoker_step_3">更好的扑克牌赢得该轮；率先赢满10轮者胜。</string>
+
+    <!-- tangram -->
+    <string name="rules_tangram_goal">将七块拼图恰好放入轮廓内。</string>
+    <string name="rules_tangram_step_1">选择七块拼图之一，用控件移动、旋转和翻转它。</string>
+    <string name="rules_tangram_step_2">每块拼图必须在轮廓内，不得重叠，也不得留空隙。</string>
+    <string name="rules_tangram_step_3">把七巧板恰好拼进图形即可获胜。</string>
+
+    <!-- anagramrush -->
+    <string name="rules_anagramrush_goal">在倒计时结束前尽可能多解单词。</string>
+    <string name="rules_anagramrush_step_1">尽可能快地拼出每个单词。</string>
+    <string name="rules_anagramrush_step_2">每解出一个单词都增加得分。</string>
+    <string name="rules_anagramrush_step_3">在时间耗尽前尽可能多解。</string>
+
+    <!-- blockblast -->
+    <string name="rules_blockblast_goal">放置方块消除整行，尽可能持久地继续。</string>
+    <string name="rules_blockblast_step_1">从三块备选方块中点选一个，再点按8×8棋盘上的放置位置。</string>
+    <string name="rules_blockblast_step_2">整行和整列消除并得分。</string>
+    <string name="rules_blockblast_step_3">三块方块全部用完后备选区才补充。</string>
+    <string name="rules_blockblast_step_4">当剩余方块无处可放时游戏结束。</string>
+
+    <!-- connections -->
+    <string name="rules_connections_goal">把16个单词分成四个隐藏的四词组。</string>
+    <string name="rules_connections_step_1">点选四个单词并作为一组提交。</string>
+    <string name="rules_connections_step_2">分组正确即解出；提交错误消耗四次错误机会之一，用尽则失败。</string>
+    <string name="rules_connections_step_3">解出全部四组即可获胜。</string>
+
+    <!-- watersort -->
+    <string name="rules_watersort_goal">按颜色分类，使每管只含一种颜色。</string>
+    <string name="rules_watersort_step_1">点选一管试管，再点另一管进行倒水。</string>
+    <string name="rules_watersort_step_2">只能把顶层颜色倒到同色或空试管中。</string>
+    <string name="rules_watersort_step_3">按颜色分类，使每管只含一种颜色。</string>
+
+    <!-- battleship -->
+    <string name="rules_battleship_goal">击沉敌方全部五艘船。</string>
+    <string name="rules_battleship_step_1">把五艘船（长度从五到二）横或竖成直线藏入网格，不得重叠。</string>
+    <string name="rules_battleship_step_2">轮流向对方网格开火；每发无论命中与否都换手。</string>
+    <string name="rules_battleship_step_3">击沉全部五艘敌船即可获胜。</string>
+
+    <!-- match3swap -->
+    <string name="rules_match3swap_goal">在步数耗尽前达到目标得分。</string>
+    <string name="rules_match3swap_step_1">交换相邻两颗宝石，在横向或竖向组成三颗或以上同色连线。</string>
+    <string name="rules_match3swap_step_2">消除后上方宝石下落，顶部补充新宝石，可能触发连锁。</string>
+    <string name="rules_match3swap_step_3">在步数耗尽前达到目标得分即可获胜。</string>
+
+    <!-- ginrummy -->
+    <string name="rules_ginrummy_goal">率先达到100分。</string>
+    <string name="rules_ginrummy_step_1">从牌堆或弃牌堆抽牌，然后弃掉一张。</string>
+    <string name="rules_ginrummy_step_2">组三张或四张同面值牌，或同花三张以上顺子。</string>
+    <string name="rules_ginrummy_step_3">剩余未组牌总分不超过十分时敲牌，或冲击零分Gin。</string>
+    <string name="rules_ginrummy_step_4">率先达到100分者获胜。</string>
+
+    <!-- quoridor -->
+    <string name="rules_quoridor_goal">让你的棋子率先到达9×9棋盘的对面。</string>
+    <string name="rules_quoridor_step_1">每回合沿正交方向向对面移动一格。</string>
+    <string name="rules_quoridor_step_2">面对面时可直跳过对手；若跳路被堵，可斜走到其身旁。</string>
+    <string name="rules_quoridor_step_3">你有十面墙阻挡路径，但墙绝不能让任一棋子无路到达终点。</string>
+
+    <!-- spellingbee -->
+    <string name="rules_spellingbee_goal">用七个蜂巢字母尽可能多组词。</string>
+    <string name="rules_spellingbee_step_1">按顺序点选蜂巢字母，组成至少四个字母的单词。</string>
+    <string name="rules_spellingbee_step_2">每个词必须使用中心字母、是真实单词，且不能重复已找到的词。</string>
+    <string name="rules_spellingbee_step_3">四字母词得一分，更长单词按字母计分，使用全部七个字母的全字母词可得奖励。</string>
+    <string name="rules_spellingbee_step_4">完成时随时按“完成”。</string>
+
+    <!-- emojiguess -->
+    <string name="rules_emojiguess_goal">读懂表情符号，说出它们提示的电影、地点、人物或事物名称。</string>
+    <string name="rules_emojiguess_step_1">看表情符号和类别提示。</string>
+    <string name="rules_emojiguess_step_2">选出你认为表情指向的名称。</string>
+    <string name="rules_emojiguess_step_3">选对得分并延长连续；选错消耗三条命中的一条。</string>
+    <string name="rules_emojiguess_step_4">持续到生命用尽，并追逐新纪录。</string>
+    <string name="rules_emojiguess_tip_1">从左到右读表情——按顺序的颜色、动作和物品通常拼出名称。</string>
+    <string name="rules_emojiguess_tip_2">利用类别：地点不是电影。</string>
+
+    <!-- videopoker -->
+    <string name="rules_videopoker_goal">用起始代币玩出大额赔付，目标是Jacks or Better以上牌型。</string>
+    <string name="rules_videopoker_step_1">下注——你从100个代币开始。</string>
+    <string name="rules_videopoker_step_2">发五张牌；点按牌保留想要的牌。</string>
+    <string name="rules_videopoker_step_3">为其余牌补抽替换。</string>
+    <string name="rules_videopoker_step_4">Jacks or Better以上牌型增加余额。代币用尽时本局结束。</string>
+
+    <!-- onitama -->
+    <string name="rules_onitama_goal">吃掉敌王，或把己方王送上敌方神社。</string>
+    <string name="rules_onitama_step_1">选择你的两张移动卡之一，按从己方视角看卡牌标记格移动棋子。可以吃掉敌棋。</string>
+    <string name="rules_onitama_step_2">用过的卡牌与中立卡交换。</string>
+    <string name="rules_onitama_step_3">吃掉敌王或己王登上敌神社即可获胜。</string>
+
+    <!-- mahjongsolitaire -->
+    <string name="rules_mahjongsolitaire_goal">清除整个布局。</string>
+    <string name="rules_mahjongsolitaire_step_1">点按一张自由牌选中，再点按其配对自由牌移除该对。</string>
+    <string name="rules_mahjongsolitaire_step_2">牌自由是指其上方无遮挡，且左右至少一侧开放。</string>
+    <string name="rules_mahjongsolitaire_step_3">清除整个布局即可获胜。</string>
+
+    <!-- doodlejump -->
+    <string name="rules_doodlejump_goal">不掉落，尽可能爬得高。</string>
+    <string name="rules_doodlejump_step_1">跳跃者会自动弹跳，左右操控以落在上方每个平台上。</string>
+    <string name="rules_doodlejump_step_2">持续向上弹，不要落到屏幕底部以下。</string>
+    <string name="rules_doodlejump_step_3">爬得越高，越能冲击高分。</string>
+
+    <!-- cardbluff -->
+    <string name="rules_cardbluff_goal">成为最后仍握有牌的玩家。</string>
+    <string name="rules_cardbluff_step_1">每位玩家从洗牌后的牌组中获得五张暗牌。</string>
+    <string name="rules_cardbluff_step_2">你的回合可加码叫牌——声称场上所有牌中至少有那么多张是同一点数——或质疑现有叫牌。</string>
+    <string name="rules_cardbluff_step_3">叫牌必须不断增加。叫牌被质疑时，双方手牌都会揭开：如果叫牌成立，质疑者失去一张牌；否则叫牌者失去一张牌。</string>
+    <string name="rules_cardbluff_step_4">质疑失败者失去一张牌，并开启下一轮。最后仍有牌者获胜。</string>
+    <string name="rules_cardbluff_tip_1">先数自己手里同一点数的牌——那些你肯定知道。</string>
+    <string name="rules_cardbluff_tip_2">小幅加码能保持压力，又不会暴露你的手牌。</string>
+    <string name="rules_cardbluff_tip_3">牌组中每种点数只有四张牌。</string>
+</resources>

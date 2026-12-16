@@ -1,13 +1,19 @@
 package app.gamevault.ui.components
-
 import android.provider.Settings
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import app.gamevault.ui.theme.Tokens
 import kotlin.math.PI
 
@@ -19,9 +25,27 @@ import kotlin.math.PI
 @Composable
 fun rememberReduceMotion(): Boolean {
     val context = LocalContext.current
-    return remember(context) {
-        Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+    var reduced by remember(context) {
+        mutableStateOf(
+            Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f,
+        )
     }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner, context) {
+        val observer =
+            LifecycleEventObserver { _, event ->
+                if (event == Lifecycle.Event.ON_RESUME) {
+                    reduced = Settings.Global.getFloat(
+                        context.contentResolver,
+                        Settings.Global.ANIMATOR_DURATION_SCALE,
+                        1f,
+                    ) == 0f
+                }
+            }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+    return reduced
 }
 
 /** Provided once at the root. */
@@ -31,10 +55,14 @@ val LocalReduceMotion = staticCompositionLocalOf { false }
 interface TactileFeedback {
     fun reject()
 
+    /** Selection/toggle tick; implementations gate on the haptics setting. */
+    fun select() {}
+
     companion object {
-        val None = object : TactileFeedback {
-            override fun reject() = Unit
-        }
+        val None =
+            object : TactileFeedback {
+                override fun reject() = Unit
+            }
     }
 }
 

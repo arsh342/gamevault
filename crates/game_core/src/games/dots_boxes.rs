@@ -60,11 +60,13 @@ const MAX_LINES: usize = 2 * (MAX_SIZE as usize) * (MAX_SIZE as usize + 1);
 pub struct InvalidSize;
 
 /// A Dots & Boxes game.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
 pub struct DotsBoxes {
     rows: u8,
     cols: u8,
-    /// Lines drawn by each seat (bit = line index).
+    /// Lines drawn by each seat (bit = line index). Serialised as decimal
+    /// strings: JSON numbers cannot hold u128.
+    #[serde(serialize_with = "ser_u128_pair", deserialize_with = "de_u128_pair")]
     lines: [u128; 2],
     /// Boxes claimed by each seat (bit = box index).
     boxes: [u64; 2],
@@ -199,13 +201,19 @@ impl DotsBoxes {
         (0..2u8).find(|&s| self.boxes[s as usize] & (1 << b) != 0)
     }
 
-    /// Number of drawn sides of box `b` (0–4).
+    /// Number of drawn sides of box `b` (0–4; 0 for an out-of-range box).
     pub fn sides_drawn(&self, b: u8) -> u8 {
+        if b >= self.box_count() {
+            return 0;
+        }
         (self.box_mask(b) & self.drawn()).count_ones() as u8
     }
 
-    /// Boxes claimed by `seat`.
+    /// Boxes claimed by `seat` (0 for an out-of-range seat).
     pub fn score(&self, seat: Seat) -> u8 {
+        if seat > 1 {
+            return 0;
+        }
         self.boxes[seat as usize].count_ones() as u8
     }
 
@@ -251,6 +259,9 @@ impl Rules for DotsBoxes {
     }
 
     fn apply(&mut self, line: u16) {
+        if line >= self.line_count() {
+            return;
+        }
         debug_assert!(self.is_legal(line), "line {line} is not free");
         let seat = self.to_move as usize;
         self.lines[seat] |= 1 << line;
@@ -283,6 +294,10 @@ impl Rules for DotsBoxes {
 
     fn is_legal(&self, line: u16) -> bool {
         line < self.line_count() && self.drawn() & (1 << line) == 0
+    }
+
+    fn move_squares(&self, mv: Self::Move) -> Vec<u8> {
+        vec![mv as u8]
     }
 
     fn encode_move(&self, line: u16) -> u32 {
@@ -648,13 +663,35 @@ impl AiPlayer for DotsBoxes {
     fn choose_move(&self, difficulty: Difficulty, rng: &mut GameRng) -> u16 {
         let mut legal = Vec::new();
         self.legal_moves(&mut legal);
-        assert!(!legal.is_empty(), "choose_move called on a finished game");
+        if legal.is_empty() {
+            return 0; // finished game: harmless dummy, see checkers
+        }
         match difficulty {
             Difficulty::Easy => pick(rng, &legal),
             Difficulty::Medium => self.choose_medium(rng),
             Difficulty::Hard => self.choose_hard_with_budget(HARD_NODE_BUDGET, rng),
         }
     }
+}
+
+/// Serialises a `[u128; 2]` as two decimal strings (JSON-safe).
+fn ser_u128_pair<S: serde::Serializer>(v: &[u128; 2], s: S) -> Result<S::Ok, S::Error> {
+    use serde::ser::SerializeSeq;
+    let mut seq = s.serialize_seq(Some(2))?;
+    for x in v {
+        seq.serialize_element(&x.to_string())?;
+    }
+    seq.end()
+}
+
+/// Parses the decimal-string pair written by [`ser_u128_pair`].
+fn de_u128_pair<'de, D: serde::Deserializer<'de>>(d: D) -> Result<[u128; 2], D::Error> {
+    let v = <Vec<String> as serde::Deserialize>::deserialize(d)?;
+    let mut out = [0u128; 2];
+    for (i, text) in v.into_iter().enumerate().take(2) {
+        out[i] = text.parse().map_err(serde::de::Error::custom)?;
+    }
+    Ok(out)
 }
 
 #[cfg(test)]
@@ -699,6 +736,25 @@ mod tests {
         assert_eq!(g.boxes[0] & g.boxes[1], 0);
         for b in 0..g.box_count() {
             assert_eq!(g.box_owner(b).is_some(), g.sides_drawn(b) == 4, "box {b}");
+        }
+    }
+
+    #[test]
+    fn out_of_range_getters_do_not_panic() {
+        let g = DotsBoxes::default();
+        assert_eq!(g.score(2), 0);
+        assert_eq!(g.sides_drawn(255), 0);
+        assert_eq!(g.box_owner(255), None);
+    }
+
+    #[test]
+    fn apply_with_out_of_range_line_is_noop_not_panic() {
+        let mut g = DotsBoxes::default();
+        let before = g;
+        // 40 == line_count() on the default board; 128+ overflows the u128 shift.
+        for line in [g.line_count(), 127, 128, u16::MAX] {
+            g.apply(line);
+            assert_eq!(g, before, "line {line}");
         }
     }
 
@@ -810,6 +866,7 @@ mod tests {
                     draws += 1;
                 }
                 Outcome::Ongoing => unreachable!(),
+                Outcome::Lost(_) => unreachable!("Dots & Boxes has no solo loss outcome"),
             }
             let mut moves = Vec::new();
             g.legal_moves(&mut moves);

@@ -1,5 +1,4 @@
 package app.gamevault.ui.tictactoe
-
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -30,7 +29,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
@@ -42,6 +44,7 @@ import androidx.compose.material3.FloatingToolbarDefaults
 import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
@@ -50,11 +53,11 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.BiasAlignment
@@ -69,7 +72,9 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.nativeKeyCode
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -77,8 +82,11 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.gamevault.R
 import app.gamevault.core.BoardView
@@ -88,28 +96,40 @@ import app.gamevault.core.GameSnapshot
 import app.gamevault.core.PlayMode
 import app.gamevault.feedback.Feedback
 import app.gamevault.ui.GameSetup
+import app.gamevault.ui.TurnGameViewModel
+import app.gamevault.ui.components.ActionDock as SharedActionDock
+import app.gamevault.ui.components.GameTopBar as SharedGameTopBar
 import app.gamevault.ui.components.GameCover
 import app.gamevault.ui.components.LocalReduceMotion
+import app.gamevault.ui.components.LocalTactileFeedback
 import app.gamevault.ui.components.PaperBurst
 import app.gamevault.ui.components.Piece
 import app.gamevault.ui.components.PieceShape
 import app.gamevault.ui.components.Plaque
+import app.gamevault.ui.components.RulesInfoButton
+import app.gamevault.ui.components.UnavailableBoard
+import app.gamevault.ui.components.VaultButton
+import app.gamevault.ui.components.VaultIconButton
+import app.gamevault.ui.components.VaultTextButton
+import app.gamevault.ui.components.VaultTonalButton
+import app.gamevault.ui.components.localizedGameName
 import app.gamevault.ui.theme.Tokens
 import app.gamevault.ui.theme.VaultTheme
 import kotlinx.coroutines.delay
+import app.gamevault.ui.components.ResultLine as SharedResultLine
 
-private val ContentMaxWidth = 560.dp
+private val ContentMaxWidth = 800.dp
 
 @Composable
-fun TicTacToeScreen(vm: TicTacToeViewModel, feedback: Feedback, onClose: () -> Unit, onNewSetup: () -> Unit) {
+fun TicTacToeScreen(vm: TurnGameViewModel, feedback: Feedback, onClose: () -> Unit, onNewSetup: () -> Unit) {
     val snapshot by vm.snapshot.collectAsStateWithLifecycle()
     val scores by vm.scores.collectAsStateWithLifecycle()
     val resultLine by vm.resultLine.collectAsStateWithLifecycle()
     val setup = vm.setup
     val view = LocalView.current
     val reduceMotion = LocalReduceMotion.current
+    val tactileFeedback = LocalTactileFeedback.current
     val colors = VaultTheme.colors
-    var showRules by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(vm) {
         vm.feedback.collect { feedback.play(it, view) }
@@ -117,7 +137,11 @@ fun TicTacToeScreen(vm: TicTacToeViewModel, feedback: Feedback, onClose: () -> U
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
 
-    val board = snapshot.board as? BoardView.TicTacToe ?: return
+    val board = snapshot.board as? BoardView.TicTacToe
+    if (board == null) {
+        UnavailableBoard(onClose)
+        return
+    }
     val cells = board.cells
     val winning = remember(board.winningLine) { board.winningLine.map { it.toInt() and 0xFF } }
     val over = snapshot.result != null
@@ -138,19 +162,23 @@ fun TicTacToeScreen(vm: TicTacToeViewModel, feedback: Feedback, onClose: () -> U
     val celebrate = status == TurnStatus.YouWon || status is TurnStatus.NamedWinner
 
     val boardView: @Composable (Modifier) -> Unit = { m ->
-        TicTacToeBoard(
-            cells = cells,
-            winningLine = winning,
-            canPlay = { humanTurn && it.toUInt() in snapshot.legalMoves },
-            humanTurn = humanTurn,
-            gameOver = over,
-            placeLabel = stringResource(R.string.cell_place, moverMark),
-            onCell = vm::play,
-            modifier = m,
-        )
+        // Board geometry is absolute (offset-positioned children): force LTR so it does not mirror in RTL locales.
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            TicTacToeBoard(
+                cells = cells,
+                winningLine = winning,
+                canPlay = { humanTurn && it.toUInt() in snapshot.legalMoves },
+                humanTurn = humanTurn,
+                gameOver = over,
+                placeLabel = stringResource(R.string.cell_place, moverMark),
+                onCell = vm::play,
+                modifier = m,
+            )
+        }
     }
     val plaques: @Composable (Boolean) -> Unit = { stacked -> Plaques(snapshot, setup, scores, stacked) }
-    val statusSlot: @Composable () -> Unit = { StatusLine(status, snapshot) }
+    val statusSlot: @Composable (Boolean) -> Unit = { compact -> StatusLine(status, snapshot, compact) }
+    val wide600 = LocalConfiguration.current.screenWidthDp >= 600
     val dock: @Composable () -> Unit = {
         ActionDock(canUndo = snapshot.canUndo, canRestart = snapshot.moveCount > 0u, onUndo = vm::undo, onRestart = vm::restart, onNewSetup = onNewSetup)
     }
@@ -170,15 +198,23 @@ fun TicTacToeScreen(vm: TicTacToeViewModel, feedback: Feedback, onClose: () -> U
                             vm.undo()
                             true
                         }
-                        else -> cellForKey(event.key.nativeKeyCode)?.let {
-                            vm.play(it)
+
+                        else -> cellForKey(event.key.nativeKeyCode)?.let { cell ->
+                            // Keyboard moves take the same single-cue path as
+                            // taps: a legal cell plays (VM Move), any other
+                            // keyed cell is an illegal move (Reject buzz).
+                            if (humanTurn && cell.toUInt() in snapshot.legalMoves) {
+                                vm.play(cell)
+                            } else {
+                                tactileFeedback.reject()
+                            }
                             true
                         } ?: false
                     }
                 },
         ) {
             Column(Modifier.fillMaxSize()) {
-                GameTopBar(setup, onClose = onClose, onRules = { showRules = true }, onRestart = vm::restart, onNewSetup = onNewSetup)
+                GameTopBar(setup, onClose = onClose, onRestart = vm::restart, onNewSetup = onNewSetup, topActions = { if (wide600) dock() })
                 BoxWithConstraints(
                     Modifier
                         .weight(1f)
@@ -188,9 +224,9 @@ fun TicTacToeScreen(vm: TicTacToeViewModel, feedback: Feedback, onClose: () -> U
                     val landscape = maxWidth > maxHeight * 1.1f
                     val areaWidth = maxWidth
                     val areaHeight = maxHeight
-                    if (landscape) {
+                    if (landscape && !wide600) {
                         Row(
-                            Modifier.fillMaxSize().padding(horizontal = Tokens.Space.l, vertical = Tokens.Space.s),
+                            Modifier.fillMaxSize().padding(horizontal = Tokens.Space.m, vertical = Tokens.Space.s),
                             horizontalArrangement = Arrangement.spacedBy(Tokens.Space.xl, Alignment.CenterHorizontally),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
@@ -202,10 +238,74 @@ fun TicTacToeScreen(vm: TicTacToeViewModel, feedback: Feedback, onClose: () -> U
                                 horizontalAlignment = Alignment.CenterHorizontally,
                             ) {
                                 plaques(false)
-                                statusSlot()
+                                statusSlot(false)
                                 Spacer(Modifier.weight(1f))
                                 dock()
                             }
+                        }
+                    } else if (wide600) {
+                        // Wide windows (>=600dp): compact plaques + status
+                        // form a slim top band, the board is centred in the
+                        // remaining slot at min(width, height), and the dock
+                        // lives in the top-bar pill (topActions above).
+                        Column(
+                            Modifier.fillMaxSize().padding(horizontal = Tokens.Space.m),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(Tokens.Space.s),
+                        ) {
+                            Row(
+                                Modifier.fillMaxWidth().padding(top = Tokens.Space.s),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(Tokens.Space.m),
+                            ) {
+                                Box(Modifier.weight(1f)) {
+                                    Plaques(snapshot, setup, scores, stacked = false, compact = true)
+                                }
+                                Box(Modifier.weight(1f)) { statusSlot(false) }
+                            }
+                            Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                                BoxWithConstraints(contentAlignment = Alignment.Center) {
+                                    val size = minOf(maxWidth, maxHeight, ContentMaxWidth).coerceAtLeast(0.dp)
+                                    boardView(Modifier.size(size))
+                                }
+                            }
+                        }
+                    } else if (areaHeight < 480.dp) {
+                        // Small heights (e.g. 206x366dp, 274x488dp windows):
+                        // strictly compacted chrome is measured first —
+                        // 40dp single-line plaques (CompactPlaque, ~11sp,
+                        // ellipsis), a <=24dp status line and xs spacings —
+                        // and the board then takes the height remaining in
+                        // the weighted middle box. The old 140dp floor was
+                        // gated on areaHeight >= 320dp, but areaHeight here
+                        // is already after the 64dp top bar (and insets), so
+                        // at 206x366dp it fell under that gate and the board
+                        // collapsed to whatever was left. The floor is now
+                        // unconditional in this branch: board = max(remaining,
+                        // min(150dp, maxWidth)), still width-capped, so at
+                        // 274dp wide the board stays the full 250dp width.
+                        Column(
+                            Modifier.fillMaxSize().padding(horizontal = Tokens.Space.m),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            Box(Modifier.widthIn(max = ContentMaxWidth).padding(top = Tokens.Space.xs)) {
+                                Plaques(snapshot, setup, scores, stacked = false, compact = true)
+                            }
+                            BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = BiasAlignment(0f, -0.4f)) {
+                                val statusHeight = with(LocalDensity.current) { MaterialTheme.typography.titleSmall.lineHeight.toDp() }.coerceAtMost(24.dp)
+                                val boardGap = Tokens.Space.xs
+                                val minBoard = minOf(150.dp, maxWidth)
+                                val size = minOf(
+                                    maxWidth,
+                                    maxHeight - statusHeight - boardGap,
+                                    ContentMaxWidth,
+                                ).coerceAtLeast(minBoard).coerceAtLeast(0.dp)
+                                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(boardGap)) {
+                                    Box(Modifier.width(size)) { statusSlot(true) }
+                                    boardView(Modifier.size(size))
+                                }
+                            }
+                            Box(Modifier.padding(top = Tokens.Space.xs, bottom = Tokens.Space.xs)) { dock() }
                         }
                     } else {
                         Column(
@@ -216,9 +316,9 @@ fun TicTacToeScreen(vm: TicTacToeViewModel, feedback: Feedback, onClose: () -> U
                             // Status and board stay together, a little above centre.
                             BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = BiasAlignment(0f, -0.4f)) {
                                 val statusHeight = with(LocalDensity.current) { MaterialTheme.typography.titleLarge.lineHeight.toDp() } + Tokens.Space.m
-                                val size = minOf(maxWidth, maxHeight - statusHeight - Tokens.Space.l, ContentMaxWidth).coerceAtLeast(160.dp)
+                                val size = minOf(maxWidth, maxHeight - statusHeight - Tokens.Space.l, ContentMaxWidth).coerceAtLeast(0.dp)
                                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Tokens.Space.s)) {
-                                    Box(Modifier.width(size)) { statusSlot() }
+                                    Box(Modifier.width(size)) { statusSlot(false) }
                                     boardView(Modifier.size(size))
                                 }
                             }
@@ -254,55 +354,30 @@ fun TicTacToeScreen(vm: TicTacToeViewModel, feedback: Feedback, onClose: () -> U
                 showResult = false
                 onNewSetup()
             },
-        )
-    }
-
-    if (showRules) {
-        AlertDialog(
-            onDismissRequest = { showRules = false },
-            icon = { Icon(painterResource(R.drawable.ic_help), null) },
-            title = { Text(stringResource(R.string.menu_how_to_play)) },
-            text = { Text(stringResource(R.string.how_to_play_tictactoe)) },
-            confirmButton = { TextButton(onClick = { showRules = false }) { Text(stringResource(R.string.got_it)) } },
+            onExit = {
+                showResult = false
+                onClose()
+            },
         )
     }
 }
 
-/** Back, the game's name with mode and difficulty as the subtitle, and the overflow menu. */
-@OptIn(ExperimentalMaterial3Api::class)
+/** Shared title-free back/actions chrome. */
 @Composable
-private fun GameTopBar(setup: GameSetup, onClose: () -> Unit, onRules: () -> Unit, onRestart: () -> Unit, onNewSetup: () -> Unit) {
-    var menu by remember { mutableStateOf(false) }
-    TopAppBar(
-        title = { Text(setup.gameName, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { heading() }) },
-        subtitle = { Text(modeLabel(setup.mode, setup.difficulty), maxLines = 1) },
-        navigationIcon = {
-            IconButton(onClick = onClose) { Icon(painterResource(R.drawable.ic_arrow_back), stringResource(R.string.back)) }
-        },
-        actions = {
-            Box {
-                IconButton(onClick = { menu = true }) { Icon(painterResource(R.drawable.ic_more_vert), stringResource(R.string.more_options)) }
-                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    MenuItem(R.drawable.ic_help, R.string.menu_how_to_play) { menu = false; onRules() }
-                    MenuItem(R.drawable.ic_restart_alt, R.string.restart) { menu = false; onRestart() }
-                    MenuItem(R.drawable.ic_tune, R.string.menu_new_setup) { menu = false; onNewSetup() }
-                }
-            }
-        },
+private fun GameTopBar(setup: GameSetup, onClose: () -> Unit, onRestart: () -> Unit, onNewSetup: () -> Unit, topActions: (@Composable () -> Unit)? = null) {
+    SharedGameTopBar(
+        title = localizedGameName(setup.gameId, setup.gameName),
+        caption = "",
+        onClose = onClose,
+        onRestart = onRestart,
+        onNewSetup = onNewSetup,
+        showActions = false,
+        actions = topActions?.let { { it() } },
     )
 }
 
 @Composable
-private fun MenuItem(icon: Int, label: Int, onClick: () -> Unit) {
-    DropdownMenuItem(
-        text = { Text(stringResource(label)) },
-        leadingIcon = { Icon(painterResource(icon), null) },
-        onClick = onClick,
-    )
-}
-
-@Composable
-private fun Plaques(snapshot: GameSnapshot, setup: GameSetup, scores: List<Int>, stacked: Boolean) {
+private fun Plaques(snapshot: GameSnapshot, setup: GameSetup, scores: List<Int>, stacked: Boolean, compact: Boolean = false) {
     val colors = VaultTheme.colors
     val over = snapshot.result != null
     val content: @Composable (Int, Modifier) -> Unit = { seat, m ->
@@ -310,31 +385,53 @@ private fun Plaques(snapshot: GameSnapshot, setup: GameSetup, scores: List<Int>,
         val isAi = player?.controller is Controller.Ai
         val active = !over && snapshot.toMove.toInt() == seat
         val mark = setup.seatLabels.getOrElse(seat) { "" }
-        Plaque(
-            name = player?.name.orEmpty(),
-            detail = if (isAi) {
-                difficultyLabel(setup.difficulty)
-            } else {
-                stringResource(if (seat == 0) R.string.plaque_first else R.string.plaque_second)
-            },
-            token = {
-                Piece(
-                    shape = if (seat == 0) PieceShape.X else PieceShape.O,
-                    color = colors.seat(seat),
-                    modifier = Modifier.size(24.dp),
-                    contentDescription = mark,
-                )
-            },
-            score = scores.getOrElse(seat) { 0 },
-            active = active,
-            thinking = active && isAi,
-            stateLabel = if (active) stringResource(R.string.plaque_to_move) else null,
-            modifier = m,
-        )
+        val name = player?.name.orEmpty()
+        val detail = if (isAi) {
+            difficultyLabel(setup.difficulty)
+        } else {
+            stringResource(if (seat == 0) R.string.plaque_first else R.string.plaque_second)
+        }
+        val token: @Composable () -> Unit = {
+            Piece(
+                shape = if (seat == 0) PieceShape.X else PieceShape.O,
+                color = colors.seat(seat),
+                modifier = Modifier.size(if (compact) 18.dp else 24.dp),
+                contentDescription = mark,
+            )
+        }
+        if (compact) {
+            CompactPlaque(
+                name = name,
+                detail = detail,
+                token = token,
+                score = scores.getOrElse(seat) { 0 },
+                active = active,
+                thinking = active && isAi,
+                stateLabel = if (active) stringResource(R.string.plaque_to_move) else null,
+                modifier = m,
+            )
+        } else {
+            Plaque(
+                name = name,
+                detail = detail,
+                token = token,
+                score = scores.getOrElse(seat) { 0 },
+                active = active,
+                thinking = active && isAi,
+                stateLabel = if (active) stringResource(R.string.plaque_to_move) else null,
+                modifier = m,
+            )
+        }
     }
     if (stacked) {
         Column(verticalArrangement = Arrangement.spacedBy(Tokens.Space.s)) {
             snapshot.seats.indices.forEach { content(it, Modifier.fillMaxWidth()) }
+        }
+    } else if (compact) {
+        // Fixed compact height: single-line name/meta (softWrap off, so no
+        // mid-word wraps) ellipsise instead of growing the row.
+        Row(Modifier.height(40.dp), horizontalArrangement = Arrangement.spacedBy(Tokens.Space.xs)) {
+            snapshot.seats.indices.forEach { content(it, Modifier.weight(1f).fillMaxHeight()) }
         }
     } else {
         // Equal heights, so a detail that wraps at large text grows both plaques.
@@ -344,13 +441,79 @@ private fun Plaques(snapshot: GameSnapshot, setup: GameSetup, scores: List<Int>,
     }
 }
 
+/**
+ * Compact plaque for small portrait heights: same colours, token, score
+ * and merged/state semantics as the shared [Plaque], but xs padding,
+ * ~11sp single-line ellipsising name/meta (name/meta column bounded by
+ * weight, so truncation is a clean ellipsis, never clipped glyphs) in
+ * a 40dp row.
+ */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun CompactPlaque(
+    name: String,
+    detail: String,
+    token: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    score: Int? = null,
+    active: Boolean = false,
+    thinking: Boolean = false,
+    stateLabel: String? = null,
+) {
+    val scheme = MaterialTheme.colorScheme
+    val container = if (active) scheme.secondaryContainer else scheme.surfaceContainerHigh
+    val contentColor = if (active) scheme.onSecondaryContainer else scheme.onSurface
+    Surface(
+        modifier = modifier.semantics(mergeDescendants = true) { if (stateLabel != null) stateDescription = stateLabel },
+        shape = CircleShape,
+        color = container,
+        contentColor = contentColor,
+    ) {
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = Tokens.Space.xs, vertical = Tokens.Space.xs),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(Tokens.Space.xs),
+        ) {
+            Box(Modifier.size(18.dp), contentAlignment = Alignment.Center) { token() }
+            Column(Modifier.weight(1f)) {
+                Text(
+                    name,
+                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.sp, lineHeight = 14.sp),
+                    color = contentColor,
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    detail,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = if (active) contentColor else scheme.onSurfaceVariant,
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            if (thinking) LoadingIndicator(Modifier.size(18.dp), color = scheme.primary)
+            if (score != null) {
+                Text(
+                    score.toString(),
+                    style = MaterialTheme.typography.titleSmall.copy(fontFeatureSettings = "tnum"),
+                    color = contentColor,
+                )
+            }
+        }
+    }
+}
+
 /** The status line, in a fixed-height slot so the layout never jumps. */
 @Composable
-private fun StatusLine(status: TurnStatus, snapshot: GameSnapshot) {
+private fun StatusLine(status: TurnStatus, snapshot: GameSnapshot, compact: Boolean = false) {
+    if (status is TurnStatus.YourTurn || status is TurnStatus.TurnOf || status is TurnStatus.AiThinking) return
     val colors = VaultTheme.colors
     val reduceMotion = LocalReduceMotion.current
-    val style = MaterialTheme.typography.titleLarge
-    val height = with(LocalDensity.current) { style.lineHeight.toDp() } + Tokens.Space.m
+    val style = if (compact) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleLarge
+    val rawHeight = with(LocalDensity.current) { style.lineHeight.toDp() } + if (compact) 0.dp else Tokens.Space.m
+    val height = if (compact) rawHeight.coerceAtMost(24.dp) else rawHeight
     AnimatedContent(
         targetState = status,
         transitionSpec = {
@@ -376,22 +539,17 @@ private fun StatusLine(status: TurnStatus, snapshot: GameSnapshot) {
             val mover = snapshot.toMove.toInt()
             if (s is TurnStatus.YourTurn || s is TurnStatus.TurnOf) {
                 Piece(if (mover == 0) PieceShape.X else PieceShape.O, colors.seat(mover), Modifier.size(18.dp))
-                Spacer(Modifier.size(Tokens.Space.s))
+                Spacer(Modifier.size(if (compact) Tokens.Space.xs else Tokens.Space.s))
             }
-            Text(statusText(s), style = style, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(statusText(s), style = style, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
         }
     }
 }
 
-/** Undo, Restart and New setup in an M3 Expressive floating toolbar. */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+/** Undo, Restart and New setup in a One UI pill dock. */
 @Composable
 private fun ActionDock(canUndo: Boolean, canRestart: Boolean, onUndo: () -> Unit, onRestart: () -> Unit, onNewSetup: () -> Unit) {
-    HorizontalFloatingToolbar(expanded = true, colors = FloatingToolbarDefaults.vibrantFloatingToolbarColors()) {
-        IconButton(onClick = onUndo, enabled = canUndo) { Icon(painterResource(R.drawable.ic_undo), stringResource(R.string.undo)) }
-        IconButton(onClick = onRestart, enabled = canRestart) { Icon(painterResource(R.drawable.ic_restart_alt), stringResource(R.string.restart)) }
-        IconButton(onClick = onNewSetup) { Icon(painterResource(R.drawable.ic_tune), stringResource(R.string.menu_new_setup)) }
-    }
+    SharedActionDock(canUndo, canRestart, onUndo, onRestart, onNewSetup)
 }
 
 /** The result (§7) in a Material bottom sheet: cover, headline, the stat line with its delta, and what next. */
@@ -400,19 +558,28 @@ private fun ActionDock(canUndo: Boolean, canRestart: Boolean, onUndo: () -> Unit
 private fun ResultSheet(
     gameId: String,
     status: TurnStatus,
-    line: ResultLine?,
+    line: SharedResultLine?,
+    onExit: () -> Unit,
     onDismiss: () -> Unit,
     onPlayAgain: () -> Unit,
     onChangeSetup: () -> Unit,
 ) {
-    val stackButtons = LocalDensity.current.fontScale > 1.3f
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+    val stackButtons = LocalDensity.current.fontScale > 1.3f ||
+        androidx.compose.ui.platform.LocalWindowInfo.current.containerDpSize.width < 400.dp
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = MaterialTheme.colorScheme.surface,
+        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+        dragHandle = null,
+    ) {
         Column(
             Modifier
                 .fillMaxWidth()
                 .navigationBarsPadding()
-                .padding(start = Tokens.Space.l, end = Tokens.Space.l, bottom = Tokens.Space.l),
-            verticalArrangement = Arrangement.spacedBy(Tokens.Space.l),
+                .verticalScroll(rememberScrollState())
+                .padding(start = 24.dp, end = 24.dp, top = 8.dp, bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Tokens.Space.m)) {
                 GameCover(gameId, Modifier.size(72.dp), cornerRadius = Tokens.Radius.m)
@@ -430,38 +597,33 @@ private fun ResultSheet(
             }
             val height = ButtonDefaults.MediumContainerHeight
             val again: @Composable (Modifier) -> Unit = {
-                Button(
+                VaultButton(
                     onClick = onPlayAgain,
-                    shapes = ButtonDefaults.shapesFor(height),
-                    contentPadding = ButtonDefaults.contentPaddingFor(height, hasStartIcon = true),
                     modifier = it.heightIn(min = height),
                 ) {
-                    Icon(painterResource(R.drawable.ic_play_arrow), null, Modifier.size(ButtonDefaults.iconSizeFor(height)))
-                    Spacer(Modifier.size(ButtonDefaults.iconSpacingFor(height)))
-                    Text(stringResource(R.string.play_again), style = ButtonDefaults.textStyleFor(height), maxLines = 1)
+                    Text(stringResource(R.string.play_again), maxLines = 1)
                 }
             }
             val change: @Composable (Modifier) -> Unit = {
-                FilledTonalButton(
+                VaultTonalButton(
                     onClick = onChangeSetup,
-                    shapes = ButtonDefaults.shapesFor(height),
-                    contentPadding = ButtonDefaults.contentPaddingFor(height, hasStartIcon = true),
                     modifier = it.heightIn(min = height),
                 ) {
-                    Icon(painterResource(R.drawable.ic_tune), null, Modifier.size(ButtonDefaults.iconSizeFor(height)))
-                    Spacer(Modifier.size(ButtonDefaults.iconSpacingFor(height)))
-                    Text(stringResource(R.string.menu_new_setup), style = ButtonDefaults.textStyleFor(height), maxLines = 1)
+                    Text(stringResource(R.string.menu_new_setup), maxLines = 1)
                 }
             }
-            if (stackButtons) {
-                Column(verticalArrangement = Arrangement.spacedBy(Tokens.Space.s)) {
+            Column(verticalArrangement = Arrangement.spacedBy(Tokens.Space.s)) {
+                if (stackButtons) {
                     again(Modifier.fillMaxWidth())
                     change(Modifier.fillMaxWidth())
+                } else {
+                    Row(horizontalArrangement = Arrangement.spacedBy(Tokens.Space.s)) {
+                        again(Modifier.weight(1f))
+                        change(Modifier.weight(1f))
+                    }
                 }
-            } else {
-                Row(horizontalArrangement = Arrangement.spacedBy(Tokens.Space.s)) {
-                    again(Modifier.weight(1f))
-                    change(Modifier.weight(1f))
+                VaultTextButton(onClick = onExit, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                    Text(stringResource(R.string.result_back_to_games))
                 }
             }
         }
@@ -469,17 +631,17 @@ private fun ResultSheet(
 }
 
 @Composable
-private fun ResultStat(line: ResultLine?) {
+private fun ResultStat(line: SharedResultLine?) {
     val scheme = MaterialTheme.colorScheme
     val text = when (line) {
-        is ResultLine.Streak -> stringResource(R.string.result_streak, line.before, line.after)
-        is ResultLine.StreakEnded -> stringResource(R.string.result_streak_ended, line.before)
-        is ResultLine.Record -> line.text
+        is SharedResultLine.Streak -> stringResource(R.string.result_streak, line.before, line.after)
+        is SharedResultLine.StreakEnded -> stringResource(R.string.result_streak_ended, line.before)
+        is SharedResultLine.Record -> stringResource(line.resId, *line.args)
         null -> ""
     }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Tokens.Space.s)) {
         Text(text, style = MaterialTheme.typography.bodyLarge, color = scheme.onSurfaceVariant, modifier = Modifier.weight(1f, fill = false))
-        if (line is ResultLine.Streak && line.newBest) {
+        if (line is SharedResultLine.Streak && line.newBest) {
             Surface(shape = MaterialTheme.shapes.small, color = scheme.primaryContainer, contentColor = scheme.onPrimaryContainer) {
                 Text(
                     stringResource(R.string.result_new_best),
@@ -493,10 +655,11 @@ private fun ResultStat(line: ResultLine?) {
 
 @Composable
 private fun statusText(status: TurnStatus): String = when (status) {
-    is TurnStatus.YourTurn -> stringResource(R.string.status_your_turn)
-    is TurnStatus.AiThinking -> stringResource(R.string.status_ai_thinking, status.name)
-    is TurnStatus.TurnOf -> stringResource(R.string.status_turn_of, status.name)
+    is TurnStatus.YourTurn -> ""
+    is TurnStatus.AiThinking -> ""
+    is TurnStatus.TurnOf -> ""
     TurnStatus.YouWon -> stringResource(R.string.result_you_won)
+    TurnStatus.YouLost -> stringResource(R.string.result_you_lost_you)
     is TurnStatus.OpponentWon -> stringResource(R.string.result_you_lost, status.name)
     is TurnStatus.NamedWinner -> stringResource(R.string.result_named_won, status.name)
     TurnStatus.Draw -> stringResource(R.string.result_draw)
@@ -504,7 +667,9 @@ private fun statusText(status: TurnStatus): String = when (status) {
 
 @Composable
 fun modeLabel(mode: PlayMode, difficulty: Difficulty): String = when (mode) {
-    PlayMode.VS_AI -> stringResource(R.string.mode_vs_ai) + " · " + difficultyLabel(difficulty)
+    PlayMode.VS_AI -> stringResource(R.string.tictactoe_mode_vs_ai, stringResource(R.string.mode_vs_ai), difficultyLabel(difficulty))
+    PlayMode.SOLO -> stringResource(R.string.mode_solo)
+    PlayMode.ONLINE -> stringResource(R.string.mode_online)
     else -> stringResource(R.string.mode_local)
 }
 

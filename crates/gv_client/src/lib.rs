@@ -1,6 +1,8 @@
 //! Client-side services shared by every native app: saved settings and stats,
 //! and the one-time import of data from the old React Native app.
-//! (Online networking will live here too, from milestone M2.)
+//! GameVault is offline-only: this crate is the legacy import plus the
+//! settings/stats store used by Android; there is no online networking
+//! (it was dropped).
 
 pub mod legacy;
 pub mod stats;

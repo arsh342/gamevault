@@ -152,8 +152,8 @@ extension View {
 
 // MARK: - Button styles
 
-/// A pressable slab. Primary, secondary, game, danger and brand variants come
-/// from `SlabColors`. Pill radius and a 52pt minimum height by default.
+/// A flat button style using the app palette. The legacy name is retained at
+/// call sites; buttons no longer use raised slabs.
 struct SlabButtonStyle: ButtonStyle {
     var colors: SlabColors
     var shape: SlabShape = .pill
@@ -168,32 +168,48 @@ struct SlabButtonStyle: ButtonStyle {
     static func game(_ id: String) -> SlabButtonStyle { SlabButtonStyle(colors: .game(id)) }
 
     func makeBody(configuration: Configuration) -> some View {
-        PressableSlab(configuration: configuration, colors: colors, shape: shape, depth: depth) {
-            configuration.label
-                .labelStyle(SlabLabelStyle())
-                .textRole(role)
-                .lineLimit(2)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, horizontalPadding)
-                .padding(.vertical, Tokens.Space.s)
-                .frame(maxWidth: fullWidth ? .infinity : nil, minHeight: minHeight)
-        }
+        configuration.label
+            .labelStyle(SlabLabelStyle())
+            .textRole(role)
+            .lineLimit(2)
+            .multilineTextAlignment(.center)
+            .foregroundStyle(colors.label)
+            .padding(.horizontal, horizontalPadding)
+            .padding(.vertical, Tokens.Space.s)
+            .frame(maxWidth: fullWidth ? .infinity : nil, minHeight: minHeight)
+            .background(colors.face, in: shape)
+            .overlay {
+                shape.strokeBorder(colors.border ?? .clear, lineWidth: colors.border == nil ? 0 : 1)
+            }
+            .opacity(configuration.isPressed ? 0.72 : 1)
+            .opacity(isEnabled ? 1 : 0.45)
+            .animation(.gvQuick, value: configuration.isPressed)
     }
+
+    @Environment(\.isEnabled) private var isEnabled
 }
 
-/// A 44–48pt circular secondary slab around an SF Symbol.
+/// A flat circular button around an SF Symbol.
 struct IconSlabButtonStyle: ButtonStyle {
     var size: CGFloat = 44
     var colors: SlabColors = .secondary
 
     func makeBody(configuration: Configuration) -> some View {
-        PressableSlab(configuration: configuration, colors: colors, shape: .circle, depth: Tokens.Tactile.lipDepth - 1) {
-            configuration.label
-                .labelStyle(.iconOnly)
-                .font(.system(size: size * 0.4, weight: .semibold, design: .rounded))
-                .frame(width: size, height: size)
-        }
+        configuration.label
+            .labelStyle(.iconOnly)
+            .font(.system(size: size * 0.4, weight: .semibold, design: .rounded))
+            .foregroundStyle(colors.label)
+            .frame(width: size, height: size)
+            .background(colors.face, in: Circle())
+            .overlay {
+                Circle().strokeBorder(colors.border ?? .clear, lineWidth: colors.border == nil ? 0 : 1)
+            }
+            .opacity(configuration.isPressed ? 0.72 : 1)
+            .opacity(isEnabled ? 1 : 0.45)
+            .animation(.gvQuick, value: configuration.isPressed)
     }
+
+    @Environment(\.isEnabled) private var isEnabled
 }
 
 /// Icon and title with the icon at semibold, spaced for slabs.

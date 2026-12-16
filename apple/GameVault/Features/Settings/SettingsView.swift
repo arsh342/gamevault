@@ -87,7 +87,7 @@ struct SettingsView: View {
             Section("About") {
                 LabeledContent("App version", value: appVersion)
                 LabeledContent("Game core", value: coreVersion())
-                Text("GameVault has no ads, no tracking and no analytics.")
+                Text("Pixels & Pawns has no ads, no tracking and no analytics.")
                     .textRole(.callout)
                     .foregroundStyle(Tokens.Palette.textSecondary)
             }

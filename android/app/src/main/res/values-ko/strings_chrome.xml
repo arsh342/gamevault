@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Chrome batch: shared common_* keys are owned here for reuse by other batches. -->
+
+    <!-- Shared common -->
+    <string name="common_offline">오프라인</string>
+    <string name="common_player">플레이어</string>
+    <string name="common_difficulty_expert">전문가</string>
+    <string name="common_board_unavailable">지금은 이 게임 보드를 사용할 수 없어요.</string>
+    <string name="common_a11y_to_move">차례</string>
+    <string name="common_board_size_suffix">" · %1$d×%2$d"</string>
+
+    <!-- Setup sheet -->
+    <string name="setup_players">플레이어 수</string>
+    <string name="setup_theme">테마</string>
+    <string name="setup_no_guess_boards">추측 없는 보드</string>
+    <string name="setup_question_mark_flags">물음표 깃발</string>
+    <string name="setup_dots_boxes_hint">상자 %1$d × %2$d개</string>
+
+    <!-- Stats -->
+    <string name="stats_legend_won">승리 %1$d</string>
+    <string name="stats_legend_drawn">무승부 %1$d</string>
+    <string name="stats_legend_lost">패배 %1$d</string>
+
+    <!-- Dedupe canonical common_* (generic identical values) -->
+    <string name="common_pause">일시 정지</string>
+    <string name="common_resume">계속</string>
+    <string name="common_game_over">게임 종료</string>
+    <string name="common_new_best_score">신기록!</string>
+    <string name="common_score_value">점수 %1$d</string>
+    <string name="common_score_value_str">점수 %1$s</string>
+    <string name="common_score_label">점수</string>
+    <string name="common_status_to_move">%1$s의 차례</string>
+    <string name="pass_to_player">%1$s에게 넘겨요</string>
+    <string name="pass_ready_hint">준비가 되면 눌러요</string>
+    <string name="common_ai_thinking">AI 생각 중…</string>
+    <string name="common_your_turn">내 차례</string>
+    <string name="common_face_down_card">뒤집힌 카드</string>
+    <string name="common_opponent_tile_of">%2$d장 중 상대 타일 %1$d번째, 뒤집혀 있어요</string>
+    <string name="common_opponent_die_of">%2$d개 중 상대 주사위 %1$d번째, 뒤집혀 있어요</string>
+    <string name="common_selected_suffix">, 선택됨</string>
+    <string name="common_selected">선택됨</string>
+    <string name="common_a11y_selected">선택됨</string>
+    <string name="common_not_selected">선택되지 않음</string>
+    <string name="common_a11y_not_selected">선택되지 않음</string>
+    <string name="common_suit_spades">스페이드</string>
+    <string name="common_suit_hearts">하트</string>
+    <string name="common_suit_diamonds">다이아몬드</string>
+    <string name="common_suit_clubs">클럽</string>
+    <string name="common_rank_ace">에이스</string>
+    <string name="common_rank_jack">잭</string>
+    <string name="common_rank_queen">퀸</string>
+    <string name="common_rank_king">킹</string>
+    <string name="common_rank_a">A</string>
+    <string name="common_rank_j">J</string>
+    <string name="common_rank_q">Q</string>
+    <string name="common_rank_k">K</string>
+    <string name="common_card_of">%2$s의 %1$s</string>
+    <string name="common_color_red">빨간색</string>
+    <string name="common_color_green">초록색</string>
+    <string name="common_color_blue">파란색</string>
+    <string name="common_color_yellow">노란색</string>
+    <string name="common_color_black">검은색</string>
+    <string name="common_color_white">흰색</string>
+    <string name="common_color_purple">보라색</string>
+    <string name="common_color_orange">주황색</string>
+    <string name="common_color_pink">분홍색</string>
+    <string name="common_color_teal">청록색</string>
+    <string name="common_caption_offline_pass_and_play">오프라인 · 돌아가며 플레이</string>
+    <string name="common_caption_online_two_players">온라인 · 2인 플레이</string>
+    <string name="common_caption_online_solo">온라인 · 혼자 하기</string>
+    <string name="common_seat_number">자리 %1$d</string>
+    <string name="common_caption_vs_ai">AI 대전 · %1$s</string>
+    <plurals name="common_lives_left">
+        <item quantity="one">목숨 %1$d개 남음</item>
+        <item quantity="other">목숨 %1$d개 남음</item>
+    </plurals>
+</resources>

@@ -815,7 +815,10 @@ fn generate_attempt(spec: &Spec, rng: &mut GameRng) -> Generated {
                 continue;
             }
             if trial_clues <= spec.max_clues {
-                grade_capped(&trial, SolveTier::BeyondLogic).expect("unique puzzle")
+                match grade_capped(&trial, SolveTier::BeyondLogic) {
+                    Some(t) => t,
+                    None => continue,
+                }
             } else {
                 SolveTier::Singles
             }
@@ -844,7 +847,7 @@ fn generate_attempt(spec: &Spec, rng: &mut GameRng) -> Generated {
             let mut trial = puzzle;
             trial[orbit[0]] = solution[orbit[0]];
             trial[orbit[1]] = solution[orbit[1]];
-            let trial_tier = grade_capped(&trial, spec.max_tier).expect("unique puzzle");
+            let Some(trial_tier) = grade_capped(&trial, spec.max_tier) else { continue };
             if trial_tier >= spec.min_tier {
                 puzzle = trial;
                 clues += orbit_size(orbit);
@@ -853,7 +856,7 @@ fn generate_attempt(spec: &Spec, rng: &mut GameRng) -> Generated {
         }
     }
     if spec.max_tier == SolveTier::BeyondLogic && clues > spec.max_clues {
-        tier = grade_capped(&puzzle, SolveTier::BeyondLogic).expect("unique puzzle");
+        tier = grade_capped(&puzzle, SolveTier::BeyondLogic).unwrap_or(tier);
     }
     Generated { givens: puzzle, solution, tier }
 }
@@ -893,10 +896,12 @@ fn generate_advanced(spec: &Spec, rng: &mut GameRng) -> Vec<Generated> {
         clues -= orbit_size(orbit);
         removed.push(orbit);
         if clues <= spec.max_clues + 2 {
-            tier = grade_capped(&puzzle, SolveTier::Advanced).expect("unique puzzle");
-            note(&puzzle, clues, tier);
-            if tier >= SolveTier::Advanced {
-                break;
+            if let Some(t) = grade_capped(&puzzle, SolveTier::Advanced) {
+                tier = t;
+                note(&puzzle, clues, tier);
+                if tier >= SolveTier::Advanced {
+                    break;
+                }
             }
         }
     }
@@ -911,7 +916,7 @@ fn generate_advanced(spec: &Spec, rng: &mut GameRng) -> Vec<Generated> {
             if trial_clues > spec.max_clues {
                 continue;
             }
-            let trial_tier = grade_capped(&trial, SolveTier::Advanced).expect("unique puzzle");
+            let Some(trial_tier) = grade_capped(&trial, SolveTier::Advanced) else { continue };
             note(&trial, trial_clues, trial_tier);
             if trial_tier >= SolveTier::Advanced {
                 // Still too hard, or exactly right: keep the clue.
@@ -1117,8 +1122,19 @@ impl Sudoku {
         self.status
     }
 
+    /// The cell at `(row, col)`. Out-of-range coordinates read as an empty cell.
     pub fn cell(&self, row: u8, col: u8) -> SudokuCell {
-        let i = row as usize * 9 + col as usize;
+        let index = if row < 9 && col < 9 {
+            usize::from(row)
+                .checked_mul(9)
+                .and_then(|r| r.checked_add(usize::from(col)))
+                .filter(|&i| i < CELLS)
+        } else {
+            None
+        };
+        let Some(i) = index else {
+            return SudokuCell { value: 0, given: false, wrong: false, notes: 0 };
+        };
         let value = self.values[i];
         SudokuCell {
             value,
@@ -1151,7 +1167,15 @@ impl Sudoku {
 
     /// [`Sudoku::remaining`] for digits 1–9 (index 0 is digit 1).
     pub fn remaining_counts(&self) -> [u8; 9] {
-        std::array::from_fn(|d| self.remaining(d as u8 + 1))
+        // Single pass (was 9 full-board scans per snapshot).
+        let mut placed = [0u8; 9];
+        for i in 0..CELLS {
+            let d = self.values[i];
+            if (1..=9).contains(&d) && self.solution[i] == d {
+                placed[(d - 1) as usize] += 1;
+            }
+        }
+        std::array::from_fn(|k| 9 - placed[k])
     }
 
     pub fn mistakes(&self) -> u8 {
@@ -1323,7 +1347,9 @@ impl Sudoku {
                 *c = self.values[i];
             }
         }
-        let bits = Bits::new(&correct).expect("correct digits never conflict");
+        // Subset of the solution, so conflict-free by construction; handled
+        // as an error rather than a panic if that invariant ever breaks.
+        let bits = Bits::new(&correct).ok_or(SudokuError::GameOver)?;
         let target = (0..CELLS)
             .find(|&i| self.values[i] != 0 && !self.is_correct(i))
             .or_else(|| {
@@ -1331,7 +1357,7 @@ impl Sudoku {
                     .filter(|&i| self.values[i] == 0)
                     .min_by_key(|&i| bits.candidates(i).count_ones())
             })
-            .expect("an unfinished game has an unsolved cell");
+            .ok_or(SudokuError::GameOver)?;
         let (row, col) = ((target / 9) as u8, (target % 9) as u8);
         self.hint(row, col, now_ms)?;
         Ok((row, col))
@@ -1712,6 +1738,21 @@ mod tests {
         assert_eq!(g.enter(9, 0, 1, 0), Err(SudokuError::OutOfBounds));
         assert_eq!(g.enter(0, 2, 0, 0), Err(SudokuError::InvalidDigit));
         assert_eq!(g.enter(0, 2, 10, 0), Err(SudokuError::InvalidDigit));
+    }
+
+    #[test]
+    fn cell_out_of_range_is_empty_not_a_panic() {
+        let g = game();
+        let empty = SudokuCell { value: 0, given: false, wrong: false, notes: 0 };
+        assert_eq!(g.cell(0, 9), empty);
+        assert_eq!(g.cell(9, 0), empty);
+        assert_eq!(g.cell(9, 9), empty);
+        assert_eq!(g.cell(u8::MAX, 0), empty);
+        assert_eq!(g.cell(0, u8::MAX), empty);
+        assert_eq!(g.cell(u8::MAX, u8::MAX), empty);
+        // In-range cells keep reporting the board values unchanged.
+        assert_eq!(g.cell(0, 0).value, g.givens()[0]);
+        assert_eq!(g.cell(8, 8).value, g.givens()[80]);
     }
 
     #[test]

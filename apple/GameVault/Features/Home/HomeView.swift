@@ -3,6 +3,9 @@ import SwiftUI
 /// Where the Games section can navigate to.
 enum GameRoute: Hashable {
     case turnGame(TurnGameModel)
+    case puzzleGame(PuzzleGameModel)
+    case stackfallGame(StackfallGameModel)
+    case onlineGame
 }
 
 /// Home: wordmark header, Continue row, and the shelves of game covers.
@@ -15,7 +18,7 @@ struct HomeView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     #endif
     @State private var setupFor: GameInfo?
-    @State private var pendingGame: TurnGameModel?
+    @State private var pendingGame: GameRoute?
     @State private var startError: String?
     /// Width of the shelf area, for the column count.
     @State private var contentWidth: CGFloat = 0
@@ -74,18 +77,41 @@ struct HomeView: View {
         .navigationDestination(for: GameRoute.self) { route in
             switch route {
             case .turnGame(let model):
-                switch model.info.kind {
-                case .fourInARow: FourInARowView(model: model) { changeSetup(for: model.info) }
-                case .checkers: CheckersView(model: model) { changeSetup(for: model.info) }
-                case .dotsBoxes: DotsBoxesView(model: model) { changeSetup(for: model.info) }
-                default: TicTacToeView(model: model) { changeSetup(for: model.info) }
+                switch model.info.id {
+                case "tictactoe": TicTacToeView(model: model) { changeSetup(for: model.info) }
+                case "fourinarow": FourInARowView(model: model) { changeSetup(for: model.info) }
+                case "checkers": CheckersView(model: model) { changeSetup(for: model.info) }
+                case "dotsboxes": DotsBoxesView(model: model) { changeSetup(for: model.info) }
+                case "chess": ChessView(model: model) { changeSetup(for: model.info) }
+                case "ludo": LudoView(model: model) { changeSetup(for: model.info) }
+                case "wordhunch": WordHunchView(model: model) { changeSetup(for: model.info) }
+                default:
+                    ContentUnavailableView("Coming Soon", systemImage: "clock")
                 }
+            case .puzzleGame(let model):
+                switch model.info.id {
+                case "sudoku": SudokuView(model: model) { changeSetup(for: model.info) }
+                case "minesweeper": MinesweeperView(model: model) { changeSetup(for: model.info) }
+                case "memory": MemoryView(model: model) { changeSetup(for: model.info) }
+                case "wordsearch": WordSearchView(model: model) { changeSetup(for: model.info) }
+                default: ContentUnavailableView("Coming Soon", systemImage: "clock")
+                }
+            case .stackfallGame(let model):
+                StackfallView(model: model, onBack: { if !path.isEmpty { path.removeLast() } }) {
+                    changeSetup(for: model.setup.info)
+                }
+            case .onlineGame:
+                ContentUnavailableView(
+                    "Online Multiplayer Unavailable",
+                    systemImage: "person.2.slash",
+                    description: Text("Online matchmaking and multiplayer are not implemented yet.")
+                )
             }
         }
         .sheet(item: $setupFor, onDismiss: {
             if let game = pendingGame {
                 pendingGame = nil
-                path.append(.turnGame(game))
+                path.append(game)
             }
         }) { info in
             GameSetupSheet(info: info) { setup in
@@ -108,7 +134,13 @@ struct HomeView: View {
 
     private func start(_ setup: GameSetup) {
         do {
-            pendingGame = try app.startGame(setup)
+            if setup.info.id == "stackfall" {
+                pendingGame = .stackfallGame(app.startStackfall(setup))
+            } else if Self.puzzleGameIds.contains(setup.info.id) {
+                pendingGame = .puzzleGame(try app.startPuzzle(setup))
+            } else {
+                pendingGame = .turnGame(try app.startGame(setup))
+            }
         } catch {
             startError = error.localizedDescription
         }
@@ -118,11 +150,19 @@ struct HomeView: View {
     private func replayLast() {
         guard let setup = app.lastSetup() else { return }
         do {
-            path.append(.turnGame(try app.startGame(setup)))
+            if setup.info.id == "stackfall" {
+                path.append(.stackfallGame(app.startStackfall(setup)))
+            } else if Self.puzzleGameIds.contains(setup.info.id) {
+                path.append(.puzzleGame(try app.startPuzzle(setup)))
+            } else {
+                path.append(.turnGame(try app.startGame(setup)))
+            }
         } catch {
             startError = error.localizedDescription
         }
     }
+
+    private static let puzzleGameIds: Set<String> = ["sudoku", "minesweeper", "memory", "wordsearch"]
 
     private func changeSetup(for info: GameInfo) {
         if !path.isEmpty { path.removeLast() }
@@ -136,7 +176,7 @@ struct HomeView: View {
             HStack(alignment: .center, spacing: Tokens.Space.m) {
                 BrandMark()
                     .frame(width: 34, height: 34)
-                Text(verbatim: "GameVault")
+                Text(verbatim: "Pixels & Pawns")
                     .textRole(.display)
                     .foregroundStyle(Tokens.Palette.textPrimary)
                     .lineLimit(1)
@@ -177,13 +217,20 @@ struct HomeView: View {
                 ForEach(games) { entry in
                     if let info = entry.info {
                         Button { setupFor = info } label: { GameCard(entry: entry) }
-                            .buttonStyle(CardSlabStyle())
+                            .buttonStyle(.plain)
+                            .background(Tokens.Palette.surface, in: RoundedRectangle(cornerRadius: Tokens.Radius.l, style: .continuous))
+                            .overlay {
+                                RoundedRectangle(cornerRadius: Tokens.Radius.l, style: .continuous)
+                                    .strokeBorder(Tokens.Palette.border, lineWidth: 1)
+                            }
                             .accessibilityHint(Text("Opens game setup"))
                     } else {
-                        // Not pressable: a flat card on the shelf (no lip), same footprint.
                         GameCard(entry: entry)
-                            .paperCard(radius: Tokens.Radius.l, fill: Tokens.Palette.surfaceRaised)
-                            .padding(.bottom, Tokens.Tactile.lipDepthLarge)
+                            .background(Tokens.Palette.surface, in: RoundedRectangle(cornerRadius: Tokens.Radius.l, style: .continuous))
+                            .overlay {
+                                RoundedRectangle(cornerRadius: Tokens.Radius.l, style: .continuous)
+                                    .strokeBorder(Tokens.Palette.border, lineWidth: 1)
+                            }
                     }
                 }
             }
@@ -254,15 +301,6 @@ struct GameCard: View {
     }
 }
 
-/// The whole card is a slab: it presses down, and lifts 1pt under a pointer.
-private struct CardSlabStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        PressableSlab(configuration: configuration, colors: .secondary,
-                      shape: .rounded(Tokens.Radius.l), depth: Tokens.Tactile.lipDepthLarge) {
-            configuration.label
-        }
-    }
-}
 
 // MARK: - Continue
 

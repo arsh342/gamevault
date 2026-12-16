@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Games batch E: stacker, stackfall, sudoku, tangram, tictactoe, tile2048,
+         tripeaks, ultimatetictactoe, videopoker, watersort, whackamole, wordhunch,
+         wordladder, wordscramble, yahtzee.
+         No common_* keys here (chrome batch owns those, reused where present);
+         per-game keys below are dedupe candidates if an identical string lands
+         under another game prefix. Existing generic strings in strings.xml
+         (back, restart, menu_new_setup, mode_solo, difficulty_*, cell_*) and
+         result_* Record lines are reused instead of duplicating them. -->
+
+    <!-- Stacker -->
+    <string name="stacker_caption_score_layer">スコア%1$d·層%2$d/%3$d</string>
+    <string name="stacker_layer_value">%1$d/%2$d</string>
+    <string name="stacker_layer_label">層</string>
+    <string name="stacker_perfect_streak_label">完璧連続</string>
+    <string name="stacker_a11y_topbar">%1$s。%2$s</string>
+    <string name="stacker_a11y_dir_left">左</string>
+    <string name="stacker_a11y_dir_right">右</string>
+    <string name="stacker_a11y_game_over">ゲーム終了。スコア%1$d。%2$s</string>
+    <plurals name="stacker_layers_stacked">
+        <item quantity="one">%1$d層を積みました。</item>
+        <item quantity="other">%1$d層を積みました。</item>
+    </plurals>
+    <string name="stacker_a11y_layer_sliding">層%1$d/%2$d。ブロックが%3$sへスライド中、幅%4$d。</string>
+    <string name="stacker_perfect">完璧！</string>
+    <string name="stacker_place_layer">置く·層%1$d</string>
+
+    <!-- Stackfall (pause/resume/next/move/soft-drop already in strings.xml) -->
+    <string name="stackfall_caption_score_level">スコア%1$d·レベル%2$d</string>
+    <plurals name="stackfall_lines">
+        <item quantity="one">%1$dライン</item>
+        <item quantity="other">%1$dライン</item>
+    </plurals>
+    <string name="stackfall_lines_label">ライン</string>
+    <string name="stackfall_level_label">レベル</string>
+    <string name="stackfall_drop">落とす</string>
+
+    <!-- Sudoku -->
+    <string name="sudoku_caption_level">%1$s·Sudoku</string>
+    <string name="sudoku_preparing">パズルを準備中…</string>
+    <string name="sudoku_paused_title">パズル一時停止中</string>
+    <string name="sudoku_notes_on">メモオン</string>
+    <string name="sudoku_notes_off">メモオフ</string>
+    <string name="sudoku_clear">消去</string>
+    <string name="sudoku_hint">ヒント</string>
+    <string name="sudoku_result_complete">パズル完了</string>
+    <string name="sudoku_result_over">パズル終了</string>
+    <string name="sudoku_result_details">入力%1$d·ヒント%2$d·%3$d秒</string>
+    <string name="sudoku_result_best_seconds">·ベスト%1$d秒</string>
+    <string name="sudoku_mistakes">ミス%1$d/%2$d</string>
+    <string name="sudoku_hints_count">ヒント%1$d</string>
+    <string name="sudoku_elapsed_seconds">%1$d秒</string>
+    <string name="sudoku_compact_stats">ミス%1$d/%2$d·ヒント%3$d·%4$d秒</string>
+    <string name="sudoku_remaining_value">%1$d:%2$d</string>
+    <string name="sudoku_digit_remaining">%1$d、残り%2$d個</string>
+    <string name="sudoku_cell_digit_given">%1$d行目、%2$d列目、%3$d、初期配置</string>
+    <string name="sudoku_cell_digit_incorrect">%1$d行目、%2$d列目、%3$d、不正解</string>
+    <string name="sudoku_cell_digit_given_incorrect">%1$d行目、%2$d列目、%3$d、初期配置、不正解</string>
+    <string name="sudoku_cell_empty">%1$d行目、%2$d列目、空</string>
+    <string name="sudoku_cell_notes">%1$d行目、%2$d列目、メモ%3$s</string>
+    <string name="sudoku_digit_button">数字%1$d</string>
+    <string name="sudoku_digit_button_notes">数字%1$d、メモ切替</string>
+
+    <!-- Tangram -->
+    <string name="tangram_piece_large_triangle_a">大三角形A</string>
+    <string name="tangram_piece_large_triangle_b">大三角形B</string>
+    <string name="tangram_piece_medium_triangle">中三角形</string>
+    <string name="tangram_piece_small_triangle_a">小三角形A</string>
+    <string name="tangram_piece_small_triangle_b">小三角形B</string>
+    <string name="tangram_piece_square">正方形</string>
+    <string name="tangram_piece_parallelogram">平行四辺形</string>
+    <string name="tangram_status_covered">輪郭%2$dマス中%1$dマスをカバー</string>
+    <string name="tangram_status_no_fit">その場所にはまりません</string>
+    <string name="tangram_caption_solo">ソロ·%1$s</string>
+    <plurals name="tangram_moves">
+        <item quantity="one">%1$d手</item>
+        <item quantity="other">%1$d手</item>
+    </plurals>
+    <string name="tangram_rotate">回転</string>
+    <string name="tangram_flip">反転</string>
+    <string name="tangram_nudge_up">上にずらす</string>
+    <string name="tangram_nudge_left">左にずらす</string>
+    <string name="tangram_nudge_right">右にずらす</string>
+    <string name="tangram_nudge_down">下にずらす</string>
+    <string name="tangram_a11y_cell_position">%1$d行目、%2$d列目</string>
+    <string name="tangram_a11y_cell_outline_suffix">、輪郭</string>
+    <string name="tangram_a11y_cell_empty_suffix">、空</string>
+    <string name="tangram_a11y_cell_piece_suffix">、%1$s%2$s</string>
+    <string name="tangram_a11y_cell_overlapping_suffix">、重なっている</string>
+    <string name="tangram_a11y_selected_piece">選択中のピース</string>
+    <string name="tangram_a11y_in_tray">トレイ内</string>
+    <string name="tangram_a11y_on_board">盤上</string>
+    <string name="tangram_a11y_tray_state">%1$s、%2$s</string>
+
+    <!-- TicTacToe (already heavily resource-based; gaps only) -->
+    <string name="tictactoe_mode_vs_ai">%1$s·%2$s</string>
+
+    <!-- Tile2048 -->
+    <string name="tile2048_best_label">ベスト</string>
+    <string name="tile2048_a11y_board">2048盤。盤をスワイプしてタイルをスライドさせるか、移動アクションをお使いください。</string>
+    <string name="tile2048_a11y_cell_empty">%1$d行目、%2$d列目の空きマス</string>
+    <string name="tile2048_a11y_cell_tile">タイル%1$d（%2$d行目、%3$d列目）</string>
+    <string name="tile2048_move_up">上へ移動</string>
+    <string name="tile2048_move_left">左へ移動</string>
+    <string name="tile2048_move_down">下へ移動</string>
+    <string name="tile2048_move_right">右へ移動</string>
+
+    <!-- TriPeaks -->
+    <string name="tripeaks_offset_top_card">最上部カード</string>
+    <string name="tripeaks_offset_middle_left">中央左</string>
+    <string name="tripeaks_offset_middle_right">中央右</string>
+    <string name="tripeaks_offset_base_left">左下</string>
+    <string name="tripeaks_offset_base_middle">中央下</string>
+    <string name="tripeaks_offset_base_right">右下</string>
+    <string name="tripeaks_status_won">すべてのピークを消去！スコア%1$d</string>
+    <string name="tripeaks_status_no_moves">手がありません — 18中%1$d消去、スコア%2$d</string>
+    <string name="tripeaks_status_game_over">ゲーム終了 — 18中%1$d消去、スコア%2$d</string>
+    <string name="tripeaks_status_play_card">捨て札より1つ上か下のランクの表向きカードを出す</string>
+    <string name="tripeaks_status_draw_stock">出せるカードがありません — 山札をタップして引く</string>
+    <string name="tripeaks_stock_empty">山札は空です</string>
+    <plurals name="tripeaks_stock_cards">
+        <item quantity="one">残り%1$d枚のカード</item>
+        <item quantity="other">残り%1$d枚のカード</item>
+    </plurals>
+    <string name="tripeaks_a11y_stock">山札、%1$s、タップして引く</string>
+    <string name="tripeaks_a11y_waste_top">捨て札%1$s、最上部カード</string>
+    <string name="tripeaks_a11y_waste_empty">捨て札、空</string>
+    <string name="tripeaks_stock_label">山札</string>
+    <string name="tripeaks_waste_label">捨て札</string>
+    <string name="tripeaks_cleared_value">%1$d/18消去</string>
+    <string name="tripeaks_a11y_peak">ピーク%1$d</string>
+    <string name="tripeaks_a11y_slot">ピーク%1$d%2$s</string>
+    <string name="tripeaks_a11y_slot_removed">%1$s、取り除き済み</string>
+    <string name="tripeaks_a11y_slot_face_down">%1$s、裏向き</string>
+    <string name="tripeaks_a11y_card_can_play_on">%1$s、%2$s、%3$sに出せます</string>
+    <string name="tripeaks_a11y_card_can_play">%1$s、%2$s、出せます</string>
+    <string name="tripeaks_a11y_card_face_up">%1$s、%2$s、表向き</string>
+    <string name="tripeaks_caption_solo">ソロ·ピークを消す</string>
+
+    <!-- Ultimate Tic Tac Toe -->
+    <string name="ultimatetictactoe_board_label">盤%1$d</string>
+    <string name="ultimatetictactoe_any_board">任意の盤</string>
+    <string name="ultimatetictactoe_status_to_move">%1$sの番·%2$s</string>
+    <string name="ultimatetictactoe_a11y_cell">盤%1$d、マス%2$d、%3$s</string>
+    <string name="ultimatetictactoe_a11y_can_move_suffix">、移動可</string>
+    <string name="ultimatetictactoe_a11y_winning_suffix">、勝利ラインの盤</string>
+    <string name="ultimatetictactoe_a11y_won_by_x_suffix">、Xが盤に勝利</string>
+    <string name="ultimatetictactoe_a11y_won_by_o_suffix">、Oが盤に勝利</string>
+    <string name="ultimatetictactoe_a11y_drawn_suffix">、盤は引き分け</string>
+
+    <!-- Video Poker -->
+    <string name="videopoker_cat_no_win">ノーウィン</string>
+    <string name="videopoker_cat_jacks_or_better">ジャック以上</string>
+    <string name="videopoker_cat_two_pair">ツーペア</string>
+    <string name="videopoker_cat_three_of_a_kind">スリーカード</string>
+    <string name="videopoker_cat_straight">ストレート</string>
+    <string name="videopoker_cat_flush">フラッシュ</string>
+    <string name="videopoker_cat_full_house">フルハウス</string>
+    <string name="videopoker_cat_four_of_a_kind">フォーカード</string>
+    <string name="videopoker_cat_straight_flush">ストレートフラッシュ</string>
+    <string name="videopoker_cat_royal_flush">ロイヤルフラッシュ</string>
+    <string name="videopoker_pay_royal">ロイヤルフラッシュ·250</string>
+    <string name="videopoker_pay_royal_max">ベット5でロイヤル·4000</string>
+    <string name="videopoker_pay_straight_flush">ストレートフラッシュ·50</string>
+    <string name="videopoker_pay_four_of_a_kind">フォーカード·25</string>
+    <string name="videopoker_pay_full_house">フルハウス·9</string>
+    <string name="videopoker_pay_flush">フラッシュ·6</string>
+    <string name="videopoker_pay_straight">ストレート·4</string>
+    <string name="videopoker_pay_three_of_a_kind">スリーカード·3</string>
+    <string name="videopoker_pay_two_pair">ツーペア·2</string>
+    <string name="videopoker_pay_jacks_or_better">ジャック以上·1</string>
+    <string name="videopoker_status_held">%1$d枚保持</string>
+    <string name="videopoker_status_payout">%1$s·＋%2$dクレジット</string>
+    <string name="videopoker_status_bet_credits">ベット%1$d·クレジット%2$d</string>
+    <string name="videopoker_caption_solo">ソロ·Jacks or Better</string>
+    <plurals name="videopoker_credits">
+        <item quantity="one">クレジット%1$d</item>
+        <item quantity="other">クレジット%1$d</item>
+    </plurals>
+    <string name="videopoker_bet_value">ベット%1$d</string>
+    <string name="videopoker_draw_keep_all">ドロー·すべて保持</string>
+    <string name="videopoker_draw_replace">ドロー·%1$d枚交換</string>
+    <string name="videopoker_a11y_bet_selected">ベット%1$dクレジット、選択中</string>
+    <string name="videopoker_a11y_bet">ベット%1$dクレジット</string>
+    <string name="videopoker_deal_bet">ディール·%1$d</string>
+    <string name="videopoker_held_label">保持中</string>
+    <string name="videopoker_hold_label">保持</string>
+    <string name="videopoker_a11y_card_held">%2$sの%1$s、保持中</string>
+    <string name="videopoker_a11y_card_not_held">%2$sの%1$s、保持せず</string>
+    <string name="videopoker_a11y_held">保持中</string>
+    <string name="videopoker_a11y_not_held">保持せず</string>
+
+    <!-- Water Sort -->
+    <string name="watersort_status_solved">%1$d回の注ぎで解決</string>
+    <string name="watersort_status_no_pours">注ぎ尽くしました·%1$d回の注ぎ</string>
+    <string name="watersort_status_tube_selected">チューブ%1$dを選択中·%3$d中%2$d完了·%4$d回の注ぎ</string>
+    <string name="watersort_status_progress">全%2$d中%1$d完了·%3$d回の注ぎ</string>
+    <string name="watersort_result_title_sorted">分類完了！</string>
+    <string name="watersort_a11y_tube_legal_suffix">、合法的な移動先</string>
+    <string name="watersort_tube_label">チューブ%1$d</string>
+    <string name="watersort_a11y_tube_empty">チューブ%1$d、空</string>
+    <string name="watersort_a11y_tube_completed">チューブ%1$d、完了：%2$s</string>
+    <string name="watersort_a11y_tube_contents">チューブ%1$d、下から上へ%2$s、最上部は%3$s</string>
+
+    <!-- Whack-a-Mole -->
+    <string name="whackamole_caption_score_time">スコア%1$d·残り%2$s</string>
+    <string name="whackamole_hits_value">%1$d/%2$d</string>
+    <string name="whackamole_hits_label">ヒット</string>
+    <string name="whackamole_time_label">時間</string>
+    <string name="whackamole_streak_label">連続</string>
+    <string name="whackamole_move_selection_left">選択を左へ移動</string>
+    <string name="whackamole_move_selection_up">選択を上へ移動</string>
+    <string name="whackamole_move_selection_down">選択を下へ移動</string>
+    <string name="whackamole_move_selection_right">選択を右へ移動</string>
+    <string name="whackamole_a11y_press_hole">選択中の穴を押す</string>
+    <string name="whackamole_press_selected">選択分を押す</string>
+    <string name="whackamole_pos_centre">中央</string>
+    <string name="whackamole_pos_top">上</string>
+    <string name="whackamole_pos_middle">中</string>
+    <string name="whackamole_pos_bottom">下</string>
+    <string name="whackamole_pos_left">左</string>
+    <string name="whackamole_pos_right">右</string>
+    <string name="whackamole_pos_combined">%1$s-%2$s</string>
+    <plurals name="whackamole_seconds_left">
+        <item quantity="one">%2$d中%1$dヒット、残り%3$d秒。</item>
+        <item quantity="other">%2$d中%1$dヒット、残り%3$d秒。</item>
+    </plurals>
+    <string name="whackamole_a11y_mole">モグラ%1$s</string>
+    <string name="whackamole_a11y_golden_mole">金モグラ%1$s</string>
+    <string name="whackamole_a11y_selected">%1$sを選択中。</string>
+    <string name="whackamole_a11y_no_moles">9つの穴。出ているモグラなし。%1$s%2$s</string>
+    <string name="whackamole_a11y_moles">9つの穴：%1$s。%2$s%3$s</string>
+
+    <!-- WordHunch -->
+    <string name="wordhunch_msg_enter_all">%1$d文字すべてを入力してください</string>
+    <string name="wordhunch_msg_couldnt_submit">この推測を提出できませんでした</string>
+    <string name="wordhunch_caption">%1$d文字·推測6回</string>
+    <string name="wordhunch_complete">単語完了</string>
+    <string name="wordhunch_a11y_place">%1$d行目、%2$d番目</string>
+    <string name="wordhunch_a11y_tile_letter">%1$s、%2$s%3$s</string>
+    <string name="wordhunch_a11y_empty_suffix">、空</string>
+    <string name="wordhunch_a11y_not_submitted_suffix">、まだ提出していません</string>
+    <string name="wordhunch_a11y_correct_suffix">、正しい位置</string>
+    <string name="wordhunch_a11y_present_suffix">、別の位置で単語に含まれています</string>
+    <string name="wordhunch_a11y_absent_suffix">、単語に含まれていません</string>
+    <string name="wordhunch_enter_key">Enter</string>
+    <string name="wordhunch_give_up">諦める</string>
+    <string name="wordhunch_gave_up_word">単語は%1$sでした</string>
+
+    <!-- Word Ladder -->
+    <string name="wordladder_msg_change_one">%1$sから1文字変えてください</string>
+    <string name="wordladder_msg_already_used">%1$sはすでに使用済みです</string>
+    <string name="wordladder_msg_not_a_word">%1$sは実在の単語ではありません</string>
+    <string name="wordladder_msg_change_only_one">%1$sから1文字だけ変えてください</string>
+    <string name="wordladder_status_step">ステップ%1$d/%2$d·基準%3$d</string>
+    <string name="wordladder_submit">提出</string>
+    <string name="wordladder_caption">%1$s→%2$s·基準%3$d</string>
+    <string name="wordladder_a11y_start_target">開始%1$s、目標%2$s、基準%3$d</string>
+    <string name="wordladder_start_label">スタート</string>
+    <string name="wordladder_target_label">目標</string>
+    <string name="wordladder_par_label">基準</string>
+    <string name="wordladder_a11y_current_word">現在の単語：%1$s</string>
+    <string name="wordladder_a11y_slot">%1$d番目、文字%2$s</string>
+    <string name="wordladder_a11y_step">ステップ%1$d：%2$s</string>
+    <string name="wordladder_step_label">ステップ%1$d</string>
+    <string name="wordladder_a11y_letter_key">文字%1$s</string>
+
+    <!-- Word Scramble -->
+    <string name="wordscramble_status_unscrambled">並べ替えました！</string>
+    <string name="wordscramble_status_word_was">単語は%1$sでした</string>
+    <string name="wordscramble_status_out_of_checks">確認を使い切りました</string>
+    <string name="wordscramble_status_wrong_checks">全%2$d中%1$d回の誤った確認</string>
+    <string name="wordscramble_caption">%1$d文字·残り確認%2$d回</string>
+    <string name="wordscramble_check">チェック</string>
+    <string name="wordscramble_a11y_tile">%1$d番目、文字%2$s</string>
+
+    <!-- Yahtzee -->
+    <string name="yahtzee_cat_ones">1の目</string>
+    <string name="yahtzee_cat_twos">2の目</string>
+    <string name="yahtzee_cat_threes">3の目</string>
+    <string name="yahtzee_cat_fours">4の目</string>
+    <string name="yahtzee_cat_fives">5の目</string>
+    <string name="yahtzee_cat_sixes">6の目</string>
+    <string name="yahtzee_cat_three_of_a_kind">スリーカード</string>
+    <string name="yahtzee_cat_four_of_a_kind">フォーカード</string>
+    <string name="yahtzee_cat_full_house">フルハウス</string>
+    <string name="yahtzee_cat_small_straight">小ストレート</string>
+    <string name="yahtzee_cat_large_straight">大ストレート</string>
+    <string name="yahtzee_cat_yahtzee">Yahtzee</string>
+    <string name="yahtzee_cat_chance">チャンス</string>
+    <string name="yahtzee_status_complete">スコアカード完了·スコア%1$d</string>
+    <string name="yahtzee_status_all_kept">すべてのダイスを保持中</string>
+    <string name="yahtzee_status_no_rolls">残りロールなし</string>
+    <plurals name="yahtzee_rolls_left">
+        <item quantity="one">残りロール1</item>
+        <item quantity="other">残りロール%1$d</item>
+    </plurals>
+    <string name="yahtzee_roll_button">振る·%1$s</string>
+    <string name="yahtzee_caption_solo">ソロ·13カテゴリ</string>
+    <string name="yahtzee_a11y_die_showing_kept">ダイス%1$d、保持中</string>
+    <string name="yahtzee_a11y_die_showing_not_kept">ダイス%1$d、保持せず</string>
+    <string name="yahtzee_a11y_die_not_rolled">ダイス、まだ振っていません</string>
+    <string name="yahtzee_a11y_kept">保持中</string>
+    <string name="yahtzee_a11y_not_kept">保持せず</string>
+    <string name="yahtzee_a11y_not_rolled_yet">まだ振っていません</string>
+    <string name="yahtzee_upper_section">上段</string>
+    <string name="yahtzee_lower_section">下段</string>
+    <plurals name="yahtzee_total_points">
+        <item quantity="one">合計、1ポイント</item>
+        <item quantity="other">合計、%1$dポイント</item>
+    </plurals>
+    <string name="yahtzee_total_label">合計</string>
+    <string name="yahtzee_a11y_cat_open_score">%1$s、オープン、タップして得点</string>
+    <string name="yahtzee_a11y_cat_open">%1$s、オープン</string>
+    <plurals name="yahtzee_cat_points">
+        <item quantity="one">%1$s、1ポイント</item>
+        <item quantity="other">%1$s、%2$dポイント</item>
+    </plurals>
+    <string name="yahtzee_a11y_open">オープン</string>
+    <string name="yahtzee_a11y_scored">%1$dポイントを得点</string>
+
+</resources>

@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Games batch E: stacker, stackfall, sudoku, tangram, tictactoe, tile2048,
+         tripeaks, ultimatetictactoe, videopoker, watersort, whackamole, wordhunch,
+         wordladder, wordscramble, yahtzee.
+         No common_* keys here (chrome batch owns those, reused where present);
+         per-game keys below are dedupe candidates if an identical string lands
+         under another game prefix. Existing generic strings in strings.xml
+         (back, restart, menu_new_setup, mode_solo, difficulty_*, cell_*) and
+         result_* Record lines are reused instead of duplicating them. -->
+
+    <!-- Stacker -->
+    <string name="stacker_caption_score_layer">점수 %1$d · 층 %2$d/%3$d</string>
+    <string name="stacker_layer_value">%1$d/%2$d</string>
+    <string name="stacker_layer_label">층</string>
+    <string name="stacker_perfect_streak_label">완벽 연속</string>
+    <string name="stacker_a11y_topbar">%1$s. %2$s</string>
+    <string name="stacker_a11y_dir_left">왼쪽</string>
+    <string name="stacker_a11y_dir_right">오른쪽</string>
+    <string name="stacker_a11y_game_over">게임 종료. 점수 %1$d예요. %2$s</string>
+    <plurals name="stacker_layers_stacked">
+        <item quantity="one">%1$d층을 쌓았어요.</item>
+        <item quantity="other">%1$d층을 쌓았어요.</item>
+    </plurals>
+    <string name="stacker_a11y_layer_sliding">층 %1$d/%2$d예요. 블록이 %3$s로 미끄러지고 있어요, 너비 %4$d예요.</string>
+    <string name="stacker_perfect">완벽해요!</string>
+    <string name="stacker_place_layer">놓기 · %1$d층</string>
+
+    <!-- Stackfall (pause/resume/next/move/soft-drop already in strings.xml) -->
+    <string name="stackfall_caption_score_level">점수 %1$d · 레벨 %2$d</string>
+    <plurals name="stackfall_lines">
+        <item quantity="one">%1$d줄</item>
+        <item quantity="other">%1$d줄</item>
+    </plurals>
+    <string name="stackfall_lines_label">줄</string>
+    <string name="stackfall_level_label">레벨</string>
+    <string name="stackfall_drop">떨어뜨리기</string>
+
+    <!-- Sudoku -->
+    <string name="sudoku_caption_level">%1$s · Sudoku</string>
+    <string name="sudoku_preparing">퍼즐을 준비하고 있어요…</string>
+    <string name="sudoku_paused_title">퍼즐을 일시 정지했어요</string>
+    <string name="sudoku_notes_on">메모 켜짐</string>
+    <string name="sudoku_notes_off">메모 꺼짐</string>
+    <string name="sudoku_clear">지우기</string>
+    <string name="sudoku_hint">힌트</string>
+    <string name="sudoku_result_complete">퍼즐 완료</string>
+    <string name="sudoku_result_over">퍼즐 종료</string>
+    <string name="sudoku_result_details">입력 %1$d개 · 힌트 %2$d개 · %3$d초</string>
+    <string name="sudoku_result_best_seconds"> · 최고 기록 %1$d초</string>
+    <string name="sudoku_mistakes">실수 %1$d/%2$d개</string>
+    <string name="sudoku_hints_count">힌트 %1$d개</string>
+    <string name="sudoku_elapsed_seconds">%1$d초</string>
+    <string name="sudoku_compact_stats">실수 %1$d/%2$d개 · 힌트 %3$d개 · %4$d초</string>
+    <string name="sudoku_remaining_value">%1$d:%2$d</string>
+    <string name="sudoku_digit_remaining">%1$d, %2$d개 남음</string>
+    <string name="sudoku_cell_digit_given">%1$d행, %2$d열, %3$d, 주어진 숫자</string>
+    <string name="sudoku_cell_digit_incorrect">%1$d행, %2$d열, %3$d, 틀렸어요</string>
+    <string name="sudoku_cell_digit_given_incorrect">%1$d행, %2$d열, %3$d, 주어진 숫자, 틀렸어요</string>
+    <string name="sudoku_cell_empty">%1$d행, %2$d열, 비어 있어요</string>
+    <string name="sudoku_cell_notes">%1$d행, %2$d열, 메모 %3$s</string>
+    <string name="sudoku_digit_button">숫자 %1$d</string>
+    <string name="sudoku_digit_button_notes">숫자 %1$d, 메모 전환하기</string>
+
+    <!-- Tangram -->
+    <string name="tangram_piece_large_triangle_a">큰 삼각형 A</string>
+    <string name="tangram_piece_large_triangle_b">큰 삼각형 B</string>
+    <string name="tangram_piece_medium_triangle">중간 삼각형</string>
+    <string name="tangram_piece_small_triangle_a">작은 삼각형 A</string>
+    <string name="tangram_piece_small_triangle_b">작은 삼각형 B</string>
+    <string name="tangram_piece_square">정사각형</string>
+    <string name="tangram_piece_parallelogram">평행사변형</string>
+    <string name="tangram_status_covered">윤곽 칸 %2$d개 중 %1$d개를 덮었어요</string>
+    <string name="tangram_status_no_fit">그 자리가 맞지 않아요</string>
+    <string name="tangram_caption_solo">혼자 하기 · %1$s</string>
+    <plurals name="tangram_moves">
+        <item quantity="one">%1$d번 이동</item>
+        <item quantity="other">%1$d번 이동</item>
+    </plurals>
+    <string name="tangram_rotate">회전하기</string>
+    <string name="tangram_flip">뒤집기</string>
+    <string name="tangram_nudge_up">위로 살짝 이동하기</string>
+    <string name="tangram_nudge_left">왼쪽으로 살짝 이동하기</string>
+    <string name="tangram_nudge_right">오른쪽으로 살짝 이동하기</string>
+    <string name="tangram_nudge_down">아래로 살짝 이동하기</string>
+    <string name="tangram_a11y_cell_position">%1$d행, %2$d열</string>
+    <string name="tangram_a11y_cell_outline_suffix">, 윤곽</string>
+    <string name="tangram_a11y_cell_empty_suffix">, 비어 있어요</string>
+    <string name="tangram_a11y_cell_piece_suffix">, %1$s %2$s</string>
+    <string name="tangram_a11y_cell_overlapping_suffix">, 겹침</string>
+    <string name="tangram_a11y_selected_piece">선택한 조각</string>
+    <string name="tangram_a11y_in_tray">보관함에 있어요</string>
+    <string name="tangram_a11y_on_board">보드 위에 있어요</string>
+    <string name="tangram_a11y_tray_state">%1$s, %2$s</string>
+
+    <!-- TicTacToe (already heavily resource-based; gaps only) -->
+    <string name="tictactoe_mode_vs_ai">%1$s · %2$s</string>
+
+    <!-- Tile2048 -->
+    <string name="tile2048_best_label">최고 기록</string>
+    <string name="tile2048_a11y_board">2048 보드예요. 보드를 밀어 타일을 이동하거나, 이동 동작을 사용하세요.</string>
+    <string name="tile2048_a11y_cell_empty">%1$d행, %2$d열의 빈 칸</string>
+    <string name="tile2048_a11y_cell_tile">타일 %1$d, %2$d행 %3$d열에 있어요</string>
+    <string name="tile2048_move_up">위로 이동하기</string>
+    <string name="tile2048_move_left">왼쪽으로 이동하기</string>
+    <string name="tile2048_move_down">아래로 이동하기</string>
+    <string name="tile2048_move_right">오른쪽으로 이동하기</string>
+
+    <!-- TriPeaks -->
+    <string name="tripeaks_offset_top_card">맨 위 카드</string>
+    <string name="tripeaks_offset_middle_left">가운데 왼쪽</string>
+    <string name="tripeaks_offset_middle_right">가운데 오른쪽</string>
+    <string name="tripeaks_offset_base_left">아래 왼쪽</string>
+    <string name="tripeaks_offset_base_middle">아래 가운데</string>
+    <string name="tripeaks_offset_base_right">아래 오른쪽</string>
+    <string name="tripeaks_status_won">모든 봉우리를 제거했어요! 점수 %1$d점</string>
+    <string name="tripeaks_status_no_moves">남은 이동이 없어요 — 18개 중 %1$d개를 제거했어요, 점수 %2$d점</string>
+    <string name="tripeaks_status_game_over">게임 종료 — 18개 중 %1$d개를 제거했어요, 점수 %2$d점</string>
+    <string name="tripeaks_status_play_card">버린 카드보다 등급이 하나 높거나 낮은 앞면 카드를 내요</string>
+    <string name="tripeaks_status_draw_stock">낼 수 있는 카드가 없어요 — 더미를 눌러 뽑아요</string>
+    <string name="tripeaks_stock_empty">더미가 비었어요</string>
+    <plurals name="tripeaks_stock_cards">
+        <item quantity="one">남은 카드 %1$d장</item>
+        <item quantity="other">남은 카드 %1$d장</item>
+    </plurals>
+    <string name="tripeaks_a11y_stock">더미, %1$s, 눌러서 뽑기</string>
+    <string name="tripeaks_a11y_waste_top">버린 카드 %1$s, 맨 위 카드</string>
+    <string name="tripeaks_a11y_waste_empty">버린 카드, 비어 있어요</string>
+    <string name="tripeaks_stock_label">더미</string>
+    <string name="tripeaks_waste_label">버린 카드</string>
+    <string name="tripeaks_cleared_value">제거함 %1$d/18개</string>
+    <string name="tripeaks_a11y_peak">봉우리 %1$d</string>
+    <string name="tripeaks_a11y_slot">봉우리 %1$d %2$s</string>
+    <string name="tripeaks_a11y_slot_removed">%1$s, 제거됨</string>
+    <string name="tripeaks_a11y_slot_face_down">%1$s, 뒤집혀 있어요</string>
+    <string name="tripeaks_a11y_card_can_play_on">%1$s, %2$s, %3$s에 낼 수 있어요</string>
+    <string name="tripeaks_a11y_card_can_play">%1$s, %2$s, 낼 수 있어요</string>
+    <string name="tripeaks_a11y_card_face_up">%1$s, %2$s, 앞면</string>
+    <string name="tripeaks_caption_solo">혼자 하기 · 봉우리를 제거해요</string>
+
+    <!-- Ultimate Tic Tac Toe -->
+    <string name="ultimatetictactoe_board_label">보드 %1$d</string>
+    <string name="ultimatetictactoe_any_board">아무 보드나</string>
+    <string name="ultimatetictactoe_status_to_move">%1$s의 차례 · %2$s</string>
+    <string name="ultimatetictactoe_a11y_cell">보드 %1$d, 칸 %2$d, %3$s</string>
+    <string name="ultimatetictactoe_a11y_can_move_suffix">, 이동할 수 있어요</string>
+    <string name="ultimatetictactoe_a11y_winning_suffix">, 보드가 승리 줄에 있어요</string>
+    <string name="ultimatetictactoe_a11y_won_by_x_suffix">, X가 이긴 보드예요</string>
+    <string name="ultimatetictactoe_a11y_won_by_o_suffix">, O가 이긴 보드예요</string>
+    <string name="ultimatetictactoe_a11y_drawn_suffix">, 보드가 무승부예요</string>
+
+    <!-- Video Poker -->
+    <string name="videopoker_cat_no_win">당첨 없음</string>
+    <string name="videopoker_cat_jacks_or_better">잭 이상</string>
+    <string name="videopoker_cat_two_pair">투 페어</string>
+    <string name="videopoker_cat_three_of_a_kind">쓰리 오브 어 카인드</string>
+    <string name="videopoker_cat_straight">스트레이트</string>
+    <string name="videopoker_cat_flush">플러시</string>
+    <string name="videopoker_cat_full_house">풀 하우스</string>
+    <string name="videopoker_cat_four_of_a_kind">포 오브 어 카인드</string>
+    <string name="videopoker_cat_straight_flush">스트레이트 플러시</string>
+    <string name="videopoker_cat_royal_flush">로열 플러시</string>
+    <string name="videopoker_pay_royal">로열 플러시 · 250</string>
+    <string name="videopoker_pay_royal_max">베팅 5에서 로열 플러시 · 4000</string>
+    <string name="videopoker_pay_straight_flush">스트레이트 플러시 · 50</string>
+    <string name="videopoker_pay_four_of_a_kind">포 오브 어 카인드 · 25</string>
+    <string name="videopoker_pay_full_house">풀 하우스 · 9</string>
+    <string name="videopoker_pay_flush">플러시 · 6</string>
+    <string name="videopoker_pay_straight">스트레이트 · 4</string>
+    <string name="videopoker_pay_three_of_a_kind">쓰리 오브 어 카인드 · 3</string>
+    <string name="videopoker_pay_two_pair">투 페어 · 2</string>
+    <string name="videopoker_pay_jacks_or_better">잭 이상 · 1</string>
+    <string name="videopoker_status_held">%1$d장을 남겨뒀어요</string>
+    <string name="videopoker_status_payout">%1$s · +%2$d크레딧</string>
+    <string name="videopoker_status_bet_credits">베팅 %1$d · 크레딧 %2$d개</string>
+    <string name="videopoker_caption_solo">혼자 하기 · Jacks or Better</string>
+    <plurals name="videopoker_credits">
+        <item quantity="one">%1$d크레딧</item>
+        <item quantity="other">%1$d크레딧</item>
+    </plurals>
+    <string name="videopoker_bet_value">베팅 %1$d</string>
+    <string name="videopoker_draw_keep_all">교체 · 모두 남기기</string>
+    <string name="videopoker_draw_replace">교체 · %1$d장 교체하기</string>
+    <string name="videopoker_a11y_bet_selected">베팅 %1$d크레딧, 선택됨</string>
+    <string name="videopoker_a11y_bet">베팅 %1$d크레딧</string>
+    <string name="videopoker_deal_bet">딜 · %1$d</string>
+    <string name="videopoker_held_label">남겨둠</string>
+    <string name="videopoker_hold_label">남기기</string>
+    <string name="videopoker_a11y_card_held">%2$s의 %1$s, 남겨둠</string>
+    <string name="videopoker_a11y_card_not_held">%2$s의 %1$s, 남겨두지 않음</string>
+    <string name="videopoker_a11y_held">남겨둠</string>
+    <string name="videopoker_a11y_not_held">남겨두지 않음</string>
+
+    <!-- Water Sort -->
+    <string name="watersort_status_solved">붓기 %1$d번으로 해결했어요</string>
+    <string name="watersort_status_no_pours">남은 붓기가 없어요 · 붓기 %1$d번</string>
+    <string name="watersort_status_tube_selected">튜브 %1$d 선택됨 · %3$d개 중 %2$d개 완료 · 붓기 %4$d번</string>
+    <string name="watersort_status_progress">%2$d개 중 %1$d개 완료 · 붓기 %3$d번</string>
+    <string name="watersort_result_title_sorted">정렬했어요!</string>
+    <string name="watersort_a11y_tube_legal_suffix">, 둘 수 있는 곳</string>
+    <string name="watersort_tube_label">튜브 %1$d</string>
+    <string name="watersort_a11y_tube_empty">튜브 %1$d, 비어 있어요</string>
+    <string name="watersort_a11y_tube_completed">튜브 %1$d, 완료됨: %2$s</string>
+    <string name="watersort_a11y_tube_contents">튜브 %1$d, 아래에서 위로 %2$s, 맨 위는 %3$s예요</string>
+
+    <!-- Whack-a-Mole -->
+    <string name="whackamole_caption_score_time">점수 %1$d · 남은 시간 %2$s</string>
+    <string name="whackamole_hits_value">%1$d/%2$d</string>
+    <string name="whackamole_hits_label">명중</string>
+    <string name="whackamole_time_label">시간</string>
+    <string name="whackamole_streak_label">연승</string>
+    <string name="whackamole_move_selection_left">선택을 왼쪽으로 이동하기</string>
+    <string name="whackamole_move_selection_up">선택을 위로 이동하기</string>
+    <string name="whackamole_move_selection_down">선택을 아래로 이동하기</string>
+    <string name="whackamole_move_selection_right">선택을 오른쪽으로 이동하기</string>
+    <string name="whackamole_a11y_press_hole">선택한 구멍 누르기</string>
+    <string name="whackamole_press_selected">선택한 곳 누르기</string>
+    <string name="whackamole_pos_centre">가운데</string>
+    <string name="whackamole_pos_top">위쪽</string>
+    <string name="whackamole_pos_middle">가운데</string>
+    <string name="whackamole_pos_bottom">아래쪽</string>
+    <string name="whackamole_pos_left">왼쪽</string>
+    <string name="whackamole_pos_right">오른쪽</string>
+    <string name="whackamole_pos_combined">%1$s-%2$s</string>
+    <plurals name="whackamole_seconds_left">
+        <item quantity="one">%2$d개 중 %1$d개를 맞혔어요 · 남은 시간 %3$d초예요.</item>
+        <item quantity="other">%2$d개 중 %1$d개를 맞혔어요 · 남은 시간 %3$d초예요.</item>
+    </plurals>
+    <string name="whackamole_a11y_mole">두더지 %1$s</string>
+    <string name="whackamole_a11y_golden_mole">황금 두더지 %1$s</string>
+    <string name="whackamole_a11y_selected">%1$s을(를) 선택했어요.</string>
+    <string name="whackamole_a11y_no_moles">구멍 9개예요. 나온 두더지가 없어요. %1$s %2$s</string>
+    <string name="whackamole_a11y_moles">구멍 9개: %1$s예요. %2$s %3$s</string>
+
+    <!-- WordHunch -->
+    <string name="wordhunch_msg_enter_all">글자 %1$d개를 모두 입력해요</string>
+    <string name="wordhunch_msg_couldnt_submit">이 추측을 제출하지 못했어요</string>
+    <string name="wordhunch_caption">%1$d글자 · 추측 6번</string>
+    <string name="wordhunch_complete">단어 완성</string>
+    <string name="wordhunch_a11y_place">%1$d행, %2$d번째 위치</string>
+    <string name="wordhunch_a11y_tile_letter">%1$s, %2$s%3$s</string>
+    <string name="wordhunch_a11y_empty_suffix">, 비어 있어요</string>
+    <string name="wordhunch_a11y_not_submitted_suffix">, 아직 제출하지 않았어요</string>
+    <string name="wordhunch_a11y_correct_suffix">, 올바른 위치예요</string>
+    <string name="wordhunch_a11y_present_suffix">, 다른 위치에 단어 안에 있어요</string>
+    <string name="wordhunch_a11y_absent_suffix">, 단어에 없어요</string>
+    <string name="wordhunch_enter_key">엔터</string>
+    <string name="wordhunch_give_up">포기하기</string>
+    <string name="wordhunch_gave_up_word">정답 단어는 %1$s이었어요</string>
+
+    <!-- Word Ladder -->
+    <string name="wordladder_msg_change_one">%1$s에서 글자 하나를 바꿔요</string>
+    <string name="wordladder_msg_already_used">%1$s은 이미 사용했어요</string>
+    <string name="wordladder_msg_not_a_word">%1$s은(는) 실제 단어가 아니에요</string>
+    <string name="wordladder_msg_change_only_one">%1$s에서 글자 하나만 바꿔요</string>
+    <string name="wordladder_status_step">%2$d단계 중 %1$d단계예요 · 기준 %3$d단계</string>
+    <string name="wordladder_submit">제출</string>
+    <string name="wordladder_caption">%1$s → %2$s · 기준 %3$d단계</string>
+    <string name="wordladder_a11y_start_target">시작 단어 %1$s, 목표 단어 %2$s, 기준 %3$d단계</string>
+    <string name="wordladder_start_label">시작</string>
+    <string name="wordladder_target_label">목표</string>
+    <string name="wordladder_par_label">기준</string>
+    <string name="wordladder_a11y_current_word">현재 단어: %1$s</string>
+    <string name="wordladder_a11y_slot">%1$d번째 위치, 글자 %2$s</string>
+    <string name="wordladder_a11y_step">%1$d단계: %2$s</string>
+    <string name="wordladder_step_label">%1$d단계</string>
+    <string name="wordladder_a11y_letter_key">글자 %1$s</string>
+
+    <!-- Word Scramble -->
+    <string name="wordscramble_status_unscrambled">단어를 풀었어요!</string>
+    <string name="wordscramble_status_word_was">정답 단어는 %1$s이었어요</string>
+    <string name="wordscramble_status_out_of_checks">확인 기회를 다 썼어요</string>
+    <string name="wordscramble_status_wrong_checks">확인 %2$d번 중 %1$d번 틀렸어요</string>
+    <string name="wordscramble_caption">%1$d글자 · 남은 확인 기회 %2$d번</string>
+    <string name="wordscramble_check">확인하기</string>
+    <string name="wordscramble_a11y_tile">%1$d번째 위치, 글자 %2$s</string>
+
+    <!-- Yahtzee -->
+    <string name="yahtzee_cat_ones">1</string>
+    <string name="yahtzee_cat_twos">2</string>
+    <string name="yahtzee_cat_threes">3</string>
+    <string name="yahtzee_cat_fours">4</string>
+    <string name="yahtzee_cat_fives">5</string>
+    <string name="yahtzee_cat_sixes">6</string>
+    <string name="yahtzee_cat_three_of_a_kind">쓰리 오브 어 카인드</string>
+    <string name="yahtzee_cat_four_of_a_kind">포 오브 어 카인드</string>
+    <string name="yahtzee_cat_full_house">풀 하우스</string>
+    <string name="yahtzee_cat_small_straight">스몰 스트레이트</string>
+    <string name="yahtzee_cat_large_straight">라지 스트레이트</string>
+    <string name="yahtzee_cat_yahtzee">야추</string>
+    <string name="yahtzee_cat_chance">찬스</string>
+    <string name="yahtzee_status_complete">스코어카드를 모두 채웠어요 · 점수 %1$d점</string>
+    <string name="yahtzee_status_all_kept">모든 주사위를 남겨뒀어요</string>
+    <string name="yahtzee_status_no_rolls">남은 굴리기가 없어요</string>
+    <plurals name="yahtzee_rolls_left">
+        <item quantity="one">1번 굴리기 남음</item>
+        <item quantity="other">%1$d번 굴리기 남음</item>
+    </plurals>
+    <string name="yahtzee_roll_button">굴리기 · %1$s</string>
+    <string name="yahtzee_caption_solo">혼자 하기 · 카테고리 13개</string>
+    <string name="yahtzee_a11y_die_showing_kept">눈 %1$d 주사위, 남겨둠</string>
+    <string name="yahtzee_a11y_die_showing_not_kept">눈 %1$d 주사위, 남겨두지 않음</string>
+    <string name="yahtzee_a11y_die_not_rolled">주사위, 아직 굴리지 않음</string>
+    <string name="yahtzee_a11y_kept">남겨둠</string>
+    <string name="yahtzee_a11y_not_kept">남겨두지 않음</string>
+    <string name="yahtzee_a11y_not_rolled_yet">아직 굴리지 않았어요</string>
+    <string name="yahtzee_upper_section">상단 섹션</string>
+    <string name="yahtzee_lower_section">하단 섹션</string>
+    <plurals name="yahtzee_total_points">
+        <item quantity="one">합계, 1점</item>
+        <item quantity="other">합계, %1$d점</item>
+    </plurals>
+    <string name="yahtzee_total_label">합계</string>
+    <string name="yahtzee_a11y_cat_open_score">%1$s, 열려 있어요, 눌러서 득점하기</string>
+    <string name="yahtzee_a11y_cat_open">%1$s, 열려 있어요</string>
+    <plurals name="yahtzee_cat_points">
+        <item quantity="one">%1$s, 1점</item>
+        <item quantity="other">%1$s, %2$d점</item>
+    </plurals>
+    <string name="yahtzee_a11y_open">열림</string>
+    <string name="yahtzee_a11y_scored">%1$d점을 득점했어요</string>
+
+</resources>

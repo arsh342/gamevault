@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Chrome batch: shared common_* keys are owned here for reuse by other batches. -->
+
+    <!-- Shared common -->
+    <string name="common_offline">ऑफ़लाइन</string>
+    <string name="common_player">खिलाड़ी</string>
+    <string name="common_difficulty_expert">विशेषज्ञ</string>
+    <string name="common_board_unavailable">यह खेल बोर्ड अभी उपलब्ध नहीं है।</string>
+    <string name="common_a11y_to_move">चाल चलने की बारी</string>
+    <string name="common_board_size_suffix">" · %1$d×%2$d"</string>
+
+    <!-- Setup sheet -->
+    <string name="setup_players">खिलाड़ी</string>
+    <string name="setup_theme">थीम</string>
+    <string name="setup_no_guess_boards">बिना-अनुमान बोर्ड</string>
+    <string name="setup_question_mark_flags">प्रश्न-चिह्न झंडे</string>
+    <string name="setup_dots_boxes_hint">%1$d × %2$d बॉक्स</string>
+
+    <!-- Stats -->
+    <string name="stats_legend_won">%1$d जीते</string>
+    <string name="stats_legend_drawn">%1$d ड्रॉ</string>
+    <string name="stats_legend_lost">%1$d हारे</string>
+
+    <!-- Dedupe canonical common_* (generic identical values) -->
+    <string name="common_pause">रोकें</string>
+    <string name="common_resume">फिर शुरू करें</string>
+    <string name="common_game_over">खेल समाप्त</string>
+    <string name="common_new_best_score">नया बेस्ट स्कोर!</string>
+    <string name="common_score_value">स्कोर %1$d</string>
+    <string name="common_score_value_str">स्कोर %1$s</string>
+    <string name="common_score_label">स्कोर</string>
+    <string name="common_status_to_move">%1$s की चाल</string>
+    <string name="pass_to_player">%1$s को दें</string>
+    <string name="pass_ready_hint">जब तैयार हों तब थपथपाएँ</string>
+    <string name="common_ai_thinking">AI सोच रहा है…</string>
+    <string name="common_your_turn">आपकी बारी</string>
+    <string name="common_face_down_card">उल्टा कार्ड</string>
+    <string name="common_opponent_tile_of">प्रतिद्वंद्वी की टाइल %2$d में से %1$d, उल्टी</string>
+    <string name="common_opponent_die_of">प्रतिद्वंद्वी का पासा %2$d में से %1$d, उल्टा</string>
+    <string name="common_selected_suffix">, चयनित</string>
+    <string name="common_selected">चयनित</string>
+    <string name="common_a11y_selected">चयनित</string>
+    <string name="common_not_selected">चयनित नहीं</string>
+    <string name="common_a11y_not_selected">चयनित नहीं</string>
+    <string name="common_suit_spades">हुकुम</string>
+    <string name="common_suit_hearts">पान</string>
+    <string name="common_suit_diamonds">ईंट</string>
+    <string name="common_suit_clubs">चिड़ी</string>
+    <string name="common_rank_ace">इक्का</string>
+    <string name="common_rank_jack">गुलाम</string>
+    <string name="common_rank_queen">बेगम</string>
+    <string name="common_rank_king">बादशाह</string>
+    <string name="common_rank_a">A</string>
+    <string name="common_rank_j">J</string>
+    <string name="common_rank_q">Q</string>
+    <string name="common_rank_k">K</string>
+    <string name="common_card_of">%1$s, %2$s का</string>
+    <string name="common_color_red">लाल</string>
+    <string name="common_color_green">हरा</string>
+    <string name="common_color_blue">नीला</string>
+    <string name="common_color_yellow">पीला</string>
+    <string name="common_color_black">काला</string>
+    <string name="common_color_white">सफ़ेद</string>
+    <string name="common_color_purple">बैंगनी</string>
+    <string name="common_color_orange">नारंगी</string>
+    <string name="common_color_pink">गुलाबी</string>
+    <string name="common_color_teal">फ़िरोज़ी</string>
+    <string name="common_caption_offline_pass_and_play">ऑफ़लाइन · बारी-बारी खेलें</string>
+    <string name="common_caption_online_two_players">ऑनलाइन · दो खिलाड़ी</string>
+    <string name="common_caption_online_solo">ऑनलाइन · अकेले</string>
+    <string name="common_seat_number">सीट %1$d</string>
+    <string name="common_caption_vs_ai">AI के विरुद्ध · %1$s</string>
+    <plurals name="common_lives_left">
+        <item quantity="one">%1$d जीवन बचा है</item>
+        <item quantity="few">%1$d जीवन बचे हैं</item>
+        <item quantity="other">%1$d जीवन बचे हैं</item>
+    </plurals>
+</resources>

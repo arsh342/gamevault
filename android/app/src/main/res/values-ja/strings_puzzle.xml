@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Shared PuzzleViewModel errors (sudoku, minesweeper, memory, wordsearch,
+         crossword). PuzzleUiError carries one of these ids; the screens resolve
+         it with stringResource at composition. The puzzle_error_* fallback keys
+         preserve the former per-site English literals; the kind keys localize
+         the Rust PuzzleError variants (gv_ffi puzzle.rs #[error] messages),
+         mapped in PuzzleViewModel by PuzzleException type. -->
+
+    <!-- Per-site fallbacks (unknown / non-PuzzleException failures) -->
+    <string name="puzzle_error_action_failed">パズルの操作に失敗しました</string>
+    <string name="puzzle_error_restart_failed">パズルをリスタートできませんでした</string>
+    <string name="puzzle_error_start_failed">パズルを開始できませんでした</string>
+    <string name="puzzle_error_pause_failed">パズルを一時停止できませんでした</string>
+    <string name="puzzle_error_resume_failed">パズルを再開できませんでした</string>
+    <string name="puzzle_error_create_failed">パズルを作成できませんでした</string>
+    <string name="puzzle_error_timer_failed">パズルのタイマーを更新できませんでした</string>
+    <string name="puzzle_error_mismatch_failed">カードの不一致を解決できませんでした</string>
+
+    <!-- Rust PuzzleError kinds -->
+    <string name="puzzle_error_wrong_game">その操作は別のゲーム用です</string>
+    <string name="puzzle_error_game_over">パズルは終了しています</string>
+    <string name="puzzle_error_paused">パズルは一時停止中です</string>
+    <string name="puzzle_error_out_of_bounds">そのマスは盤外です</string>
+    <string name="puzzle_error_invalid_digit">数字は1から9です</string>
+    <string name="puzzle_error_given_cell">そのマスは初期配置です</string>
+    <string name="puzzle_error_cell_solved">そのマスは解けています</string>
+    <string name="puzzle_error_cell_filled">メモは空のマスにだけ入れられます</string>
+    <string name="puzzle_error_nothing_to_clear">消すものはありません</string>
+    <string name="puzzle_error_already_revealed">そのマスは開いています</string>
+    <string name="puzzle_error_flagged">先にフラグを取り除いてください</string>
+    <string name="puzzle_error_not_hidden">隠れたマスだけマークできます</string>
+    <string name="puzzle_error_cannot_chord">そこではコーダできません</string>
+    <string name="puzzle_error_not_face_down">そのカードはすでに表向きです</string>
+    <string name="puzzle_error_nothing_to_resolve">不一致のペアは表示されていません</string>
+    <string name="puzzle_error_not_straight">選択は直線でなければなりません</string>
+
+</resources>

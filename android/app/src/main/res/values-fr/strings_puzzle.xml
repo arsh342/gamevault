@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Shared PuzzleViewModel errors (sudoku, minesweeper, memory, wordsearch,
+         crossword). PuzzleUiError carries one of these ids; the screens resolve
+         it with stringResource at composition. The puzzle_error_* fallback keys
+         preserve the former per-site English literals; the kind keys localize
+         the Rust PuzzleError variants (gv_ffi puzzle.rs #[error] messages),
+         mapped in PuzzleViewModel by PuzzleException type. -->
+
+    <!-- Per-site fallbacks (unknown / non-PuzzleException failures) -->
+    <string name="puzzle_error_action_failed">Échec de l’action du puzzle</string>
+    <string name="puzzle_error_restart_failed">Impossible de redémarrer le puzzle</string>
+    <string name="puzzle_error_start_failed">Impossible de démarrer le puzzle</string>
+    <string name="puzzle_error_pause_failed">Impossible de mettre le puzzle en pause</string>
+    <string name="puzzle_error_resume_failed">Impossible de reprendre le puzzle</string>
+    <string name="puzzle_error_create_failed">Impossible de créer le puzzle</string>
+    <string name="puzzle_error_timer_failed">Impossible de mettre à jour le minuteur du puzzle</string>
+    <string name="puzzle_error_mismatch_failed">Impossible de résoudre l’incompatibilité des cartes</string>
+
+    <!-- Rust PuzzleError kinds -->
+    <string name="puzzle_error_wrong_game">Cette action concerne une autre partie</string>
+    <string name="puzzle_error_game_over">Le puzzle est terminé</string>
+    <string name="puzzle_error_paused">Le puzzle est en pause</string>
+    <string name="puzzle_error_out_of_bounds">Cette case est hors du plateau</string>
+    <string name="puzzle_error_invalid_digit">Les chiffres vont de 1 à 9</string>
+    <string name="puzzle_error_given_cell">Cette case est donnée</string>
+    <string name="puzzle_error_cell_solved">Cette case est déjà résolue</string>
+    <string name="puzzle_error_cell_filled">Les notes ne vont que sur les cases vides</string>
+    <string name="puzzle_error_nothing_to_clear">Il n’y a rien à effacer</string>
+    <string name="puzzle_error_already_revealed">Cette case est déjà ouverte</string>
+    <string name="puzzle_error_flagged">Retirez d’abord le drapeau</string>
+    <string name="puzzle_error_not_hidden">Seules les cases cachées peuvent être marquées</string>
+    <string name="puzzle_error_cannot_chord">Chord impossible ici</string>
+    <string name="puzzle_error_not_face_down">Cette carte est déjà face visible</string>
+    <string name="puzzle_error_nothing_to_resolve">Aucune paire incompatible affichée</string>
+    <string name="puzzle_error_not_straight">Les sélections doivent être des lignes droites</string>
+
+</resources>

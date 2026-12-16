@@ -168,27 +168,24 @@ struct SlabPicker<Value: Hashable>: View {
     }
 }
 
-/// One segment: flat text when unselected, a mini slab when selected.
+/// One segment: flat text when unselected, a filled pill when selected.
 private struct SegmentStyle: ButtonStyle {
     let selected: Bool
-    private let depth: CGFloat = 3
 
     func makeBody(configuration: Configuration) -> some View {
-        let label = configuration.label
+        configuration.label
             .textRole(.callout)
             .fontWeight(.semibold)
             .foregroundStyle(selected ? Tokens.Palette.textPrimary : Tokens.Palette.textSecondary)
             .padding(.horizontal, Tokens.Space.m)
             .frame(maxWidth: .infinity, minHeight: 40)
+            .background {
+                if selected {
+                    Capsule().fill(Tokens.Palette.surface)
+                }
+            }
             .contentShape(Capsule())
-        if selected {
-            label.slab(.secondary, shape: .pill, depth: depth, sink: configuration.isPressed ? depth : 0)
-        } else {
-            // Flat: same footprint as the slab (face + lip), sitting at the pressed position.
-            label
-                .offset(y: depth / 2)
-                .padding(.bottom, depth)
-                .opacity(configuration.isPressed ? 0.6 : 1)
-        }
+            .opacity(configuration.isPressed ? 0.72 : 1)
+            .animation(.gvQuick, value: configuration.isPressed)
     }
 }

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Shared PuzzleViewModel errors (sudoku, minesweeper, memory, wordsearch,
+         crossword). PuzzleUiError carries one of these ids; the screens resolve
+         it with stringResource at composition. The puzzle_error_* fallback keys
+         preserve the former per-site English literals; the kind keys localize
+         the Rust PuzzleError variants (gv_ffi puzzle.rs #[error] messages),
+         mapped in PuzzleViewModel by PuzzleException type. -->
+
+    <!-- Per-site fallbacks (unknown / non-PuzzleException failures) -->
+    <string name="puzzle_error_action_failed">퍼즐 동작에 실패했어요</string>
+    <string name="puzzle_error_restart_failed">퍼즐을 다시 시작하지 못했어요</string>
+    <string name="puzzle_error_start_failed">퍼즐을 시작하지 못했어요</string>
+    <string name="puzzle_error_pause_failed">퍼즐을 일시 정지하지 못했어요</string>
+    <string name="puzzle_error_resume_failed">퍼즐을 계속하지 못했어요</string>
+    <string name="puzzle_error_create_failed">퍼즐을 만들지 못했어요</string>
+    <string name="puzzle_error_timer_failed">퍼즐 타이머를 업데이트하지 못했어요</string>
+    <string name="puzzle_error_mismatch_failed">카드 불일치를 해결하지 못했어요</string>
+
+    <!-- Rust PuzzleError kinds -->
+    <string name="puzzle_error_wrong_game">그 동작은 다른 게임용이에요</string>
+    <string name="puzzle_error_game_over">퍼즐이 끝났어요</string>
+    <string name="puzzle_error_paused">퍼즐이 일시 정지됐어요</string>
+    <string name="puzzle_error_out_of_bounds">그 칸은 보드 밖에 있어요</string>
+    <string name="puzzle_error_invalid_digit">숫자는 1부터 9까지예요</string>
+    <string name="puzzle_error_given_cell">그 칸은 주어진 숫자예요</string>
+    <string name="puzzle_error_cell_solved">그 칸은 이미 해결됐어요</string>
+    <string name="puzzle_error_cell_filled">메모는 빈 칸에만 쓸 수 있어요</string>
+    <string name="puzzle_error_nothing_to_clear">지울 것이 없어요</string>
+    <string name="puzzle_error_already_revealed">그 칸은 이미 열려 있어요</string>
+    <string name="puzzle_error_flagged">먼저 깃발을 제거해요</string>
+    <string name="puzzle_error_not_hidden">숨긴 칸만 표시할 수 있어요</string>
+    <string name="puzzle_error_cannot_chord">거기서는 코드할 수 없어요</string>
+    <string name="puzzle_error_not_face_down">그 카드는 이미 앞면이에요</string>
+    <string name="puzzle_error_nothing_to_resolve">보여 있는 맞지 않는 쌍이 없어요</string>
+    <string name="puzzle_error_not_straight">선택은 직선이어야 해요</string>
+
+</resources>

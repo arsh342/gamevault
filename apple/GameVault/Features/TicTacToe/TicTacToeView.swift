@@ -162,13 +162,16 @@ struct TicTacToeView: View {
             Button { showRules = true } label: {
                 Label("How to play", systemImage: "book.closed")
             }
+            .buttonStyle(.plain)
             Button { model.restart() } label: {
                 Label("Restart", systemImage: "arrow.counterclockwise")
             }
+            .buttonStyle(.plain)
             .disabled(model.snapshot.moveCount == 0)
             Button(action: onChangeSetup) {
                 Label("New setup", systemImage: "slider.horizontal.3")
             }
+            .buttonStyle(.plain)
         }
     }
 
@@ -236,7 +239,8 @@ struct TicTacToeView: View {
             title: model.resultTitle,
             summary: model.resultSummary,
             onPlayAgain: { model.restart() },
-            onChangeSetup: onChangeSetup
+            onChangeSetup: onChangeSetup,
+            onBack: { dismiss() }
         )
     }
 }

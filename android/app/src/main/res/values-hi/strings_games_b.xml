@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Games batch B: doodlejump, dotsboxes, emojiguess, farkle, fifteenpuzzle,
+         flappy, flow, fourinarow, freecell, ginrummy, gofish, gomoku, hangman.
+         No common_* keys here (chrome batch owns those); per-game keys below are
+         dedupe candidates if chrome lands identical strings. -->
+
+    <!-- Doodle Jump -->
+    <string name="doodlejump_caption_score_height">स्कोर %1$d · ऊँचाई %2$d</string>
+    <string name="doodlejump_height_label">ऊँचाई</string>
+    <string name="doodlejump_platforms_label">प्लेटफ़ॉर्म</string>
+    <string name="doodlejump_a11y_steer_left">बाएँ मोड़ें</string>
+    <string name="doodlejump_a11y_steer_right">दाएँ मोड़ें</string>
+    <string name="doodlejump_a11y_pos_top">सबसे ऊपर</string>
+    <string name="doodlejump_a11y_pos_upper_middle">ऊपरी बीच</string>
+    <string name="doodlejump_a11y_pos_middle">बीच में</string>
+    <string name="doodlejump_a11y_pos_lower_middle">निचला बीच</string>
+    <string name="doodlejump_a11y_pos_bottom">सबसे नीचे</string>
+    <string name="doodlejump_a11y_motion_rising">ऊपर उठ रहा है</string>
+    <string name="doodlejump_a11y_motion_falling">नीचे गिर रहा है</string>
+    <string name="doodlejump_a11y_motion_hovering">हवा में ठहरा है</string>
+    <string name="doodlejump_a11y_no_platform_below">नीचे कोई प्लेटफ़ॉर्म नहीं है।</string>
+    <string name="doodlejump_a11y_platform_side">प्लेटफ़ॉर्म %1$s।</string>
+    <string name="doodlejump_a11y_side_left">बाईं ओर</string>
+    <string name="doodlejump_a11y_side_right">दाईं ओर</string>
+    <string name="doodlejump_a11y_side_below_you">आपके नीचे</string>
+    <string name="doodlejump_a11y_summary">ऊँचाई %1$d। कूदने वाला %2$s, %3$s। %4$s</string>
+
+    <!-- Dots &amp; Boxes -->
+    <string name="dotsboxes_a11y_drawn_by">%1$s द्वारा खींची गई</string>
+    <string name="dotsboxes_a11y_empty">खाली</string>
+    <string name="dotsboxes_a11y_horizontal_line">क्षैतिज रेखा, %2$d में से किनारा %1$d, बॉक्स स्तंभ %3$d, %4$s</string>
+    <string name="dotsboxes_a11y_vertical_line">ऊर्ध्व रेखा, %2$d में से किनारा %1$d, बॉक्स पंक्ति %3$d, %4$s</string>
+    <string name="dotsboxes_a11y_can_draw_suffix">, खींचा जा सकता है</string>
+
+    <!-- Emoji Guess (options/answers/category values are core data, not translated here) -->
+    <string name="emojiguess_feedback_correct">सही!</string>
+    <string name="emojiguess_feedback_wrong">गलत</string>
+    <string name="emojiguess_feedback_it_was">यह %1$s था</string>
+    <string name="emojiguess_pill_round">दौर %1$d</string>
+    <string name="emojiguess_pill_streak">स्ट्रीक %1$d</string>
+    <string name="emojiguess_a11y_correct_answer">सही उत्तर</string>
+    <string name="emojiguess_a11y_your_pick">आपका चयन</string>
+    <string name="emojiguess_a11y_not_picked">चुना नहीं गया</string>
+
+    <!-- Farkle -->
+    <string name="farkle_notice_loses_turn">फ़ार्कल! %1$s की बारी गई</string>
+    <string name="farkle_status_notice_to_roll">%1$s — %2$s को फेंकना है</string>
+    <string name="farkle_status_doesnt_score">यह चयन स्कोर नहीं करता</string>
+    <string name="farkle_status_to_keep">%1$s को रखना है</string>
+    <string name="farkle_status_kept">%1$s ने %2$d रखे</string>
+    <string name="farkle_status_to_roll">%1$s को फेंकना है</string>
+    <string name="farkle_turn_total_label">बारी का कुल</string>
+    <string name="farkle_keep_selected_count">चयनित रखें (%1$d)</string>
+    <string name="farkle_keep_selected">चयनित रखें</string>
+    <string name="farkle_roll">फेंकें</string>
+    <string name="farkle_bank_count">जमा करें (%1$d)</string>
+    <string name="farkle_bank">जमा करें</string>
+    <string name="farkle_a11y_die_kept">पासा %1$d दिखा रहा है, रखा गया</string>
+    <string name="farkle_a11y_die_selected">पासा %1$d दिखा रहा है, चयनित</string>
+    <string name="farkle_a11y_die_showing">पासा %1$d दिखा रहा है</string>
+    <string name="farkle_a11y_die_set_aside">पासा अलग रखा गया</string>
+    <string name="farkle_a11y_die_not_rolled">पासा, अभी फेंका नहीं गया</string>
+    <string name="farkle_a11y_kept">रखा गया</string>
+    <string name="farkle_plaque_turn_total">बारी का कुल %1$d</string>
+    <string name="farkle_caption_vs_ai">AI के विरुद्ध · %1$s · पहले 1000 तक</string>
+    <string name="farkle_caption_online">ऑनलाइन · पहले 1000 तक</string>
+    <string name="farkle_caption_offline">ऑफ़लाइन · पहले 1000 तक</string>
+
+    <!-- 15 Puzzle -->
+    <string name="fifteenpuzzle_moves_label">चालें</string>
+    <string name="fifteenpuzzle_a11y_blank">पंक्ति %1$d, स्तंभ %2$d पर खाली जगह</string>
+    <string name="fifteenpuzzle_a11y_tile">पंक्ति %2$d, स्तंभ %3$d पर टाइल %1$d</string>
+    <string name="fifteenpuzzle_a11y_can_slide">%1$s, सरका सकते हैं</string>
+
+    <!-- Flappy -->
+    <string name="flappy_caption_score_speed">स्कोर %1$d · गति %2$d</string>
+    <string name="flappy_speed_label">गति</string>
+    <string name="flappy_a11y_pos_top">सबसे ऊपर</string>
+    <string name="flappy_a11y_pos_upper_middle">ऊपरी बीच</string>
+    <string name="flappy_a11y_pos_middle">बीच में</string>
+    <string name="flappy_a11y_pos_lower_middle">निचला बीच</string>
+    <string name="flappy_a11y_pos_bottom">सबसे नीचे</string>
+    <string name="flappy_a11y_motion_rising">ऊपर उठ रहा है</string>
+    <string name="flappy_a11y_motion_falling">नीचे गिर रहा है</string>
+    <string name="flappy_a11y_motion_hovering">हवा में ठहरा है</string>
+    <string name="flappy_a11y_no_pipe_ahead">आगे कोई पाइप नहीं है।</string>
+    <string name="flappy_a11y_pipe_close_ahead">आगे पास में पाइप है।</string>
+    <string name="flappy_a11y_pipe_ahead">आगे पाइप है।</string>
+    <string name="flappy_a11y_pipe_far_ahead">आगे दूर पाइप है।</string>
+    <string name="flappy_a11y_summary">स्कोर %1$d। चिड़िया %2$s, %3$s। %4$s</string>
+
+    <!-- Flow -->
+    <string name="flow_status_connected">%2$d में से %1$d रंग जुड़े</string>
+    <string name="flow_clear_path">रास्ता साफ़ करें</string>
+    <string name="flow_caption">अकेले · %1$d×%2$d · पथ खींचने के लिए बिंदु से खींचें</string>
+    <string name="flow_a11y_cell_endpoint">पंक्ति %1$d, स्तंभ %2$d, %3$s सिरा</string>
+    <string name="flow_a11y_cell_path">पंक्ति %1$d, स्तंभ %2$d, %3$s पथ</string>
+    <string name="flow_a11y_cell_empty">पंक्ति %1$d, स्तंभ %2$d, खाली</string>
+    <string name="flow_a11y_completed">पूर्ण</string>
+    <string name="flow_a11y_tap_to_select_colour">रंग चुनने के लिए थपथपाएँ</string>
+    <string name="flow_a11y_tap_to_extend_path">पथ बढ़ाने के लिए थपथपाएँ</string>
+
+    <!-- Four in a Row -->
+    <string name="fourinarow_a11y_cell_empty">स्तंभ %1$d, पंक्ति %2$d, खाली</string>
+    <string name="fourinarow_a11y_cell_winning">स्तंभ %1$d, पंक्ति %2$d, सीट %3$d की जीतने वाली डिस्क</string>
+    <string name="fourinarow_a11y_cell_disc">स्तंभ %1$d, पंक्ति %2$d, सीट %3$d की डिस्क</string>
+    <string name="fourinarow_a11y_will_land_suffix">, डिस्क यहाँ गिरेगी</string>
+    <string name="fourinarow_a11y_drop_disc">स्तंभ %1$d में डिस्क डालें</string>
+
+    <!-- FreeCell -->
+    <string name="freecell_card_unknown">अज्ञात कार्ड</string>
+    <string name="freecell_a11y_card_fallback">कार्ड</string>
+    <string name="freecell_a11y_sequence_headed">%1$d-कार्ड अनुक्रम, %2$s से शुरू</string>
+    <string name="freecell_hint_column_empty">स्तंभ %1$d खाली है</string>
+    <string name="freecell_hint_not_descending">यह ढेर बारी-बारी रंगों में घटते क्रम में नहीं है</string>
+    <string name="freecell_hint_sequence_too_long">यह %1$d-कार्ड अनुक्रम ले जाने के लिए बहुत लंबा है (क्षमता %2$d)</string>
+    <string name="freecell_hint_cant_go_column">यह स्तंभ %1$d पर नहीं जा सकता</string>
+    <string name="freecell_hint_single_top_card">केवल एक सबसे ऊपर का कार्ड मुक्त सेल में रखा जा सकता है</string>
+    <string name="freecell_hint_free_cell_occupied">मुक्त सेल %1$d भरा है</string>
+    <string name="freecell_hint_free_cell_empty">मुक्त सेल %1$d खाली है</string>
+    <string name="freecell_hint_cant_go_foundation">यह %1$s आधार पर नहीं जा सकता</string>
+    <string name="freecell_hint_foundation_empty">%1$s आधार खाली है</string>
+    <string name="freecell_status_solved">हल हो गया! हर कार्ड घर पहुँच गया।</string>
+    <string name="freecell_status_selected">%1$s चयनित</string>
+    <string name="freecell_caption_solo_home">अकेले · 52 में से %1$d घर पर</string>
+    <string name="freecell_a11y_column_empty">स्तंभ %1$d, खाली</string>
+    <string name="freecell_a11y_column_top_card">स्तंभ %1$d, सबसे ऊपर का कार्ड %2$s</string>
+    <string name="freecell_a11y_column_card">स्तंभ %1$d, %2$s</string>
+    <string name="freecell_a11y_free_cell_empty">मुक्त सेल %1$d, खाली</string>
+    <string name="freecell_a11y_free_cell_card">मुक्त सेल %1$d, %2$s</string>
+    <string name="freecell_a11y_move_to_foundation">आधार पर ले जाएँ</string>
+    <string name="freecell_a11y_foundation_empty">आधार, %1$s, खाली</string>
+    <string name="freecell_a11y_foundation_top_card">आधार, %1$s, सबसे ऊपर का कार्ड %2$s, %3$s</string>
+    <plurals name="freecell_cards">
+        <item quantity="zero">कोई कार्ड नहीं</item>
+        <item quantity="one">%1$d कार्ड</item>
+        <item quantity="few">%1$d कार्ड</item>
+        <item quantity="other">%1$d कार्ड</item>
+    </plurals>
+
+    <!-- Gin Rummy -->
+    <string name="ginrummy_status_deals_next">%1$s अगला हाथ बाँट रहा है…</string>
+    <string name="ginrummy_status_walled_hand">दीवारबंद हाथ — कोई अंक नहीं। %1$s अगला हाथ बाँट रहा है</string>
+    <string name="ginrummy_status_hand_over">हाथ समाप्त</string>
+    <string name="ginrummy_status_hand_over_deals">हाथ समाप्त — %1$s अगला हाथ बाँट रहा है</string>
+    <string name="ginrummy_status_to_draw">%1$s को कार्ड खींचना है</string>
+    <string name="ginrummy_status_card_selected">%1$s चयनित</string>
+    <string name="ginrummy_pass_device_note">डिवाइस आगे बढ़ाएँ — दोनों हाथ सीधे हैं</string>
+    <string name="ginrummy_label_deadwood">%1$s · बेकार कार्ड %2$d</string>
+    <string name="ginrummy_label_deadwood_points">%1$s · बेकार कार्ड %2$d · इस हाथ में +%3$d</string>
+    <string name="ginrummy_a11y_draw_from_stock">स्टॉक से खींचें, %1$d कार्ड</string>
+    <string name="ginrummy_a11y_stock">स्टॉक, %1$d कार्ड</string>
+    <string name="ginrummy_badge_in_stock">स्टॉक में %1$d</string>
+    <string name="ginrummy_no_discard_yet">अभी कोई त्यागा कार्ड नहीं</string>
+    <string name="ginrummy_draw_from_stock">स्टॉक से खींचें</string>
+    <string name="ginrummy_take_discard">त्यागा कार्ड लें</string>
+    <string name="ginrummy_discard_card">%1$s त्यागें</string>
+    <string name="ginrummy_discard">त्यागें</string>
+    <string name="ginrummy_knock">दस्तक दें</string>
+    <string name="ginrummy_next_hand">अगला हाथ</string>
+    <string name="ginrummy_no_cards">कोई कार्ड नहीं</string>
+    <string name="ginrummy_a11y_opponent_card">प्रतिद्वंद्वी का कार्ड %2$d में से %1$d, उल्टा</string>
+    <string name="ginrummy_a11y_selected_for_discard">त्याग के लिए चयनित</string>
+
+    <!-- Go Fish -->
+    <string name="gofish_rank_aces">इक्के</string>
+    <string name="gofish_rank_jacks">गुलाम</string>
+    <string name="gofish_rank_queens">बेगम</string>
+    <string name="gofish_rank_kings">बादशाह</string>
+    <string name="gofish_rank_plural_num">%1$d के कार्ड</string>
+    <string name="gofish_status_caught">%1$s ने %2$s माँगा — %3$d पकड़े</string>
+    <string name="gofish_status_go_fish_drew">Go Fish! %1$s ने %2$s खींचा</string>
+    <string name="gofish_status_go_fish_nothing">Go Fish! %1$s ने %2$s माँगा — कुछ नहीं पकड़ा</string>
+    <string name="gofish_status_drew">%1$s ने %2$s खींचा</string>
+    <string name="gofish_no_cards">कोई कार्ड नहीं</string>
+    <string name="gofish_pass_device_note">अपनी बारी के बाद डिवाइस आगे बढ़ाएँ — हाथ छिपे रहते हैं</string>
+    <string name="gofish_badge_books">किताबें %1$d</string>
+    <string name="gofish_a11y_pond">तालाब, %1$d कार्ड</string>
+    <string name="gofish_pond_label">तालाब</string>
+    <string name="gofish_a11y_ask_for">%1$s माँगें, आपके पास %2$d हैं</string>
+    <string name="gofish_chip_label">%1$s ×%2$d</string>
+    <string name="gofish_a11y_opponent_card">प्रतिद्वंद्वी का कार्ड %2$d में से %1$d, उल्टा</string>
+    <string name="gofish_drawn_a">%1$s</string>
+    <string name="gofish_drawn_an">%1$s</string>
+
+    <!-- Gomoku -->
+    <string name="gomoku_a11y_board_game_over">Gomoku बोर्ड, खेल समाप्त</string>
+    <string name="gomoku_a11y_board_status">Gomoku बोर्ड, %1$s की चाल, %3$d में से %2$d पत्थर</string>
+    <string name="gomoku_status_played">%1$s ने पंक्ति %2$d, स्तंभ %3$d खेला</string>
+    <string name="gomoku_status_event_suffix"> · %1$s</string>
+    <string name="gomoku_a11y_winning_stone_suffix">, जीतने वाला पत्थर</string>
+    <string name="gomoku_a11y_last_move_suffix">, अंतिम चाल</string>
+    <string name="gomoku_a11y_stone">पंक्ति %2$d, स्तंभ %3$d पर %1$s का पत्थर%4$s</string>
+    <string name="gomoku_a11y_empty_can_move">पंक्ति %1$d, स्तंभ %2$d पर खाली, चल सकते हैं</string>
+
+    <!-- Hangman (word/letter values are game data, not translated here) -->
+    <string name="hangman_status_won">बची गलत चालें: %1$d · आपने शब्द पहचान लिया!</string>
+    <string name="hangman_status_lost">बची गलत चालें: %1$d · गलतियाँ समाप्त</string>
+    <string name="hangman_status_misses_left">बची गलत चालें: %1$d</string>
+    <string name="hangman_caption">%1$d अक्षर · %2$d गलत चालें बचीं</string>
+    <string name="hangman_a11y_gallows">फाँसी, %2$d में से %1$d गलतियाँ</string>
+    <string name="hangman_a11y_word">शब्द: %1$s</string>
+    <string name="hangman_a11y_blank">खाली</string>
+    <string name="hangman_a11y_letter_correct">अक्षर %1$s, सही अनुमान लगाया</string>
+    <string name="hangman_a11y_letter_incorrect">अक्षर %1$s, गलत अनुमान लगाया</string>
+    <string name="hangman_a11y_letter">अक्षर %1$s</string>
+
+    <string name="blockblast_rotate">टुकड़ा घुमाएँ</string>
+    <string name="blockblast_flip">टुकड़ा पलटें</string>
+</resources>

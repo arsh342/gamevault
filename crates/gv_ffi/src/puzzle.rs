@@ -10,6 +10,8 @@
 use crate::catalog::{GameKind, PuzzleLevel, puzzle_levels};
 use crate::record::{RecordUpdate, record};
 use crate::store::VaultStore;
+use game_core::Rules as _;
+use game_core::games::crossword::Crossword;
 use game_core::games::memory::{
     CardState as CoreCard, FlipOutcome, Memory, MemoryConfig, MemoryError, MemoryMode, Phase,
 };
@@ -95,6 +97,16 @@ pub enum PuzzleAction {
     MemoryFlip { index: u8 },
     /// A drag from one cell to another, inclusive, in either direction.
     WordSelect { start_row: u8, start_col: u8, end_row: u8, end_col: u8 },
+    /// Set (or erase, with letter 0) one crossword cell. `letter` is
+    /// b'A'..=b'Z'. Black or off-board cells give `OutOfBounds`.
+    CrosswordSet { cell: u16, letter: u8 },
+    /// Reveal the correct letter in one crossword cell (counts a hint).
+    /// A cell that is already correct gives `NothingToClear`.
+    CrosswordHintAt { cell: u16 },
+    /// Reveal the first wrong/empty crossword cell (counts a hint).
+    CrosswordHintAnywhere,
+    /// Give up: fill the whole crossword with the solution (a loss).
+    CrosswordReveal,
 }
 
 /// A Minesweeper mark.
@@ -155,6 +167,15 @@ pub enum PuzzleOutcome {
     },
     /// Word Search: not a word on the list (including a single cell).
     WordNotFound,
+    /// Crossword: a letter was placed or erased (`Won` shows in `status`).
+    CrosswordPlaced,
+    /// Crossword: a hint revealed `letter` at `cell`.
+    CrosswordHinted {
+        cell: u16,
+        letter: u8,
+    },
+    /// Crossword: the answer was revealed (game lost).
+    CrosswordRevealed,
 }
 
 /// A Minesweeper cell as drawn.
@@ -263,6 +284,32 @@ pub enum PuzzleView {
         /// The words to find, alphabetical.
         words: Vec<WordView>,
     },
+    Crossword {
+        width: u8,
+        height: u8,
+        /// Row-major (index `row * width + col`); true = black cell.
+        black: Vec<bool>,
+        /// Player entries, row-major: 0 = empty (always 0 on black cells),
+        /// else b'A'..=b'Z'.
+        entries: Vec<u8>,
+        /// Crossword number printed in each cell, row-major (0 = none).
+        numbers: Vec<u8>,
+        /// Solution letters, row-major (0 on black cells). Clients must only
+        /// reveal these once the game is over (or via an explicit check).
+        solution: Vec<u8>,
+        /// Clues in number order.
+        across: Vec<ClueView>,
+        down: Vec<ClueView>,
+    },
+}
+
+/// One crossword clue.
+#[derive(Clone, Debug, PartialEq, Eq, uniffi::Record)]
+pub struct ClueView {
+    pub number: u8,
+    /// Cell indices (row-major) from first to last letter.
+    pub cells: Vec<u16>,
+    pub text: String,
 }
 
 #[derive(Clone, Debug, uniffi::Record)]
@@ -394,6 +441,7 @@ enum AnyPuzzle {
     Minesweeper(Minesweeper),
     Memory(Memory),
     WordSearch(WordSearch),
+    Crossword(Box<Crossword>),
 }
 
 /// Runs `$body` with `$g` bound to the concrete puzzle, whatever the game.
@@ -404,6 +452,7 @@ macro_rules! with_puzzle {
             AnyPuzzle::Minesweeper($g) => $body,
             AnyPuzzle::Memory($g) => $body,
             AnyPuzzle::WordSearch($g) => $body,
+            AnyPuzzle::Crossword($g) => $body,
         }
     };
 }
@@ -440,6 +489,7 @@ impl AnyPuzzle {
             AnyPuzzle::Minesweeper(_) => {}
             AnyPuzzle::Memory(g) => g.start(now_ms),
             AnyPuzzle::WordSearch(g) => g.start(now_ms),
+            AnyPuzzle::Crossword(g) => g.start(now_ms),
         }
     }
 }
@@ -502,10 +552,71 @@ impl Setup {
                     seed,
                 ))
             }
+            GameKind::Crossword => AnyPuzzle::Crossword(Box::new(Crossword::new(difficulty, seed))),
             GameKind::TicTacToe
             | GameKind::FourInARow
             | GameKind::Checkers
-            | GameKind::DotsBoxes => {
+            | GameKind::DotsBoxes
+            | GameKind::Ludo
+            | GameKind::Chess
+            | GameKind::WordHunch
+            | GameKind::Stackfall
+            | GameKind::Reversi
+            | GameKind::Gomoku
+            | GameKind::Mancala
+            | GameKind::Pig
+            | GameKind::Hanoi
+            | GameKind::Tiles2048
+            | GameKind::NineMensMorris
+            | GameKind::Backgammon
+            | GameKind::UltimateTicTacToe
+            | GameKind::Hangman
+            | GameKind::Blackjack
+            | GameKind::Farkle
+            | GameKind::Nonogram
+            | GameKind::LightsOut
+            | GameKind::PegSolitaire
+            | GameKind::FifteenPuzzle
+            | GameKind::Flow
+            | GameKind::WordScramble
+            | GameKind::WordLadder
+            | GameKind::GoFish
+            | GameKind::CrazyEights
+            | GameKind::Mastermind
+            | GameKind::Yahtzee
+            | GameKind::LiarsDice
+            | GameKind::CardBluff
+            | GameKind::SetGame
+            | GameKind::Klondike
+            | GameKind::FreeCell
+            | GameKind::Simon
+            | GameKind::ReactionSprint
+            | GameKind::WhackAMole
+            | GameKind::Snake
+            | GameKind::Stacker
+            | GameKind::Flappy
+            | GameKind::Breakout
+            | GameKind::NumberGuess
+            | GameKind::HigherOrLower
+            | GameKind::Sokoban
+            | GameKind::TriPeaks
+            | GameKind::Dominoes
+            | GameKind::DicePoker
+            | GameKind::Tangram
+            | GameKind::AnagramRush
+            | GameKind::BlockBlast
+            | GameKind::Connections
+            | GameKind::WaterSort
+            | GameKind::Battleship
+            | GameKind::Match3Swap
+            | GameKind::GinRummy
+            | GameKind::Quoridor
+            | GameKind::SpellingBee
+            | GameKind::VideoPoker
+            | GameKind::Onitama
+            | GameKind::MahjongSolitaire
+            | GameKind::DoodleJump
+            | GameKind::EmojiGuess => {
                 unreachable!("validated above")
             }
         })
@@ -526,6 +637,14 @@ struct Inner {
     /// The result of the current puzzle has been written to stats.
     recorded: bool,
     last_record: Option<RecordUpdate>,
+    /// Seed the current puzzle was built from (construction or last `restart`).
+    seed: u64,
+    /// Replay (process-death restore) mode, set via `set_replay_mode`:
+    /// while on, `after_change` makes no store writes and sets no
+    /// `last_record`, so replaying an already-finished puzzle cannot
+    /// record its result a second time. Survives `restart` (a replayed
+    /// history may contain restart ops); the caller owns turning it off.
+    replay_mode: bool,
 }
 
 /// One puzzle in progress. Every method is quick except building a puzzle
@@ -555,6 +674,7 @@ impl PuzzleSession {
         };
         let (hints, mistakes) = match p {
             AnyPuzzle::Sudoku(g) => (g.hints_used(), g.mistakes() as u32),
+            AnyPuzzle::Crossword(g) => (g.hints_used(), 0),
             _ => (0, 0),
         };
         PuzzleSnapshot {
@@ -573,13 +693,27 @@ impl PuzzleSession {
     }
 
     /// Bumps the revision and records the result once when the puzzle ends.
+    /// In replay mode the revision and puzzle state evolve exactly as in
+    /// live play, but nothing is written to the store: a puzzle that ended
+    /// before process death was already recorded by the live session that
+    /// finished it, so recording again here would double-count it.
     fn after_change(&self, inner: &mut Inner) {
         inner.revision += 1;
         if !inner.puzzle.status().is_over() || inner.recorded {
             return;
         }
-        inner.recorded = true;
-        let Some(store) = &self.store else { return };
+        if inner.replay_mode {
+            // Mark (but do not notify via `last_record`): turning replay
+            // mode off on this finished puzzle must not retroactively
+            // record it on this instance. `restart` clears the flag for
+            // the next puzzle.
+            inner.recorded = true;
+            return;
+        }
+        let Some(store) = &self.store else {
+            inner.recorded = true;
+            return;
+        };
         let (result, time, moves) = match &inner.puzzle {
             AnyPuzzle::Memory(g) => {
                 let Some(r) = g.result() else { return };
@@ -606,6 +740,7 @@ impl PuzzleSession {
                     AnyPuzzle::Sudoku(g) => g.result(),
                     AnyPuzzle::Minesweeper(g) => g.result(),
                     AnyPuzzle::WordSearch(g) => g.result(),
+                    AnyPuzzle::Crossword(g) => g.result(),
                     AnyPuzzle::Memory(_) => unreachable!(),
                 };
                 let Some(r) = r else { return };
@@ -616,9 +751,14 @@ impl PuzzleSession {
                 }
             }
         };
-        // A failed save must not break the game; the result is just not counted.
-        inner.last_record =
-            record(store, self.setup.kind, self.setup.bucket(), result, time, moves);
+        // Only mark recorded when the save succeeded (the store rolls back
+        // on failure, so a later retry cannot double-count).
+        if let Some(update) =
+            record(store, self.setup.kind, self.setup.bucket(), result, time, moves)
+        {
+            inner.recorded = true;
+            inner.last_record = Some(update);
+        }
     }
 
     fn create(
@@ -631,7 +771,14 @@ impl PuzzleSession {
         Ok(Arc::new(Self {
             setup,
             store,
-            inner: Mutex::new(Inner { puzzle, revision: 0, recorded: false, last_record: None }),
+            inner: Mutex::new(Inner {
+                puzzle,
+                revision: 0,
+                recorded: false,
+                last_record: None,
+                seed,
+                replay_mode: false,
+            }),
         }))
     }
 }
@@ -645,7 +792,7 @@ fn mine_mark(m: minesweeper::Mark) -> MineMark {
 }
 
 fn revealed_count(g: &Minesweeper) -> u32 {
-    g.cells().iter().filter(|c| matches!(c, CoreMine::Revealed(_))).count() as u32
+    g.revealed_count()
 }
 
 /// Applies one action to the puzzle.
@@ -703,6 +850,57 @@ fn apply(
                 Selection::AlreadyFound(i) => O::WordAlreadyFound { index: i as u32 },
                 Selection::NotAWord => O::WordNotFound,
             }
+        }
+        (AnyPuzzle::Crossword(g), A::CrosswordSet { cell, letter }) => {
+            if g.status().is_over() {
+                return Err(PuzzleError::GameOver);
+            }
+            if g.is_paused() {
+                return Err(PuzzleError::Paused);
+            }
+            if !g.is_legal((cell, letter)) {
+                return Err(PuzzleError::OutOfBounds);
+            }
+            g.play((cell, letter), now_ms);
+            O::CrosswordPlaced
+        }
+        (AnyPuzzle::Crossword(g), A::CrosswordHintAt { cell }) => {
+            if g.status().is_over() {
+                return Err(PuzzleError::GameOver);
+            }
+            if g.is_paused() {
+                return Err(PuzzleError::Paused);
+            }
+            let idx = cell as usize;
+            if idx >= g.cell_count() || g.is_black(cell) {
+                return Err(PuzzleError::OutOfBounds);
+            }
+            match g.hint(Some(cell), now_ms) {
+                Some((c, letter)) => O::CrosswordHinted { cell: c, letter },
+                None => return Err(PuzzleError::NothingToClear),
+            }
+        }
+        (AnyPuzzle::Crossword(g), A::CrosswordHintAnywhere) => {
+            if g.status().is_over() {
+                return Err(PuzzleError::GameOver);
+            }
+            if g.is_paused() {
+                return Err(PuzzleError::Paused);
+            }
+            match g.hint(None, now_ms) {
+                Some((c, letter)) => O::CrosswordHinted { cell: c, letter },
+                None => return Err(PuzzleError::NothingToClear),
+            }
+        }
+        (AnyPuzzle::Crossword(g), A::CrosswordReveal) => {
+            if g.status().is_over() {
+                return Err(PuzzleError::GameOver);
+            }
+            if g.is_paused() {
+                return Err(PuzzleError::Paused);
+            }
+            g.reveal(now_ms);
+            O::CrosswordRevealed
         }
         _ => return Err(PuzzleError::WrongGame),
     })
@@ -801,6 +999,24 @@ fn view(p: &AnyPuzzle) -> PuzzleView {
                     .collect(),
             }
         }
+        AnyPuzzle::Crossword(g) => {
+            let cells = g.cell_count();
+            let clue_view = |c: &game_core::games::crossword::Clue| ClueView {
+                number: c.number,
+                cells: c.cells.clone(),
+                text: c.text.clone(),
+            };
+            PuzzleView::Crossword {
+                width: g.width(),
+                height: g.height(),
+                black: (0..cells).map(|i| g.is_black(i as u16)).collect(),
+                entries: (0..cells).map(|i| g.entry_at(i as u16)).collect(),
+                numbers: (0..cells).map(|i| g.number_at(i as u16)).collect(),
+                solution: (0..cells).map(|i| g.solution_at(i as u16)).collect(),
+                across: g.clues().iter().filter(|c| c.across).map(clue_view).collect(),
+                down: g.clues().iter().filter(|c| !c.across).map(clue_view).collect(),
+            }
+        }
     }
 }
 
@@ -886,6 +1102,7 @@ impl PuzzleSession {
         let puzzle = self.setup.build(seed)?;
         let mut inner = self.lock();
         inner.puzzle = puzzle;
+        inner.seed = seed;
         inner.recorded = false;
         inner.last_record = None;
         inner.revision += 1;
@@ -904,11 +1121,56 @@ impl PuzzleSession {
         Ok(self.snapshot_of(&inner, now_ms, PuzzleOutcome::MemoryResolved))
     }
 
+    /// The seed the current puzzle was built from: the construction seed,
+    /// or the seed of the last `restart`. (Unlike `GameSession::restart`,
+    /// `PuzzleSession::restart` always takes its seed explicitly.)
+    pub fn current_seed(&self) -> u64 {
+        self.lock().seed
+    }
+
+    /// Turns replay (process-death restore) mode on or off.
+    ///
+    /// Restoring a puzzle constructs a fresh session with the real store
+    /// and replays the recorded actions. Without this, the replayed
+    /// finishing action would record the finished puzzle's result a
+    /// second time, inflating stats on every restore of a finished
+    /// puzzle.
+    ///
+    /// Call `set_replay_mode(true)` immediately after construction,
+    /// before replaying any actions, and `set_replay_mode(false)` once
+    /// the replay is done (on failure paths too). While it is on:
+    ///
+    /// - `act` evolves state and snapshots exactly as in live play
+    ///   (the revision still bumps, and the timer/outcome reporting is
+    ///   unaffected), but no result is written to the store and no
+    ///   `last_record` is set;
+    /// - a puzzle that finishes while it is on is left marked recorded
+    ///   internally, so turning the mode off afterwards does not
+    ///   retroactively record it — `restart` clears that for the next
+    ///   puzzle (it does not turn replay mode off, so a replayed
+    ///   history containing restart ops stays passive);
+    /// - `last_record()` returns `None`, so a restored finished puzzle
+    ///   shows its result card from the caller's own result logic, not
+    ///   from a record this replay never made.
+    ///
+    /// Turning it off resumes normal recording: an unfinished replayed
+    /// puzzle played to the end afterwards records exactly once, as
+    /// does a new puzzle after `restart`. Toggling the mode does not
+    /// change the puzzle or its snapshot revision.
+    pub fn set_replay_mode(&self, on: bool) {
+        self.lock().replay_mode = on;
+    }
+
     /// What recording the finished puzzle changed in stats (streak, new best
     /// time or fewest moves), for the result card. `None` while it's going,
-    /// after `restart` and without a store.
+    /// after `restart`, without a store, and while replay mode is on
+    /// (see `set_replay_mode`).
     pub fn last_record(&self) -> Option<RecordUpdate> {
-        self.lock().last_record.clone()
+        let inner = self.lock();
+        if inner.replay_mode {
+            return None;
+        }
+        inner.last_record.clone()
     }
 }
 
@@ -962,6 +1224,18 @@ mod tests {
             ),
             Err(PuzzleError::InvalidSetup { .. })
         ));
+    }
+
+    #[test]
+    fn current_seed_tracks_construction_and_restart() {
+        let game = solo(GameKind::Sudoku, PuzzleLevel::Easy, 11, None);
+        assert_eq!(game.current_seed(), 11);
+        let snap = game.restart(22, 0).unwrap();
+        assert_eq!(game.current_seed(), 22);
+        // `restart(seed)` deals exactly the puzzle a fresh session with
+        // that seed deals (so (seed, actions) replay needs no restart op).
+        let fresh = solo(GameKind::Sudoku, PuzzleLevel::Easy, 22, None);
+        assert_eq!(snap.view, fresh.snapshot(0).view);
     }
 
     #[test]
@@ -1240,6 +1514,56 @@ mod tests {
     }
 
     #[test]
+    fn replay_mode_does_not_record_a_restored_finished_puzzle_again() {
+        let (dir, store) = open_store();
+        let game = solo(GameKind::Memory, PuzzleLevel::Easy, 21, Some(store.clone()));
+        // The finishing actions of a perfect live game, with their times.
+        let flips: Vec<(u8, u64)> =
+            pairs(&game).iter().flat_map(|&(a, b)| [(a, 0), (b, 4_000)]).collect();
+        let mut snap = game.snapshot(0);
+        for &(index, now) in &flips {
+            snap = game.act(PuzzleAction::MemoryFlip { index }, now).unwrap();
+        }
+        assert_eq!(snap.status, PuzzleStatus::Won);
+        assert_eq!(store.stats(GameKind::Memory)[0].played, 1);
+        assert!(game.last_record().is_some());
+
+        // Process-death restore: same seed and the real store, but the
+        // replay is passive — it must not record the result a second time.
+        let restored = solo(GameKind::Memory, PuzzleLevel::Easy, 21, Some(store.clone()));
+        restored.set_replay_mode(true);
+        let mut replay_snap = restored.snapshot(0);
+        for &(index, now) in &flips {
+            replay_snap = restored.act(PuzzleAction::MemoryFlip { index }, now).unwrap();
+        }
+        assert_eq!(replay_snap.status, PuzzleStatus::Won);
+        assert_eq!(replay_snap.view, snap.view);
+        assert_eq!((replay_snap.moves, replay_snap.elapsed_ms), (snap.moves, snap.elapsed_ms));
+        assert_eq!(restored.last_record(), None, "replay must not notify a record");
+        assert_eq!(
+            store.stats(GameKind::Memory)[0].played,
+            1,
+            "replaying a finished puzzle must not record it again"
+        );
+
+        // Turning replay off does not retroactively record that puzzle...
+        restored.set_replay_mode(false);
+        assert_eq!(store.stats(GameKind::Memory)[0].played, 1);
+
+        // ...but the next live puzzle on this session records normally.
+        restored.restart(22, 0).unwrap();
+        let mut snap = restored.snapshot(0);
+        for &(a, b) in &pairs(&restored) {
+            restored.act(PuzzleAction::MemoryFlip { index: a }, 0).unwrap();
+            snap = restored.act(PuzzleAction::MemoryFlip { index: b }, 9_000).unwrap();
+        }
+        assert_eq!(snap.status, PuzzleStatus::Won);
+        assert_eq!(store.stats(GameKind::Memory)[0].played, 2);
+        assert_eq!(restored.last_record().unwrap().bucket, "easy");
+        std::fs::remove_dir_all(dir).ok();
+    }
+
+    #[test]
     fn memory_two_player_goes_to_local() {
         let (dir, store) = open_store();
         let game = PuzzleSession::new(
@@ -1349,6 +1673,90 @@ mod tests {
     }
 
     #[test]
+    fn crossword_fill_wins_and_rejects_bad_actions() {
+        let game = solo(GameKind::Crossword, PuzzleLevel::Easy, 42, None);
+        let snap = game.snapshot(0);
+        let (width, height, black, solution, across, down) = match &snap.view {
+            PuzzleView::Crossword { width, height, black, solution, across, down, .. } => {
+                (*width, *height, black.clone(), solution.clone(), across.clone(), down.clone())
+            }
+            other => panic!("expected crossword view, got {other:?}"),
+        };
+        assert_eq!((width, height), (5, 5));
+        assert!(!across.is_empty() && !down.is_empty());
+        assert!(across.iter().all(|c| !c.text.is_empty()));
+
+        // Black cell and wrong-game actions are errors.
+        let black_cell = black.iter().position(|b| *b).unwrap() as u16;
+        assert!(matches!(
+            game.act(PuzzleAction::CrosswordSet { cell: black_cell, letter: b'A' }, 0),
+            Err(PuzzleError::OutOfBounds)
+        ));
+        assert!(matches!(
+            game.act(PuzzleAction::MemoryFlip { index: 0 }, 0),
+            Err(PuzzleError::WrongGame)
+        ));
+
+        // Fill the solution -> won.
+        for (i, &is_black) in black.iter().enumerate() {
+            if !is_black {
+                let letter = solution[i];
+                assert!((b'A'..=b'Z').contains(&letter));
+                game.act(PuzzleAction::CrosswordSet { cell: i as u16, letter }, 100).unwrap();
+            }
+        }
+        assert_eq!(game.snapshot(200).status, PuzzleStatus::Won);
+
+        // Hard is a wide grid; Medium is square.
+        for (level, want) in [(PuzzleLevel::Medium, (7u8, 7u8)), (PuzzleLevel::Hard, (9u8, 7u8))] {
+            let g = solo(GameKind::Crossword, level, 7, None);
+            match &g.snapshot(0).view {
+                PuzzleView::Crossword { width, height, .. } => {
+                    assert_eq!((*width, *height), want, "{level:?}");
+                }
+                other => panic!("expected crossword view, got {other:?}"),
+            }
+        }
+    }
+
+    #[test]
+    fn crossword_hint_and_reveal() {
+        let game = solo(GameKind::Crossword, PuzzleLevel::Easy, 42, None);
+        let snap = game.snapshot(0);
+        let (black, solution) = match &snap.view {
+            PuzzleView::Crossword { black, solution, .. } => (black.clone(), solution.clone()),
+            other => panic!("expected crossword view, got {other:?}"),
+        };
+        let first_white = black.iter().position(|b| !b).unwrap() as u16;
+
+        // Hint anywhere reveals the first wrong/empty cell and counts.
+        let after = game.act(PuzzleAction::CrosswordHintAnywhere, 100).unwrap();
+        assert!(matches!(after.outcome, PuzzleOutcome::CrosswordHinted { cell, letter }
+            if cell == first_white && letter == solution[first_white as usize]));
+        assert_eq!(after.hints, 1);
+
+        // Hint on an already-correct cell is an error.
+        assert!(matches!(
+            game.act(PuzzleAction::CrosswordHintAt { cell: first_white }, 200),
+            Err(PuzzleError::NothingToClear)
+        ));
+
+        // Reveal fills the grid and loses.
+        let revealed = game.act(PuzzleAction::CrosswordReveal, 300).unwrap();
+        assert_eq!(revealed.outcome, PuzzleOutcome::CrosswordRevealed);
+        assert_eq!(revealed.status, PuzzleStatus::Lost);
+        match &revealed.view {
+            PuzzleView::Crossword { entries, .. } => assert_eq!(entries, &solution),
+            other => panic!("expected crossword view, got {other:?}"),
+        }
+        // Actions after the end are GameOver.
+        assert!(matches!(
+            game.act(PuzzleAction::CrosswordHintAt { cell: first_white }, 400),
+            Err(PuzzleError::GameOver)
+        ));
+    }
+
+    #[test]
     fn all_stats_lists_every_game() {
         let (dir, store) = open_store();
         let game = solo(GameKind::Memory, PuzzleLevel::Hard, 3, Some(store.clone()));
@@ -1366,11 +1774,71 @@ mod tests {
                 "fourinarow",
                 "checkers",
                 "dotsboxes",
+                "ludo",
+                "chess",
+                "reversi",
+                "gomoku",
+                "mancala",
+                "pig",
                 "sudoku",
                 "minesweeper",
                 "memory",
                 "wordsearch",
-                "chess"
+                "crossword",
+                "hanoi",
+                "tile2048",
+                "wordhunch",
+                "stackfall",
+                "ninemensmorris",
+                "backgammon",
+                "ultimatetictactoe",
+                "hangman",
+                "blackjack",
+                "farkle",
+                "nonogram",
+                "lightsout",
+                "pegsolitaire",
+                "fifteenpuzzle",
+                "flow",
+                "wordscramble",
+                "wordladder",
+                "gofish",
+                "crazyeights",
+                "mastermind",
+                "yahtzee",
+                "liarsdice",
+                "cardbluff",
+                "setgame",
+                "klondike",
+                "freecell",
+                "simon",
+                "reactionsprint",
+                "whackamole",
+                "snake",
+                "stacker",
+                "flappy",
+                "breakout",
+                "numberguess",
+                "higherorlower",
+                "sokoban",
+                "tripeaks",
+                "dominoes",
+                "dicepoker",
+                "tangram",
+                "anagramrush",
+                "blockblast",
+                "connections",
+                "watersort",
+                "battleship",
+                "match3swap",
+                "ginrummy",
+                "quoridor",
+                "spellingbee",
+                "videopoker",
+                "onitama",
+                "mahjongsolitaire",
+                "doodlejump",
+                "emojiguess"
             ]
         );
         let memory = all.iter().find(|g| g.game_id == "memory").unwrap();
@@ -1380,7 +1848,7 @@ mod tests {
             ("hard", Some(12))
         );
         assert!(all[0].entries.is_empty());
-        assert_eq!(all[8].entries[0].won, 1);
+        assert_eq!(memory.entries[0].won, 1);
         std::fs::remove_dir_all(dir).ok();
     }
 }

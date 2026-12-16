@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Stacker -->
+    <string name="stacker_caption_score_layer">得分 %1$d · 层数 %2$d/%3$d</string>
+    <string name="stacker_layer_value">%1$d/%2$d</string>
+    <string name="stacker_layer_label">层数</string>
+    <string name="stacker_perfect_streak_label">完美连续</string>
+    <string name="stacker_a11y_topbar">%1$s。%2$s</string>
+    <string name="stacker_a11y_dir_left">左侧</string>
+    <string name="stacker_a11y_dir_right">右侧</string>
+    <string name="stacker_a11y_game_over">游戏结束。得分 %1$d。%2$s</string>
+    <plurals name="stacker_layers_stacked">
+        <item quantity="one">已叠%1$d层。</item>
+        <item quantity="other">已叠%1$d层。</item>
+    </plurals>
+    <string name="stacker_a11y_layer_sliding">第%1$d/%2$d层。方块向%3$s滑动，宽度%4$d。</string>
+    <string name="stacker_perfect">完美！</string>
+    <string name="stacker_place_layer">放置 · 第%1$d层</string>
+
+    <!-- Stackfall (pause/resume/next/move/soft-drop already in strings.xml) -->
+    <string name="stackfall_caption_score_level">得分 %1$d · 关卡 %2$d</string>
+    <plurals name="stackfall_lines">
+        <item quantity="one">%1$d行</item>
+        <item quantity="other">%1$d行</item>
+    </plurals>
+    <string name="stackfall_lines_label">行数</string>
+    <string name="stackfall_level_label">关卡</string>
+    <string name="stackfall_drop">下落</string>
+
+    <!-- Sudoku -->
+    <string name="sudoku_caption_level">%1$s · Sudoku</string>
+    <string name="sudoku_preparing">正在准备数独…</string>
+    <string name="sudoku_paused_title">谜题已暂停</string>
+    <string name="sudoku_notes_on">笔记已开</string>
+    <string name="sudoku_notes_off">笔记已关</string>
+    <string name="sudoku_clear">清除</string>
+    <string name="sudoku_hint">提示</string>
+    <string name="sudoku_result_complete">谜题完成</string>
+    <string name="sudoku_result_over">谜题结束</string>
+    <string name="sudoku_result_details">%1$d次输入 · %2$d次提示 · %3$d秒</string>
+    <string name="sudoku_result_best_seconds"> · 最高%1$d秒</string>
+    <string name="sudoku_mistakes">错误 %1$d/%2$d</string>
+    <string name="sudoku_hints_count">提示 %1$d</string>
+    <string name="sudoku_elapsed_seconds">%1$d秒</string>
+    <string name="sudoku_compact_stats">错误 %1$d/%2$d · 提示 %3$d · %4$d秒</string>
+    <string name="sudoku_remaining_value">%1$d:%2$d</string>
+    <string name="sudoku_digit_remaining">%1$d，还剩%2$d个</string>
+    <string name="sudoku_cell_digit_given">第%1$d行，第%2$d列，数字%3$d，预填</string>
+    <string name="sudoku_cell_digit_incorrect">第%1$d行，第%2$d列，数字%3$d，不正确</string>
+    <string name="sudoku_cell_digit_given_incorrect">第%1$d行，第%2$d列，数字%3$d，预填，不正确</string>
+    <string name="sudoku_cell_empty">第%1$d行，第%2$d列，空</string>
+    <string name="sudoku_cell_notes">第%1$d行，第%2$d列，笔记%3$s</string>
+    <string name="sudoku_digit_button">数字%1$d</string>
+    <string name="sudoku_digit_button_notes">数字%1$d，切换笔记</string>
+
+    <!-- Tangram -->
+    <string name="tangram_piece_large_triangle_a">大三角形A</string>
+    <string name="tangram_piece_large_triangle_b">大三角形B</string>
+    <string name="tangram_piece_medium_triangle">中三角形</string>
+    <string name="tangram_piece_small_triangle_a">小三角形A</string>
+    <string name="tangram_piece_small_triangle_b">小三角形B</string>
+    <string name="tangram_piece_square">正方形</string>
+    <string name="tangram_piece_parallelogram">平行四边形</string>
+    <string name="tangram_status_covered">已覆盖%1$d/%2$d个轮廓格</string>
+    <string name="tangram_status_no_fit">这个位置不合适</string>
+    <string name="tangram_caption_solo">单人 · %1$s</string>
+    <plurals name="tangram_moves">
+        <item quantity="one">%1$d步</item>
+        <item quantity="other">%1$d步</item>
+    </plurals>
+    <string name="tangram_rotate">旋转</string>
+    <string name="tangram_flip">翻转</string>
+    <string name="tangram_nudge_up">上移</string>
+    <string name="tangram_nudge_left">左移</string>
+    <string name="tangram_nudge_right">右移</string>
+    <string name="tangram_nudge_down">下移</string>
+    <string name="tangram_a11y_cell_position">第%1$d行，第%2$d列</string>
+    <string name="tangram_a11y_cell_outline_suffix">，轮廓</string>
+    <string name="tangram_a11y_cell_empty_suffix">，空</string>
+    <string name="tangram_a11y_cell_piece_suffix">，%1$s%2$s</string>
+    <string name="tangram_a11y_cell_overlapping_suffix">，重叠</string>
+    <string name="tangram_a11y_selected_piece">已选方块</string>
+    <string name="tangram_a11y_in_tray">在托盘中</string>
+    <string name="tangram_a11y_on_board">在棋盘上</string>
+    <string name="tangram_a11y_tray_state">%1$s，%2$s</string>
+
+    <!-- TicTacToe (already heavily resource-based; gaps only) -->
+    <string name="tictactoe_mode_vs_ai">%1$s · %2$s</string>
+
+    <!-- Tile2048 -->
+    <string name="tile2048_best_label">最高</string>
+    <string name="tile2048_a11y_board">2048棋盘。滑动棋盘来滑动方块，或使用移动操作。</string>
+    <string name="tile2048_a11y_cell_empty">第%1$d行第%2$d列的空格</string>
+    <string name="tile2048_a11y_cell_tile">方块%1$d位于第%2$d行第%3$d列</string>
+    <string name="tile2048_move_up">向上移动</string>
+    <string name="tile2048_move_left">向左移动</string>
+    <string name="tile2048_move_down">向下移动</string>
+    <string name="tile2048_move_right">向右移动</string>
+
+    <!-- TriPeaks -->
+    <string name="tripeaks_offset_top_card">顶牌</string>
+    <string name="tripeaks_offset_middle_left">中左</string>
+    <string name="tripeaks_offset_middle_right">中右</string>
+    <string name="tripeaks_offset_base_left">底左</string>
+    <string name="tripeaks_offset_base_middle">底中</string>
+    <string name="tripeaks_offset_base_right">底右</string>
+    <string name="tripeaks_status_won">三峰全部清除！得分 %1$d</string>
+    <string name="tripeaks_status_no_moves">无步可走——已清除%1$d/18个，得分 %2$d</string>
+    <string name="tripeaks_status_game_over">游戏结束——已清除%1$d/18个，得分 %2$d</string>
+    <string name="tripeaks_status_play_card">打出一张比弃牌大一级或小一级的明牌</string>
+    <string name="tripeaks_status_draw_stock">没有可打的牌——点按牌堆抽牌</string>
+    <string name="tripeaks_stock_empty">牌堆已空</string>
+    <plurals name="tripeaks_stock_cards">
+        <item quantity="one">还剩%1$d张牌</item>
+        <item quantity="other">还剩%1$d张牌</item>
+    </plurals>
+    <string name="tripeaks_a11y_stock">牌堆，%1$s，点按抽牌</string>
+    <string name="tripeaks_a11y_waste_top">弃牌%1$s，顶牌</string>
+    <string name="tripeaks_a11y_waste_empty">弃牌堆，空</string>
+    <string name="tripeaks_stock_label">牌堆</string>
+    <string name="tripeaks_waste_label">弃牌堆</string>
+    <string name="tripeaks_cleared_value">已清除%1$d/18</string>
+    <string name="tripeaks_a11y_peak">峰%1$d</string>
+    <string name="tripeaks_a11y_slot">峰%1$d %2$s</string>
+    <string name="tripeaks_a11y_slot_removed">%1$s，已移除</string>
+    <string name="tripeaks_a11y_slot_face_down">%1$s，背面朝上</string>
+    <string name="tripeaks_a11y_card_can_play_on">%1$s，%2$s，可以打在%3$s上</string>
+    <string name="tripeaks_a11y_card_can_play">%1$s，%2$s，可以打出</string>
+    <string name="tripeaks_a11y_card_face_up">%1$s，%2$s，面朝上</string>
+    <string name="tripeaks_caption_solo">单人 · 清除三峰</string>
+
+    <!-- Ultimate Tic Tac Toe -->
+    <string name="ultimatetictactoe_board_label">棋盘%1$d</string>
+    <string name="ultimatetictactoe_any_board">任意棋盘</string>
+    <string name="ultimatetictactoe_status_to_move">轮到%1$s · %2$s</string>
+    <string name="ultimatetictactoe_a11y_cell">棋盘%1$d，格%2$d，%3$s</string>
+    <string name="ultimatetictactoe_a11y_can_move_suffix">，可以落子</string>
+    <string name="ultimatetictactoe_a11y_winning_suffix">，棋盘位于获胜连线</string>
+    <string name="ultimatetictactoe_a11y_won_by_x_suffix">，棋盘由X获胜</string>
+    <string name="ultimatetictactoe_a11y_won_by_o_suffix">，棋盘由O获胜</string>
+    <string name="ultimatetictactoe_a11y_drawn_suffix">，棋盘平局</string>
+
+    <!-- Video Poker -->
+    <string name="videopoker_cat_no_win">未中奖</string>
+    <string name="videopoker_cat_jacks_or_better">Jacks or Better</string>
+    <string name="videopoker_cat_two_pair">两对</string>
+    <string name="videopoker_cat_three_of_a_kind">三条</string>
+    <string name="videopoker_cat_straight">顺子</string>
+    <string name="videopoker_cat_flush">同花</string>
+    <string name="videopoker_cat_full_house">葫芦</string>
+    <string name="videopoker_cat_four_of_a_kind">四条</string>
+    <string name="videopoker_cat_straight_flush">同花顺</string>
+    <string name="videopoker_cat_royal_flush">皇家同花顺</string>
+    <string name="videopoker_pay_royal">皇家同花顺 · 250</string>
+    <string name="videopoker_pay_royal_max">皇家同花顺（注5） · 4000</string>
+    <string name="videopoker_pay_straight_flush">同花顺 · 50</string>
+    <string name="videopoker_pay_four_of_a_kind">四条 · 25</string>
+    <string name="videopoker_pay_full_house">葫芦 · 9</string>
+    <string name="videopoker_pay_flush">同花 · 6</string>
+    <string name="videopoker_pay_straight">顺子 · 4</string>
+    <string name="videopoker_pay_three_of_a_kind">三条 · 3</string>
+    <string name="videopoker_pay_two_pair">两对 · 2</string>
+    <string name="videopoker_pay_jacks_or_better">Jacks or Better · 1</string>
+    <string name="videopoker_status_held">已保留%1$d张</string>
+    <string name="videopoker_status_payout">%1$s · +%2$d代币</string>
+    <string name="videopoker_status_bet_credits">下注 %1$d · %2$d代币</string>
+    <string name="videopoker_caption_solo">单人 · Jacks or Better</string>
+    <plurals name="videopoker_credits">
+        <item quantity="one">%1$d代币</item>
+        <item quantity="other">%1$d代币</item>
+    </plurals>
+    <string name="videopoker_bet_value">下注 %1$d</string>
+    <string name="videopoker_draw_keep_all">补牌 · 全部保留</string>
+    <string name="videopoker_draw_replace">补牌 · 更换%1$d张</string>
+    <string name="videopoker_a11y_bet_selected">下注%1$d代币，已选中</string>
+    <string name="videopoker_a11y_bet">下注%1$d代币</string>
+    <string name="videopoker_deal_bet">发牌 · %1$d</string>
+    <string name="videopoker_held_label">已保留</string>
+    <string name="videopoker_hold_label">保留</string>
+    <string name="videopoker_a11y_card_held">%1$s（%2$s），已保留</string>
+    <string name="videopoker_a11y_card_not_held">%1$s（%2$s），未保留</string>
+    <string name="videopoker_a11y_held">已保留</string>
+    <string name="videopoker_a11y_not_held">未保留</string>
+
+    <!-- Water Sort -->
+    <string name="watersort_status_solved">已在%1$d次倒水中解出</string>
+    <string name="watersort_status_no_pours">无水可倒 · %1$d次倒水</string>
+    <string name="watersort_status_tube_selected">已选中试管%1$d · 已完成%2$d/%3$d · %4$d次倒水</string>
+    <string name="watersort_status_progress">已完成%1$d/%2$d · %3$d次倒水</string>
+    <string name="watersort_result_title_sorted">分类完成！</string>
+    <string name="watersort_a11y_tube_legal_suffix">，合法目标</string>
+    <string name="watersort_tube_label">试管%1$d</string>
+    <string name="watersort_a11y_tube_empty">试管%1$d，空</string>
+    <string name="watersort_a11y_tube_completed">试管%1$d，已完成：%2$s</string>
+    <string name="watersort_a11y_tube_contents">试管%1$d，由下至上%2$s，顶部为%3$s</string>
+
+    <!-- Whack-a-Mole -->
+    <string name="whackamole_caption_score_time">得分 %1$d · 还剩%2$s</string>
+    <string name="whackamole_hits_value">%1$d/%2$d</string>
+    <string name="whackamole_hits_label">击中</string>
+    <string name="whackamole_time_label">时间</string>
+    <string name="whackamole_streak_label">连续</string>
+    <string name="whackamole_move_selection_left">将选区左移</string>
+    <string name="whackamole_move_selection_up">将选区上移</string>
+    <string name="whackamole_move_selection_down">将选区下移</string>
+    <string name="whackamole_move_selection_right">将选区右移</string>
+    <string name="whackamole_a11y_press_hole">敲击已选洞口</string>
+    <string name="whackamole_press_selected">敲击已选洞口</string>
+    <string name="whackamole_pos_centre">中心</string>
+    <string name="whackamole_pos_top">顶部</string>
+    <string name="whackamole_pos_middle">中部</string>
+    <string name="whackamole_pos_bottom">底部</string>
+    <string name="whackamole_pos_left">左侧</string>
+    <string name="whackamole_pos_right">右侧</string>
+    <string name="whackamole_pos_combined">%1$s-%2$s</string>
+    <plurals name="whackamole_seconds_left">
+        <item quantity="one">已击中%1$d/%2$d次，还剩%3$d秒。</item>
+        <item quantity="other">已击中%1$d/%2$d次，还剩%3$d秒。</item>
+    </plurals>
+    <string name="whackamole_a11y_mole">地鼠%1$s</string>
+    <string name="whackamole_a11y_golden_mole">金地鼠%1$s</string>
+    <string name="whackamole_a11y_selected">已选中%1$s。</string>
+    <string name="whackamole_a11y_no_moles">9个洞。没有地鼠冒出。%1$s %2$s</string>
+    <string name="whackamole_a11y_moles">9个洞：%1$s。%2$s %3$s</string>
+
+    <!-- WordHunch -->
+    <string name="wordhunch_msg_enter_all">输入全部%1$d个字母</string>
+    <string name="wordhunch_msg_couldnt_submit">无法提交此猜测</string>
+    <string name="wordhunch_caption">%1$d个字母 · 6次猜测</string>
+    <string name="wordhunch_complete">单词已完成</string>
+    <string name="wordhunch_a11y_place">第%1$d行，第%2$d位</string>
+    <string name="wordhunch_a11y_tile_letter">%1$s，%2$s%3$s</string>
+    <string name="wordhunch_a11y_empty_suffix">，空</string>
+    <string name="wordhunch_a11y_not_submitted_suffix">，尚未提交</string>
+    <string name="wordhunch_a11y_correct_suffix">，位置正确</string>
+    <string name="wordhunch_a11y_present_suffix">，在单词中的其他位置</string>
+    <string name="wordhunch_a11y_absent_suffix">，不在单词中</string>
+    <string name="wordhunch_enter_key">回车</string>
+    <string name="wordhunch_give_up">放弃</string>
+    <string name="wordhunch_gave_up_word">单词是%1$s</string>
+
+    <!-- Word Ladder -->
+    <string name="wordladder_msg_change_one">从%1$s改一个字母</string>
+    <string name="wordladder_msg_already_used">%1$s已经用过</string>
+    <string name="wordladder_msg_not_a_word">%1$s不是真实单词</string>
+    <string name="wordladder_msg_change_only_one">只能从%1$s改一个字母</string>
+    <string name="wordladder_status_step">第%1$d/%2$d步 · 标准%3$d步</string>
+    <string name="wordladder_submit">提交</string>
+    <string name="wordladder_caption">%1$s → %2$s · 标准%3$d步</string>
+    <string name="wordladder_a11y_start_target">起点%1$s，目标%2$s，标准%3$d步</string>
+    <string name="wordladder_start_label">起点</string>
+    <string name="wordladder_target_label">目标</string>
+    <string name="wordladder_par_label">标准步数</string>
+    <string name="wordladder_a11y_current_word">当前单词：%1$s</string>
+    <string name="wordladder_a11y_slot">第%1$d位，字母%2$s</string>
+    <string name="wordladder_a11y_step">第%1$d步：%2$s</string>
+    <string name="wordladder_step_label">第%1$d步</string>
+    <string name="wordladder_a11y_letter_key">字母%1$s</string>
+
+    <!-- Word Scramble -->
+    <string name="wordscramble_status_unscrambled">拼出啦！</string>
+    <string name="wordscramble_status_word_was">单词是%1$s</string>
+    <string name="wordscramble_status_out_of_checks">检查机会用尽</string>
+    <string name="wordscramble_status_wrong_checks">错误检查%1$d/%2$d次</string>
+    <string name="wordscramble_caption">%1$d个字母 · 还剩%2$d次检查</string>
+    <string name="wordscramble_check">检查</string>
+    <string name="wordscramble_a11y_tile">第%1$d位，字母%2$s</string>
+
+    <!-- Yahtzee -->
+    <string name="yahtzee_cat_ones">一数</string>
+    <string name="yahtzee_cat_twos">二数</string>
+    <string name="yahtzee_cat_threes">三数</string>
+    <string name="yahtzee_cat_fours">四数</string>
+    <string name="yahtzee_cat_fives">五数</string>
+    <string name="yahtzee_cat_sixes">六数</string>
+    <string name="yahtzee_cat_three_of_a_kind">三条</string>
+    <string name="yahtzee_cat_four_of_a_kind">四条</string>
+    <string name="yahtzee_cat_full_house">葫芦</string>
+    <string name="yahtzee_cat_small_straight">小顺子</string>
+    <string name="yahtzee_cat_large_straight">大顺子</string>
+    <string name="yahtzee_cat_yahtzee">Yahtzee</string>
+    <string name="yahtzee_cat_chance">机会</string>
+    <string name="yahtzee_status_complete">计分表完成 · 得分 %1$d</string>
+    <string name="yahtzee_status_all_kept">所有骰子已保留</string>
+    <string name="yahtzee_status_no_rolls">没有剩余掷骰次数</string>
+    <plurals name="yahtzee_rolls_left">
+        <item quantity="one">还剩1次掷骰</item>
+        <item quantity="other">还剩%1$d次掷骰</item>
+    </plurals>
+    <string name="yahtzee_roll_button">掷骰 · %1$s</string>
+    <string name="yahtzee_caption_solo">单人 · 13个类别</string>
+    <string name="yahtzee_a11y_die_showing_kept">骰子显示%1$d，已保留</string>
+    <string name="yahtzee_a11y_die_showing_not_kept">骰子显示%1$d，未保留</string>
+    <string name="yahtzee_a11y_die_not_rolled">骰子，尚未掷出</string>
+    <string name="yahtzee_a11y_kept">已保留</string>
+    <string name="yahtzee_a11y_not_kept">未保留</string>
+    <string name="yahtzee_a11y_not_rolled_yet">尚未掷出</string>
+    <string name="yahtzee_upper_section">上半区</string>
+    <string name="yahtzee_lower_section">下半区</string>
+    <plurals name="yahtzee_total_points">
+        <item quantity="one">总计，1分</item>
+        <item quantity="other">总计，%1$d分</item>
+    </plurals>
+    <string name="yahtzee_total_label">总计</string>
+    <string name="yahtzee_a11y_cat_open_score">%1$s，开放，点按计分</string>
+    <string name="yahtzee_a11y_cat_open">%1$s，开放</string>
+    <plurals name="yahtzee_cat_points">
+        <item quantity="one">%1$s，1分</item>
+        <item quantity="other">%1$s，%2$d分</item>
+    </plurals>
+    <string name="yahtzee_a11y_open">开放</string>
+    <string name="yahtzee_a11y_scored">已得%1$d分</string>
+
+</resources>

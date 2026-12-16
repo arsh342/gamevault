@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Games batch D: nonogram, numberguess, onitama, pegsolitaire, pig,
+         quoridor, reactionsprint, reversi, setgame, simon, snake, sokoban,
+         spellingbee, wordsearch.
+         No common_* keys here (chrome batch owns those); per-game keys below
+         are dedupe candidates if chrome lands identical strings.
+         Result-line Record(...) keys were already provided by loc-prep in
+         strings.xml (result_*); the screens below reuse those where the
+         status line is identical, plus generic mode_solo / difficulty_* /
+         cell_description / cell_empty / status_* / restart / menu_new_setup
+         and common_* keys. -->
+    <!-- Nonogram -->
+    <string name="nonogram_status_solved_filled">Решено · заполнено: %1$d</string>
+    <string name="nonogram_status_filled_lines">Заполнено: %1$d · готово строк: %2$d из %3$d</string>
+    <string name="nonogram_caption_size">%1$d×%2$d</string>
+    <string name="nonogram_tool_fill">Залить</string>
+    <string name="nonogram_tool_cross">X</string>
+    <string name="nonogram_a11y_column_clues">Подсказки столбца %1$d: %2$s</string>
+    <string name="nonogram_a11y_row_clues">Подсказки строки %1$d: %2$s</string>
+    <string name="nonogram_a11y_done">готово</string>
+    <string name="nonogram_a11y_in_progress">в процессе</string>
+    <string name="nonogram_a11y_filled">заполнено</string>
+    <string name="nonogram_a11y_cross">крест</string>
+    <!-- Number Guess -->
+    <string name="numberguess_chip_low">низкий</string>
+    <string name="numberguess_chip_high">высокий</string>
+    <string name="numberguess_chip_correct">верно</string>
+    <string name="numberguess_feedback_too_low">слишком низко</string>
+    <string name="numberguess_feedback_too_high">слишком высоко</string>
+    <string name="numberguess_feedback_correct">верно</string>
+    <string name="numberguess_display_too_low">Слишком мало ↑</string>
+    <string name="numberguess_display_too_high">Слишком много ↓</string>
+    <string name="numberguess_display_correct">Правильно!</string>
+    <string name="numberguess_warmth_warmer">Теплее</string>
+    <string name="numberguess_warmth_colder">Холоднее</string>
+    <string name="numberguess_warmth_same">То же расстояние</string>
+    <string name="numberguess_warmth_a11y_warmer">теплее</string>
+    <string name="numberguess_warmth_a11y_colder">холоднее</string>
+    <string name="numberguess_warmth_a11y_same">то же расстояние</string>
+    <string name="numberguess_proximity_hot">Горячо</string>
+    <string name="numberguess_proximity_warm">Тепло</string>
+    <string name="numberguess_proximity_cold">Холодно</string>
+    <string name="numberguess_proximity_a11y_hot">горячо</string>
+    <string name="numberguess_proximity_a11y_warm">тепло</string>
+    <string name="numberguess_proximity_a11y_cold">холодно</string>
+    <string name="numberguess_status_it_was_out_of_guesses">Было %1$d · попытки закончились</string>
+    <string name="numberguess_status_out_of_guesses">Попытки закончились</string>
+    <plurals name="numberguess_status_too_low_guesses_left">
+        <item quantity="one">Слишком мало ↑ · Осталась %1$d попытка</item>
+        <item quantity="few">Слишком мало ↑ · Осталось %1$d попытки</item>
+        <item quantity="many">Слишком мало ↑ · Осталось %1$d попыток</item>
+        <item quantity="other">Слишком мало ↑ · Осталось %1$d попытки</item>
+    </plurals>
+    <plurals name="numberguess_status_too_high_guesses_left">
+        <item quantity="one">Слишком много ↓ · Осталась %1$d попытка</item>
+        <item quantity="few">Слишком много ↓ · Осталось %1$d попытки</item>
+        <item quantity="many">Слишком много ↓ · Осталось %1$d попыток</item>
+        <item quantity="other">Слишком много ↓ · Осталось %1$d попытки</item>
+    </plurals>
+    <string name="numberguess_status_usage">%1$d из %2$d попыток использовано · осталось: %3$d</string>
+    <plurals name="numberguess_caption_range_guesses_left">
+        <item quantity="one">%1$d–%2$d · Осталась %3$d попытка</item>
+        <item quantity="few">%1$d–%2$d · Осталось %3$d попытки</item>
+        <item quantity="many">%1$d–%2$d · Осталось %3$d попыток</item>
+        <item quantity="other">%1$d–%2$d · Осталось %3$d попытки</item>
+    </plurals>
+    <plurals name="numberguess_guesses_left">
+        <item quantity="one">Осталась %1$d попытка</item>
+        <item quantity="few">Осталось %1$d попытки</item>
+        <item quantity="many">Осталось %1$d попыток</item>
+        <item quantity="other">Осталось %1$d попытки</item>
+    </plurals>
+    <string name="numberguess_range">%1$d–%2$d</string>
+    <string name="numberguess_a11y_draft_guess">Предварительная попытка: %1$d</string>
+    <string name="numberguess_a11y_one_less">На единицу меньше</string>
+    <string name="numberguess_a11y_one_more">На единицу больше</string>
+    <string name="numberguess_guess_button">Угадать</string>
+    <string name="numberguess_guesses_heading">Попытки</string>
+    <string name="numberguess_chip_label">%1$d · %2$s</string>
+    <string name="numberguess_a11y_guess">Попытка %1$d</string>
+    <!-- Onitama -->
+    <string name="onitama_card_boar">Кабан</string>
+    <string name="onitama_card_cobra">Кобра</string>
+    <string name="onitama_card_crab">Краб</string>
+    <string name="onitama_card_crane">Журавль</string>
+    <string name="onitama_card_dragon">Дракон</string>
+    <string name="onitama_card_eel">Угорь</string>
+    <string name="onitama_card_elephant">Слон</string>
+    <string name="onitama_card_frog">Лягушка</string>
+    <string name="onitama_card_goose">Гусь</string>
+    <string name="onitama_card_horse">Конь</string>
+    <string name="onitama_card_mantis">Богомол</string>
+    <string name="onitama_card_monkey">Обезьяна</string>
+    <string name="onitama_card_ox">Бык</string>
+    <string name="onitama_card_rabbit">Кролик</string>
+    <string name="onitama_card_rooster">Петух</string>
+    <string name="onitama_card_tiger">Тигр</string>
+    <string name="onitama_card_fallback">Карта %1$d</string>
+    <string name="onitama_player_number">Игрок %1$d</string>
+    <string name="onitama_a11y_king">король</string>
+    <string name="onitama_a11y_pawn">пешка</string>
+    <string name="onitama_a11y_moved">%1$s передвинулся</string>
+    <string name="onitama_a11y_moved_to">в строку %1$d, столбец %2$d</string>
+    <string name="onitama_a11y_moved_with">картой %1$s</string>
+    <string name="onitama_a11y_passed_with">%1$s пропустил ход картой %2$s</string>
+    <string name="onitama_status_to_move_no_move">Ходит %1$s · ходить нечем</string>
+    <string name="onitama_status_choose_card">Выберите карту</string>
+    <string name="onitama_a11y_spare_card">Запасная карта: %1$s</string>
+    <string name="onitama_a11y_choose_card">Выберите, какую карту использовать</string>
+    <string name="onitama_a11y_card_label">Карта %1$s: %2$s</string>
+    <string name="onitama_a11y_pass">пропуск</string>
+    <string name="onitama_card_pass">%1$s · пропуск</string>
+    <string name="onitama_a11y_seat_piece">%1$s %2$s</string>
+    <string name="onitama_a11y_seat_1_shrine">святилище места 1</string>
+    <string name="onitama_a11y_seat_2_shrine">святилище места 2</string>
+    <string name="onitama_a11y_can_move">можно ходить</string>
+    <string name="onitama_a11y_can_move_here">можно ходить сюда</string>
+    <string name="onitama_a11y_last_move">последний ход</string>
+    <string name="onitama_a11y_moved_from_here">ходили отсюда</string>
+    <!-- Peg Solitaire -->
+    <plurals name="pegsolitaire_pegs_left">
+        <item quantity="one">Осталась %1$d фишка</item>
+        <item quantity="few">Осталось %1$d фишки</item>
+        <item quantity="many">Осталось %1$d фишек</item>
+        <item quantity="other">Осталось %1$d фишки</item>
+    </plurals>
+    <plurals name="pegsolitaire_caption_pegs_jumps">
+        <item quantity="one">Осталась %1$d фишка · прыжков: %2$d</item>
+        <item quantity="few">Осталось %1$d фишки · прыжков: %2$d</item>
+        <item quantity="many">Осталось %1$d фишек · прыжков: %2$d</item>
+        <item quantity="other">Осталось %1$d фишки · прыжков: %2$d</item>
+    </plurals>
+    <string name="pegsolitaire_a11y_peg">фишка</string>
+    <string name="pegsolitaire_a11y_can_jump">можно прыгнуть</string>
+    <string name="pegsolitaire_a11y_can_move_here">можно ходить сюда</string>
+    <string name="pegsolitaire_a11y_jump_destination">точка прыжка</string>
+    <!-- Pig -->
+    <string name="pig_status_rolled">%1$s бросил %2$d · очков в ходу: %3$d</string>
+    <string name="pig_status_bust">Выпала единица — перебор! Бросает %1$s</string>
+    <string name="pig_status_to_roll">%1$s бросает</string>
+    <string name="pig_bust">Перебор! Выпала единица</string>
+    <string name="pig_turn_total_label">ИТОГО ЗА ХОД</string>
+    <string name="pig_roll">Бросить</string>
+    <string name="pig_hold">В банк</string>
+    <string name="pig_hold_amount">В банк (%1$d)</string>
+    <string name="pig_a11y_die_showing">Кость показывает %1$d</string>
+    <string name="pig_a11y_die_not_rolled">Кость ещё не брошена</string>
+    <string name="pig_detail_turn_total">Итого за ход: %1$d</string>
+    <string name="pig_player_number">Игрок %1$d</string>
+    <!-- Quoridor -->
+    <string name="quoridor_a11y_board_game_over">Доска Quoridor, игра окончена</string>
+    <string name="quoridor_a11y_board_anchor">Доска Quoridor, ходит %1$s, выбрана точка стены в строке %2$d, столбце %3$d</string>
+    <string name="quoridor_a11y_board_to_move">Доска Quoridor, ходит %1$s</string>
+    <plurals name="quoridor_status_walls_left">
+        <item quantity="one">Ходит %1$s · Осталась %2$d стена</item>
+        <item quantity="few">Ходит %1$s · Осталось %2$d стены</item>
+        <item quantity="many">Ходит %1$s · Осталось %2$d стен</item>
+        <item quantity="other">Ходит %1$s · Осталось %2$d стены</item>
+    </plurals>
+    <string name="quoridor_a11y_last_move">последний ход</string>
+    <string name="quoridor_a11y_pawn">Пешка игрока %1$s в строке %2$d, столбце %3$d</string>
+    <string name="quoridor_a11y_empty_can_move">Пусто в строке %1$d, столбце %2$d, сюда можно поставить пешку</string>
+    <string name="quoridor_a11y_wall_anchor">Точка стены в строке %1$d, столбце %2$d</string>
+    <string name="quoridor_a11y_horizontal_wall_placed">установлена горизонтальная стена</string>
+    <string name="quoridor_a11y_vertical_wall_placed">установлена вертикальная стена</string>
+    <string name="quoridor_action_place_horizontal">Поставить горизонтальную стену сюда</string>
+    <string name="quoridor_action_place_vertical">Поставить вертикальную стену сюда</string>
+    <!-- Reaction Sprint -->
+    <string name="reactionsprint_caption_score_round">Очки: %1$d · Раунд %2$d/%3$d</string>
+    <string name="reactionsprint_label_round">Раунд</string>
+    <string name="reactionsprint_label_best">Рекорд</string>
+    <string name="reactionsprint_round_value">%1$d/%2$d</string>
+    <string name="reactionsprint_ms_value">%1$d мс</string>
+    <string name="reactionsprint_round_of">Раунд %1$d из %2$d</string>
+    <string name="reactionsprint_waiting">Ждите зелёного…</string>
+    <string name="reactionsprint_a11y_waiting">Ждите зелёного</string>
+    <string name="reactionsprint_a11y_tap_now">Нажимайте сейчас!</string>
+    <string name="reactionsprint_a11y_reaction_ms">%1$d миллисекунд</string>
+    <string name="reactionsprint_too_soon">Слишком рано!</string>
+    <string name="reactionsprint_a11y_done">Готово</string>
+    <string name="reactionsprint_tap_exclaim">Нажмите!</string>
+    <string name="reactionsprint_now">Сейчас!</string>
+    <string name="reactionsprint_done_exclaim">Готово!</string>
+    <string name="reactionsprint_best_ms">Рекорд: %1$d мс</string>
+    <string name="reactionsprint_done_best_points">Рекорд: %1$d мс · очков: %2$d</string>
+    <string name="reactionsprint_tap">Нажать</string>
+    <!-- Reversi -->
+    <string name="reversi_a11y_can_move">можно ходить</string>
+    <string name="reversi_a11y_last_move">последний ход</string>
+    <string name="reversi_a11y_flipped_by_last_move">перевёрнуто последним ходом</string>
+    <!-- Set -->
+    <string name="setgame_shape_diamond">ромб</string>
+    <string name="setgame_shape_oval">овал</string>
+    <string name="setgame_shape_squiggle">завиток</string>
+    <string name="setgame_shading_filled">закрашено</string>
+    <string name="setgame_shading_striped">заштриховано</string>
+    <string name="setgame_shading_outline">контур</string>
+    <plurals name="setgame_status_sets_deck">
+        <item quantity="one">Набор: %1$d · Колода: %2$d</item>
+        <item quantity="few">Набора: %1$d · Колода: %2$d</item>
+        <item quantity="many">Наборов: %1$d · Колода: %2$d</item>
+        <item quantity="other">Набора: %1$d · Колода: %2$d</item>
+    </plurals>
+    <plurals name="setgame_mistakes">
+        <item quantity="one">Ошибка: %1$d.</item>
+        <item quantity="few">Ошибки: %1$d.</item>
+        <item quantity="many">Ошибок: %1$d.</item>
+        <item quantity="other">Ошибки: %1$d.</item>
+    </plurals>
+    <string name="setgame_a11y_empty_slot">Пустое место для карты</string>
+    <plurals name="setgame_card_description">
+        <item quantity="one">Карта: %2$s, %3$s, количество: %1$d, %4$s</item>
+        <item quantity="few">Карта: %2$s, %3$s, количество: %1$d, %4$s</item>
+        <item quantity="many">Карта: %2$s, %3$s, количество: %1$d, %4$s</item>
+        <item quantity="other">Карта: %2$s, %3$s, количество: %1$d, %4$s</item>
+    </plurals>
+    <!-- Simon -->
+    <string name="simon_pad_red">Красный</string>
+    <string name="simon_pad_green">Зелёный</string>
+    <string name="simon_pad_blue">Синий</string>
+    <string name="simon_pad_yellow">Жёлтый</string>
+    <string name="simon_pad_label">Кнопка: %1$s</string>
+    <string name="simon_a11y_active">активна</string>
+    <string name="simon_a11y_inactive">неактивна</string>
+    <string name="simon_status_completed_all">Вы прошли все раунды: %1$d!</string>
+    <string name="simon_status_wrong_pad">Неверная кнопка · пройдено раундов: %1$d</string>
+    <string name="simon_status_watching">Смотрите…</string>
+    <string name="simon_round">Раунд %1$d</string>
+    <!-- Snake -->
+    <string name="snake_caption_score_length">Очки: %1$d · Длина: %2$d</string>
+    <string name="snake_label_length">Длина</string>
+    <string name="snake_a11y_board_description">Змея: очки %1$d, длина %2$d, направление %3$s. Еда %4$s.</string>
+    <string name="snake_a11y_food_right">справа</string>
+    <string name="snake_a11y_food_left">слева</string>
+    <string name="snake_a11y_food_below">ниже</string>
+    <string name="snake_a11y_food_above">выше</string>
+    <string name="snake_a11y_food_here">здесь</string>
+    <string name="snake_dir_up">вверх</string>
+    <string name="snake_dir_down">вниз</string>
+    <string name="snake_dir_left">влево</string>
+    <string name="snake_dir_right">вправо</string>
+    <string name="snake_action_move_up">Вверх</string>
+    <string name="snake_action_move_down">Вниз</string>
+    <string name="snake_action_move_left">Влево</string>
+    <string name="snake_action_move_right">Вправо</string>
+    <!-- Sokoban -->
+    <plurals name="sokoban_status_pushes_moves">
+        <item quantity="one">Толчок: %1$d · Ходы: %2$d</item>
+        <item quantity="few">Толчка: %1$d · Ходы: %2$d</item>
+        <item quantity="many">Толчков: %1$d · Ходы: %2$d</item>
+        <item quantity="other">Толчка: %1$d · Ходы: %2$d</item>
+    </plurals>
+    <string name="sokoban_result_title_all_boxes_home">Все ящики на месте!</string>
+    <string name="sokoban_a11y_wall">Стена</string>
+    <string name="sokoban_a11y_box_on_goal">Ящик на цели, строка %1$d, столбец %2$d</string>
+    <string name="sokoban_a11y_box">Ящик, строка %1$d, столбец %2$d</string>
+    <string name="sokoban_a11y_you_on_goal">Вы на цели, строка %1$d, столбец %2$d</string>
+    <string name="sokoban_a11y_you">Вы, строка %1$d, столбец %2$d</string>
+    <string name="sokoban_a11y_goal">Цель, строка %1$d, столбец %2$d</string>
+    <string name="sokoban_a11y_empty">Пустая клетка, строка %1$d, столбец %2$d</string>
+    <string name="sokoban_a11y_can_move">можно ходить</string>
+    <!-- Spelling Bee -->
+    <plurals name="spellingbee_status_score_words">
+        <item quantity="one">Очки: %1$d · %2$d слово</item>
+        <item quantity="few">Очки: %1$d · %2$d слова</item>
+        <item quantity="many">Очки: %1$d · %2$d слов</item>
+        <item quantity="other">Очки: %1$d · %2$d слова</item>
+    </plurals>
+    <plurals name="spellingbee_status_score_words_pangram">
+        <item quantity="one">Очки: %1$d · %2$d слово · панграмма найдена</item>
+        <item quantity="few">Очки: %1$d · %2$d слова · панграмма найдена</item>
+        <item quantity="many">Очки: %1$d · %2$d слов · панграмма найдена</item>
+        <item quantity="other">Очки: %1$d · %2$d слова · панграмма найдена</item>
+    </plurals>
+    <string name="spellingbee_a11y_no_word">Слово ещё не начато</string>
+    <string name="spellingbee_a11y_current_word">Текущее слово %1$s</string>
+    <string name="spellingbee_feedback_too_short">Слишком короткое — слова должны быть не короче 4 букв</string>
+    <string name="spellingbee_feedback_no_centre">Каждое слово должно использовать центральную букву</string>
+    <string name="spellingbee_feedback_outside_letter">Можно использовать только буквы улья</string>
+    <string name="spellingbee_feedback_not_word">Этого слова нет в списке улья</string>
+    <string name="spellingbee_feedback_already_found">Уже найдено</string>
+    <string name="spellingbee_hint_still_out_there">Подсказка: слово из %1$d букв ещё не найдено</string>
+    <string name="spellingbee_hint_first_letter">Подсказка: слово из %1$d букв, начинающееся с %2$s, ещё не найдено</string>
+    <plurals name="spellingbee_hints_used">
+        <item quantity="one">Использована %1$d подсказка</item>
+        <item quantity="few">Использовано %1$d подсказки</item>
+        <item quantity="many">Использовано %1$d подсказок</item>
+        <item quantity="other">Использовано %1$d подсказки</item>
+    </plurals>
+    <string name="spellingbee_delete">Удалить</string>
+    <string name="spellingbee_submit">Отправить</string>
+    <string name="spellingbee_finish">Завершить</string>
+    <string name="spellingbee_shuffle">Перемешать</string>
+    <string name="spellingbee_hint_button">Подсказка (%1$d)</string>
+    <string name="spellingbee_found_words">Найденные слова</string>
+    <string name="spellingbee_no_words_found">Слова ещё не найдены</string>
+    <string name="spellingbee_a11y_centre_letter">Центральная буква %1$s</string>
+    <string name="spellingbee_a11y_outer_letter">Внешняя буква %1$s, позиция в улье %2$d</string>
+    <string name="spellingbee_a11y_not_in_current_word">Нет в текущем слове</string>
+    <string name="spellingbee_a11y_used_once">Использовано один раз в текущем слове</string>
+    <string name="spellingbee_a11y_used_times">Использовано %1$d раз в текущем слове</string>
+    <string name="spellingbee_a11y_found_pangram">Найдена панграмма %1$s</string>
+    <string name="spellingbee_a11y_found_word">Найденное слово %1$s</string>
+    <!-- Word Search -->
+    <string name="wordsearch_theme_animals">Животные</string>
+    <string name="wordsearch_theme_food">Еда</string>
+    <string name="wordsearch_theme_space">Космос</string>
+    <string name="wordsearch_theme_sports">Спорт</string>
+    <string name="wordsearch_theme_nature">Природа</string>
+    <string name="wordsearch_theme_ocean">Океан</string>
+    <string name="wordsearch_theme_weather">Погода</string>
+    <string name="wordsearch_theme_music">Музыка</string>
+    <string name="wordsearch_random_theme">Случайная тема</string>
+    <string name="wordsearch_level_easy">Лёгкая</string>
+    <string name="wordsearch_level_medium">Средняя</string>
+    <string name="wordsearch_level_hard">Сложная</string>
+    <string name="wordsearch_preparing">Подготовка сетки слов…</string>
+    <string name="wordsearch_a11y_found">найдено</string>
+    <string name="wordsearch_a11y_not_found">не найдено</string>
+    <string name="wordsearch_a11y_word">%1$s, %2$s</string>
+    <string name="wordsearch_grid_unavailable">Сетка поиска слов недоступна</string>
+    <string name="wordsearch_result_complete">Поиск слов завершён</string>
+    <string name="wordsearch_result_over">Поиск слов окончен</string>
+    <plurals name="wordsearch_result_details">
+        <item quantity="one">%1$d выделение · %2$d с</item>
+        <item quantity="few">%1$d выделения · %2$d с</item>
+        <item quantity="many">%1$d выделений · %2$d с</item>
+        <item quantity="other">%1$d выделения · %2$d с</item>
+    </plurals>
+    <string name="wordsearch_result_best_suffix">" · Рекорд: %1$d с"</string>
+    <string name="wordsearch_seconds">%1$d с</string>
+    <string name="wordsearch_new_theme">Новая тема</string>
+    <string name="wordsearch_words_found">%1$d / %2$d найдено</string>
+    <string name="wordsearch_a11y_in_found_word">в найденном слове</string>
+    <string name="wordsearch_a11y_selected_as_start">выбрано как начало</string>
+    <string name="simon_pad_purple">Фиолетовый</string>
+    <string name="simon_pad_orange">Оранжевый</string>
+    <string name="simon_pad_pink">Розовый</string>
+    <string name="simon_pad_teal">Бирюзовый</string>
+</resources>

@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Games batch B: doodlejump, dotsboxes, emojiguess, farkle, fifteenpuzzle,
+         flappy, flow, fourinarow, freecell, ginrummy, gofish, gomoku, hangman.
+         No common_* keys here (chrome batch owns those); per-game keys below are
+         dedupe candidates if chrome lands identical strings. -->
+
+    <!-- Doodle Jump -->
+    <string name="doodlejump_caption_score_height">スコア%1$d·高さ%2$d</string>
+    <string name="doodlejump_height_label">高さ</string>
+    <string name="doodlejump_platforms_label">足場</string>
+    <string name="doodlejump_a11y_steer_left">左へ操舵</string>
+    <string name="doodlejump_a11y_steer_right">右へ操舵</string>
+    <string name="doodlejump_a11y_pos_top">上</string>
+    <string name="doodlejump_a11y_pos_upper_middle">上中</string>
+    <string name="doodlejump_a11y_pos_middle">中</string>
+    <string name="doodlejump_a11y_pos_lower_middle">下中</string>
+    <string name="doodlejump_a11y_pos_bottom">下</string>
+    <string name="doodlejump_a11y_motion_rising">上昇中</string>
+    <string name="doodlejump_a11y_motion_falling">下降中</string>
+    <string name="doodlejump_a11y_motion_hovering">滞空</string>
+    <string name="doodlejump_a11y_no_platform_below">下に足場はありません。</string>
+    <string name="doodlejump_a11y_platform_side">足場%1$s。</string>
+    <string name="doodlejump_a11y_side_left">左</string>
+    <string name="doodlejump_a11y_side_right">右</string>
+    <string name="doodlejump_a11y_side_below_you">あなたの下</string>
+    <string name="doodlejump_a11y_summary">高さ%1$d。ジャンパーは%2$s、%3$s。%4$s</string>
+
+    <!-- Dots &amp; Boxes -->
+    <string name="dotsboxes_a11y_drawn_by">%1$sが描画</string>
+    <string name="dotsboxes_a11y_empty">空</string>
+    <string name="dotsboxes_a11y_horizontal_line">横線、辺%1$d/%2$d、ボックス列%3$d、%4$s</string>
+    <string name="dotsboxes_a11y_vertical_line">縦線、辺%1$d/%2$d、ボックス行%3$d、%4$s</string>
+    <string name="dotsboxes_a11y_can_draw_suffix">、描けます</string>
+
+    <!-- Emoji Guess (options/answers/category values are core data, not translated here) -->
+    <string name="emojiguess_feedback_correct">正解！</string>
+    <string name="emojiguess_feedback_wrong">不正解</string>
+    <string name="emojiguess_feedback_it_was">答えは%1$sでした</string>
+    <string name="emojiguess_pill_round">ラウンド%1$d</string>
+    <string name="emojiguess_pill_streak">連続%1$d</string>
+    <string name="emojiguess_a11y_correct_answer">正解</string>
+    <string name="emojiguess_a11y_your_pick">あなたの選択</string>
+    <string name="emojiguess_a11y_not_picked">未選択</string>
+
+    <!-- Farkle -->
+    <string name="farkle_notice_loses_turn">ファークル！%1$sがターンを失う</string>
+    <string name="farkle_status_notice_to_roll">%1$s — %2$sのロール番</string>
+    <string name="farkle_status_doesnt_score">その選択では得点になりません</string>
+    <string name="farkle_status_to_keep">%1$sの保持番</string>
+    <string name="farkle_status_kept">%1$sが%2$d個保持</string>
+    <string name="farkle_status_to_roll">%1$sのロール番</string>
+    <string name="farkle_turn_total_label">ターン合計</string>
+    <string name="farkle_keep_selected_count">選択分を保持（%1$d）</string>
+    <string name="farkle_keep_selected">選択分を保持</string>
+    <string name="farkle_roll">振る</string>
+    <string name="farkle_bank_count">バンク（%1$d）</string>
+    <string name="farkle_bank">バンク</string>
+    <string name="farkle_a11y_die_kept">ダイス%1$d、保持中</string>
+    <string name="farkle_a11y_die_selected">ダイス%1$d、選択中</string>
+    <string name="farkle_a11y_die_showing">ダイス%1$d</string>
+    <string name="farkle_a11y_die_set_aside">ダイスを脇に置いています</string>
+    <string name="farkle_a11y_die_not_rolled">ダイス、まだ振っていません</string>
+    <string name="farkle_a11y_kept">保持中</string>
+    <string name="farkle_plaque_turn_total">ターン合計%1$d</string>
+    <string name="farkle_caption_vs_ai">AI対戦·%1$s·先に1000点</string>
+    <string name="farkle_caption_online">オンライン·先に1000点</string>
+    <string name="farkle_caption_offline">オフライン·先に1000点</string>
+
+    <!-- 15 Puzzle -->
+    <string name="fifteenpuzzle_moves_label">手数</string>
+    <string name="fifteenpuzzle_a11y_blank">%1$d行目、%2$d列目が空白</string>
+    <string name="fifteenpuzzle_a11y_tile">タイル%1$d（%2$d行目、%3$d列目）</string>
+    <string name="fifteenpuzzle_a11y_can_slide">%1$s、スライド可</string>
+
+    <!-- Flappy -->
+    <string name="flappy_caption_score_speed">スコア%1$d·速度%2$d</string>
+    <string name="flappy_speed_label">速度</string>
+    <string name="flappy_a11y_pos_top">上</string>
+    <string name="flappy_a11y_pos_upper_middle">上中</string>
+    <string name="flappy_a11y_pos_middle">中</string>
+    <string name="flappy_a11y_pos_lower_middle">下中</string>
+    <string name="flappy_a11y_pos_bottom">下</string>
+    <string name="flappy_a11y_motion_rising">上昇中</string>
+    <string name="flappy_a11y_motion_falling">下降中</string>
+    <string name="flappy_a11y_motion_hovering">滞空</string>
+    <string name="flappy_a11y_no_pipe_ahead">前方にパイプはありません。</string>
+    <string name="flappy_a11y_pipe_close_ahead">前方にパイプが近づいています。</string>
+    <string name="flappy_a11y_pipe_ahead">前方にパイプがあります。</string>
+    <string name="flappy_a11y_pipe_far_ahead">前方にパイプが遠くにあります。</string>
+    <string name="flappy_a11y_summary">スコア%1$d。鳥は%2$s、%3$s。%4$s</string>
+
+    <!-- Flow -->
+    <string name="flow_status_connected">%2$d色中%1$d色を接続</string>
+    <string name="flow_clear_path">経路を消去</string>
+    <string name="flow_caption">ソロ·%1$d×%2$d·ドットからドラッグして経路を描く</string>
+    <string name="flow_a11y_cell_endpoint">%1$d行目、%2$d列目、%3$sの端点</string>
+    <string name="flow_a11y_cell_path">%1$d行目、%2$d列目、%3$sの経路</string>
+    <string name="flow_a11y_cell_empty">%1$d行目、%2$d列目、空</string>
+    <string name="flow_a11y_completed">完了</string>
+    <string name="flow_a11y_tap_to_select_colour">タップして色を選択</string>
+    <string name="flow_a11y_tap_to_extend_path">タップして経路を伸ばす</string>
+
+    <!-- Four in a Row -->
+    <string name="fourinarow_a11y_cell_empty">%1$d列目、%2$d行目、空</string>
+    <string name="fourinarow_a11y_cell_winning">%1$d列目、%2$d行目、シート%3$dの勝利ディスク</string>
+    <string name="fourinarow_a11y_cell_disc">%1$d列目、%2$d行目、シート%3$dのディスク</string>
+    <string name="fourinarow_a11y_will_land_suffix">、ディスクはここに落ちます</string>
+    <string name="fourinarow_a11y_drop_disc">%1$d列目にディスクを落とす</string>
+
+    <!-- FreeCell -->
+    <string name="freecell_card_unknown">不明なカード</string>
+    <string name="freecell_a11y_card_fallback">カード</string>
+    <string name="freecell_a11y_sequence_headed">%2$sを先頭とする%1$d枚の並び</string>
+    <string name="freecell_hint_column_empty">%1$d列目は空です</string>
+    <string name="freecell_hint_not_descending">その山は色が交互に降順になっていません</string>
+    <string name="freecell_hint_sequence_too_long">その%1$d枚の並びは長すぎて移動できません（容量%2$d）</string>
+    <string name="freecell_hint_cant_go_column">そのカードは%1$d列目に置けません</string>
+    <string name="freecell_hint_single_top_card">フリーセルに置けるのは最上部の1枚だけです</string>
+    <string name="freecell_hint_free_cell_occupied">フリーセル%1$dは使用中です</string>
+    <string name="freecell_hint_free_cell_empty">フリーセル%1$dは空です</string>
+    <string name="freecell_hint_cant_go_foundation">そのカードは%1$sのファンデーションに置けません</string>
+    <string name="freecell_hint_foundation_empty">%1$sのファンデーションは空です</string>
+    <string name="freecell_status_solved">解決！すべてのカードが帰着しました。</string>
+    <string name="freecell_status_selected">%1$sを選択中</string>
+    <string name="freecell_caption_solo_home">ソロ·52枚中%1$d枚帰着</string>
+    <string name="freecell_a11y_column_empty">%1$d列目、空</string>
+    <string name="freecell_a11y_column_top_card">%1$d列目、最上部カード%2$s</string>
+    <string name="freecell_a11y_column_card">%1$d列目、%2$s</string>
+    <string name="freecell_a11y_free_cell_empty">フリーセル%1$d、空</string>
+    <string name="freecell_a11y_free_cell_card">フリーセル%1$d、%2$s</string>
+    <string name="freecell_a11y_move_to_foundation">ファンデーションへ移動</string>
+    <string name="freecell_a11y_foundation_empty">ファンデーション、%1$s、空</string>
+    <string name="freecell_a11y_foundation_top_card">ファンデーション、%1$s、最上部カード%2$s、%3$s</string>
+    <plurals name="freecell_cards">
+        <item quantity="one">1枚のカード</item>
+        <item quantity="other">%1$d枚のカード</item>
+    </plurals>
+
+    <!-- Gin Rummy -->
+    <string name="ginrummy_status_deals_next">%1$sが次のハンドを配ります…</string>
+    <string name="ginrummy_status_walled_hand">壁打ちハンド — 得点なし。%1$sが次のハンドを配ります</string>
+    <string name="ginrummy_status_hand_over">ハンド終了</string>
+    <string name="ginrummy_status_hand_over_deals">ハンド終了 — %1$sが次のハンドを配ります</string>
+    <string name="ginrummy_status_to_draw">%1$sのカードを引く番</string>
+    <string name="ginrummy_status_card_selected">%1$sを選択中</string>
+    <string name="ginrummy_pass_device_note">端末を回してください — 両方の手は表向きです</string>
+    <string name="ginrummy_label_deadwood">%1$s·デッドウッド%2$d</string>
+    <string name="ginrummy_label_deadwood_points">%1$s·デッドウッド%2$d·このハンドで＋%3$d</string>
+    <string name="ginrummy_a11y_draw_from_stock">山札から引く、%1$d枚</string>
+    <string name="ginrummy_a11y_stock">山札、%1$d枚</string>
+    <string name="ginrummy_badge_in_stock">山札に%1$d枚</string>
+    <string name="ginrummy_no_discard_yet">まだ捨て札はありません</string>
+    <string name="ginrummy_draw_from_stock">山札から引く</string>
+    <string name="ginrummy_take_discard">捨て札を取る</string>
+    <string name="ginrummy_discard_card">%1$sを捨てる</string>
+    <string name="ginrummy_discard">捨てる</string>
+    <string name="ginrummy_knock">ノック</string>
+    <string name="ginrummy_next_hand">次のハンド</string>
+    <string name="ginrummy_no_cards">カードなし</string>
+    <string name="ginrummy_a11y_opponent_card">相手のカード%1$d/%2$d枚目、裏向き</string>
+    <string name="ginrummy_a11y_selected_for_discard">捨てるために選択中</string>
+
+    <!-- Go Fish -->
+    <string name="gofish_rank_aces">エース</string>
+    <string name="gofish_rank_jacks">ジャック</string>
+    <string name="gofish_rank_queens">クイーン</string>
+    <string name="gofish_rank_kings">キング</string>
+    <string name="gofish_rank_plural_num">%1$d</string>
+    <string name="gofish_status_caught">%1$sが%2$sを聞いた — %3$d枚取った</string>
+    <string name="gofish_status_go_fish_drew">ゴーフィッシュ！%1$sが%2$sを引いた</string>
+    <string name="gofish_status_go_fish_nothing">ゴーフィッシュ！%1$sが%2$sを聞いた — 何も取れなかった</string>
+    <string name="gofish_status_drew">%1$sが%2$sを引いた</string>
+    <string name="gofish_no_cards">カードなし</string>
+    <string name="gofish_pass_device_note">あなたの番の後に端末を回してください — 手札は隠れたままです</string>
+    <string name="gofish_badge_books">ブック%1$d</string>
+    <string name="gofish_a11y_pond">池、%1$d枚</string>
+    <string name="gofish_pond_label">池</string>
+    <string name="gofish_a11y_ask_for">%1$sを聞く、所持%2$d枚</string>
+    <string name="gofish_chip_label">%1$s×%2$d</string>
+    <string name="gofish_a11y_opponent_card">相手のカード%1$d/%2$d枚目、裏向き</string>
+    <string name="gofish_drawn_a">%1$s1枚</string>
+    <string name="gofish_drawn_an">%1$s1枚</string>
+
+    <!-- Gomoku -->
+    <string name="gomoku_a11y_board_game_over">五目盤、ゲーム終了</string>
+    <string name="gomoku_a11y_board_status">五目盤、%1$sの番、石%2$d対%3$d</string>
+    <string name="gomoku_status_played">%1$sが%2$d行目、%3$d列目に打った</string>
+    <string name="gomoku_status_event_suffix">·%1$s</string>
+    <string name="gomoku_a11y_winning_stone_suffix">、勝利石</string>
+    <string name="gomoku_a11y_last_move_suffix">、前回の手</string>
+    <string name="gomoku_a11y_stone">%1$sの石（%2$d行目、%3$d列目）%4$s</string>
+    <string name="gomoku_a11y_empty_can_move">%1$d行目、%2$d列目の空き、打てます</string>
+
+    <!-- Hangman (word/letter values are game data, not translated here) -->
+    <string name="hangman_status_won">残りミス%1$d·当てました！</string>
+    <string name="hangman_status_lost">残りミス%1$d·ミスを使い切りました</string>
+    <string name="hangman_status_misses_left">残りミス%1$d</string>
+    <string name="hangman_caption">%1$d文字·残りミス%2$d</string>
+    <string name="hangman_a11y_gallows">吊り台、ミス%1$d/%2$d</string>
+    <string name="hangman_a11y_word">単語：%1$s</string>
+    <string name="hangman_a11y_blank">空白</string>
+    <string name="hangman_a11y_letter_correct">文字%1$s、正しく推測</string>
+    <string name="hangman_a11y_letter_incorrect">文字%1$s、不正しく推測</string>
+    <string name="hangman_a11y_letter">文字%1$s</string>
+
+    <string name="blockblast_rotate">ピースを回転</string>
+    <string name="blockblast_flip">ピースを反転</string>
+</resources>

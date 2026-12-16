@@ -45,7 +45,7 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: GameVault
+        INFOPLIST_KEY_CFBundleDisplayName: "Pixels & Pawns"
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.board-games
         INFOPLIST_KEY_NSHumanReadableCopyright: ""
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES

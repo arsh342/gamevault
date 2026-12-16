@@ -2,4 +2,6 @@
 <!-- Android 11 and lower. Back up the save file (filesDir/gamevault). -->
 <full-backup-content>
     <include domain="file" path="gamevault/" />
+    <include domain="sharedpref" path="app_prefs.xml" />
+    <include domain="sharedpref" path="recent_games.xml" />
 </full-backup-content>

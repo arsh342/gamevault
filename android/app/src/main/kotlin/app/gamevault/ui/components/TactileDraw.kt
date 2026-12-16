@@ -1,9 +1,9 @@
 package app.gamevault.ui.components
 
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.RoundRect
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Path
@@ -36,18 +36,29 @@ fun DrawScope.drawTactile(
     }
 }
 
-fun roundRectPath(rect: Rect, radius: Float): Path =
-    Path().apply { addRoundRect(RoundRect(rect, CornerRadius(radius, radius))) }
+fun roundRectPath(
+    rect: Rect,
+    radius: Float,
+): Path = Path().apply { addRoundRect(RoundRect(rect, CornerRadius(radius, radius))) }
 
-fun circlePath(center: Offset, radius: Float): Path =
-    Path().apply { addOval(Rect(center, radius)) }
+fun circlePath(
+    center: Offset,
+    radius: Float,
+): Path = Path().apply { addOval(Rect(center, radius)) }
 
 /** A ring (an O piece): outer circle minus the inner one. */
-fun ringPath(center: Offset, outer: Float, inner: Float): Path =
-    Path().apply { op(circlePath(center, outer), circlePath(center, inner), PathOperation.Difference) }
+fun ringPath(
+    center: Offset,
+    outer: Float,
+    inner: Float,
+): Path = Path().apply { op(circlePath(center, outer), circlePath(center, inner), PathOperation.Difference) }
 
 /** An X piece: two rounded bars crossed at 45°, as one outline. */
-fun crossPath(center: Offset, size: Float, thickness: Float): Path {
+fun crossPath(
+    center: Offset,
+    size: Float,
+    thickness: Float,
+): Path {
     val half = size / 2f
     val bar = Rect(center.x - half, center.y - thickness / 2, center.x + half, center.y + thickness / 2)
     val a = roundRectPath(bar, thickness / 2).rotated(45f, center)
@@ -63,13 +74,17 @@ fun polygonPath(points: List<Offset>): Path = Path().apply {
 }
 
 /** Returns a copy of this path rotated by [degrees] around [pivot]. */
-fun Path.rotated(degrees: Float, pivot: Offset): Path {
+fun Path.rotated(
+    degrees: Float,
+    pivot: Offset,
+): Path {
     if (degrees == 0f) return this
-    val m = Matrix().apply {
-        translate(pivot.x, pivot.y)
-        rotateZ(degrees)
-        translate(-pivot.x, -pivot.y)
-    }
+    val m =
+        Matrix().apply {
+            translate(pivot.x, pivot.y)
+            rotateZ(degrees)
+            translate(-pivot.x, -pivot.y)
+        }
     return Path().apply {
         addPath(this@rotated)
         transform(m)

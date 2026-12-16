@@ -109,7 +109,8 @@ struct TurnGameScreen<Board: View>: View {
             .overlay(alignment: largeScreen ? .center : .bottom) {
                 if showResult {
                     ResultCard(gameId: model.info.id, title: model.resultTitle, summary: model.resultSummary,
-                               onPlayAgain: { model.restart() }, onChangeSetup: onChangeSetup)
+                               onPlayAgain: { model.restart() }, onChangeSetup: onChangeSetup,
+                               onBack: { dismiss() })
                         .frame(maxWidth: 460)
                         .padding(Tokens.Space.l)
                         .transition(reduceMotion
@@ -181,13 +182,16 @@ struct TurnGameScreen<Board: View>: View {
             Button { showRules = true } label: {
                 Label("How to play", systemImage: "book.closed")
             }
+            .buttonStyle(.plain)
             Button { model.restart() } label: {
                 Label("Restart", systemImage: "arrow.counterclockwise")
             }
+            .buttonStyle(.plain)
             .disabled(model.snapshot.moveCount == 0)
             Button(action: onChangeSetup) {
                 Label("New setup", systemImage: "slider.horizontal.3")
             }
+            .buttonStyle(.plain)
         }
     }
 

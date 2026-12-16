@@ -16,12 +16,14 @@
 
 uniffi::setup_scaffolding!();
 
+mod arcade;
 mod catalog;
 mod puzzle;
 mod record;
 mod session;
 mod store;
 
+pub use arcade::*;
 pub use catalog::*;
 pub use puzzle::*;
 pub use record::*;

@@ -2,8 +2,7 @@
 //!
 //! This crate is pure and deterministic. It does no I/O, uses no async and
 //! contains no unsafe code, so the same logic runs inside every native app
-//! (through `gv_ffi`) and on the multiplayer server, which uses it to check
-//! every move.
+//! (through `gv_ffi`) on-device (Android/iOS).
 #![forbid(unsafe_code)]
 
 pub mod ai;

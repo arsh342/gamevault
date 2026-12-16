@@ -11,6 +11,15 @@ struct GameSetup: Hashable {
     var localNames: [String]
     /// Dots & Boxes only: boxes per side, 3–6.
     var boardSize: Int = GameSetup.defaultBoardSize
+    /// Puzzle games only: maps to the Rust PuzzleLevel contract.
+    var puzzleDifficulty: PuzzleLevel = .medium
+    /// Memory Match only: solo or two-player local play.
+    var puzzleMode: PuzzleMode = .solo
+    /// Minesweeper only: safe board generation and mark-cycle option.
+    var noGuessMinesweeper: Bool = false
+    var minesweeperQuestionMarks: Bool = true
+    /// Word Search only: optional Rust theme id.
+    var wordSearchTheme: String?
 
     static let defaultBoardSize = 4
     static let boardSizes = [3, 4, 5, 6]
@@ -29,7 +38,9 @@ struct GameSetup: Hashable {
         self.info = info
         self.mode = info.modes.first ?? .local
         self.difficulty = info.difficulties.contains(.medium) ? .medium : (info.difficulties.first ?? .easy)
-        let seatCount = max(Int(info.minPlayers), info.seatLabels.count, 2)
+        self.puzzleDifficulty = .medium
+        self.puzzleMode = .solo
+        let seatCount = max(Int(info.minPlayers), info.seatLabels.count)
         var names = [playerName.isEmpty ? String(localized: "Player 1") : playerName]
         for i in 1..<seatCount {
             names.append(String(localized: "Player \(i + 1)"))

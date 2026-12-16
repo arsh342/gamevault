@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Games batch F: cardbluff.
+         No common_* keys here (chrome batch owns those, reused where present);
+         per-game keys below are dedupe candidates if an identical string lands
+         in another batch. -->
+
+    <!-- Card Bluff -->
+    <string name="cardbluff_ai_label">KI</string>
+    <string name="cardbluff_rank_aces">Asse</string>
+    <string name="cardbluff_rank_jacks">Buben</string>
+    <string name="cardbluff_rank_queens">Damen</string>
+    <string name="cardbluff_rank_kings">Könige</string>
+    <string name="cardbluff_rank_s_format">%1$s</string>
+    <string name="cardbluff_bid_format">%1$d %2$s</string>
+    <string name="cardbluff_challenged_lost">%1$s forderte %2$s heraus — %3$s verlor eine Karte</string>
+    <string name="cardbluff_challenged">%1$s forderte %2$s heraus</string>
+    <string name="cardbluff_card_count">Karten %1$d</string>
+    <string name="cardbluff_current_bid">Aktuelles Gebot %1$s</string>
+    <string name="cardbluff_current_bid_by">Aktuelles Gebot %1$s von %2$s</string>
+    <string name="cardbluff_no_bid_yet">Noch kein Gebot</string>
+    <string name="cardbluff_current_bid_label">AKTUELLES GEBOT</string>
+    <string name="cardbluff_by_bidder">von %1$s</string>
+    <string name="cardbluff_no_cards">Keine Karten</string>
+    <string name="cardbluff_decrease_bid_count">Gebotsanzahl verringern</string>
+    <string name="cardbluff_increase_bid_count">Gebotsanzahl erhöhen</string>
+    <string name="cardbluff_bid_count">Gebotsanzahl %1$d</string>
+    <string name="cardbluff_bid_label">Gebot %1$d %2$s</string>
+    <string name="cardbluff_challenge_action">Rufe den Bluff</string>
+    <string name="cardbluff_challenge">Anfechten</string>
+    <string name="cardbluff_bid_rank">Gebotsrang %1$s</string>
+    <string name="cardbluff_opponent_card_of">Gegnerkarte %1$d von %2$d, verdeckt</string>
+</resources>

@@ -88,6 +88,8 @@ final class TurnGameModel: Identifiable, Hashable {
                 return snapshot.result == .won ? String(localized: "You win!") : String(localized: "AI wins")
             }
             return String(localized: "\(seatName(Int(seat))) wins!")
+        case .lost(let seat):
+            return isVsAI ? String(localized: "You lost") : String(localized: "\(seatName(Int(seat))) lost")
         }
     }
 
@@ -101,6 +103,8 @@ final class TurnGameModel: Identifiable, Hashable {
                 return snapshot.result == .won ? String(localized: "You win!") : String(localized: "AI wins")
             }
             return String(localized: "\(seatName(Int(seat))) wins")
+        case .lost(let seat):
+            return isVsAI ? String(localized: "You lost") : String(localized: "\(seatName(Int(seat))) lost")
         }
     }
 
@@ -140,6 +144,16 @@ final class TurnGameModel: Identifiable, Hashable {
             apply(try session.play(moveCode: code))
         } catch {
             // The core refused (e.g. a stale tap); show its current state.
+            apply(session.snapshot())
+        }
+    }
+
+    /// Rolls the Ludo die for the current human seat.
+    func rollLudo() {
+        guard !isOver, !snapshot.aiToMove, setup.info.kind == .ludo else { return }
+        do {
+            apply(try session.rollLudo())
+        } catch {
             apply(session.snapshot())
         }
     }

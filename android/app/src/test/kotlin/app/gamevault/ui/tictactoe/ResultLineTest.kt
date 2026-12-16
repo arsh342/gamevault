@@ -9,7 +9,11 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class ResultLineTest {
-    private fun record(bucket: String, before: Int, after: Int) = RecordUpdate(
+    private fun record(
+        bucket: String,
+        before: Int,
+        after: Int,
+    ) = RecordUpdate(
         bucket = bucket,
         streakBefore = before.toUInt(),
         streakAfter = after.toUInt(),

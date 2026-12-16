@@ -558,9 +558,19 @@ impl WordSearch {
         self.size
     }
 
-    /// The letter at `(row, col)`, as an uppercase ASCII byte. Panics if out of bounds.
+    /// The letter at `(row, col)`, as an uppercase ASCII byte; out-of-range
+    /// coordinates read as 0.
     pub fn letter(&self, row: u8, col: u8) -> u8 {
-        self.letters[self.size.index(row, col)]
+        if !self.size.contains(row, col) {
+            return 0;
+        }
+        let Some(i) = usize::from(row)
+            .checked_mul(usize::from(self.size.cols))
+            .and_then(|r| r.checked_add(usize::from(col)))
+        else {
+            return 0;
+        };
+        self.letters.get(i).copied().unwrap_or(0)
     }
 
     /// Every letter, row by row, as uppercase ASCII.
@@ -693,10 +703,16 @@ fn pick_words(config: &WordSearchConfig, theme: Theme, rng: &mut GameRng) -> Vec
     let mut pool: Vec<&'static str> =
         theme.words().iter().copied().filter(|w| lengths.contains(&w.len())).collect();
     pool.shuffle(rng);
-    let contains =
-        |a: &str, b: &str| a.contains(b) || a.contains(&b.chars().rev().collect::<String>());
+    // Reverse-containment without allocating a reversed String per comparison.
+    fn contains_rev(haystack: &str, needle: &str) -> bool {
+        let (h, n) = (haystack.as_bytes(), needle.as_bytes());
+        !n.is_empty()
+            && n.len() <= h.len()
+            && h.windows(n.len()).any(|w| w.iter().rev().eq(n.iter()))
+    }
+    let contains = |a: &str, b: &str| a.contains(b) || contains_rev(a, b);
     let mut picked: Vec<&'static str> = Vec::with_capacity(config.word_count());
-    for w in pool {
+    for &w in &pool {
         if picked.len() == config.word_count() {
             break;
         }
@@ -704,7 +720,17 @@ fn pick_words(config: &WordSearchConfig, theme: Theme, rng: &mut GameRng) -> Vec
             picked.push(w);
         }
     }
-    assert_eq!(picked.len(), config.word_count(), "theme {theme:?} has too few words");
+    if picked.len() < config.word_count() {
+        // Thin pool: relax containment rather than panicking generation.
+        for &w in &pool {
+            if picked.len() == config.word_count() {
+                break;
+            }
+            if !picked.contains(&w) {
+                picked.push(w);
+            }
+        }
+    }
     picked
 }
 
@@ -1007,6 +1033,21 @@ mod tests {
         let mut sorted = words.clone();
         sorted.sort_unstable();
         assert_eq!(words, sorted);
+    }
+
+    #[test]
+    fn letter_out_of_range_is_zero_not_a_panic() {
+        let g = game(PuzzleDifficulty::Easy, 0);
+        let side = g.size().rows;
+        assert_eq!(g.letter(0, side), 0);
+        assert_eq!(g.letter(side, 0), 0);
+        assert_eq!(g.letter(side, side), 0);
+        assert_eq!(g.letter(u8::MAX, 0), 0);
+        assert_eq!(g.letter(0, u8::MAX), 0);
+        assert_eq!(g.letter(u8::MAX, u8::MAX), 0);
+        // In-range letters are unchanged.
+        assert_eq!(g.letter(0, 0), g.letters()[0]);
+        assert_eq!(g.letter(side - 1, side - 1), g.letters()[g.letters().len() - 1]);
     }
 
     proptest! {

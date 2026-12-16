@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Games batch E: stacker, stackfall, sudoku, tangram, tictactoe, tile2048,
+         tripeaks, ultimatetictactoe, videopoker, watersort, whackamole, wordhunch,
+         wordladder, wordscramble, yahtzee.
+         No common_* keys here (chrome batch owns those, reused where present);
+         per-game keys below are dedupe candidates if an identical string lands
+         under another game prefix. Existing generic strings in strings.xml
+         (back, restart, menu_new_setup, mode_solo, difficulty_*, cell_*) and
+         result_* Record lines are reused instead of duplicating them. -->
+    <!-- Stacker -->
+    <string name="stacker_caption_score_layer">Очки: %1$d · Слой %2$d/%3$d</string>
+    <string name="stacker_layer_value">%1$d/%2$d</string>
+    <string name="stacker_layer_label">Слой</string>
+    <string name="stacker_perfect_streak_label">Серия идеальных</string>
+    <string name="stacker_a11y_topbar">%1$s. %2$s</string>
+    <string name="stacker_a11y_dir_left">влево</string>
+    <string name="stacker_a11y_dir_right">вправо</string>
+    <string name="stacker_a11y_game_over">Игра окончена. Очки: %1$d. %2$s</string>
+    <plurals name="stacker_layers_stacked">
+        <item quantity="one">Уложен %1$d слой.</item>
+        <item quantity="few">Уложено %1$d слоя.</item>
+        <item quantity="many">Уложено %1$d слоёв.</item>
+        <item quantity="other">Уложено %1$d слоя.</item>
+    </plurals>
+    <string name="stacker_a11y_layer_sliding">Слой %1$d из %2$d. Блок скользит: %3$s, ширина %4$d.</string>
+    <string name="stacker_perfect">Идеально!</string>
+    <string name="stacker_place_layer">Поставить · слой %1$d</string>
+    <!-- Stackfall (pause/resume/next/move/soft-drop already in strings.xml) -->
+    <string name="stackfall_caption_score_level">Очки: %1$d · Уровень %2$d</string>
+    <plurals name="stackfall_lines">
+        <item quantity="one">%1$d линия</item>
+        <item quantity="few">%1$d линии</item>
+        <item quantity="many">%1$d линий</item>
+        <item quantity="other">%1$d линии</item>
+    </plurals>
+    <string name="stackfall_lines_label">Линии</string>
+    <string name="stackfall_level_label">Уровень</string>
+    <string name="stackfall_drop">Сбросить</string>
+    <!-- Sudoku -->
+    <string name="sudoku_caption_level">%1$s · Sudoku</string>
+    <string name="sudoku_preparing">Подготовка головоломки…</string>
+    <string name="sudoku_paused_title">Головоломка на паузе</string>
+    <string name="sudoku_notes_on">Заметки включены</string>
+    <string name="sudoku_notes_off">Заметки выключены</string>
+    <string name="sudoku_clear">Очистить</string>
+    <string name="sudoku_hint">Подсказка</string>
+    <string name="sudoku_result_complete">Головоломка завершена</string>
+    <string name="sudoku_result_over">Головоломка окончена</string>
+    <string name="sudoku_result_details">%1$d вводов · подсказок: %2$d · %3$d с</string>
+    <string name="sudoku_result_best_seconds">" · Рекорд: %1$d с"</string>
+    <string name="sudoku_mistakes">Ошибок: %1$d/%2$d</string>
+    <string name="sudoku_hints_count">Подсказок: %1$d</string>
+    <string name="sudoku_elapsed_seconds">%1$d с</string>
+    <string name="sudoku_compact_stats">Ошибок: %1$d/%2$d · Подсказок: %3$d · %4$d с</string>
+    <string name="sudoku_remaining_value">%1$d:%2$d</string>
+    <string name="sudoku_digit_remaining">%1$d, осталось: %2$d</string>
+    <string name="sudoku_cell_digit_given">Строка %1$d, столбец %2$d, %3$d, заданная</string>
+    <string name="sudoku_cell_digit_incorrect">Строка %1$d, столбец %2$d, %3$d, неверная</string>
+    <string name="sudoku_cell_digit_given_incorrect">Строка %1$d, столбец %2$d, %3$d, заданная, неверная</string>
+    <string name="sudoku_cell_empty">Строка %1$d, столбец %2$d, пусто</string>
+    <string name="sudoku_cell_notes">Строка %1$d, столбец %2$d, заметки %3$s</string>
+    <string name="sudoku_digit_button">Цифра %1$d</string>
+    <string name="sudoku_digit_button_notes">Цифра %1$d, переключатель заметок</string>
+    <!-- Tangram -->
+    <string name="tangram_piece_large_triangle_a">Большой треугольник A</string>
+    <string name="tangram_piece_large_triangle_b">Большой треугольник B</string>
+    <string name="tangram_piece_medium_triangle">Средний треугольник</string>
+    <string name="tangram_piece_small_triangle_a">Маленький треугольник A</string>
+    <string name="tangram_piece_small_triangle_b">Маленький треугольник B</string>
+    <string name="tangram_piece_square">Квадрат</string>
+    <string name="tangram_piece_parallelogram">Параллелограмм</string>
+    <string name="tangram_status_covered">%1$d из %2$d клеток контура закрыто</string>
+    <string name="tangram_status_no_fit">Это место не подходит</string>
+    <string name="tangram_caption_solo">Соло · %1$s</string>
+    <plurals name="tangram_moves">
+        <item quantity="one">%1$d ход</item>
+        <item quantity="few">%1$d хода</item>
+        <item quantity="many">%1$d ходов</item>
+        <item quantity="other">%1$d хода</item>
+    </plurals>
+    <string name="tangram_rotate">Повернуть</string>
+    <string name="tangram_flip">Отразить</string>
+    <string name="tangram_nudge_up">Сдвинуть вверх</string>
+    <string name="tangram_nudge_left">Сдвинуть влево</string>
+    <string name="tangram_nudge_right">Сдвинуть вправо</string>
+    <string name="tangram_nudge_down">Сдвинуть вниз</string>
+    <string name="tangram_a11y_cell_position">Строка %1$d, столбец %2$d</string>
+    <string name="tangram_a11y_cell_outline_suffix">, контур</string>
+    <string name="tangram_a11y_cell_empty_suffix">, пусто</string>
+    <string name="tangram_a11y_cell_piece_suffix">, %1$s %2$s</string>
+    <string name="tangram_a11y_cell_overlapping_suffix">, перекрытие</string>
+    <string name="tangram_a11y_selected_piece">выбранная фигура</string>
+    <string name="tangram_a11y_in_tray">в лотке</string>
+    <string name="tangram_a11y_on_board">на доске</string>
+    <string name="tangram_a11y_tray_state">%1$s, %2$s</string>
+    <!-- TicTacToe (already heavily resource-based; gaps only) -->
+    <string name="tictactoe_mode_vs_ai">%1$s · %2$s</string>
+    <!-- Tile2048 -->
+    <string name="tile2048_best_label">Рекорд</string>
+    <string name="tile2048_a11y_board">Доска 2048. Проведите по доске, чтобы сдвинуть плитки, или используйте действия перемещения.</string>
+    <string name="tile2048_a11y_cell_empty">Пустая клетка в строке %1$d, столбце %2$d</string>
+    <string name="tile2048_a11y_cell_tile">Плитка %1$d в строке %2$d, столбце %3$d</string>
+    <string name="tile2048_move_up">Вверх</string>
+    <string name="tile2048_move_left">Влево</string>
+    <string name="tile2048_move_down">Вниз</string>
+    <string name="tile2048_move_right">Вправо</string>
+    <!-- TriPeaks -->
+    <string name="tripeaks_offset_top_card">верхняя карта</string>
+    <string name="tripeaks_offset_middle_left">средняя слева</string>
+    <string name="tripeaks_offset_middle_right">средняя справа</string>
+    <string name="tripeaks_offset_base_left">основа слева</string>
+    <string name="tripeaks_offset_base_middle">основа в центре</string>
+    <string name="tripeaks_offset_base_right">основа справа</string>
+    <string name="tripeaks_status_won">Все вершины расчищены! Очки: %1$d</string>
+    <string name="tripeaks_status_no_moves">Ходов не осталось — расчищено %1$d из 18, очки: %2$d</string>
+    <string name="tripeaks_status_game_over">Игра окончена — расчищено %1$d из 18, очки: %2$d</string>
+    <string name="tripeaks_status_play_card">Сыграйте открытую карту на единицу выше или ниже сброса</string>
+    <string name="tripeaks_status_draw_stock">Нет подходящих карт — нажмите на колоду, чтобы взять</string>
+    <string name="tripeaks_stock_empty">Колода пуста</string>
+    <plurals name="tripeaks_stock_cards">
+        <item quantity="one">Осталась %1$d карта</item>
+        <item quantity="few">Осталось %1$d карты</item>
+        <item quantity="many">Осталось %1$d карт</item>
+        <item quantity="other">Осталось %1$d карты</item>
+    </plurals>
+    <string name="tripeaks_a11y_stock">Колода, %1$s, нажмите, чтобы взять</string>
+    <string name="tripeaks_a11y_waste_top">Сброс: %1$s, верхняя карта</string>
+    <string name="tripeaks_a11y_waste_empty">Сброс, пусто</string>
+    <string name="tripeaks_stock_label">Колода</string>
+    <string name="tripeaks_waste_label">Сброс</string>
+    <string name="tripeaks_cleared_value">Расчищено: %1$d/18</string>
+    <string name="tripeaks_a11y_peak">Вершина %1$d</string>
+    <string name="tripeaks_a11y_slot">Вершина %1$d: %2$s</string>
+    <string name="tripeaks_a11y_slot_removed">%1$s, убрана</string>
+    <string name="tripeaks_a11y_slot_face_down">%1$s, рубашкой вниз</string>
+    <string name="tripeaks_a11y_card_can_play_on">%1$s, %2$s, можно сыграть на %3$s</string>
+    <string name="tripeaks_a11y_card_can_play">%1$s, %2$s, можно сыграть</string>
+    <string name="tripeaks_a11y_card_face_up">%1$s, %2$s, лицом вверх</string>
+    <string name="tripeaks_caption_solo">Соло · расчистите вершины</string>
+    <!-- Ultimate Tic Tac Toe -->
+    <string name="ultimatetictactoe_board_label">Доска %1$d</string>
+    <string name="ultimatetictactoe_any_board">Любая доска</string>
+    <string name="ultimatetictactoe_status_to_move">Ходит %1$s · %2$s</string>
+    <string name="ultimatetictactoe_a11y_cell">Доска %1$d, клетка %2$d, %3$s</string>
+    <string name="ultimatetictactoe_a11y_can_move_suffix">, можно ходить</string>
+    <string name="ultimatetictactoe_a11y_winning_suffix">, доска в выигрышной линии</string>
+    <string name="ultimatetictactoe_a11y_won_by_x_suffix">, доску выиграл X</string>
+    <string name="ultimatetictactoe_a11y_won_by_o_suffix">, доску выиграл O</string>
+    <string name="ultimatetictactoe_a11y_drawn_suffix">, ничья на доске</string>
+    <!-- Video Poker -->
+    <string name="videopoker_cat_no_win">Без выигрыша</string>
+    <string name="videopoker_cat_jacks_or_better">Валеты и старше</string>
+    <string name="videopoker_cat_two_pair">Две пары</string>
+    <string name="videopoker_cat_three_of_a_kind">Тройка</string>
+    <string name="videopoker_cat_straight">Стрит</string>
+    <string name="videopoker_cat_flush">Флеш</string>
+    <string name="videopoker_cat_full_house">Фул-хаус</string>
+    <string name="videopoker_cat_four_of_a_kind">Четвёрка</string>
+    <string name="videopoker_cat_straight_flush">Стрит-флеш</string>
+    <string name="videopoker_cat_royal_flush">Роял-флеш</string>
+    <string name="videopoker_pay_royal">Роял-флеш · 250</string>
+    <string name="videopoker_pay_royal_max">Роял при ставке 5 · 4000</string>
+    <string name="videopoker_pay_straight_flush">Стрит-флеш · 50</string>
+    <string name="videopoker_pay_four_of_a_kind">Четвёрка · 25</string>
+    <string name="videopoker_pay_full_house">Фул-хаус · 9</string>
+    <string name="videopoker_pay_flush">Флеш · 6</string>
+    <string name="videopoker_pay_straight">Стрит · 4</string>
+    <string name="videopoker_pay_three_of_a_kind">Тройка · 3</string>
+    <string name="videopoker_pay_two_pair">Две пары · 2</string>
+    <string name="videopoker_pay_jacks_or_better">Валеты и старше · 1</string>
+    <string name="videopoker_status_held">Карт удержано: %1$d</string>
+    <string name="videopoker_status_payout">%1$s · +%2$d кредитов</string>
+    <string name="videopoker_status_bet_credits">Ставка: %1$d · кредитов: %2$d</string>
+    <string name="videopoker_caption_solo">Соло · Jacks or Better</string>
+    <plurals name="videopoker_credits">
+        <item quantity="one">%1$d кредит</item>
+        <item quantity="few">%1$d кредита</item>
+        <item quantity="many">%1$d кредитов</item>
+        <item quantity="other">%1$d кредита</item>
+    </plurals>
+    <string name="videopoker_bet_value">Ставка: %1$d</string>
+    <string name="videopoker_draw_keep_all">Раздача · оставить все</string>
+    <string name="videopoker_draw_replace">Раздача · заменить: %1$d</string>
+    <string name="videopoker_a11y_bet_selected">Ставка %1$d кредитов, выбрана</string>
+    <string name="videopoker_a11y_bet">Ставка: %1$d кредитов</string>
+    <string name="videopoker_deal_bet">Раздать · %1$d</string>
+    <string name="videopoker_held_label">УДЕРЖАНО</string>
+    <string name="videopoker_hold_label">УДЕРЖАТЬ</string>
+    <string name="videopoker_a11y_card_held">%1$s %2$s, удержана</string>
+    <string name="videopoker_a11y_card_not_held">%1$s %2$s, не удержана</string>
+    <string name="videopoker_a11y_held">Удержана</string>
+    <string name="videopoker_a11y_not_held">Не удержана</string>
+    <!-- Water Sort -->
+    <string name="watersort_status_solved">Решено за %1$d переливаний</string>
+    <string name="watersort_status_no_pours">Переливания закончились · переливаний: %1$d</string>
+    <string name="watersort_status_tube_selected">Выбрана колба %1$d · готово %2$d/%3$d · переливаний: %4$d</string>
+    <string name="watersort_status_progress">Готово %1$d/%2$d · переливаний: %3$d</string>
+    <string name="watersort_result_title_sorted">Отсортировано!</string>
+    <string name="watersort_a11y_tube_legal_suffix">, допустимая цель</string>
+    <string name="watersort_tube_label">Колба %1$d</string>
+    <string name="watersort_a11y_tube_empty">Колба %1$d, пустая</string>
+    <string name="watersort_a11y_tube_completed">Колба %1$d, завершена: %2$s</string>
+    <string name="watersort_a11y_tube_contents">Колба %1$d, снизу вверх %2$s, сверху %3$s</string>
+    <!-- Whack-a-Mole -->
+    <string name="whackamole_caption_score_time">Очки: %1$d · осталось: %2$s</string>
+    <string name="whackamole_hits_value">%1$d/%2$d</string>
+    <string name="whackamole_hits_label">Попадания</string>
+    <string name="whackamole_time_label">Время</string>
+    <string name="whackamole_streak_label">Серия</string>
+    <string name="whackamole_move_selection_left">Переместить выбор влево</string>
+    <string name="whackamole_move_selection_up">Переместить выбор вверх</string>
+    <string name="whackamole_move_selection_down">Переместить выбор вниз</string>
+    <string name="whackamole_move_selection_right">Переместить выбор вправо</string>
+    <string name="whackamole_a11y_press_hole">Нажать выбранную нору</string>
+    <string name="whackamole_press_selected">Нажать выбранное</string>
+    <string name="whackamole_pos_centre">центр</string>
+    <string name="whackamole_pos_top">верх</string>
+    <string name="whackamole_pos_middle">середина</string>
+    <string name="whackamole_pos_bottom">низ</string>
+    <string name="whackamole_pos_left">слева</string>
+    <string name="whackamole_pos_right">справа</string>
+    <string name="whackamole_pos_combined">%1$s-%2$s</string>
+    <plurals name="whackamole_seconds_left">
+        <item quantity="one">Попало %1$d из %2$d, осталась %3$d секунда.</item>
+        <item quantity="few">Попало %1$d из %2$d, осталось %3$d секунды.</item>
+        <item quantity="many">Попало %1$d из %2$d, осталось %3$d секунд.</item>
+        <item quantity="other">Попало %1$d из %2$d, осталось %3$d секунды.</item>
+    </plurals>
+    <string name="whackamole_a11y_mole">крот %1$s</string>
+    <string name="whackamole_a11y_golden_mole">золотой крот %1$s</string>
+    <string name="whackamole_a11y_selected">Выбрано: %1$s.</string>
+    <string name="whackamole_a11y_no_moles">9 нор. Кротов нет. %1$s %2$s</string>
+    <string name="whackamole_a11y_moles">9 нор: %1$s. %2$s %3$s</string>
+    <!-- WordHunch -->
+    <string name="wordhunch_msg_enter_all">Введите все буквы: %1$d</string>
+    <string name="wordhunch_msg_couldnt_submit">Не удалось отправить эту попытку</string>
+    <string name="wordhunch_caption">%1$d букв · 6 попыток</string>
+    <string name="wordhunch_complete">Слово завершено</string>
+    <string name="wordhunch_a11y_place">Строка %1$d, позиция %2$d</string>
+    <string name="wordhunch_a11y_tile_letter">%1$s, %2$s%3$s</string>
+    <string name="wordhunch_a11y_empty_suffix">, пусто</string>
+    <string name="wordhunch_a11y_not_submitted_suffix">, ещё не отправлено</string>
+    <string name="wordhunch_a11y_correct_suffix">, правильная позиция</string>
+    <string name="wordhunch_a11y_present_suffix">, буква есть в слове, но в другой позиции</string>
+    <string name="wordhunch_a11y_absent_suffix">, буквы нет в слове</string>
+    <string name="wordhunch_enter_key">Enter</string>
+    <string name="wordhunch_give_up">Сдаться</string>
+    <string name="wordhunch_gave_up_word">Загаданное слово: %1$s</string>
+    <!-- Word Ladder -->
+    <string name="wordladder_msg_change_one">Измените одну букву из %1$s</string>
+    <string name="wordladder_msg_already_used">%1$s уже использовалось</string>
+    <string name="wordladder_msg_not_a_word">%1$s — не настоящее слово</string>
+    <string name="wordladder_msg_change_only_one">Измените только одну букву из %1$s</string>
+    <string name="wordladder_status_step">Шаг %1$d из %2$d · норма: %3$d</string>
+    <string name="wordladder_submit">Отправить</string>
+    <string name="wordladder_caption">%1$s → %2$s · норма: %3$d</string>
+    <string name="wordladder_a11y_start_target">Старт %1$s, цель %2$s, норма: %3$d</string>
+    <string name="wordladder_start_label">Старт</string>
+    <string name="wordladder_target_label">Цель</string>
+    <string name="wordladder_par_label">Норма</string>
+    <string name="wordladder_a11y_current_word">Текущее слово: %1$s</string>
+    <string name="wordladder_a11y_slot">Позиция %1$d, буква %2$s</string>
+    <string name="wordladder_a11y_step">Шаг %1$d: %2$s</string>
+    <string name="wordladder_step_label">Шаг %1$d</string>
+    <string name="wordladder_a11y_letter_key">Буква %1$s</string>
+    <!-- Word Scramble -->
+    <string name="wordscramble_status_unscrambled">Разгадано!</string>
+    <string name="wordscramble_status_word_was">Загаданное слово: %1$s</string>
+    <string name="wordscramble_status_out_of_checks">Проверки закончились</string>
+    <string name="wordscramble_status_wrong_checks">Неверных проверок: %1$d из %2$d</string>
+    <string name="wordscramble_caption">%1$d букв · осталось проверок: %2$d</string>
+    <string name="wordscramble_check">Проверить</string>
+    <string name="wordscramble_a11y_tile">Позиция %1$d, буква %2$s</string>
+    <!-- Yahtzee -->
+    <string name="yahtzee_cat_ones">Единицы</string>
+    <string name="yahtzee_cat_twos">Двойки</string>
+    <string name="yahtzee_cat_threes">Тройки</string>
+    <string name="yahtzee_cat_fours">Четвёрки</string>
+    <string name="yahtzee_cat_fives">Пятёрки</string>
+    <string name="yahtzee_cat_sixes">Шестёрки</string>
+    <string name="yahtzee_cat_three_of_a_kind">Тройка</string>
+    <string name="yahtzee_cat_four_of_a_kind">Четвёрка</string>
+    <string name="yahtzee_cat_full_house">Фул-хаус</string>
+    <string name="yahtzee_cat_small_straight">Малый стрит</string>
+    <string name="yahtzee_cat_large_straight">Большой стрит</string>
+    <string name="yahtzee_cat_yahtzee">Yahtzee</string>
+    <string name="yahtzee_cat_chance">Шанс</string>
+    <string name="yahtzee_status_complete">Бланк заполнен · Очки: %1$d</string>
+    <string name="yahtzee_status_all_kept">Все кости оставлены</string>
+    <string name="yahtzee_status_no_rolls">Броски закончились</string>
+    <plurals name="yahtzee_rolls_left">
+        <item quantity="one">Остался %1$d бросок</item>
+        <item quantity="few">Осталось %1$d броска</item>
+        <item quantity="many">Осталось %1$d бросков</item>
+        <item quantity="other">Осталось %1$d броска</item>
+    </plurals>
+    <string name="yahtzee_roll_button">Бросить · %1$s</string>
+    <string name="yahtzee_caption_solo">Соло · 13 категорий</string>
+    <string name="yahtzee_a11y_die_showing_kept">Кость показывает %1$d, оставлена</string>
+    <string name="yahtzee_a11y_die_showing_not_kept">Кость показывает %1$d, не оставлена</string>
+    <string name="yahtzee_a11y_die_not_rolled">Кость ещё не брошена</string>
+    <string name="yahtzee_a11y_kept">Оставлена</string>
+    <string name="yahtzee_a11y_not_kept">Не оставлена</string>
+    <string name="yahtzee_a11y_not_rolled_yet">Ещё не брошена</string>
+    <string name="yahtzee_upper_section">Верхняя секция</string>
+    <string name="yahtzee_lower_section">Нижняя секция</string>
+    <plurals name="yahtzee_total_points">
+        <item quantity="one">Всего: %1$d очко</item>
+        <item quantity="few">Всего: %1$d очка</item>
+        <item quantity="many">Всего: %1$d очков</item>
+        <item quantity="other">Всего: %1$d очка</item>
+    </plurals>
+    <string name="yahtzee_total_label">Всего</string>
+    <string name="yahtzee_a11y_cat_open_score">%1$s, открыто, нажмите, чтобы записать очки</string>
+    <string name="yahtzee_a11y_cat_open">%1$s, открыто</string>
+    <plurals name="yahtzee_cat_points">
+        <item quantity="one">%1$s, 1 очко</item>
+        <item quantity="few">%1$s, %2$d очка</item>
+        <item quantity="many">%1$s, %2$d очков</item>
+        <item quantity="other">%1$s, %2$d очка</item>
+    </plurals>
+    <string name="yahtzee_a11y_open">Открыто</string>
+    <string name="yahtzee_a11y_scored">Записано очков: %1$d</string>
+</resources>

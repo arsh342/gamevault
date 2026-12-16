@@ -1,0 +1,478 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Rules sheet section labels -->
+    <string name="rules_goal">目的</string>
+    <string name="rules_how_to_play">遊び方</string>
+    <string name="rules_tips">ヒント</string>
+
+    <!-- tictactoe -->
+    <string name="rules_tictactoe_goal">自分のマークを3つ並べた最初のプレイヤーになる。</string>
+    <string name="rules_tictactoe_step_1">交互に3×3盤の空きマスへ自分のマーク（XまたはO）を置く。</string>
+    <string name="rules_tictactoe_step_2">横・縦・斜めに自分のマークを3つ並べて勝利する。</string>
+    <string name="rules_tictactoe_step_3">3つのラインができずに盤が埋まれば引き分けになる。</string>
+    <string name="rules_tictactoe_tip_1">相手が2つ並べたらそのラインを塞ぐ。</string>
+
+    <!-- fourinarow -->
+    <string name="rules_fourinarow_goal">自分のディスクを4つ並べた最初のプレイヤーになる。</string>
+    <string name="rules_fourinarow_step_1">列をタップして自分のディスクを落とす。</string>
+    <string name="rules_fourinarow_step_2">ディスクはその列の一番下の空きマスに落ち、下から積み上がる。</string>
+    <string name="rules_fourinarow_step_3">ディスクを横・縦・斜めに4つ並べて勝利する。</string>
+    <string name="rules_fourinarow_tip_1">ディスクは必ず列の底に落ちる — 落ちる位置を先に考える。</string>
+
+    <!-- checkers -->
+    <string name="rules_checkers_goal">相手の駒すべてを取るか、動けなくする。</string>
+    <string name="rules_checkers_step_1">駒を斜め前に1マス動かす。</string>
+    <string name="rules_checkers_step_2">隣の相手駒を跳び越えて取る。取る手は強制で、跳べる間は跳び続ける。</string>
+    <string name="rules_checkers_step_3">最遠行に届くとキングになり、後ろにも動ける。</string>
+    <string name="rules_checkers_step_4">相手駒をすべて取るか、相手に合法的な手がなくなることで勝利する。</string>
+
+    <!-- dotsboxes -->
+    <string name="rules_dotsboxes_goal">盤が埋まるまでに、相手より多くのボックスを取る。</string>
+    <string name="rules_dotsboxes_step_1">毎ターン、隣り合うドット同士を1本の線で結ぶ。</string>
+    <string name="rules_dotsboxes_step_2">ボックスの4辺目を閉じればそのボックスを取り、続けて動く。</string>
+    <string name="rules_dotsboxes_step_3">盤が埋まったとき、ボックスが多いプレイヤーが勝つ。</string>
+    <string name="rules_dotsboxes_tip_1">ボックスを取ると追加ターンが得られる — ボックスをつないで動き続ける。</string>
+
+    <!-- ludo -->
+    <string name="rules_ludo_goal">自分のコマ4つすべてを盤の周りを回ってゴールへ先に届ける。</string>
+    <string name="rules_ludo_step_1">ダイスを振り、出た目のコマを盤の周りに動かす。</string>
+    <string name="rules_ludo_step_2">6が出ればコマを自陣からトラックへ出す。</string>
+    <string name="rules_ludo_step_3">相手のコマの位置に着地すると、そのコマを自陣へ戻す。</string>
+    <string name="rules_ludo_step_4">コマ4つすべてを安全にゴールさせて勝利する。</string>
+
+    <!-- chess -->
+    <string name="rules_chess_goal">相手のキングをチェックメイトする。</string>
+    <string name="rules_chess_step_1">交互に8×8盤を1駒ずつ動かし、相手駒の上に着地して取る。</string>
+    <string name="rules_chess_step_2">ポーンが最遠行に届いたら昇格させる。</string>
+    <string name="rules_chess_step_3">キャスリングなどの特殊手も可能である。</string>
+    <string name="rules_chess_step_4">キングをチェックに入れたまま逃げ場をなくすチェックメイトで勝利する。</string>
+
+    <!-- reversi -->
+    <string name="rules_reversi_goal">相手より多くのディスクを盤に残してゲームを終える。</string>
+    <string name="rules_reversi_step_1">相手ディスクの列を自分のディスクで挟むようにディスクを置く。</string>
+    <string name="rules_reversi_step_2">挟まれたディスクはすべて自分の色に裏返る。</string>
+    <string name="rules_reversi_step_3">合法的な手がなければターンはパスされる。</string>
+    <string name="rules_reversi_step_4">両プレイヤーとも動けなくなったとき、ディスクが多いプレイヤーが勝つ。</string>
+
+    <!-- gomoku -->
+    <string name="rules_gomoku_goal">途切れていない5つ以上の石のラインを最初に作る。</string>
+    <string name="rules_gomoku_step_1">交互に15×15盤の任意の空きポイントへ石を1つ置く。</string>
+    <string name="rules_gomoku_step_2">石は置いた場所に残る — 打った石はすべて永久である。</string>
+    <string name="rules_gomoku_step_3">自分の石を横・縦・斜めに5つ以上並べて勝利する。</string>
+
+    <!-- mancala -->
+    <string name="rules_mancala_goal">相手より多くの石を自分のストアに入れてゲームを終える。</string>
+    <string name="rules_mancala_step_1">自分の窪みの1つから石をすべて取り、盤の周りに1個ずつまく。</string>
+    <string name="rules_mancala_step_2">まくときは相手のストアを飛ばす。</string>
+    <string name="rules_mancala_step_3">最後の石が自分のストアに入れば追加ターンになり、自分の側の空の窪みに入ればその石と向かいの窪みを取る。</string>
+    <string name="rules_mancala_step_4">片側が空になるとゲームが終わり、残りの石をストアへ集める — より大きいストアが勝つ。</string>
+    <string name="rules_mancala_tip_1">先を読む：最後の石の着地点が取りと追加ターンを決める。</string>
+
+    <!-- pig -->
+    <string name="rules_pig_goal">100点をバンクした最初のプレイヤーになる。</string>
+    <string name="rules_pig_step_1">ダイスを繰り返し振り、各ロールの目をターン合計に加える。</string>
+    <string name="rules_pig_step_2">1が出ればバーストし、ターン合計をすべて失う。</string>
+    <string name="rules_pig_step_3">ホールドしてターン合計を安全にバンクする。</string>
+    <string name="rules_pig_step_4">100点をバンクした最初のプレイヤーが勝つ。</string>
+    <string name="rules_pig_tip_1">早くバンクすれば小さい合計を守れる。そのまま進めばすべて失う恐れがある。</string>
+
+    <!-- sudoku -->
+    <string name="rules_sudoku_goal">9×9盤を埋め、すべての行・列・3×3ボックスに1から9の数字を1回ずつ入れる。</string>
+    <string name="rules_sudoku_step_1">マスをタップし、1から9の数字を入力する。</string>
+    <string name="rules_sudoku_step_2">各行・列・3×3ボックスに、すべての数字をちょうど1回ずつ入れる。</string>
+    <string name="rules_sudoku_step_3">間違った数字はミスになる — ミス3回で負けになる。</string>
+    <string name="rules_sudoku_step_4">盤全体を完成させて勝利する。</string>
+    <string name="rules_sudoku_tip_1">行・列・ボックスに最も多く現れる数字から始める。</string>
+
+    <!-- memory -->
+    <string name="rules_memory_goal">合うカードのペアをすべて見つける。2人プレイでは相手より多くのペアを取り終える。</string>
+    <string name="rules_memory_step_1">一度に裏向きカードを2枚めくって表す。</string>
+    <string name="rules_memory_step_2">合うペアは表向きのまま残る — 2人プレイでは続けて動く。</string>
+    <string name="rules_memory_step_3">合わないペアは再び裏返される。</string>
+    <string name="rules_memory_step_4">すべてのペアを消してゲームを終える。</string>
+
+    <!-- wordsearch -->
+    <string name="rules_wordsearch_goal">文字盤に隠れた単語をすべて見つける。</string>
+    <string name="rules_wordsearch_step_1">文字の上を直線にドラッグして単語を選択する。</string>
+    <string name="rules_wordsearch_step_2">単語は横・縦・斜めに読める — 難易度が高いレベルでは逆向きも可能である。</string>
+    <string name="rules_wordsearch_step_3">リストの単語をすべて見つけて勝利する。</string>
+
+    <!-- crossword -->
+    <string name="rules_crossword_goal">すべての白マスに正しい文字を入れる。</string>
+    <string name="rules_crossword_step_1">手がかりを選び、その枠のマスをタップする。</string>
+    <string name="rules_crossword_step_2">答えを1文字ずつタイプする。</string>
+    <string name="rules_crossword_step_3">すべての白マスを正しく埋めて盤を完成させる。</string>
+    <string name="rules_crossword_tip_1">交差する答えが文字を確定させる — それで推測を確認する。</string>
+
+    <!-- minesweeper -->
+    <string name="rules_minesweeper_goal">地雷を開けずに、すべての安全なマスを開く。</string>
+    <string name="rules_minesweeper_step_1">マスをタップして開く — 数字はそのマスに触れる地雷の数を表す。</string>
+    <string name="rules_minesweeper_step_2">地雷があると思うマスにフラグを立てる。</string>
+    <string name="rules_minesweeper_step_3">地雷を開けると負けになる。</string>
+    <string name="rules_minesweeper_step_4">すべての安全なマスを開いて勝利する。</string>
+    <string name="rules_minesweeper_tip_1">数字は斜めを含む触れるすべてのマスを数える — 大きい数字から始める。</string>
+
+    <!-- wordhunch -->
+    <string name="rules_wordhunch_goal">6回の推測で隠れた5文字の単語を見つける。</string>
+    <string name="rules_wordhunch_step_1">実在の5文字の単語を推測として入力する。</string>
+    <string name="rules_wordhunch_step_2">緑は正しい文字が正しい位置にあること、黄色は正しい文字が間違った位置にあること、灰色は単語に含まれていないことを表す。</string>
+    <string name="rules_wordhunch_step_3">色を使って、6回の推測で文字を絞り込む。</string>
+    <string name="rules_wordhunch_tip_1">確定した文字を新しい位置で再利用して、より早くテストする。</string>
+
+    <!-- stackfall -->
+    <string name="rules_stackfall_goal">積み上がりがてっぺんに達する前にラインを消して最高スコアを目指す。</string>
+    <string name="rules_stackfall_step_1">落下する各ピースを左右に操り、回転させ、井戸へ落とす。</string>
+    <string name="rules_stackfall_step_2">満杯の行を完成させて消し、得点する。</string>
+    <string name="rules_stackfall_step_3">積み上がりがてっぺんに達するとゲームが終わるので、最高スコアを目指す。</string>
+
+    <!-- hanoi -->
+    <string name="rules_hanoi_goal">ディスクの積み上げ全体を順序通りに遠いペグへ移す。</string>
+    <string name="rules_hanoi_step_1">一度に1枚ずつ、ペグからペグへディスクを移す。</string>
+    <string name="rules_hanoi_step_2">大きいディスクを小さいディスクの上に決して置かない。</string>
+    <string name="rules_hanoi_step_3">最後のペグに積み上げ全体を順序通りに組み直して勝利する。</string>
+    <string name="rules_hanoi_tip_1">中間のペグを一時置き場として使う — ディスクのサイズを先に計画する。</string>
+
+    <!-- tile2048 -->
+    <string name="rules_tile2048_goal">2048のタイルを作る。</string>
+    <string name="rules_tile2048_step_1">スワイプするか矢印を使って、すべてのタイルを1方向にスライドさせる。</string>
+    <string name="rules_tile2048_step_2">同じ隣接タイルは合算されて1つに合体する。</string>
+    <string name="rules_tile2048_step_3">何か動いたスライドのたびに新しいタイルが現れる。</string>
+    <string name="rules_tile2048_step_4">2048タイルを作って勝利する。</string>
+    <string name="rules_tile2048_tip_1">一番大きいタイルを角に保ち、その周りに積み上げる。</string>
+
+    <!-- ninemensmorris -->
+    <string name="rules_ninemensmorris_goal">相手の石を3個未満にするか、動けなくして塞ぐ。</string>
+    <string name="rules_ninemensmorris_step_1">9個すべての石を、1ターンに1個ずつ空きポイントに配置する。</string>
+    <string name="rules_ninemensmorris_step_2">その後はラインに沿って石を隣の空きポイントへスライドさせる。</string>
+    <string name="rules_ninemensmorris_step_3">3つ並ぶミルを作ると、相手の石を1個取る。</string>
+    <string name="rules_ninemensmorris_step_4">残りの石が3個だけになると、任意の空きポイントへ飛ばせる。</string>
+    <string name="rules_ninemensmorris_step_5">相手の石を3個未満にするか、合法的な手がなくなることで勝利する。</string>
+
+    <!-- backgammon -->
+    <string name="rules_backgammon_goal">15個すべてのチェッカーをベアオフした最初のプレイヤーになる。</string>
+    <string name="rules_backgammon_step_1">ダイス2個を振り、出た目の分だけチェッカーを自陣側へ盤の周りに動かす。</string>
+    <string name="rules_backgammon_step_2">単独の相手チェッカーの位置に着地すると、それをバーへ送る。</string>
+    <string name="rules_backgammon_step_3">すべてのチェッカーを自陣へ戻し、ベアオフする。</string>
+    <string name="rules_backgammon_step_4">15個すべてのチェッカーをベアオフして勝利する。</string>
+
+    <!-- ultimatetictactoe -->
+    <string name="rules_ultimatetictactoe_goal">大盤で小盤を横に3勝する。</string>
+    <string name="rules_ultimatetictactoe_step_1">3つ並べて小3×3盤に勝つ。</string>
+    <string name="rules_ultimatetictactoe_step_2">空きマスで打った位置が、相手が次に打つべき小盤を決める。</string>
+    <string name="rules_ultimatetictactoe_step_3">その盤が終わっていれば、相手は未終了の任意の盤を選べる。</string>
+    <string name="rules_ultimatetictactoe_step_4">大盤で小盤を横に3勝してゲームを取る。</string>
+
+    <!-- hangman -->
+    <string name="rules_hangman_goal">誤った推測6回以内に隠れた単語を明かす。</string>
+    <string name="rules_hangman_step_1">文字をタップして、隠れた単語を1文字ずつ推測する。</string>
+    <string name="rules_hangman_step_2">正しい推測は、その文字が現れるすべての位置を明かす。</string>
+    <string name="rules_hangman_step_3">誤った推測6回以内に単語全体を明かして勝利する。</string>
+
+    <!-- blackjack -->
+    <string name="rules_blackjack_goal">21を超えずにディーラーの合計に勝つ。</string>
+    <string name="rules_blackjack_step_1">ディーラーの2枚に対して2枚配られる。</string>
+    <string name="rules_blackjack_step_2">ヒットしてカードを引くか、スタンドして合計を保つ。</string>
+    <string name="rules_blackjack_step_3">21を超えるとバーストし、ハンドに負ける。</string>
+    <string name="rules_blackjack_step_4">バーストせずにディーラーの合計に勝ってハンドに勝つ。</string>
+
+    <!-- farkle -->
+    <string name="rules_farkle_goal">1000点をバンクした最初のプレイヤーになる。</string>
+    <string name="rules_farkle_step_1">ダイス5個を振る。</string>
+    <string name="rules_farkle_step_2">得点するダイスを脇に置き、残りを振り直すかターン合計をバンクする。</string>
+    <string name="rules_farkle_step_3">何も得点しないロールはファークルで、ターン合計を失う。</string>
+    <string name="rules_farkle_step_4">1000点をバンクした最初のプレイヤーが勝つ。</string>
+
+    <!-- nonogram -->
+    <string name="rules_nonogram_goal">行と列の数字に合うようマスを塗って、隠れた絵を描く。</string>
+    <string name="rules_nonogram_step_1">各行と列の横の数字は、そのラインの塗布された連続部分の長さを順に表す。</string>
+    <string name="rules_nonogram_step_2">マスを塗るか、空のまま確実な場合はバツを付ける。</string>
+    <string name="rules_nonogram_step_3">塗布マスを絵とちょうど一致させて勝利する。</string>
+    <string name="rules_nonogram_tip_1">一番長い数字から始める — 可能性が最も少ない。</string>
+
+    <!-- lightsout -->
+    <string name="rules_lightsout_goal">すべてのライトを消す。</string>
+    <string name="rules_lightsout_step_1">ライトをタップして切り替える。</string>
+    <string name="rules_lightsout_step_2">その上下左右の隣接ライトも一緒に切り替わる。</string>
+    <string name="rules_lightsout_step_3">すべてのライトを消して勝利する。</string>
+    <string name="rules_lightsout_tip_1">ライトを2回タップすると打ち消される — 重要なのは1回だけタップするライトである。</string>
+
+    <!-- pegsolitaire -->
+    <string name="rules_pegsolitaire_goal">盤上にペグ1個だけを残す。</string>
+    <string name="rules_pegsolitaire_step_1">隣のペグを跳び越えて空き穴へペグを跳ばす。跳び越えたペグは取り除かれる。</string>
+    <string name="rules_pegsolitaire_step_2">跳べる間は跳び続ける。</string>
+    <string name="rules_pegsolitaire_step_3">ペグ1個だけを残して勝利する。</string>
+
+    <!-- fifteenpuzzle -->
+    <string name="rules_fifteenpuzzle_goal">タイルを1から15の順に並べ、空白を右下隅に置く。</string>
+    <string name="rules_fifteenpuzzle_step_1">空白マスの隣のタイルをタップするかスワイプして、空白へスライドさせる。</string>
+    <string name="rules_fifteenpuzzle_step_2">タイルを番号順に、行ごとに組み上げていく。</string>
+    <string name="rules_fifteenpuzzle_step_3">タイル1から15を所定位置にし、空白を右下隅にして終える。</string>
+    <string name="rules_fifteenpuzzle_tip_1">まず上の行を解き、下へ進む — 最後の行が最も難しい。</string>
+
+    <!-- flow -->
+    <string name="rules_flow_goal">色が合うドットのペアをすべて繋ぐ。</string>
+    <string name="rules_flow_step_1">色のドットをタップし、隣接する空きマスをタップして経路を伸ばす。</string>
+    <string name="rules_flow_step_2">別の経路と交差させずに、各経路を合うドットへ導く。</string>
+    <string name="rules_flow_step_3">経路同士がマスを共有したり、別のペアの端点に入ったりすることは決してない。</string>
+    <string name="rules_flow_step_4">すべてのペアを繋いで勝利する — この版ではすべてのマスを埋める必要はない。</string>
+    <string name="rules_flow_tip_1">経路の先端の後ろのマスをタップすると1マス戻る。</string>
+
+    <!-- wordscramble -->
+    <string name="rules_wordscramble_goal">単語を正しく並べ替える。</string>
+    <string name="rules_wordscramble_step_1">文字タイルを入れ替えて単語を綴る。</string>
+    <string name="rules_wordscramble_step_2">入れ替えるだけでは勝てない — 答えが綴られた状態で「チェック」を押す。</string>
+    <string name="rules_wordscramble_step_3">誤った確認3回で負けになる。</string>
+
+    <!-- wordladder -->
+    <string name="rules_wordladder_goal">12ステップ以内に開始単語から目標単語へ到達する。</string>
+    <string name="rules_wordladder_step_1">各ステップで現在の単語の文字をちょうど1文字変える。</string>
+    <string name="rules_wordladder_step_2">各ステップは実在の単語でなければならず、同じ単語を2回使うことはできない。</string>
+    <string name="rules_wordladder_step_3">12ステップ以内に目標単語に到達して勝利する。</string>
+
+    <!-- gofish -->
+    <string name="rules_gofish_goal">最も多くのブック — 同じランク4枚 — を集める。</string>
+    <string name="rules_gofish_step_1">自分が持っているランクを相手に聞く。</string>
+    <string name="rules_gofish_step_2">相手にそのランクがあればすべて取り、再び聞く。</string>
+    <string name="rules_gofish_step_3">なければ、ゴーフィッシュして池から1枚引く。</string>
+    <string name="rules_gofish_step_4">4枚同じランクはブックとして伏せる。ブックが多いプレイヤーが勝つ。</string>
+
+    <!-- crazyeights -->
+    <string name="rules_crazyeights_goal">先に手札を空にする。</string>
+    <string name="rules_crazyeights_step_1">捨て札にスートかランクが合うカードを出す — または、いつでも8を出す。</string>
+    <string name="rules_crazyeights_step_2">8は万能で、合わせるスートを選べる。</string>
+    <string name="rules_crazyeights_step_3">出せるカードがないときだけ引け、引いたカードはそのターンには出せない。</string>
+    <string name="rules_crazyeights_step_4">手札を空にして勝利する。</string>
+    <string name="rules_crazyeights_tip_1">可能なら8を保持する — 何にでも出せてスートを変えられる。</string>
+
+    <!-- mastermind -->
+    <string name="rules_mastermind_goal">10回の推測で隠れた4ペグのコードを解く。</string>
+    <string name="rules_mastermind_step_1">色付きペグ4個の隠れたコードを推測する — 色の繰り返しは可能である。</string>
+    <string name="rules_mastermind_step_2">黒ペグは正しい色が正しい位置にあること、白ペグは正しい色が間違った位置にあることを表す。</string>
+    <string name="rules_mastermind_step_3">10回の推測でコードを解いて勝利する。</string>
+    <string name="rules_mastermind_tip_1">一度にペグ1個だけ変えて、各ラウンドでより多くの情報を得る。</string>
+
+    <!-- yahtzee -->
+    <string name="rules_yahtzee_goal">スコアカード全体で最高の合計を狙う。</string>
+    <string name="rules_yahtzee_step_1">13ターンあり、各ターンが得点カテゴリ1つに対応する。</string>
+    <string name="rules_yahtzee_step_2">各ターン、最大3回まで振り、ロールの合間に欲しいダイスを保持する。</string>
+    <string name="rules_yahtzee_step_3">空きカテゴリで得点し、最後にスコアカード全体を埋め終える。</string>
+
+    <!-- liarsdice -->
+    <string name="rules_liarsdice_goal">ダイスを持ち続けている最後のプレイヤーになる。</string>
+    <string name="rules_liarsdice_step_1">各プレイヤーはダイス5個を隠す。</string>
+    <string name="rules_liarsdice_step_2">自分の番には、宣言を上げる — 場に出ているすべてのダイスの中でその面が出る数を主張する — か、現在の宣言に挑戦する。</string>
+    <string name="rules_liarsdice_step_3">宣言は増え続けなければならない。挑戦に負けた者はダイスを1個失う。</string>
+    <string name="rules_liarsdice_step_4">ダイスが残っている最後のプレイヤーが勝つ。</string>
+
+    <!-- setgame -->
+    <string name="rules_setgame_goal">3枚のカードのセットをできるだけ多く見つける。</string>
+    <string name="rules_setgame_step_1">カード3枚をタップして主張する。</string>
+    <string name="rules_setgame_step_2">3枚のカードがセットになるのは、色・形・陰影・数などのすべての属性が、3枚すべて同じか、3枚すべて異なる場合である。</string>
+    <string name="rules_setgame_step_3">セットをできるだけ多く見つける。誤った主張はミスになる。</string>
+
+    <!-- klondike -->
+    <string name="rules_klondike_goal">すべてのカードを4つのファンデーションへ移す。</string>
+    <string name="rules_klondike_step_1">4つのファンデーション山を、各スートでエースからキングへ積み上げる。</string>
+    <string name="rules_klondike_step_2">場札山は色が交互に降順に積み上がり、空き列に入れるのはキングだけである。</string>
+    <string name="rules_klondike_step_3">山札から1回に1枚引く。</string>
+    <string name="rules_klondike_step_4">すべてのカードをファンデーションへ移して勝利する。</string>
+
+    <!-- freecell -->
+    <string name="rules_freecell_goal">52枚すべてのカードを4つのファンデーションへ移す。</string>
+    <string name="rules_freecell_step_1">すべてのカードは場札8列に表向きで始まる。</string>
+    <string name="rules_freecell_step_2">4つのフリーセルに1枚ずつ置く。</string>
+    <string name="rules_freecell_step_3">ファンデーションを各スートでエースからキングへ積み上げ、列は色が交互に降順に積み上げる。</string>
+    <string name="rules_freecell_step_4">52枚すべてのカードをファンデーションへ移して勝利する。</string>
+
+    <!-- simon -->
+    <string name="rules_simon_goal">各色の並びを繰り返して20ラウンドすべてを完了する。</string>
+    <string name="rules_simon_step_1">色の並びが点滅するのを見る。</string>
+    <string name="rules_simon_step_2">同じ順序で繰り返す。</string>
+    <string name="rules_simon_step_3">完了する各ラウンドでは、並びに色が1つ追加される。</string>
+    <string name="rules_simon_step_4">間違った色を押すとゲームが終わる。20ラウンドすべてを完了して勝利する。</string>
+
+    <!-- reactionsprint -->
+    <string name="rules_reactionsprint_goal">フライングせずに5ラウンドすべてを完了する。</string>
+    <string name="rules_reactionsprint_step_1">信号が緑に変わるのを待つ。</string>
+    <string name="rules_reactionsprint_step_2">その後、できるだけ速くタップする。</string>
+    <string name="rules_reactionsprint_step_3">早すぎるタップはフライングなので、先を急がない。</string>
+    <string name="rules_reactionsprint_step_4">5ラウンドすべてを終えてスプリントを完了する。</string>
+
+    <!-- whackamole -->
+    <string name="rules_whackamole_goal">時計が尽きる前に目標ヒット数に到達する。</string>
+    <string name="rules_whackamole_step_1">モグラが引っ込む前にタップする。</string>
+    <string name="rules_whackamole_step_2">金のモグラはより価値があり、空き穴をタップすると得点を失う。</string>
+    <string name="rules_whackamole_step_3">時計が尽きる前に目標ヒット数に到達して勝利する。</string>
+
+    <!-- snake -->
+    <string name="rules_snake_goal">衝突せずにできるだけ多く食べて、最高スコアを目指す。</string>
+    <string name="rules_snake_step_1">スワイプか画面上の操作でスネークを操り、エサを食べて長くする。</string>
+    <string name="rules_snake_step_2">止まること、自分に反転すること、壁に当たることはできない。</string>
+    <string name="rules_snake_step_3">衝突せずにできるだけ多く食べて高スコアを目指す。</string>
+
+    <!-- stacker -->
+    <string name="rules_stacker_goal">タワーを倒さずにブロックをてっぺん層まで積む。</string>
+    <string name="rules_stacker_step_1">ブロックは各層で前後にスライドする — 押して落とす。</string>
+    <string name="rules_stacker_step_2">下の層と重なる部分だけが残り、はみ出し部分は切り取られる。</string>
+    <string name="rules_stacker_step_3">きれいな着地でぴったり合えばブロックが再成長する。</string>
+    <string name="rules_stacker_step_4">完全に外すとタワーが倒れる。てっぺん層まで積んで勝利する。</string>
+
+    <!-- flappy -->
+    <string name="rules_flappy_goal">パイプの隙間を鳥が通るよう操り、最高スコアを目指す。</string>
+    <string name="rules_flappy_step_1">タップして羽ばたいて登り、タップをやめると落ちる。</string>
+    <string name="rules_flappy_step_2">パイプや地面に当たらず、パイプの隙間を鳥が通るよう操る。</string>
+    <string name="rules_flappy_step_3">通った隙間ごとに1点が入るので、最高スコアを目指す。</string>
+
+    <!-- breakout -->
+    <string name="rules_breakout_goal">パドルをボールがすり抜けさせずにブロックを消す。</string>
+    <string name="rules_breakout_step_1">パドルを左右に動かしてボールを上のブロック壁に当てる。</string>
+    <string name="rules_breakout_step_2">ボールがパドル上に止まっているとき、「ローンチ」をタップして打ち出す。</string>
+    <string name="rules_breakout_step_3">ブロックを消してレベルを進める。</string>
+    <string name="rules_breakout_step_4">ボールがパドルをすり抜けるとライフを1つ失う。</string>
+
+    <!-- numberguess -->
+    <string name="rules_numberguess_goal">難易度ごとの推測制限内で秘密の数字を見つける。</string>
+    <string name="rules_numberguess_step_1">推測を入力して秘密の数字を探す。</string>
+    <string name="rules_numberguess_step_2">各推測が大きすぎるか小さすぎるか、近づいているか遠ざかっているかが知らされる。</string>
+    <string name="rules_numberguess_step_3">難易度ごとの推測制限内で見つけて勝利する。</string>
+
+    <!-- higherorlower -->
+    <string name="rules_higherorlower_goal">正しい呼びがけを10回連続させる。</string>
+    <string name="rules_higherorlower_step_1">現在のカードを見る。エースが低く、キングが高い。</string>
+    <string name="rules_higherorlower_step_2">次のカードが上か下かを呼ぶ。</string>
+    <string name="rules_higherorlower_step_3">同点では連続がリセットされるがライフは失わない。誤った呼びはライフ3つのうち1つを失う。</string>
+    <string name="rules_higherorlower_step_4">正しい呼びがけ10回連続で勝利する。</string>
+
+    <!-- sokoban -->
+    <string name="rules_sokoban_goal">すべてのボックスをゴールマスへ押す。</string>
+    <string name="rules_sokoban_step_1">スワイプ、隣マスのタップ、矢印で移動する。</string>
+    <string name="rules_sokoban_step_2">ボックスに歩いて入ると1マス押す — しかしボックスを引くことは決してできない。</string>
+    <string name="rules_sokoban_step_3">すべてのボックスをゴールマスへ押してレベルを終える。</string>
+    <string name="rules_sokoban_tip_1">「元に戻す」を使って角に詰まったボックスから逃げる — ボックスを引いて戻すことは決してできない。</string>
+
+    <!-- tripeaks -->
+    <string name="rules_tripeaks_goal">3つのピークをすべて消す。</string>
+    <string name="rules_tripeaks_step_1">捨て札カードよりランクが1つ上か下の表向きカードをタップして取り除き、下のカードを暴く。</string>
+    <string name="rules_tripeaks_step_2">詰まったら山札をタップして新しい捨て札カードを引く — この版では山札は戻らない。</string>
+    <string name="rules_tripeaks_step_3">3つのピークをすべて消して勝利する。</string>
+    <string name="rules_tripeaks_tip_1">ランクは循環する。キングはエースに出せ、エースはキングに出せる。</string>
+
+    <!-- dominoes -->
+    <string name="rules_dominoes_goal">先に手札を空にする。</string>
+    <string name="rules_dominoes_step_1">手札からタイルを出し、連鎖の開いた端の数字に合わせてどちらかの端に置く。</string>
+    <string name="rules_dominoes_step_2">合うタイルがなければ、ボーンヤードからタイルを1枚引き、ターンはパスされる。</string>
+    <string name="rules_dominoes_step_3">手札を空にして勝利する。</string>
+
+    <!-- dicepoker -->
+    <string name="rules_dicepoker_goal">10ラウンドを先に勝ったプレイヤーになる。</string>
+    <string name="rules_dicepoker_step_1">各ラウンド、両プレイヤーがダイス5個を振る。</string>
+    <string name="rules_dicepoker_step_2">最大2回までダイスを振り直す — 合計3回ロール — その後スタンドして勝負する。</string>
+    <string name="rules_dicepoker_step_3">より良いポーカーハンドがラウンドに勝つ。10ラウンドを先に勝ったプレイヤーがゲームに勝つ。</string>
+
+    <!-- tangram -->
+    <string name="rules_tangram_goal">7つのピースすべてをシルエットの中にちょうど収める。</string>
+    <string name="rules_tangram_step_1">7つのピースの1つを選び、操作で移動・回転・反転させる。</string>
+    <string name="rules_tangram_step_2">すべてのピースが重なりも隙間もなく輪郭の中になければならない。</string>
+    <string name="rules_tangram_step_3">7つすべてのタンを形にちょうど収めて勝利する。</string>
+
+    <!-- anagramrush -->
+    <string name="rules_anagramrush_goal">カウントダウンがランを終わらせる前に、できるだけ多くの単語を解く。</string>
+    <string name="rules_anagramrush_step_1">各単語をできるだけ速く並べ替える。</string>
+    <string name="rules_anagramrush_step_2">解いた単語はすべてスコアに加わる。</string>
+    <string name="rules_anagramrush_step_3">時間が尽きる前にできるだけ多く解く。</string>
+
+    <!-- blockblast -->
+    <string name="rules_blockblast_goal">ピースを置いてラインを消し、できるだけ長く続ける。</string>
+    <string name="rules_blockblast_step_1">3ピースのトレイからピースを1つタップし、8×8盤の置き場所をタップする。</string>
+    <string name="rules_blockblast_step_2">満杯の行と列は消えて得点になる。</string>
+    <string name="rules_blockblast_step_3">トレイは3ピースすべて使うまで補充されない。</string>
+    <string name="rules_blockblast_step_4">残りのピースの置き場所がどこにもなくなるとゲームが終わる。</string>
+
+    <!-- connections -->
+    <string name="rules_connections_goal">16単語を、隠れた4単語ずつ4グループに分類する。</string>
+    <string name="rules_connections_step_1">単語4つをタップしてグループとして提出する。</string>
+    <string name="rules_connections_step_2">正しいグループは解決する。誤った提出はミス4回のうち1回を失い、尽くすと負けになる。</string>
+    <string name="rules_connections_step_3">4グループすべてを解いて勝利する。</string>
+
+    <!-- watersort -->
+    <string name="rules_watersort_goal">すべてのチューブが単色になるよう色を分類する。</string>
+    <string name="rules_watersort_step_1">チューブをタップして選択し、別のチューブをタップして注ぐ。</string>
+    <string name="rules_watersort_step_2">注げるのは、最上部の色を同じ色の上か空チューブへ注ぐ場合だけである。</string>
+    <string name="rules_watersort_step_3">すべてのチューブが単色になるよう色を分類する。</string>
+
+    <!-- battleship -->
+    <string name="rules_battleship_goal">敵艦5隻すべてを沈める。</string>
+    <string name="rules_battleship_step_1">長さ5から2の艦5隻を、重ならない直線状の横か縦に隠す。</string>
+    <string name="rules_battleship_step_2">相手盤へ交互に砲撃する。命中でも外れでも毎ショットでターンが渡る。</string>
+    <string name="rules_battleship_step_3">敵艦5隻すべてを沈めて勝利する。</string>
+
+    <!-- match3swap -->
+    <string name="rules_match3swap_goal">手が尽きる前に目標スコアに到達する。</string>
+    <string name="rules_match3swap_step_1">隣り合う宝石2個を入れ替えて、横か縦に同じ宝石を3つ以上のラインを作る。</string>
+    <string name="rules_match3swap_step_2">一致した宝石は消え、上の宝石が落ち、新しい宝石が上から補充され、連鎖することもある。</string>
+    <string name="rules_match3swap_step_3">手が尽きる前に目標スコアに到達して勝利する。</string>
+
+    <!-- ginrummy -->
+    <string name="rules_ginrummy_goal">100点に到達した最初のプレイヤーになる。</string>
+    <string name="rules_ginrummy_step_1">山札か捨て札から引いてから、カード1枚を捨てる。</string>
+    <string name="rules_ginrummy_step_2">3枚か4枚の同ランク、または1スートの3枚以上の連番で役を作る。</string>
+    <string name="rules_ginrummy_step_3">残りの合わないカードが合計10以下ならノックする、またはゼロを目指してジンを狙う。</string>
+    <string name="rules_ginrummy_step_4">100点に到達した最初のプレイヤーが勝つ。</string>
+
+    <!-- quoridor -->
+    <string name="rules_quoridor_goal">9×9盤の遠い側へ自分のコマを競争させる。</string>
+    <string name="rules_quoridor_step_1">毎ターン、遠い側へ向けて直交方向に1マス動く。</string>
+    <string name="rules_quoridor_step_2">相手と向かい合ったら真っ直ぐ跳び越えるか、跳びが塞がれていれば横に斜めにステップする。</string>
+    <string name="rules_quoridor_step_3">経路を塞ぐ壁を10枚持っているが、壁がどちらのコマのゴールへの経路を奪ってはならない。</string>
+
+    <!-- spellingbee -->
+    <string name="rules_spellingbee_goal">7つのハイブ文字からできるだけ多くの単語を作る。</string>
+    <string name="rules_spellingbee_step_1">ハイブ文字を順にタップして4文字以上の単語を作る。</string>
+    <string name="rules_spellingbee_step_2">すべての単語は中心文字を使い、実在の単語でなければならず、すでに見つけた単語を繰り返してはならない。</string>
+    <string name="rules_spellingbee_step_3">4文字の単語は1点、長い単語は文字ごとに得点があり、7文字すべてを使うパングラムにはボーナスがある。</string>
+    <string name="rules_spellingbee_step_4">終えたいときはいつでも「終了」を押す。</string>
+
+    <!-- emojiguess -->
+    <string name="rules_emojiguess_goal">絵文字を読み、それらが示す映画・場所・人物・物を名付ける。</string>
+    <string name="rules_emojiguess_step_1">絵文字とカテゴリの手がかりを見る。</string>
+    <string name="rules_emojiguess_step_2">絵文字が指していると思う書き言葉の名前を選ぶ。</string>
+    <string name="rules_emojiguess_step_3">正しい選択で得点が入り連続が伸びる。誤った選択はライフ3つのうち1つを失う。</string>
+    <string name="rules_emojiguess_step_4">ライフが尽きるまで続け、新ベストスコアを目指す。</string>
+    <string name="rules_emojiguess_tip_1">絵文字を左から右に読む — 色・動作・物が順に名前を綴ることが多い。</string>
+    <string name="rules_emojiguess_tip_2">カテゴリを使う。場所は映画ではない。</string>
+
+    <!-- videopoker -->
+    <string name="rules_videopoker_goal">ジャック以上のハンドで初期クレジットを払い出しに変える。</string>
+    <string name="rules_videopoker_step_1">ベットを置く — 開始時は100クレジット持っている。</string>
+    <string name="rules_videopoker_step_2">カード5枚が配られる。保持したいカードをタップする。</string>
+    <string name="rules_videopoker_step_3">残りのカードに交換を引く。</string>
+    <string name="rules_videopoker_step_4">ジャック以上のハンドの払い出しが残高にクレジットを加える。クレジットが尽きるとランが終わる。</string>
+
+    <!-- onitama -->
+    <string name="rules_onitama_goal">敵のキングを取るか、自分のキングを敵の祠の上へ運ぶ。</string>
+    <string name="rules_onitama_step_1">自分の移動カード2枚のうち1枚を選び、自分の視点でそのマークマスの1つへ駒を1つ動かす。敵駒を取ることも可能である。</string>
+    <string name="rules_onitama_step_2">使ったカードは中立カードと入れ替わる。</string>
+    <string name="rules_onitama_step_3">敵のキングを取るか、自分のキングを敵の祠の上へ運んで勝利する。</string>
+
+    <!-- mahjongsolitaire -->
+    <string name="rules_mahjongsolitaire_goal">レイアウト全体をクリアする。</string>
+    <string name="rules_mahjongsolitaire_step_1">フリーな牌をタップして選択し、合うフリーな牌をタップしてペアを取り除く。</string>
+    <string name="rules_mahjongsolitaire_step_2">牌がフリーなのは、何にも覆われておらず、左右のうち少なくとも一方が開いている場合だけである。</string>
+    <string name="rules_mahjongsolitaire_step_3">レイアウト全体をクリアして勝利する。</string>
+
+    <!-- doodlejump -->
+    <string name="rules_doodlejump_goal">落ちずにできるだけ高く登る。</string>
+    <string name="rules_doodlejump_step_1">ジャンパーは自力で跳ねるので、左右に操舵して上の各足場に着地する。</string>
+    <string name="rules_doodlejump_step_2">上へ跳ね続け、画面の下より下に落ちない。</string>
+    <string name="rules_doodlejump_step_3">大きく得点するには、できるだけ高く登る。</string>
+
+    <!-- cardbluff -->
+    <string name="rules_cardbluff_goal">カードを持ち続けている最後のプレイヤーになる。</string>
+    <string name="rules_cardbluff_step_1">各プレイヤーは、シャッフルされたデッキから裏向きカード5枚を受け取る。</string>
+    <string name="rules_cardbluff_step_2">自分の番には、宣言を上げる — 場に出ているすべてのカードのうち、少なくともその数だけが同じランクだと主張する — か、現在の宣言に挑戦する。</string>
+    <string name="rules_cardbluff_step_3">宣言は増え続けなければならない。宣言が挑戦されると両方の手札が公開される：宣言が成立すれば挑戦者がカードを1枚失い、そうでなければ宣言者がカードを1枚失う。</string>
+    <string name="rules_cardbluff_step_4">挑戦に負けた者はカードを1枚失い、次のラウンドを始める。カードが残っている最後のプレイヤーが勝つ。</string>
+    <string name="rules_cardbluff_tip_1">まず自分が持つ同じランクのカードを数える — それらは確実にわかる。</string>
+    <string name="rules_cardbluff_tip_2">小さな上げで、自分の手の内を明かさずプレッシャーをかけ続ける。</string>
+    <string name="rules_cardbluff_tip_3">デッキには各ランクのカードが4枚しかない。</string>
+</resources>

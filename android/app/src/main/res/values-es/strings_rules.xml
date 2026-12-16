@@ -1,0 +1,478 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Rules sheet section labels -->
+    <string name="rules_goal">Objetivo</string>
+    <string name="rules_how_to_play">Cómo jugar</string>
+    <string name="rules_tips">Consejos</string>
+
+    <!-- tictactoe -->
+    <string name="rules_tictactoe_goal">Sé el primero en conseguir tres marcas seguidas.</string>
+    <string name="rules_tictactoe_step_1">Por turnos, coloca tu marca (X u O) en una casilla vacía de la cuadrícula 3x3.</string>
+    <string name="rules_tictactoe_step_2">Completa una fila, columna o diagonal con tres de tus marcas para ganar.</string>
+    <string name="rules_tictactoe_step_3">Si el tablero se llena sin una línea de tres, la partida es empate.</string>
+    <string name="rules_tictactoe_tip_1">Bloquea a tu rival cuando tenga dos seguidas.</string>
+
+    <!-- fourinarow -->
+    <string name="rules_fourinarow_goal">Sé el primero en conectar cuatro de tus fichas en línea.</string>
+    <string name="rules_fourinarow_step_1">Toca una columna para soltar tu ficha.</string>
+    <string name="rules_fourinarow_step_2">Cae en la casilla vacía más baja de esa columna, apilándose desde abajo.</string>
+    <string name="rules_fourinarow_step_3">Conecta cuatro fichas en horizontal, vertical o diagonal para ganar.</string>
+    <string name="rules_fourinarow_tip_1">Una ficha siempre cae al fondo de su columna: planifica dónde caerá.</string>
+
+    <!-- checkers -->
+    <string name="rules_checkers_goal">Captura o bloquea todas las piezas de tu rival.</string>
+    <string name="rules_checkers_step_1">Mueve una pieza una casilla en diagonal hacia delante.</string>
+    <string name="rules_checkers_step_2">Salta sobre una pieza rival adyacente para capturarla. Las capturas son obligatorias y debes seguir saltando mientras puedas.</string>
+    <string name="rules_checkers_step_3">Llega a la fila del fondo para coronarte y ganar movimientos hacia atrás.</string>
+    <string name="rules_checkers_step_4">Gana capturando todas las piezas rivales o dejándolas sin movimientos válidos.</string>
+
+    <!-- dotsboxes -->
+    <string name="rules_dotsboxes_goal">Consigue más cajas que tu rival cuando la cuadrícula se llene.</string>
+    <string name="rules_dotsboxes_step_1">Traza una línea entre dos puntos vecinos en cada turno.</string>
+    <string name="rules_dotsboxes_step_2">Completa el cuarto lado de una caja para reclamarla y vuelve a jugar.</string>
+    <string name="rules_dotsboxes_step_3">Cuando la cuadrícula se llene, gana quien tenga más cajas.</string>
+    <string name="rules_dotsboxes_tip_1">Reclamar una caja da un turno extra: encadena cajas para seguir jugando.</string>
+
+    <!-- ludo -->
+    <string name="rules_ludo_goal">Lleva tus cuatro peones alrededor del tablero hasta casa antes que nadie.</string>
+    <string name="rules_ludo_step_1">Tira el dado y mueve el peón correspondiente por el tablero.</string>
+    <string name="rules_ludo_step_2">Saca un seis para sacar un peón de la base al circuito.</string>
+    <string name="rules_ludo_step_3">Aterriza sobre un peón rival para devolverlo a la base.</string>
+    <string name="rules_ludo_step_4">Lleva tus cuatro peones a casa a salvo para ganar.</string>
+
+    <!-- chess -->
+    <string name="rules_chess_goal">Da jaque mate al rey de tu rival.</string>
+    <string name="rules_chess_step_1">Por turnos, mueve una pieza por el tablero 8x8 y captura piezas rivales aterrizando sobre ellas.</string>
+    <string name="rules_chess_step_2">Corona un peón cuando llegue a la fila del fondo.</string>
+    <string name="rules_chess_step_3">Se permiten jugadas especiales como el enroque.</string>
+    <string name="rules_chess_step_4">Da jaque mate (deja al rey en jaque sin escapatoria) para ganar.</string>
+
+    <!-- reversi -->
+    <string name="rules_reversi_goal">Termina la partida con más fichas en el tablero que tu rival.</string>
+    <string name="rules_reversi_step_1">Coloca una ficha de modo que encierre una línea de fichas rivales contra una tuya.</string>
+    <string name="rules_reversi_step_2">Todas las fichas encerradas pasan a tu color.</string>
+    <string name="rules_reversi_step_3">Si no tienes movimientos válidos, pasas el turno.</string>
+    <string name="rules_reversi_step_4">Cuando ningún jugador puede mover, gana quien tenga más fichas.</string>
+
+    <!-- gomoku -->
+    <string name="rules_gomoku_goal">Sé el primero en formar una línea continua de cinco o más piedras.</string>
+    <string name="rules_gomoku_step_1">Por turnos, coloca una piedra en cualquier punto vacío del tablero 15x15.</string>
+    <string name="rules_gomoku_step_2">Las piedras se quedan donde las colocas: cada piedra jugada es permanente.</string>
+    <string name="rules_gomoku_step_3">Forma una línea horizontal, vertical o diagonal de cinco o más piedras tuyas para ganar.</string>
+
+    <!-- mancala -->
+    <string name="rules_mancala_goal">Termina la partida con más piedras en tu almacén que tu rival.</string>
+    <string name="rules_mancala_step_1">Recoge todas las piedras de uno de tus hoyos y siémbralas una a una por el tablero.</string>
+    <string name="rules_mancala_step_2">Salta el almacén de tu rival al sembrar.</string>
+    <string name="rules_mancala_step_3">Si tu última piedra cae en tu almacén, repites turno; si cae en un hoyo vacío de tu lado, capturas esa piedra y el hoyo opuesto.</string>
+    <string name="rules_mancala_step_4">Cuando un lado queda vacío, la partida termina y las piedras restantes van a los almacenes: gana el almacén más lleno.</string>
+    <string name="rules_mancala_tip_1">Cuenta por adelantado: dónde caiga tu última piedra decide capturas y turnos extra.</string>
+
+    <!-- pig -->
+    <string name="rules_pig_goal">Sé el primer jugador en guardar 100 puntos.</string>
+    <string name="rules_pig_step_1">Tira el dado varias veces sumando cada tirada a tu total del turno.</string>
+    <string name="rules_pig_step_2">Si sacas un uno, te pasas y pierdes todo el total del turno.</string>
+    <string name="rules_pig_step_3">Mantén para guardar tu total del turno a salvo.</string>
+    <string name="rules_pig_step_4">Gana el primer jugador en guardar 100 puntos.</string>
+    <string name="rules_pig_tip_1">Guardar pronto protege un total pequeño; seguir arriesga perderlo todo.</string>
+
+    <!-- sudoku -->
+    <string name="rules_sudoku_goal">Completa la cuadrícula 9x9 para que cada fila, columna y caja 3x3 contenga los dígitos del 1 al 9 una vez.</string>
+    <string name="rules_sudoku_step_1">Toca una casilla e introduce un dígito del 1 al 9.</string>
+    <string name="rules_sudoku_step_2">Cada fila, columna y caja 3x3 debe contener cada dígito exactamente una vez.</string>
+    <string name="rules_sudoku_step_3">Un dígito incorrecto cuenta como error: tres errores terminan la partida.</string>
+    <string name="rules_sudoku_step_4">Completa toda la cuadrícula para ganar.</string>
+    <string name="rules_sudoku_tip_1">Empieza con los dígitos que más aparecen en una fila, columna o caja.</string>
+
+    <!-- memory -->
+    <string name="rules_memory_goal">Encuentra todas las parejas de cartas iguales. En partidas de dos jugadores, termina con más parejas que tu rival.</string>
+    <string name="rules_memory_step_1">Voltea dos cartas boca abajo para revelarlas.</string>
+    <string name="rules_memory_step_2">Las parejas iguales se quedan boca arriba: en partidas de dos jugadores, vuelves a jugar.</string>
+    <string name="rules_memory_step_3">Las parejas no coincidentes se voltean de nuevo.</string>
+    <string name="rules_memory_step_4">Elimina todas las parejas para terminar la partida.</string>
+
+    <!-- wordsearch -->
+    <string name="rules_wordsearch_goal">Encuentra todas las palabras ocultas en la cuadrícula de letras.</string>
+    <string name="rules_wordsearch_step_1">Arrastra en línea recta sobre las letras para seleccionar una palabra.</string>
+    <string name="rules_wordsearch_step_2">Las palabras pueden ir en horizontal, en vertical o en diagonal, y en niveles más difíciles también al revés.</string>
+    <string name="rules_wordsearch_step_3">Encuentra todas las palabras de la lista para ganar.</string>
+
+    <!-- crossword -->
+    <string name="rules_crossword_goal">Completa cada casilla blanca con la letra correcta.</string>
+    <string name="rules_crossword_step_1">Elige una pista y toca una casilla de su hueco.</string>
+    <string name="rules_crossword_step_2">Escribe la respuesta letra a letra.</string>
+    <string name="rules_crossword_step_3">Completa correctamente cada casilla blanca para terminar la cuadrícula.</string>
+    <string name="rules_crossword_tip_1">Las respuestas que se cruzan fijan letras: úsalas para comprobar tus intentos.</string>
+
+    <!-- minesweeper -->
+    <string name="rules_minesweeper_goal">Revela todas las casillas seguras sin abrir una mina.</string>
+    <string name="rules_minesweeper_step_1">Toca una casilla para revelarla: un número te dice cuántas minas tocan esa casilla.</string>
+    <string name="rules_minesweeper_step_2">Marca con banderas las casillas que creas que ocultan minas.</string>
+    <string name="rules_minesweeper_step_3">Abrir una mina termina la partida.</string>
+    <string name="rules_minesweeper_step_4">Revela todas las casillas seguras para ganar.</string>
+    <string name="rules_minesweeper_tip_1">Los números cuentan todas las casillas vecinas, incluidas las diagonales: empieza por los números grandes.</string>
+
+    <!-- wordhunch -->
+    <string name="rules_wordhunch_goal">Encuentra la palabra oculta de cinco letras en seis intentos.</string>
+    <string name="rules_wordhunch_step_1">Introduce una palabra real de cinco letras como intento.</string>
+    <string name="rules_wordhunch_step_2">Verde significa la letra correcta en el sitio correcto; amarillo, la letra correcta en otro sitio; gris, que no está en la palabra.</string>
+    <string name="rules_wordhunch_step_3">Usa los colores para reducir las letras en seis intentos.</string>
+    <string name="rules_wordhunch_tip_1">Reutiliza las letras confirmadas en posiciones nuevas para probarlas más rápido.</string>
+
+    <!-- stackfall -->
+    <string name="rules_stackfall_goal">Limpia líneas para lograr la mayor puntuación antes de que la pila llegue arriba.</string>
+    <string name="rules_stackfall_step_1">Guía cada pieza que cae a izquierda y derecha, gírala y déjala caer en el pozo.</string>
+    <string name="rules_stackfall_step_2">Completa filas llenas para limpiarlas y sumar puntos.</string>
+    <string name="rules_stackfall_step_3">La partida termina cuando la pila llega arriba: busca la mayor puntuación.</string>
+
+    <!-- hanoi -->
+    <string name="rules_hanoi_goal">Mueve toda la pila de discos a la clavija lejana, en orden.</string>
+    <string name="rules_hanoi_step_1">Mueve un disco cada vez, de clavija en clavija.</string>
+    <string name="rules_hanoi_step_2">Nunca coloques un disco mayor sobre uno menor.</string>
+    <string name="rules_hanoi_step_3">Vuelve a apilar toda la pila en orden en la última clavija para ganar.</string>
+    <string name="rules_hanoi_tip_1">Usa la clavija del medio como almacén temporal: planifica los tamaños de los discos.</string>
+
+    <!-- tile2048 -->
+    <string name="rules_tile2048_goal">Crea una ficha de valor 2048.</string>
+    <string name="rules_tile2048_step_1">Desliza o usa las flechas para mover todas las fichas en una dirección.</string>
+    <string name="rules_tile2048_step_2">Las fichas vecinas iguales se fusionan en su suma.</string>
+    <string name="rules_tile2048_step_3">Aparece una ficha nueva tras cada deslizamiento que mueva algo.</string>
+    <string name="rules_tile2048_step_4">Crea una ficha de 2048 para ganar.</string>
+    <string name="rules_tile2048_tip_1">Mantén tu ficha mayor en una esquina y construye a su alrededor.</string>
+
+    <!-- ninemensmorris -->
+    <string name="rules_ninemensmorris_goal">Deja a tu rival por debajo de tres piedras o bloquéalo para que no pueda mover.</string>
+    <string name="rules_ninemensmorris_step_1">Coloca tus nueve piedras, una por turno, en puntos vacíos.</string>
+    <string name="rules_ninemensmorris_step_2">Después desliza las piedras por las líneas a puntos vacíos adyacentes.</string>
+    <string name="rules_ninemensmorris_step_3">Forma un molino de tres en raya para quitar una piedra rival.</string>
+    <string name="rules_ninemensmorris_step_4">Con solo tres piedras, puedes volar a cualquier punto vacío.</string>
+    <string name="rules_ninemensmorris_step_5">Gana dejando a tu rival con menos de tres piedras o sin movimientos válidos.</string>
+
+    <!-- backgammon -->
+    <string name="rules_backgammon_goal">Sé el primero en sacar tus quince fichas del tablero.</string>
+    <string name="rules_backgammon_step_1">Tira dos dados y mueve tus fichas por el tablero hacia tu lado de salida según los valores.</string>
+    <string name="rules_backgammon_step_2">Aterriza sobre una ficha rival sola para enviarla a la barra.</string>
+    <string name="rules_backgammon_step_3">Lleva todas tus fichas a casa y sácalas del tablero.</string>
+    <string name="rules_backgammon_step_4">Saca tus quince fichas del tablero para ganar.</string>
+
+    <!-- ultimatetictactoe -->
+    <string name="rules_ultimatetictactoe_goal">Gana tres tableros pequeños seguidos en el tablero grande.</string>
+    <string name="rules_ultimatetictactoe_step_1">Gana un tablero pequeño 3x3 con tres en raya.</string>
+    <string name="rules_ultimatetictactoe_step_2">La casilla vacía en la que juegues decide en qué tablero pequeño debe jugar tu rival.</string>
+    <string name="rules_ultimatetictactoe_step_3">Si ese tablero está terminado, tu rival puede elegir cualquier tablero sin terminar.</string>
+    <string name="rules_ultimatetictactoe_step_4">Gana tres tableros pequeños seguidos en el tablero grande para llevarte la partida.</string>
+
+    <!-- hangman -->
+    <string name="rules_hangman_goal">Descubre la palabra oculta antes de seis intentos fallidos.</string>
+    <string name="rules_hangman_step_1">Adivina la palabra oculta letra a letra tocando letras.</string>
+    <string name="rules_hangman_step_2">Un acierto revela todos los sitios donde aparece esa letra.</string>
+    <string name="rules_hangman_step_3">Descubre toda la palabra antes de seis fallos para ganar.</string>
+
+    <!-- blackjack -->
+    <string name="rules_blackjack_goal">Supera el total del crupier sin pasar de 21.</string>
+    <string name="rules_blackjack_step_1">Recibes dos cartas frente a las dos del crupier.</string>
+    <string name="rules_blackjack_step_2">Pide más cartas o plántate para mantener tu total.</string>
+    <string name="rules_blackjack_step_3">Si pasas de 21, te pasas y pierdes la mano.</string>
+    <string name="rules_blackjack_step_4">Supera el total del crupier sin pasarte para ganar la mano.</string>
+
+    <!-- farkle -->
+    <string name="rules_farkle_goal">Sé el primer jugador en guardar 1000 puntos.</string>
+    <string name="rules_farkle_step_1">Tira cinco dados.</string>
+    <string name="rules_farkle_step_2">Aparta los dados que sumen y vuelve a tirar el resto o guarda el total de tu turno.</string>
+    <string name="rules_farkle_step_3">Una tirada sin puntos es un Farkle y pierdes el total del turno.</string>
+    <string name="rules_farkle_step_4">Gana el primer jugador en guardar 1000 puntos.</string>
+
+    <!-- nonogram -->
+    <string name="rules_nonogram_goal">Pinta la imagen oculta rellenando casillas según los números de filas y columnas.</string>
+    <string name="rules_nonogram_step_1">Los números junto a cada fila y columna te indican, en orden, la longitud de los tramos rellenos de esa línea.</string>
+    <string name="rules_nonogram_step_2">Rellena casillas o márcalas con una cruz cuando estés seguro de que quedan vacías.</string>
+    <string name="rules_nonogram_step_3">Haz que las casillas rellenas coincidan exactamente con la imagen para ganar.</string>
+    <string name="rules_nonogram_tip_1">Empieza con los números más largos: dejan menos posibilidades.</string>
+
+    <!-- lightsout -->
+    <string name="rules_lightsout_goal">Apaga todas las luces.</string>
+    <string name="rules_lightsout_step_1">Toca una luz para encenderla o apagarla.</string>
+    <string name="rules_lightsout_step_2">Sus vecinas ortogonales (arriba, abajo, izquierda y derecha) cambian con ella.</string>
+    <string name="rules_lightsout_step_3">Apaga todas las luces para ganar.</string>
+    <string name="rules_lightsout_tip_1">Tocar una luz dos veces la anula: solo importa qué luces tocas una vez.</string>
+
+    <!-- pegsolitaire -->
+    <string name="rules_pegsolitaire_goal">Deja una sola clavija en pie en el tablero.</string>
+    <string name="rules_pegsolitaire_step_1">Salta una clavija sobre otra adyacente a un hueco vacío; la clavija saltada se retira.</string>
+    <string name="rules_pegsolitaire_step_2">Sigue saltando mientras puedas.</string>
+    <string name="rules_pegsolitaire_step_3">Deja una sola clavija en pie para ganar.</string>
+
+    <!-- fifteenpuzzle -->
+    <string name="rules_fifteenpuzzle_goal">Ordena las fichas del 1 al 15 con el hueco en la esquina inferior derecha.</string>
+    <string name="rules_fifteenpuzzle_step_1">Toca o desliza una ficha junto al hueco para meterla en él.</string>
+    <string name="rules_fifteenpuzzle_step_2">Coloca las fichas en su orden numérico, fila a fila.</string>
+    <string name="rules_fifteenpuzzle_step_3">Termina con las fichas del 1 al 15 en su sitio y el hueco en la esquina inferior derecha.</string>
+    <string name="rules_fifteenpuzzle_tip_1">Resuelve primero la fila superior y luego baja: las últimas filas son las más difíciles.</string>
+
+    <!-- flow -->
+    <string name="rules_flow_goal">Conecta cada pareja de puntos del mismo color.</string>
+    <string name="rules_flow_step_1">Toca un punto de color y luego toca las casillas vacías vecinas para hacer crecer su ruta.</string>
+    <string name="rules_flow_step_2">Guía cada ruta hasta su punto gemelo sin cruzar otra ruta.</string>
+    <string name="rules_flow_step_3">Las rutas nunca comparten casillas ni entran en el extremo de otra pareja.</string>
+    <string name="rules_flow_step_4">Conecta todas las parejas para ganar: en esta versión no tienes que llenar cada casilla.</string>
+    <string name="rules_flow_tip_1">Toca la casilla tras la punta de una ruta para retroceder una casilla.</string>
+
+    <!-- wordscramble -->
+    <string name="rules_wordscramble_goal">Descifra correctamente la palabra.</string>
+    <string name="rules_wordscramble_step_1">Intercambia las fichas de letras para deletrear la palabra.</string>
+    <string name="rules_wordscramble_step_2">Intercambiar no basta para ganar: pulsa Comprobar con la respuesta formada.</string>
+    <string name="rules_wordscramble_step_3">Tres comprobaciones fallidas terminan la partida.</string>
+
+    <!-- wordladder -->
+    <string name="rules_wordladder_goal">Pasa de la palabra inicial a la objetivo en 12 pasos o menos.</string>
+    <string name="rules_wordladder_step_1">Cambia exactamente una letra de la palabra actual en cada paso.</string>
+    <string name="rules_wordladder_step_2">Cada paso debe ser una palabra real y ninguna palabra puede repetirse.</string>
+    <string name="rules_wordladder_step_3">Llega a la palabra objetivo en 12 pasos o menos para ganar.</string>
+
+    <!-- gofish -->
+    <string name="rules_gofish_goal">Consigue más libros: las cuatro cartas de cada valor.</string>
+    <string name="rules_gofish_step_1">Pide a tu rival un valor que tengas en la mano.</string>
+    <string name="rules_gofish_step_2">Si tiene alguna de ese valor, tómalas todas y vuelve a pedir.</string>
+    <string name="rules_gofish_step_3">Si no, ve a pescar y roba del estanque.</string>
+    <string name="rules_gofish_step_4">Cuatro cartas iguales forman un libro; gana quien tenga más libros.</string>
+
+    <!-- crazyeights -->
+    <string name="rules_crazyeights_goal">Vacía tu mano el primero.</string>
+    <string name="rules_crazyeights_step_1">Juega una carta que iguale el descarte por palo o valor, o juega un 8 en cualquier momento.</string>
+    <string name="rules_crazyeights_step_2">Los ochos son comodines y te dejan elegir el palo a igualar.</string>
+    <string name="rules_crazyeights_step_3">Solo puedes robar cuando no tengas cartas jugables, y la carta robada no se juega en ese turno.</string>
+    <string name="rules_crazyeights_step_4">Vacía tu mano para ganar.</string>
+    <string name="rules_crazyeights_tip_1">Guarda un 8 si puedes: se puede jugar sobre cualquier carta y cambia el palo.</string>
+
+    <!-- mastermind -->
+    <string name="rules_mastermind_goal">Descifra el código oculto de cuatro clavijas en diez intentos.</string>
+    <string name="rules_mastermind_step_1">Adivina el código oculto de cuatro clavijas de colores: los colores pueden repetirse.</string>
+    <string name="rules_mastermind_step_2">Las clavijas negras indican el color correcto en el sitio correcto; las blancas, el color correcto en otro sitio.</string>
+    <string name="rules_mastermind_step_3">Descifra el código en diez intentos para ganar.</string>
+    <string name="rules_mastermind_tip_1">Cambia una clavija cada vez para aprender más en cada ronda.</string>
+
+    <!-- yahtzee -->
+    <string name="rules_yahtzee_goal">Consigue el total más alto en toda la tarjeta.</string>
+    <string name="rules_yahtzee_step_1">Tienes 13 turnos, uno por cada categoría.</string>
+    <string name="rules_yahtzee_step_2">En cada turno, tira hasta tres veces guardando los dados que quieras entre tiradas.</string>
+    <string name="rules_yahtzee_step_3">Puntúa en una categoría abierta y termina de llenar toda la tarjeta.</string>
+
+    <!-- liarsdice -->
+    <string name="rules_liarsdice_goal">Sé el último jugador que quede con dados.</string>
+    <string name="rules_liarsdice_step_1">Cada jugador oculta cinco dados.</string>
+    <string name="rules_liarsdice_step_2">En tu turno, sube la apuesta (afirmando que más dados en juego muestran una cara) o desafía la apuesta vigente.</string>
+    <string name="rules_liarsdice_step_3">Las apuestas deben seguir subiendo. Quien pierda un desafío pierde un dado.</string>
+    <string name="rules_liarsdice_step_4">Gana el último jugador con dados.</string>
+
+    <!-- setgame -->
+    <string name="rules_setgame_goal">Encuentra todos los sets de tres cartas que puedas.</string>
+    <string name="rules_setgame_step_1">Toca tres cartas cualesquiera para reclamarlas.</string>
+    <string name="rules_setgame_step_2">Tres cartas forman un set cuando cada atributo (color, forma, sombreado y número) es igual en las tres o diferente en las tres.</string>
+    <string name="rules_setgame_step_3">Encuentra todos los sets que puedas; una reclamación incorrecta cuenta como error.</string>
+
+    <!-- klondike -->
+    <string name="rules_klondike_goal">Mueve todas las cartas a las cuatro fundaciones.</string>
+    <string name="rules_klondike_step_1">Construye las cuatro fundaciones del as al rey en cada palo.</string>
+    <string name="rules_klondike_step_2">Las columnas del tablero bajan alternando colores y solo un rey puede ocupar una columna vacía.</string>
+    <string name="rules_klondike_step_3">Roba una carta cada vez del mazo.</string>
+    <string name="rules_klondike_step_4">Mueve todas las cartas a las fundaciones para ganar.</string>
+
+    <!-- freecell -->
+    <string name="rules_freecell_goal">Mueve las 52 cartas a las cuatro fundaciones.</string>
+    <string name="rules_freecell_step_1">Todas las cartas empiezan boca arriba en ocho columnas del tablero.</string>
+    <string name="rules_freecell_step_2">Aparca cartas sueltas en las cuatro casillas libres.</string>
+    <string name="rules_freecell_step_3">Construye las fundaciones del as al rey en cada palo; las columnas bajan alternando colores.</string>
+    <string name="rules_freecell_step_4">Mueve las 52 cartas a las fundaciones para ganar.</string>
+
+    <!-- simon -->
+    <string name="rules_simon_goal">Completa las 20 rondas repitiendo cada secuencia de colores.</string>
+    <string name="rules_simon_step_1">Mira cómo parpadea la secuencia de colores.</string>
+    <string name="rules_simon_step_2">Repítela en el mismo orden.</string>
+    <string name="rules_simon_step_3">Cada ronda completada añade un color más a la secuencia.</string>
+    <string name="rules_simon_step_4">Pulsa un color incorrecto y la partida termina; completa las 20 rondas para ganar.</string>
+
+    <!-- reactionsprint -->
+    <string name="rules_reactionsprint_goal">Completa las cinco rondas sin salidas en falso.</string>
+    <string name="rules_reactionsprint_step_1">Espera a que la señal se ponga verde.</string>
+    <string name="rules_reactionsprint_step_2">Después toca tan rápido como puedas.</string>
+    <string name="rules_reactionsprint_step_3">Tocar demasiado pronto es una salida en falso: no te precipites.</string>
+    <string name="rules_reactionsprint_step_4">Termina las cinco rondas para completar el sprint.</string>
+
+    <!-- whackamole -->
+    <string name="rules_whackamole_goal">Llega al número objetivo de aciertos antes de que se acabe el tiempo.</string>
+    <string name="rules_whackamole_step_1">Toca los topos antes de que vuelvan a esconderse.</string>
+    <string name="rules_whackamole_step_2">Los topos dorados valen más, y tocar un hueco vacío resta puntos.</string>
+    <string name="rules_whackamole_step_3">Llega al número objetivo de aciertos antes de que se acabe el tiempo para ganar.</string>
+
+    <!-- snake -->
+    <string name="rules_snake_goal">Come todo lo que puedas sin chocar, para lograr la mayor puntuación.</string>
+    <string name="rules_snake_step_1">Guía la serpiente con deslizamientos o los controles en pantalla para comer y crecer.</string>
+    <string name="rules_snake_step_2">No puedes parar, girar sobre ti misma ni chocar con un muro.</string>
+    <string name="rules_snake_step_3">Come todo lo que puedas sin chocar para buscar una puntuación alta.</string>
+
+    <!-- stacker -->
+    <string name="rules_stacker_goal">Apila bloques hasta la capa superior sin que la torre se caiga.</string>
+    <string name="rules_stacker_step_1">Un bloque se desliza de un lado a otro en cada capa: pulsa para soltarlo.</string>
+    <string name="rules_stacker_step_2">Solo se queda la parte que se solapa con la capa de abajo; el resto se recorta.</string>
+    <string name="rules_stacker_step_3">Un aterrizaje perfecto puede encajar de forma perfecta y hacer crecer el bloque.</string>
+    <string name="rules_stacker_step_4">Si fallas por completo, la torre cae; apila hasta la capa superior para ganar.</string>
+
+    <!-- flappy -->
+    <string name="rules_flappy_goal">Pasa el pájaro por los huecos de los tubos para lograr la mayor puntuación.</string>
+    <string name="rules_flappy_step_1">Toca para aletear y subir, y deja de tocar para caer.</string>
+    <string name="rules_flappy_step_2">Pasa el pájaro por los huecos de los tubos sin chocar con un tubo ni con el suelo.</string>
+    <string name="rules_flappy_step_3">Cada hueco superado suma un punto: busca la mayor puntuación.</string>
+
+    <!-- breakout -->
+    <string name="rules_breakout_goal">Rompe los ladrillos sin dejar que la bola pase tu paleta.</string>
+    <string name="rules_breakout_step_1">Mueve la paleta a izquierda y derecha para rebotar la bola contra la pared de ladrillos de arriba.</string>
+    <string name="rules_breakout_step_2">Toca Lanzar para servir cuando la bola descanse sobre la paleta.</string>
+    <string name="rules_breakout_step_3">Rompe los ladrillos para avanzar de nivel.</string>
+    <string name="rules_breakout_step_4">No dejes que la bola pase tu paleta o perderás una vida.</string>
+
+    <!-- numberguess -->
+    <string name="rules_numberguess_goal">Encuentra el número secreto dentro del límite de intentos de tu dificultad.</string>
+    <string name="rules_numberguess_step_1">Introduce intentos para encontrar el número secreto.</string>
+    <string name="rules_numberguess_step_2">Se te dice si cada intento es demasiado alto o bajo, y si te acercas o te alejas.</string>
+    <string name="rules_numberguess_step_3">Encuéntralo dentro del límite de intentos de tu dificultad para ganar.</string>
+
+    <!-- higherorlower -->
+    <string name="rules_higherorlower_goal">Haz una racha de diez aciertos seguidos.</string>
+    <string name="rules_higherorlower_step_1">Mira la carta actual: el as cuenta bajo y el rey alto.</string>
+    <string name="rules_higherorlower_step_2">Decide si la próxima carta será mayor o menor.</string>
+    <string name="rules_higherorlower_step_3">Un empate reinicia tu racha sin costar una vida; un fallo cuesta una de tus tres vidas.</string>
+    <string name="rules_higherorlower_step_4">Una racha de diez aciertos gana la partida.</string>
+
+    <!-- sokoban -->
+    <string name="rules_sokoban_goal">Empuja cada caja a una casilla meta.</string>
+    <string name="rules_sokoban_step_1">Muévete con deslizamientos, toques en una casilla vecina o las flechas.</string>
+    <string name="rules_sokoban_step_2">Choca con una caja para empujarla una casilla, pero nunca puedes tirar de una caja.</string>
+    <string name="rules_sokoban_step_3">Empuja cada caja a una casilla meta para terminar el nivel.</string>
+    <string name="rules_sokoban_tip_1">Usa Deshacer para rescatar una caja atrapada en una esquina: las cajas nunca se pueden sacar tirando.</string>
+
+    <!-- tripeaks -->
+    <string name="rules_tripeaks_goal">Limpia las tres cumbres.</string>
+    <string name="rules_tripeaks_step_1">Toca una carta boca arriba un valor por encima o por debajo del descarte para quitarla y descubrir las de debajo.</string>
+    <string name="rules_tripeaks_step_2">Toca el mazo para robar un nuevo descarte cuando te bloquees: en esta versión el mazo no se recicla.</string>
+    <string name="rules_tripeaks_step_3">Limpia las tres cumbres para ganar.</string>
+    <string name="rules_tripeaks_tip_1">Los valores se cierran en círculo: un rey se juega sobre un as, y un as sobre un rey.</string>
+
+    <!-- dominoes -->
+    <string name="rules_dominoes_goal">Vacía tu mano el primero.</string>
+    <string name="rules_dominoes_step_1">Juega una ficha de tu mano en cualquiera de los extremos abiertos de la cadena, igualando el número.</string>
+    <string name="rules_dominoes_step_2">Si no tienes fichas que encajen, roba una del pozo y pasas el turno.</string>
+    <string name="rules_dominoes_step_3">Vacía tu mano para ganar.</string>
+
+    <!-- dicepoker -->
+    <string name="rules_dicepoker_goal">Sé el primer jugador en ganar 10 rondas.</string>
+    <string name="rules_dicepoker_step_1">En cada ronda, ambos jugadores tiran cinco dados.</string>
+    <string name="rules_dicepoker_step_2">Vuelve a tirar cualquier dado hasta dos veces más (tres tiradas en total) y luego plántate para el enfrentamiento.</string>
+    <string name="rules_dicepoker_step_3">La mejor mano de póker gana la ronda; quien gane 10 rondas gana la partida.</string>
+
+    <!-- tangram -->
+    <string name="rules_tangram_goal">Encaja las siete piezas exactamente dentro de la silueta.</string>
+    <string name="rules_tangram_step_1">Selecciona una de las siete piezas y muévela, gírala y voltéala con los controles.</string>
+    <string name="rules_tangram_step_2">Cada pieza debe quedar dentro del contorno sin solapes ni huecos.</string>
+    <string name="rules_tangram_step_3">Encaja las siete piezas exactamente en la figura para ganar.</string>
+
+    <!-- anagramrush -->
+    <string name="rules_anagramrush_goal">Resuelve tantas palabras como puedas antes de que la cuenta atrás termine la partida.</string>
+    <string name="rules_anagramrush_step_1">Descifra cada palabra tan rápido como puedas.</string>
+    <string name="rules_anagramrush_step_2">Cada palabra resuelta suma a tu puntuación.</string>
+    <string name="rules_anagramrush_step_3">Resuelve tantas como puedas antes de que se acabe el tiempo.</string>
+
+    <!-- blockblast -->
+    <string name="rules_blockblast_goal">Coloca piezas para limpiar líneas y seguir el mayor tiempo posible.</string>
+    <string name="rules_blockblast_step_1">Toca una pieza de la bandeja de tres y luego toca dónde va en el tablero 8x8.</string>
+    <string name="rules_blockblast_step_2">Las filas y columnas completas se limpian y suman puntos.</string>
+    <string name="rules_blockblast_step_3">La bandeja solo se rellena cuando se han usado las tres piezas.</string>
+    <string name="rules_blockblast_step_4">La partida termina cuando ninguna pieza restante cabe en ningún sitio.</string>
+
+    <!-- connections -->
+    <string name="rules_connections_goal">Ordena las 16 palabras en sus cuatro grupos ocultos de cuatro.</string>
+    <string name="rules_connections_step_1">Toca cuatro palabras y envíalas como grupo.</string>
+    <string name="rules_connections_step_2">Un grupo correcto se resuelve; un envío incorrecto cuesta uno de cuatro errores, y quedarte sin errores termina la partida.</string>
+    <string name="rules_connections_step_3">Resuelve los cuatro grupos para ganar.</string>
+
+    <!-- watersort -->
+    <string name="rules_watersort_goal">Ordena los colores para que cada tubo tenga un solo color.</string>
+    <string name="rules_watersort_step_1">Toca un tubo para seleccionarlo y luego toca otro tubo para verter.</string>
+    <string name="rules_watersort_step_2">Solo puedes verter el color superior sobre el mismo color o en un tubo vacío.</string>
+    <string name="rules_watersort_step_3">Ordena los colores para que cada tubo tenga un solo color.</string>
+
+    <!-- battleship -->
+    <string name="rules_battleship_goal">Hunde los cinco barcos enemigos.</string>
+    <string name="rules_battleship_step_1">Esconde tus cinco barcos, de longitud cinco a dos, en líneas rectas horizontales o verticales que no se solapen.</string>
+    <string name="rules_battleship_step_2">Por turnos, dispara a la cuadrícula rival; cada disparo pasa el turno, acierte o falle.</string>
+    <string name="rules_battleship_step_3">Hunde los cinco barcos enemigos para ganar.</string>
+
+    <!-- match3swap -->
+    <string name="rules_match3swap_goal">Llega a la puntuación objetivo antes de que se te acaben los movimientos.</string>
+    <string name="rules_match3swap_step_1">Intercambia dos gemas vecinas para formar una línea de tres o más gemas iguales en horizontal o vertical.</string>
+    <string name="rules_match3swap_step_2">Las coincidencias se limpian, las gemas de arriba caen y aparecen gemas nuevas arriba, lo que puede crear cascadas.</string>
+    <string name="rules_match3swap_step_3">Llega a la puntuación objetivo antes de que se te acaben los movimientos para ganar.</string>
+
+    <!-- ginrummy -->
+    <string name="rules_ginrummy_goal">Sé el primer jugador en llegar a 100 puntos.</string>
+    <string name="rules_ginrummy_step_1">Roba del mazo o del descarte y luego descarta una carta.</string>
+    <string name="rules_ginrummy_step_2">Forma combinaciones de tres o cuatro cartas iguales, o secuencias de tres o más del mismo palo.</string>
+    <string name="rules_ginrummy_step_3">Toca cuando tus cartas sin combinar sumen diez o menos, o busca el cero para hacer gin.</string>
+    <string name="rules_ginrummy_step_4">Gana el primer jugador en llegar a 100 puntos.</string>
+
+    <!-- quoridor -->
+    <string name="rules_quoridor_goal">Lleva tu peón al lado lejano del tablero 9x9.</string>
+    <string name="rules_quoridor_step_1">Mueve una casilla en ortogonal cada turno hacia el lado lejano.</string>
+    <string name="rules_quoridor_step_2">Frente a frente con tu rival, salta por encima o da un paso diagonal a su lado si el salto está bloqueado.</string>
+    <string name="rules_quoridor_step_3">Tienes diez muros que bloquean caminos, pero un muro nunca puede dejar a ningún peón sin ruta a su meta.</string>
+
+    <!-- spellingbee -->
+    <string name="rules_spellingbee_goal">Forma tantas palabras como puedas con las siete letras de la colmena.</string>
+    <string name="rules_spellingbee_step_1">Toca las letras de la colmena en orden para formar palabras de al menos cuatro letras.</string>
+    <string name="rules_spellingbee_step_2">Cada palabra debe usar la letra central, ser una palabra real y no repetir una ya encontrada.</string>
+    <string name="rules_spellingbee_step_3">Las palabras de cuatro letras valen un punto y las más largas suman por letra, con bonus por un pangrama que use las siete letras.</string>
+    <string name="rules_spellingbee_step_4">Pulsa Terminar cuando hayas acabado.</string>
+
+    <!-- emojiguess -->
+    <string name="rules_emojiguess_goal">Lee los emojis y nombra la película, lugar, persona u objeto al que apuntan.</string>
+    <string name="rules_emojiguess_step_1">Mira los emojis y la pista de categoría.</string>
+    <string name="rules_emojiguess_step_2">Elige el nombre escrito que creas que indican los emojis.</string>
+    <string name="rules_emojiguess_step_3">Un acierto suma puntos y aumenta tu racha; un fallo cuesta una de tus tres vidas.</string>
+    <string name="rules_emojiguess_step_4">Sigue hasta quedarte sin vidas y busca una nueva puntuación máxima.</string>
+    <string name="rules_emojiguess_tip_1">Lee los emojis de izquierda a derecha: colores, acciones y objetos en orden suelen deletrear el nombre.</string>
+    <string name="rules_emojiguess_tip_2">Usa la categoría: un lugar no es una película.</string>
+
+    <!-- videopoker -->
+    <string name="rules_videopoker_goal">Convierte tus créditos iniciales en premios con manos de jotas o mejor.</string>
+    <string name="rules_videopoker_step_1">Haz una apuesta: empiezas con 100 créditos.</string>
+    <string name="rules_videopoker_step_2">Recibes cinco cartas; toca las cartas que quieras guardar.</string>
+    <string name="rules_videopoker_step_3">Roba sustitutas para el resto.</string>
+    <string name="rules_videopoker_step_4">Los premios por manos de jotas o mejor añaden créditos a tu saldo. La partida termina cuando se acaban tus créditos.</string>
+
+    <!-- onitama -->
+    <string name="rules_onitama_goal">Captura al rey enemigo o mueve tu rey al santuario enemigo.</string>
+    <string name="rules_onitama_step_1">Elige una de tus dos cartas de movimiento y mueve una pieza a una de sus casillas marcadas, desde tu punto de vista. Puedes capturar piezas enemigas.</string>
+    <string name="rules_onitama_step_2">La carta usada se intercambia por la carta neutral.</string>
+    <string name="rules_onitama_step_3">Gana capturando al rey enemigo o moviendo tu rey al santuario enemigo.</string>
+
+    <!-- mahjongsolitaire -->
+    <string name="rules_mahjongsolitaire_goal">Limpia todo el diseño.</string>
+    <string name="rules_mahjongsolitaire_step_1">Toca una ficha libre para seleccionarla y luego toca su pareja libre para eliminar ambas.</string>
+    <string name="rules_mahjongsolitaire_step_2">Una ficha está libre solo cuando nada la cubre y al menos uno de sus lados, izquierdo o derecho, está abierto.</string>
+    <string name="rules_mahjongsolitaire_step_3">Limpia todo el diseño para ganar.</string>
+
+    <!-- doodlejump -->
+    <string name="rules_doodlejump_goal">Sube tan alto como puedas sin caer.</string>
+    <string name="rules_doodlejump_step_1">El saltador rebota solo: gira a izquierda y derecha para aterrizar en cada plataforma superior.</string>
+    <string name="rules_doodlejump_step_2">Sigue rebotando hacia arriba y no caigas por debajo del borde de la pantalla.</string>
+    <string name="rules_doodlejump_step_3">Sube tan alto como puedas para buscar una puntuación alta.</string>
+
+    <!-- cardbluff -->
+    <string name="rules_cardbluff_goal">Sé el último jugador que quede con cartas.</string>
+    <string name="rules_cardbluff_step_1">Cada jugador recibe cinco cartas ocultas de un mazo barajado.</string>
+    <string name="rules_cardbluff_step_2">En tu turno, sube la apuesta (afirmando que al menos esa cantidad de todas las cartas en juego son de un mismo rango) o desafía la apuesta vigente.</string>
+    <string name="rules_cardbluff_step_3">Las apuestas deben seguir subiendo. Cuando se desafía una apuesta, se revelan ambas manos: si la apuesta se sostiene, quien desafía pierde una carta; si no, la pierde quien apostó.</string>
+    <string name="rules_cardbluff_step_4">Quien pierda un desafío pierde una carta y abre la siguiente ronda. Gana el último jugador con cartas.</string>
+    <string name="rules_cardbluff_tip_1">Cuenta primero tus propias cartas de un rango: esas las conoces con certeza.</string>
+    <string name="rules_cardbluff_tip_2">Las subidas pequeñas mantienen la presión sin revelar tu juego.</string>
+    <string name="rules_cardbluff_tip_3">Solo hay cuatro cartas de cada rango en el mazo.</string>
+</resources>

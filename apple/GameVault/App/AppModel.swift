@@ -65,6 +65,19 @@ final class AppModel {
         return model
     }
 
+    func startPuzzle(_ setup: GameSetup) throws -> PuzzleGameModel {
+        let model = try PuzzleGameModel(setup: setup, store: store)
+        model.onFinished = { [weak self] in self?.gameFinished() }
+        remember(setup)
+        return model
+    }
+
+    func startStackfall(_ setup: GameSetup) -> StackfallGameModel {
+        let model = StackfallGameModel(setup: setup)
+        remember(setup)
+        return model
+    }
+
     func remember(_ setup: GameSetup) {
         let last = LastPlayed(setup: setup)
         lastPlayed = last

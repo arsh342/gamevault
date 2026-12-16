@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Nonogram -->
+    <string name="nonogram_status_solved_filled">已解出 · 已填%1$d格</string>
+    <string name="nonogram_status_filled_lines">已填%1$d格 · 已完成%2$d/%3$d行</string>
+    <string name="nonogram_caption_size">%1$d×%2$d</string>
+    <string name="nonogram_tool_fill">填充</string>
+    <string name="nonogram_tool_cross">X</string>
+    <string name="nonogram_a11y_column_clues">第%1$d列线索%2$s</string>
+    <string name="nonogram_a11y_row_clues">第%1$d行线索%2$s</string>
+    <string name="nonogram_a11y_done">已完成</string>
+    <string name="nonogram_a11y_in_progress">进行中</string>
+    <string name="nonogram_a11y_filled">已填充</string>
+    <string name="nonogram_a11y_cross">叉号</string>
+
+    <!-- Number Guess -->
+    <string name="numberguess_chip_low">偏低</string>
+    <string name="numberguess_chip_high">偏高</string>
+    <string name="numberguess_chip_correct">猜对</string>
+    <string name="numberguess_feedback_too_low">太低了</string>
+    <string name="numberguess_feedback_too_high">太高了</string>
+    <string name="numberguess_feedback_correct">猜对了</string>
+    <string name="numberguess_display_too_low">太低了 ↑</string>
+    <string name="numberguess_display_too_high">太高了 ↓</string>
+    <string name="numberguess_display_correct">猜对了！</string>
+    <string name="numberguess_warmth_warmer">更接近了</string>
+    <string name="numberguess_warmth_colder">更远了</string>
+    <string name="numberguess_warmth_same">距离相同</string>
+    <string name="numberguess_warmth_a11y_warmer">更接近</string>
+    <string name="numberguess_warmth_a11y_colder">更远</string>
+    <string name="numberguess_warmth_a11y_same">距离相同</string>
+    <string name="numberguess_proximity_hot">很近</string>
+    <string name="numberguess_proximity_warm">较近</string>
+    <string name="numberguess_proximity_cold">较远</string>
+    <string name="numberguess_proximity_a11y_hot">很近</string>
+    <string name="numberguess_proximity_a11y_warm">较近</string>
+    <string name="numberguess_proximity_a11y_cold">较远</string>
+    <string name="numberguess_status_it_was_out_of_guesses">答案是%1$d · 猜测次数用尽</string>
+    <string name="numberguess_status_out_of_guesses">猜测次数用尽</string>
+    <plurals name="numberguess_status_too_low_guesses_left">
+        <item quantity="one">太低了 ↑ · 还剩%1$d次猜测</item>
+        <item quantity="other">太低了 ↑ · 还剩%1$d次猜测</item>
+    </plurals>
+    <plurals name="numberguess_status_too_high_guesses_left">
+        <item quantity="one">太高了 ↓ · 还剩%1$d次猜测</item>
+        <item quantity="other">太高了 ↓ · 还剩%1$d次猜测</item>
+    </plurals>
+    <string name="numberguess_status_usage">已用%1$d/%2$d次猜测 · 还剩%3$d次</string>
+    <plurals name="numberguess_caption_range_guesses_left">
+        <item quantity="one">%1$d–%2$d · 还剩%3$d次猜测</item>
+        <item quantity="other">%1$d–%2$d · 还剩%3$d次猜测</item>
+    </plurals>
+    <plurals name="numberguess_guesses_left">
+        <item quantity="one">还剩%1$d次猜测</item>
+        <item quantity="other">还剩%1$d次猜测</item>
+    </plurals>
+    <string name="numberguess_range">%1$d–%2$d</string>
+    <string name="numberguess_a11y_draft_guess">草稿猜测%1$d</string>
+    <string name="numberguess_a11y_one_less">减一</string>
+    <string name="numberguess_a11y_one_more">加一</string>
+    <string name="numberguess_guess_button">猜</string>
+    <string name="numberguess_guesses_heading">猜测记录</string>
+    <string name="numberguess_chip_label">%1$d · %2$s</string>
+    <string name="numberguess_a11y_guess">猜测%1$d</string>
+
+    <!-- Onitama -->
+    <string name="onitama_card_boar">野猪</string>
+    <string name="onitama_card_cobra">眼镜蛇</string>
+    <string name="onitama_card_crab">螃蟹</string>
+    <string name="onitama_card_crane">仙鹤</string>
+    <string name="onitama_card_dragon">龙</string>
+    <string name="onitama_card_eel">鳗鱼</string>
+    <string name="onitama_card_elephant">大象</string>
+    <string name="onitama_card_frog">青蛙</string>
+    <string name="onitama_card_goose">大雁</string>
+    <string name="onitama_card_horse">马</string>
+    <string name="onitama_card_mantis">螳螂</string>
+    <string name="onitama_card_monkey">猴子</string>
+    <string name="onitama_card_ox">公牛</string>
+    <string name="onitama_card_rabbit">兔子</string>
+    <string name="onitama_card_rooster">公鸡</string>
+    <string name="onitama_card_tiger">老虎</string>
+    <string name="onitama_card_fallback">卡牌%1$d</string>
+    <string name="onitama_player_number">玩家%1$d</string>
+    <string name="onitama_a11y_king">王</string>
+    <string name="onitama_a11y_pawn">兵</string>
+    <string name="onitama_a11y_moved">%1$s已移动</string>
+    <string name="onitama_a11y_moved_to">至第%1$d行第%2$d列</string>
+    <string name="onitama_a11y_moved_with">使用%1$s</string>
+    <string name="onitama_a11y_passed_with">%1$s使用%2$s跳过回合</string>
+    <string name="onitama_status_to_move_no_move">轮到%1$s · 没有棋子可移动</string>
+    <string name="onitama_status_choose_card">选择一张卡牌</string>
+    <string name="onitama_a11y_spare_card">备用卡牌，%1$s</string>
+    <string name="onitama_a11y_choose_card">选择要使用哪张卡牌</string>
+    <string name="onitama_a11y_card_label">%1$s卡牌%2$s</string>
+    <string name="onitama_a11y_pass">跳过</string>
+    <string name="onitama_card_pass">%1$s · 跳过</string>
+    <string name="onitama_a11y_seat_piece">%1$s%2$s</string>
+    <string name="onitama_a11y_seat_1_shrine">座位1神社</string>
+    <string name="onitama_a11y_seat_2_shrine">座位2神社</string>
+    <string name="onitama_a11y_can_move">可以移动</string>
+    <string name="onitama_a11y_can_move_here">可以移到此处</string>
+    <string name="onitama_a11y_last_move">上一步</string>
+    <string name="onitama_a11y_moved_from_here">由此移动而来</string>
+
+    <!-- Peg Solitaire -->
+    <plurals name="pegsolitaire_pegs_left">
+        <item quantity="one">还剩%1$d颗棋钉</item>
+        <item quantity="other">还剩%1$d颗棋钉</item>
+    </plurals>
+    <plurals name="pegsolitaire_caption_pegs_jumps">
+        <item quantity="one">还剩%1$d颗棋钉 · %2$d次跳跃</item>
+        <item quantity="other">还剩%1$d颗棋钉 · %2$d次跳跃</item>
+    </plurals>
+    <string name="pegsolitaire_a11y_peg">棋钉</string>
+    <string name="pegsolitaire_a11y_can_jump">可以跳跃</string>
+    <string name="pegsolitaire_a11y_can_move_here">可以移到此处</string>
+    <string name="pegsolitaire_a11y_jump_destination">跳跃落点</string>
+
+    <!-- Pig -->
+    <string name="pig_status_rolled">%1$s掷出%2$d · %3$d分待存入</string>
+    <string name="pig_status_bust">掷出1——爆牌！轮到%1$s掷骰</string>
+    <string name="pig_status_to_roll">轮到%1$s掷骰</string>
+    <string name="pig_bust">爆牌！掷出了1</string>
+    <string name="pig_turn_total_label">本回合总分</string>
+    <string name="pig_roll">掷骰</string>
+    <string name="pig_hold">停手存分</string>
+    <string name="pig_hold_amount">停手存分（%1$d）</string>
+    <string name="pig_a11y_die_showing">骰子显示%1$d</string>
+    <string name="pig_a11y_die_not_rolled">骰子，尚未掷出</string>
+    <string name="pig_detail_turn_total">本回合总分%1$d</string>
+    <string name="pig_player_number">玩家%1$d</string>
+
+    <!-- Quoridor -->
+    <string name="quoridor_a11y_board_game_over">Quoridor棋盘，游戏结束</string>
+    <string name="quoridor_a11y_board_anchor">Quoridor棋盘，轮到%1$s，已选中第%2$d行第%3$d列的墙锚点</string>
+    <string name="quoridor_a11y_board_to_move">Quoridor棋盘，轮到%1$s</string>
+    <plurals name="quoridor_status_walls_left">
+        <item quantity="one">轮到%1$s · 还剩%2$d面墙</item>
+        <item quantity="other">轮到%1$s · 还剩%2$d面墙</item>
+    </plurals>
+    <string name="quoridor_a11y_last_move">上一步</string>
+    <string name="quoridor_a11y_pawn">%1$s的棋子位于第%2$d行第%3$d列</string>
+    <string name="quoridor_a11y_empty_can_move">第%1$d行第%2$d列为空，可在此移动棋子</string>
+    <string name="quoridor_a11y_wall_anchor">墙锚点第%1$d行第%2$d列</string>
+    <string name="quoridor_a11y_horizontal_wall_placed">已放置横墙</string>
+    <string name="quoridor_a11y_vertical_wall_placed">已放置竖墙</string>
+    <string name="quoridor_action_place_horizontal">在此放置横墙</string>
+    <string name="quoridor_action_place_vertical">在此放置竖墙</string>
+
+    <!-- Reaction Sprint -->
+    <string name="reactionsprint_caption_score_round">得分 %1$d · 回合 %2$d/%3$d</string>
+    <string name="reactionsprint_label_round">回合</string>
+    <string name="reactionsprint_label_best">最高</string>
+    <string name="reactionsprint_round_value">%1$d/%2$d</string>
+    <string name="reactionsprint_ms_value">%1$d毫秒</string>
+    <string name="reactionsprint_round_of">第%1$d/%2$d回合</string>
+    <string name="reactionsprint_waiting">等待变绿…</string>
+    <string name="reactionsprint_a11y_waiting">等待变绿</string>
+    <string name="reactionsprint_a11y_tap_now">现在点按！</string>
+    <string name="reactionsprint_a11y_reaction_ms">%1$d毫秒</string>
+    <string name="reactionsprint_too_soon">太早了！</string>
+    <string name="reactionsprint_a11y_done">完成</string>
+    <string name="reactionsprint_tap_exclaim">点按！</string>
+    <string name="reactionsprint_now">就是现在！</string>
+    <string name="reactionsprint_done_exclaim">完成！</string>
+    <string name="reactionsprint_best_ms">最高%1$d毫秒</string>
+    <string name="reactionsprint_done_best_points">最高%1$d毫秒 · %2$d分</string>
+    <string name="reactionsprint_tap">点按</string>
+
+    <!-- Reversi -->
+    <string name="reversi_a11y_can_move">可以落子</string>
+    <string name="reversi_a11y_last_move">上一步</string>
+    <string name="reversi_a11y_flipped_by_last_move">被上一步翻转</string>
+
+    <!-- Set -->
+    <string name="setgame_shape_diamond">菱形</string>
+    <string name="setgame_shape_oval">椭圆形</string>
+    <string name="setgame_shape_squiggle">波浪形</string>
+    <string name="setgame_shading_filled">实心</string>
+    <string name="setgame_shading_striped">条纹</string>
+    <string name="setgame_shading_outline">空心</string>
+    <plurals name="setgame_status_sets_deck">
+        <item quantity="one">组合 %1$d · 牌堆 %2$d</item>
+        <item quantity="other">组合 %1$d · 牌堆 %2$d</item>
+    </plurals>
+    <plurals name="setgame_mistakes">
+        <item quantity="one">错误：%1$d次。</item>
+        <item quantity="other">错误：%1$d次。</item>
+    </plurals>
+    <string name="setgame_a11y_empty_slot">空牌位</string>
+    <plurals name="setgame_card_description">
+        <item quantity="one">牌，%1$d个%2$s%3$s，%4$s</item>
+        <item quantity="other">牌，%1$d个%2$s%3$s，%4$s</item>
+    </plurals>
+
+    <!-- Simon -->
+    <string name="simon_pad_red">红色</string>
+    <string name="simon_pad_green">绿色</string>
+    <string name="simon_pad_blue">蓝色</string>
+    <string name="simon_pad_yellow">黄色</string>
+    <string name="simon_pad_label">%1$s按键</string>
+    <string name="simon_a11y_active">已亮起</string>
+    <string name="simon_a11y_inactive">未亮起</string>
+    <string name="simon_status_completed_all">你完成了全部%1$d个回合！</string>
+    <string name="simon_status_wrong_pad">按错了 · 已完成%1$d个回合</string>
+    <string name="simon_status_watching">观看中…</string>
+    <string name="simon_round">第%1$d回合</string>
+
+    <!-- Snake -->
+    <string name="snake_caption_score_length">得分 %1$d · 长度 %2$d</string>
+    <string name="snake_label_length">长度</string>
+    <string name="snake_a11y_board_description">贪吃蛇得分%1$d，长度%2$d，朝向%3$s。食物在%4$s。</string>
+    <string name="snake_a11y_food_right">右侧</string>
+    <string name="snake_a11y_food_left">左侧</string>
+    <string name="snake_a11y_food_below">下方</string>
+    <string name="snake_a11y_food_above">上方</string>
+    <string name="snake_a11y_food_here">此处</string>
+    <string name="snake_dir_up">上</string>
+    <string name="snake_dir_down">下</string>
+    <string name="snake_dir_left">左</string>
+    <string name="snake_dir_right">右</string>
+    <string name="snake_action_move_up">向上移动</string>
+    <string name="snake_action_move_down">向下移动</string>
+    <string name="snake_action_move_left">向左移动</string>
+    <string name="snake_action_move_right">向右移动</string>
+
+    <!-- Sokoban -->
+    <plurals name="sokoban_status_pushes_moves">
+        <item quantity="one">%1$d次推动 · %2$d步</item>
+        <item quantity="other">%1$d次推动 · %2$d步</item>
+    </plurals>
+    <string name="sokoban_result_title_all_boxes_home">所有箱子都归位了！</string>
+    <string name="sokoban_a11y_wall">墙壁</string>
+    <string name="sokoban_a11y_box_on_goal">箱子在目标点，第%1$d行第%2$d列</string>
+    <string name="sokoban_a11y_box">箱子，第%1$d行第%2$d列</string>
+    <string name="sokoban_a11y_you_on_goal">你在目标点，第%1$d行第%2$d列</string>
+    <string name="sokoban_a11y_you">你，第%1$d行第%2$d列</string>
+    <string name="sokoban_a11y_goal">目标点，第%1$d行第%2$d列</string>
+    <string name="sokoban_a11y_empty">空格，第%1$d行第%2$d列</string>
+    <string name="sokoban_a11y_can_move">可以移动</string>
+
+    <!-- Spelling Bee -->
+    <plurals name="spellingbee_status_score_words">
+        <item quantity="one">得分 %1$d · %2$d个单词</item>
+        <item quantity="other">得分 %1$d · %2$d个单词</item>
+    </plurals>
+    <plurals name="spellingbee_status_score_words_pangram">
+        <item quantity="one">得分 %1$d · %2$d个单词 · 已找到全字母词</item>
+        <item quantity="other">得分 %1$d · %2$d个单词 · 已找到全字母词</item>
+    </plurals>
+    <string name="spellingbee_a11y_no_word">尚未开始组词</string>
+    <string name="spellingbee_a11y_current_word">当前单词%1$s</string>
+    <string name="spellingbee_feedback_too_short">太短了——单词至少需要4个字母</string>
+    <string name="spellingbee_feedback_no_centre">每个单词都必须使用中心字母</string>
+    <string name="spellingbee_feedback_outside_letter">只能使用蜂巢中的字母</string>
+    <string name="spellingbee_feedback_not_word">蜂巢词表中没有此词</string>
+    <string name="spellingbee_feedback_already_found">已经找过了</string>
+    <string name="spellingbee_hint_still_out_there">提示：还有一个%1$d字母的单词未找到</string>
+    <string name="spellingbee_hint_first_letter">提示：还有一个以%2$s开头的%1$d字母的单词未找到</string>
+    <plurals name="spellingbee_hints_used">
+        <item quantity="one">已用%1$d次提示</item>
+        <item quantity="other">已用%1$d次提示</item>
+    </plurals>
+    <string name="spellingbee_delete">删除</string>
+    <string name="spellingbee_submit">提交</string>
+    <string name="spellingbee_finish">完成</string>
+    <string name="spellingbee_shuffle">打乱</string>
+    <string name="spellingbee_hint_button">提示（%1$d）</string>
+    <string name="spellingbee_found_words">已找到的单词</string>
+    <string name="spellingbee_no_words_found">尚未找到单词</string>
+    <string name="spellingbee_a11y_centre_letter">中心字母%1$s</string>
+    <string name="spellingbee_a11y_outer_letter">外围字母%1$s，蜂巢位置%2$d</string>
+    <string name="spellingbee_a11y_not_in_current_word">不在当前单词中</string>
+    <string name="spellingbee_a11y_used_once">在当前单词中使用一次</string>
+    <string name="spellingbee_a11y_used_times">在当前单词中使用%1$d次</string>
+    <string name="spellingbee_a11y_found_pangram">已找到全字母词%1$s</string>
+    <string name="spellingbee_a11y_found_word">已找到单词%1$s</string>
+
+    <!-- Word Search -->
+    <string name="wordsearch_theme_animals">动物</string>
+    <string name="wordsearch_theme_food">食物</string>
+    <string name="wordsearch_theme_space">太空</string>
+    <string name="wordsearch_theme_sports">体育</string>
+    <string name="wordsearch_theme_nature">自然</string>
+    <string name="wordsearch_theme_ocean">海洋</string>
+    <string name="wordsearch_theme_weather">天气</string>
+    <string name="wordsearch_theme_music">音乐</string>
+    <string name="wordsearch_random_theme">随机主题</string>
+    <string name="wordsearch_level_easy">简单</string>
+    <string name="wordsearch_level_medium">中等</string>
+    <string name="wordsearch_level_hard">困难</string>
+    <string name="wordsearch_preparing">正在准备单词网格…</string>
+    <string name="wordsearch_a11y_found">已找到</string>
+    <string name="wordsearch_a11y_not_found">未找到</string>
+    <string name="wordsearch_a11y_word">%1$s，%2$s</string>
+    <string name="wordsearch_grid_unavailable">Word Search网格不可用</string>
+    <string name="wordsearch_result_complete">找词完成</string>
+    <string name="wordsearch_result_over">找词结束</string>
+    <plurals name="wordsearch_result_details">
+        <item quantity="one">%1$d次选择 · %2$d秒</item>
+        <item quantity="other">%1$d次选择 · %2$d秒</item>
+    </plurals>
+    <string name="wordsearch_result_best_suffix">" · 最高%1$d秒"</string>
+    <string name="wordsearch_seconds">%1$d秒</string>
+    <string name="wordsearch_new_theme">新主题</string>
+    <string name="wordsearch_words_found">已找到%1$d/%2$d个</string>
+    <string name="wordsearch_a11y_in_found_word">位于已找到的单词中</string>
+    <string name="wordsearch_a11y_selected_as_start">已选为起点</string>
+    <string name="simon_pad_purple">紫色</string>
+    <string name="simon_pad_orange">橙色</string>
+    <string name="simon_pad_pink">粉色</string>
+    <string name="simon_pad_teal">青绿色</string>
+</resources>
